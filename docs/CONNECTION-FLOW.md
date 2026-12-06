@@ -1,60 +1,60 @@
-# 连接手机：使用场景与实现方案
+# Kết nối điện thoại: kịch bản sử dụng và phương án triển khai
 
-本方案适用于 Windows 和 Mac 共用桌面界面。普通用户从“连接手机”开始；SSH 配置路径和别名位于“更多 → 高级连接设置”。手机端协议、权限和身份校验保持原有约束。
+Phương án này áp dụng cho giao diện desktop dùng chung của Windows và Mac. Người dùng thông thường bắt đầu từ "Kết nối điện thoại"; đường dẫn cấu hình SSH và alias nằm ở "Thêm → Cài đặt kết nối nâng cao". Giao thức, quyền và kiểm chứng danh tính phía điện thoại giữ nguyên ràng buộc cũ.
 
-## 判断依据
+## Căn cứ đánh giá
 
-应用使用历史与手机状态分开处理。首次打开应用不意味着手机未 Root；关闭重开不意味着手机仍在线。USB 识别、网络可达、手机身份、登录授权、有效 Root、VoLTE 安装与注册分别取证。未验证的状态显示“待确认”，不会从连接失败推断“未 Root”。
+Ứng dụng xử lý riêng lịch sử và trạng thái điện thoại. Lần đầu mở ứng dụng không có nghĩa điện thoại chưa Root; đóng rồi mở lại không có nghĩa điện thoại vẫn online. Việc nhận diện USB, khả năng tới mạng, danh tính điện thoại, ủy quyền đăng nhập, Root hợp lệ, cài đặt VoLTE và đăng ký được lấy chứng cứ riêng. Trạng thái chưa kiểm chứng hiển thị "Chờ xác nhận", không suy ra "chưa Root" từ lỗi kết nối.
 
-只有实际有效 Root 检查通过，才保存成功连接。打开应用时仅对上次成功连接进行一次重新检查，不自动安装、启停服务、下载、授权或刷写；失败后保留记录，由用户重试或恢复。
+Chỉ khi kiểm tra Root hợp lệ thực tế đạt, mới lưu kết nối thành công. Khi mở ứng dụng, chỉ kiểm tra lại một lần đối với lần kết nối thành công trước; không tự cài đặt, bật/tắt dịch vụ, tải xuống, ủy quyền hay flash; nếu thất bại thì giữ bản ghi, để người dùng thử lại hoặc khôi phục.
 
-## 场景与下一步
+## Kịch bản và bước tiếp theo
 
-| 场景 | 应用表现 | 用户下一步 |
+| Kịch bản | Ứng dụng thể hiện | Bước tiếp theo của người dùng |
 | --- | --- | --- |
-| 第一次使用，不清楚是否 Root | 首页显示连接手机；打开统一连接检查 | 接线、解锁，点击连接 |
-| 第一次使用，已有本机连接材料 | 查找应用个人目录与原有已知位置，验证后选用 | 验证成功后继续 VoLTE 检查 |
-| 关闭后重开，曾成功连接 | 自动复查一次；此前结果不能提前解锁安装按钮 | 已连接则继续，未连接则处理具体原因 |
-| 重新打开时手机未接入或尚在启动 | 保留已有连接，提示重试与连接帮助 | 接入手机或等待启动后重试 |
-| 原配置被移动或删除 | 保留原引用，明确提示材料不可用 | 选择原文件夹，或从手机重新授权 |
-| 已 Root，只有以前刷机的文件夹 | 识别常见登录私钥与手机身份记录 | 确认材料来源后验证 |
-| Windows 材料迁移到 Mac，或反向迁移 | 根据可用密钥和身份记录重建当前电脑路径 | 选择材料文件夹，无需编辑旧路径 |
-| 找到多组不同材料 | 不按修改时间或目录顺序猜选 | 选择当前手机对应的子文件夹 |
-| 只有私钥，缺少可信手机身份 | 明确显示缺项 | 补齐原可信记录，或从手机重新授权 |
-| 已 Root，没有任何旧材料 | 先解释手机端授权条件 | 有有效 Root 终端时进入三步授权 |
-| 无材料，也没有有效 Root 终端 | 说明无法直接建立授权 | 取回原材料或通过原 Root 工具恢复访问 |
-| 手机授权中途关闭应用 | 保留本机密钥、请求编号及已确认步骤 | 继续原请求；多条请求按编号选择 |
-| 手机已生成结果，但电脑应用已重开 | 可直接导入同编号结果，核对本机密钥 | 确认来源并验证连接 |
-| 用户确认手机尚未 Root | 独立打开首次准备；实际刷写仍需完整确认 | 核对支持机型并备份，再按向导准备 |
-| Root 镜像已准备，应用关闭后重开 | 列出准备记录；选定后重新核验镜像 | 重新确认备份等条件；不自动刷写 |
-| 刷写完成，等待首次启动 | 恢复该准备记录后转到连接检查 | 完成手机设置、启动 Root，再验证 |
-| 刷写中断或结果不确定 | 保留日志和锁，不提供自动重复刷写 | 先核对现场与刷写记录 |
-| 密钥被手机拒绝 | 说明当前电脑授权不被接受 | 原材料导入或手机重新授权 |
-| 手机身份与记录不同 | 保留原身份记录，明确要求核对 | 确认换机/重刷，提供新的可信来源 |
-| 换手机或本机有多套历史连接 | 可明确选择重新查找本机连接 | 只连接目标手机，再验证匹配材料 |
-| 同时接入多台黑莓 | 统一检查入口在认证前停止 | 只保留当前手机 |
-| 已连接但有效 Root 不可用 | 显示 Root 待确认，不判定为未 Root | 通过原工具恢复有效 Root 后重试 |
-| VoLTE 已安装或正在启动 | 继续使用原有预检与服务状态逻辑 | 查看状态、等待注册或执行已允许的操作 |
-| 拔线后重新接入，或换卡 | 主界面显示最近检查快照，不承诺实时在线 | 重新检查，设备操作仍受原有预检与确认约束 |
+| Lần đầu sử dụng, chưa rõ đã Root chưa | Trang chính hiện kết nối điện thoại; mở kiểm tra kết nối thống nhất | Cắm dây, mở khóa, nhấn kết nối |
+| Lần đầu sử dụng, đã có tài liệu kết nối trên máy | Tìm trong thư mục cá nhân của ứng dụng và vị trí đã biết trước, kiểm chứng rồi chọn dùng | Kiểm chứng xong thì tiếp tục kiểm tra VoLTE |
+| Đóng rồi mở lại, từng kết nối thành công | Tự kiểm tra lại một lần; kết quả trước đó không mở khóa trước nút cài đặt | Đã kết nối thì tiếp tục, chưa kết nối thì xử lý nguyên nhân cụ thể |
+| Mở lại khi điện thoại chưa cắm hoặc vẫn đang khởi động | Giữ kết nối hiện có, nhắc thử lại và trợ giúp kết nối | Cắm điện thoại hoặc chờ khởi động xong rồi thử lại |
+| Cấu hình gốc bị di chuyển hoặc xóa | Giữ tham chiếu gốc, báo rõ tài liệu không dùng được | Chọn thư mục gốc, hoặc ủy quyền lại từ điện thoại |
+| Đã Root, chỉ còn thư mục flash trước đây | Nhận diện khóa riêng đăng nhập thường gặp và bản ghi danh tính điện thoại | Xác nhận nguồn tài liệu rồi kiểm chứng |
+| Chuyển tài liệu Windows sang Mac, hoặc ngược lại | Dựng lại đường dẫn máy hiện tại theo khóa và bản ghi danh tính có được | Chọn thư mục tài liệu, không cần sửa đường dẫn cũ |
+| Tìm thấy nhiều bộ tài liệu khác nhau | Không đoán chọn theo thời gian sửa hay thứ tự thư mục | Chọn thư mục con tương ứng với điện thoại hiện tại |
+| Chỉ có khóa riêng, thiếu danh tính điện thoại tin cậy | Hiện rõ mục còn thiếu | Bổ sung bản ghi tin cậy gốc, hoặc ủy quyền lại từ điện thoại |
+| Đã Root, không còn tài liệu cũ nào | Giải thích trước điều kiện ủy quyền phía điện thoại | Khi có terminal Root hợp lệ thì vào ủy quyền ba bước |
+| Không có tài liệu, cũng không có terminal Root hợp lệ | Nói rõ không thể thiết lập ủy quyền trực tiếp | Lấy lại tài liệu gốc hoặc khôi phục quyền truy cập bằng công cụ Root gốc |
+| Đóng ứng dụng giữa chừng khi điện thoại đang ủy quyền | Giữ khóa riêng trên máy, số hiệu yêu cầu và bước đã xác nhận | Tiếp tục yêu cầu gốc; nhiều yêu cầu thì chọn theo số hiệu |
+| Điện thoại đã tạo kết quả, nhưng ứng dụng trên máy đã mở lại | Có thể nhập trực tiếp kết quả cùng số hiệu, đối chiếu khóa riêng trên máy | Xác nhận nguồn rồi kiểm chứng kết nối |
+| Người dùng xác nhận điện thoại chưa Root | Mở riêng phần chuẩn bị lần đầu; việc flash thực tế vẫn cần xác nhận đầy đủ | Đối chiếu mẫu máy được hỗ trợ và sao lưu, rồi chuẩn bị theo hướng dẫn |
+| Image Root đã chuẩn bị, ứng dụng đóng rồi mở lại | Liệt kê bản ghi chuẩn bị; chọn xong kiểm chứng lại image | Xác nhận lại sao lưu và các điều kiện; không tự flash |
+| Flash xong, chờ khởi động lần đầu | Khôi phục bản ghi chuẩn bị rồi chuyển sang kiểm tra kết nối | Hoàn tất cài đặt điện thoại, khởi động Root, rồi kiểm chứng |
+| Flash bị gián đoạn hoặc kết quả không chắc chắn | Giữ nhật ký và khóa, không tự flash lại | Đối chiếu hiện trường và bản ghi flash trước |
+| Khóa bị điện thoại từ chối | Nói rõ ủy quyền của máy hiện tại không được chấp nhận | Nhập tài liệu gốc hoặc ủy quyền lại từ điện thoại |
+| Danh tính điện thoại khác với bản ghi | Giữ bản ghi danh tính gốc, yêu cầu đối chiếu rõ ràng | Xác nhận đổi máy/flash lại, cung cấp nguồn tin cậy mới |
+| Đổi điện thoại hoặc máy này có nhiều kết nối cũ | Có thể chọn rõ tìm lại kết nối trên máy | Chỉ kết nối điện thoại mục tiêu, rồi kiểm chứng tài liệu khớp |
+| Cắm cùng lúc nhiều điện thoại BlackBerry | Cổng kiểm tra thống nhất dừng trước bước xác thực | Chỉ giữ lại điện thoại hiện tại |
+| Đã kết nối nhưng Root hợp lệ không dùng được | Hiện Root chờ xác nhận, không kết luận là chưa Root | Khôi phục Root hợp lệ bằng công cụ gốc rồi thử lại |
+| VoLTE đã cài hoặc đang khởi động | Tiếp tục dùng logic kiểm tra trước và trạng thái dịch vụ ban đầu | Xem trạng thái, chờ đăng ký hoặc thực hiện thao tác đã cho phép |
+| Rút dây cắm lại, hoặc đổi thẻ | Màn hình chính hiện ảnh chụp kiểm tra gần nhất, không cam kết đang online theo thời gian thực | Kiểm tra lại, thao tác trên thiết bị vẫn chịu ràng buộc kiểm tra trước và xác nhận ban đầu |
 
-## 文件夹识别与本机保存
+## Nhận diện thư mục và lưu trên máy
 
-扫描仅限用户主动选择的目录，最多检查 2,000 个目录项、6 层子目录。跳过符号链接、目录联接、版本库和依赖目录，不执行发现的 SSH 配置，不扫描全盘。原文件夹中的 Windows/Mac 绝对路径不会直接复用。
+Quá trình quét chỉ giới hạn trong thư mục do người dùng chủ động chọn, kiểm tra tối đa 2.000 mục thư mục, 6 cấp thư mục con. Bỏ qua symbolic link, directory junction, kho phiên bản và thư mục phụ thuộc, không thực thi cấu hình SSH tìm thấy, không quét toàn ổ. Đường dẫn tuyệt đối Windows/Mac trong thư mục gốc không được dùng lại trực tiếp.
 
-支持常见 RSA 登录密钥名称、PEM/key 格式候选，以及手机 RSA 主机公钥或含直接 USB 地址记录的 known_hosts。只找到唯一一组材料后才提供确认与验证；同内容的备份可去重，多组、缺项、无法读取或超出范围均要求处理后再继续。手机主机私钥不能当作电脑登录私钥。
+Hỗ trợ tên khóa đăng nhập RSA thường gặp, ứng viên định dạng PEM/key, cùng khóa công khai host RSA của điện thoại hoặc known_hosts có bản ghi địa chỉ USB trực tiếp. Chỉ khi tìm thấy đúng một bộ tài liệu mới đề xuất xác nhận và kiểm chứng; bản sao lưu cùng nội dung có thể khử trùng, còn nhiều bộ, thiếu mục, không đọc được hay vượt phạm vi đều yêu cầu xử lý rồi mới tiếp tục. Khóa riêng host của điện thoại không được dùng làm khóa riêng đăng nhập của máy tính.
 
-确认来源后，按原恢复机制复制登录材料到受保护的应用个人目录，生成本机配置，再严格校验手机身份与有效 Root。只有成功才记住连接。原文件不移动、不覆盖。高级手动 SSH 配置保留原位置和自定义行为，不擅自搬移依赖文件。
+Sau khi xác nhận nguồn, sao chép tài liệu đăng nhập vào thư mục cá nhân được bảo vệ của ứng dụng theo cơ chế khôi phục ban đầu, tạo cấu hình trên máy, rồi kiểm chứng nghiêm ngặt danh tính điện thoại và Root hợp lệ. Chỉ khi thành công mới ghi nhớ kết nối. File gốc không di chuyển, không ghi đè. Cấu hình SSH thủ công nâng cao giữ nguyên vị trí và hành vi tùy chỉnh, không tự di dời file phụ thuộc.
 
-真实刷机目录可能同时包含密钥和大量构建文件。遇到扫描上限、多组材料或无法读取的子目录时，用户可明确选择“只检查当前文件夹”，重新仅扫描该目录的文件，界面显示检查范围。不会自动将部分扫描结果作为完整材料接受；本层仍须满足唯一登录密钥、唯一可信手机身份和数量限制。用户无需搬动原有资料。
+Thư mục flash thật có thể vừa chứa khóa vừa chứa nhiều file build. Khi gặp giới hạn quét, nhiều bộ tài liệu hay thư mục con không đọc được, người dùng có thể chọn rõ "Chỉ kiểm tra thư mục hiện tại" để quét lại chỉ file của thư mục đó, giao diện hiển thị phạm vi kiểm tra. Không tự lấy kết quả quét một phần làm tài liệu đầy đủ; tầng này vẫn phải thỏa khóa đăng nhập duy nhất, danh tính điện thoại tin cậy duy nhất và giới hạn số lượng. Người dùng không cần di dời tài liệu gốc.
 
-## 授权与恢复进度
+## Tiến độ ủy quyền và khôi phục
 
-三步分别是“把授权文件放到手机”“在手机上允许这台电脑连接”“取回手机授权结果”。步骤进度只表示用户已完成的操作，不等同于权限或连接验证成功。关闭应用不删除待配对密钥；重开使用原编号与密钥，不自动生成替代请求。多个未完成请求必须按手机文件编号选择。验证成功后标记本次请求完成。
+Ba bước lần lượt là "Đưa file ủy quyền lên điện thoại", "Cho phép máy tính này kết nối trên điện thoại", "Lấy lại kết quả ủy quyền từ điện thoại". Tiến độ bước chỉ thể hiện thao tác người dùng đã làm, không tương đương xác minh quyền hay kết nối thành công. Đóng ứng dụng không xóa khóa đang chờ ghép nối; mở lại dùng số hiệu và khóa gốc, không tự tạo yêu cầu thay thế. Nhiều yêu cầu chưa xong phải chọn theo số hiệu file trên điện thoại. Sau khi kiểm chứng thành công sẽ đánh dấu yêu cầu này hoàn thành.
 
-电脑私钥留在电脑。手机脚本核验有效 Root 和支持的授权布局，输入 PAIR 后才追加授权；START 仍是单独选择。结果必须匹配原电脑请求，既有手机身份不同则拒绝覆盖。现有手机脚本没有在所有第三方一键 Root 包上实机验证，界面简化不扩大兼容性承诺。
+Khóa riêng của máy tính ở lại máy tính. Script trên điện thoại kiểm chứng Root hợp lệ và bố cục ủy quyền được hỗ trợ, chỉ khi nhập PAIR mới thêm ủy quyền; START vẫn là lựa chọn riêng. Kết quả phải khớp yêu cầu gốc của máy tính, nếu danh tính điện thoại hiện có khác thì từ chối ghi đè. Script điện thoại hiện có chưa được kiểm chứng trên máy thật với mọi gói Root một chạm của bên thứ ba, việc giao diện đơn giản hóa không mở rộng cam kết tương thích.
 
-QNX 的 `/etc/ssh` 与 `/var/etc/ssh` 可能由文件系统映射为同一对象；手机脚本按实际设备号和 inode 核验配置中的文件，内容相同但实际不同的文件不能替代。应用升级后，返回授权第一步重新保存会使用当前脚本，保持原请求编号、本机密钥和进度。
+`/etc/ssh` và `/var/etc/ssh` của QNX có thể được filesystem ánh xạ thành cùng một đối tượng; script trên điện thoại kiểm chứng file trong cấu hình theo device number và inode thực tế, file có nội dung giống nhau nhưng thực tế khác nhau không thể thay thế nhau. Sau khi nâng cấp ứng dụng, quay lại bước đầu ủy quyền để lưu lại sẽ dùng script hiện tại, giữ nguyên số hiệu yêu cầu, khóa trên máy và tiến độ.
 
-## 验证范围
+## Phạm vi kiểm chứng
 
-实现使用共用 Tk 界面和 Python 逻辑。场景回归覆盖首次/重开、丢失配置、材料歧义、部分扫描、权限未验证、授权恢复、多设备阻断、刷写状态不确定和最小窗口布局。测试模拟设备响应；通过测试不代表本轮完成手机重新授权或 Mac 实机验收。首次 Root 仍以原平台说明和刷写保护为准。
+Việc triển khai dùng giao diện Tk và logic Python dùng chung. Kiểm thử hồi quy kịch bản bao phủ lần đầu/mở lại, mất cấu hình, tài liệu mơ hồ, quét một phần, quyền chưa kiểm chứng, khôi phục ủy quyền, chặn nhiều thiết bị, trạng thái flash không chắc chắn và bố cục cửa sổ tối thiểu. Kiểm thử mô phỏng phản hồi thiết bị; đạt kiểm thử không có nghĩa lần này đã hoàn thành ủy quyền lại trên điện thoại hay nghiệm thu trên máy Mac thật. Root lần đầu vẫn lấy hướng dẫn theo nền tảng gốc và bảo vệ flash làm chuẩn.

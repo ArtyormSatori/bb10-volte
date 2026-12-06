@@ -1,34 +1,34 @@
-# Q20 中国移动适配
+# Tương thích Q20 với China Mobile
 
-2026-10-31，本轮仅操作 Classic SQC100-2 / CLASSICATT / BB10 10.3.3.3216。Passport 在另一会话维护，Q10 未连接。本记录不能替代其他机型、其他移动卡或其他 MCC/MNC 的验收。
+Ngày 2026-10-31, lần này chỉ thao tác trên Classic SQC100-2 / CLASSICATT / BB10 10.3.3.3216. Passport được bảo trì trong một phiên khác, Q10 chưa kết nối. Bản ghi này không thay thế nghiệm thu cho mẫu máy khác, thẻ Mobile khác hay MCC/MNC khác.
 
-## 当前参数
+## Thông số hiện tại
 
-| 参数 | 本机读数／选择 |
+| Thông số | Giá trị đọc trên máy / lựa chọn |
 | --- | --- |
-| 归属网络 | 中国移动 460-00 |
-| SIM 路径 | USIM without ISIM，类型 2 |
-| 原厂运营商模板 | 404.xml |
-| 原厂模板 SHA-256 | `01093873ac626da82ec30c45a2db18925af12f5f9dec1fdca63c7ef3c70f0598` |
-| 普通数据 | `cmnet` |
-| IMS | `ims`，IPv4v6 |
-| IMS 归属域 | `ims.mnc000.mcc460.3gppnetwork.org` |
-| 安装配置 | `q20-sqc100-2-mobile-46000` |
-| 配置 SHA-256 | `d35ba3d9e68e5b05bc55d8a9e33ca2a8275ba24c75a8795731a64f53779c7cb9` |
-| Root / 开机入口 | 保留既有 Root v2 和已核验的 btool 入口 |
+| Mạng nhà | China Mobile 460-00 |
+| Đường dẫn SIM | USIM without ISIM, loại 2 |
+| Template nhà mạng gốc | 404.xml |
+| SHA-256 template gốc | `01093873ac626da82ec30c45a2db18925af12f5f9dec1fdca63c7ef3c70f0598` |
+| Dữ liệu thông thường | `cmnet` |
+| IMS | `ims`, IPv4v6 |
+| Miền nhà của IMS | `ims.mnc000.mcc460.3gppnetwork.org` |
+| Cấu hình cài đặt | `q20-sqc100-2-mobile-46000` |
+| SHA-256 cấu hình | `d35ba3d9e68e5b05bc55d8a9e33ca2a8275ba24c75a8795731a64f53779c7cb9` |
+| Root / điểm vào khi khởi động | Giữ Root v2 hiện có và điểm vào btool đã kiểm chứng |
 
-复现配置见 [Mobile 请求](../experiments/q20_autoroot_v2/configurations/mobile-46000-request.json)，现场状态和后续验收以 [移动实机记录](../materials/q20-mobile-validation-2026-10-31.json) 为准。目前独立 IMS 已注册，人工通话和自动恢复验收尚在进行。
+Cấu hình tái hiện xem [Yêu cầu Mobile](../experiments/q20_autoroot_v2/configurations/mobile-46000-request.json), trạng thái tại chỗ và nghiệm thu tiếp theo lấy [bản ghi máy thật Mobile](../materials/q20-mobile-validation-2026-10-31.json) làm chuẩn. Hiện IMS độc lập đã đăng ký, nghiệm thu cuộc gọi thủ công và khôi phục tự động vẫn đang tiến hành.
 
-## 从电信配置切换
+## Chuyển từ cấu hình China Telecom
 
-原卡已由机主换成移动，但旧电信管理器及原生 IMS 已退出，仍有旧配置和 IMS VPN。先冻结 203 个文件、9,919,546 字节的私有备份，并在电脑逐项验证散列；停用旧自动启动，恢复自有 PPS、身份文件、DCA 来源和 UE／语音原值，删除自己拥有的 IMS VPN。保留软件加密提供器，直到机主从电源菜单正常重启。
+Thẻ cũ đã được chủ máy đổi sang Mobile, nhưng trình quản lý Telecom cũ và IMS gốc đã thoát, vẫn còn cấu hình cũ và IMS VPN. Trước tiên đóng băng bản sao lưu riêng gồm 203 file, 9.919.546 byte, rồi kiểm chứng từng hàm băm trên máy tính; tắt tự khởi động cũ, khôi phục PPS, file định danh, nguồn DCA và giá trị gốc của UE/giọng nói, xóa IMS VPN thuộc sở hữu của mình. Giữ lại software crypto provider cho tới khi chủ máy khởi động lại bình thường từ menu nguồn.
 
-正常重启后检查 provider=-1、voice=0、空 VPN 和干净的运营商配置，确认当前 460-00 SIM、cmnet 数据和 LTE，再调用配置选择器，固定手机原厂 404.xml 的内容散列。移动启动不调用电信的 UE1/data_centric 前置流程。
+Sau khi khởi động lại bình thường, kiểm tra provider=-1, voice=0, VPN trống và cấu hình nhà mạng sạch, xác nhận SIM 460-00 hiện tại, dữ liệu cmnet và LTE, rồi gọi bộ chọn cấu hình và cố định hàm băm nội dung của 404.xml gốc trên điện thoại. Lần khởi động Mobile không gọi quy trình tiền xử lý UE1/data_centric của Telecom.
 
-首次启动时原厂 IMS 进程仍在等待未配置的 profiles。工具核对了唯一进程、原厂执行路径和参数、空配置、无 VPN、无 REGISTER／INVITE 及电话空闲，再通过已有固定散列的交接函数发送一次 SIGTERM。只有原进程退出并重新通过干净基线检查后，才启动独立 IMS。没有按进程名批量结束，也没有对未知进程强制终止。
+Khi khởi động lần đầu, tiến trình IMS gốc vẫn đang chờ profiles chưa cấu hình. Công cụ đã đối chiếu tiến trình duy nhất, đường dẫn thực thi và tham số gốc, cấu hình trống, không VPN, không REGISTER/INVITE và điện thoại đang rảnh, rồi gửi một SIGTERM qua hàm bàn giao có hàm băm cố định. Chỉ sau khi tiến trình cũ thoát và vượt qua kiểm tra baseline sạch trở lại thì IMS độc lập mới khởi động. Không kết thúc hàng loạt theo tên tiến trình, cũng không cưỡng chế kết thúc tiến trình chưa biết.
 
-## App 范围
+## Phạm vi ứng dụng
 
-App 按当前安装的运营商配置核对 SIM 和实际加载的 XML；移动启动使用正常预检，电信启动继续要求它自己的 DCA 备份。手机 manifest 必须匹配程序内已核验的具体散列；未知版本在上传管理探针和授予 PathTrust 前拒绝操作。它管理这台已装独立适配的 Q20，不提供新机的一键安装或自动换卡切换。
+Ứng dụng đối chiếu SIM và XML thực tế đang tải theo cấu hình nhà mạng đã cài; lần khởi động Mobile dùng bước kiểm tra trước bình thường, lần khởi động Telecom tiếp tục yêu cầu bản sao lưu DCA của riêng nó. Manifest trên điện thoại phải khớp hàm băm cụ thể đã kiểm chứng trong chương trình; phiên bản chưa biết sẽ bị từ chối thao tác trước khi tải probe quản lý và cấp PathTrust. Ứng dụng quản lý chiếc Q20 đã cài bản tương thích độc lập này, không cung cấp cài đặt một chạm cho máy mới hay tự động chuyển khi đổi thẻ.
 
-完整 SIP、电话号码、SIM 派生身份和 SSH 材料仅保存在私有目录；公开记录提供配置、散列、过程和脱敏验收结论。短信／彩信、其他移动 MNC 和长期稳定性尚未验收。
+Toàn bộ SIP, số điện thoại, định danh suy ra từ SIM và tài liệu SSH chỉ lưu trong thư mục riêng; bản ghi công khai cung cấp cấu hình, hàm băm, quy trình và kết luận nghiệm thu đã khử nhạy cảm. Tin nhắn SMS/MMS, các MNC Mobile khác và độ ổn định lâu dài chưa được nghiệm thu.

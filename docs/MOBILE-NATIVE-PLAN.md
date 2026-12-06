@@ -1,129 +1,129 @@
-# BB10 原生手机版完整实施方案
+# Phương án triển khai đầy đủ phiên bản điện thoại gốc BB10
 
-方案起点：2026-11-02，桌面 r14（6ca9147）。当前整合候选为手机 **0.1.0.19 / 桌面与后台服务 r21 / 管理协议 2**，保留桌面及 r20 支持入口。实际设备、版本、迁移和通话短信证据以[验收记录](MOBILE-VALIDATION.md)为准。下文历史阶段不代表新包已逐项实测。
+Điểm bắt đầu phương án: 2026-11-02, desktop r14 (6ca9147). Candidate tích hợp hiện tại là điện thoại **0.1.0.19 / desktop và service nền r21 / giao thức quản lý 2**, giữ lối vào hỗ trợ desktop và r20. Thiết bị thực tế, phiên bản, di chuyển và bằng chứng gọi/SMS lấy [bản ghi nghiệm thu](MOBILE-VALIDATION.md) làm chuẩn. Các giai đoạn lịch sử dưới đây không đại diện cho gói mới đã kiểm tra thực tế từng mục.
 
-## 目标与交付
+## Mục tiêu và bàn giao
 
-同一仓库保留 Windows/macOS 桌面入口，新增 BB10 Cascades 原生应用。目标是在**已有有效本机安装和 Root 执行入口**的手机上完成下载、首次安装、激活、状态检查、换卡后的检查、更新、停用恢复、完整卸载与脱敏诊断导出。界面默认自动选择运营商，以一个随状态变化的主要按钮引导完成。保留原生拨号器、声音、短信、号码与运营商显示等现有能力；逐项实机验收后才写通过。
+Cùng một kho giữ lối vào desktop Windows/macOS, thêm ứng dụng gốc BB10 Cascades. Mục tiêu là trên điện thoại **đã có bản cài trên máy hợp lệ và lối vào thực thi Root** hoàn thành tải xuống, cài lần đầu, kích hoạt, kiểm tra trạng thái, kiểm tra sau khi đổi thẻ, cập nhật, dừng khôi phục, gỡ cài đặt đầy đủ và xuất chẩn đoán đã khử nhạy cảm. Giao diện mặc định tự chọn nhà mạng, dùng một nút chính thay đổi theo trạng thái để hướng dẫn hoàn thành. Giữ các khả năng hiện có như trình quay số gốc, âm thanh, SMS, hiển thị số và nhà mạng; chỉ ghi pass sau khi nghiệm thu từng mục trên máy thật.
 
-交付包含原生 BAR、供已有适用 Root 终端使用的本机引导 ZIP、完整源码、可重复构建入口、中文和英文操作说明、升级/恢复与兼容性证据。桌面和手机共享设备引擎、载荷清单、原件散列和验收口径。不得把兼容性约束简单删掉以增加型号。
+Bàn giao gồm BAR gốc, ZIP bootstrap trên máy cho terminal Root áp dụng hiện có, mã nguồn đầy đủ, lối vào build có thể lặp lại, hướng dẫn thao tác tiếng Trung và tiếng Anh, bằng chứng nâng cấp/khôi phục và tương thích. Desktop và điện thoại dùng chung engine thiết bị, danh sách tải trọng, hash bản gốc và tiêu chí nghiệm thu. Không được xóa đơn giản ràng buộc tương thích để tăng số máy.
 
-尚未 Root 的原厂手机仍需要现有电脑首次 Root 流程；手机版显示该前提。原生应用安装入口可以集成进现有首次 Root 完成步骤，但不把纯手机首次提权作为已经实现的能力。
+Điện thoại gốc chưa Root vẫn cần quy trình Root lần đầu bằng máy tính hiện có; phiên bản điện thoại hiển thị tiền đề đó. Lối vào cài ứng dụng gốc có thể tích hợp vào bước hoàn tất Root lần đầu hiện có, nhưng không coi việc nâng quyền thuần điện thoại lần đầu là khả năng đã thực hiện.
 
-## 一、证据与依赖
+## Một, bằng chứng và dependency
 
-- 当前后台 `device/unified_service.py` 使用手机 Python 3.2，独立 fork/setsid 并忽略 SIGHUP；启动由 `device/unified_boot.sh` 和已识别 Root 入口负责。
-- 手机管理任务另使用原生 `SPAWN_NEWAPP` launcher。Passport 受控探针已验证 appid=sid=pid 和父进程退出后完成；不把普通 fork/setsid 当作手机应用退出后的充分保证。真实 UI 关闭重开仍单独验收。
-- `device/unified_install.py` 已有 prepare/activate/update、旧配置迁移、原件备份、载荷校验及通话空闲检查；桌面 `tools/auto_carrier.py` 负责暂存、传输、备份下载与回执。
-- AutoRoot v4 提供本机 installer、包内 pkg.bar、信任列表与启动阶段；作者文档：https://bb10.root.sx/blog/autoroot-v4 。本地原作者 install.sh 使用 `/pps/system/installer/upd/current` 安装 Term49。
-- Root 不等于普通应用有 UID 0；__root/u_root、pathtrust 与安装器访问身份必须在实机核实。不得把默认 SSH 可用当成本机应用可用。
-- BAR Installer 可以安装本机 BAR，但其本身并非在所有 Root 环境预装：https://barinstaller.online/ 。提供现有 Root 终端的引导路径解决首次入口。
-- 原生 C++/QML 参考 BlackBerry 官方 Cascades 示例：https://github.com/blackberry/Cascades-Samples 。构建优先验证固定摘要的公开容器工具链：https://github.com/XIAZY/blackberry10-toolchain 。第三方 SDK/工具链不纳入产品源码包。
+- Service nền hiện tại `device/unified_service.py` dùng Python 3.2 trên điện thoại, fork/setsid độc lập và bỏ qua SIGHUP; khởi động do `device/unified_boot.sh` và lối vào Root đã nhận diện phụ trách.
+- Nhiệm vụ quản lý điện thoại dùng thêm launcher gốc `SPAWN_NEWAPP`. Thăm dò có kiểm soát trên Passport đã kiểm chứng appid=sid=pid và hoàn thành sau khi tiến trình cha thoát; không coi fork/setsid thông thường là bảo đảm đầy đủ sau khi ứng dụng điện thoại thoát. Đóng mở lại UI thật vẫn nghiệm thu riêng.
+- `device/unified_install.py` đã có prepare/activate/update, di chuyển cấu hình cũ, sao lưu bản gốc, kiểm chứng tải trọng và kiểm tra cuộc gọi rảnh; desktop `tools/auto_carrier.py` phụ trách lưu tạm, truyền, tải xuống bản sao lưu và biên nhận.
+- AutoRoot v4 cung cấp installer trên máy, pkg.bar trong gói, danh sách tin cậy và giai đoạn khởi động; tài liệu tác giả: https://bb10.root.sx/blog/autoroot-v4 . install.sh gốc của tác giả local dùng `/pps/system/installer/upd/current` để cài Term49.
+- Root không bằng ứng dụng thông thường có UID 0; danh tính truy cập __root/u_root, pathtrust và installer phải kiểm chứng trên máy thật. Không được coi SSH mặc định dùng được là ứng dụng trên máy dùng được.
+- BAR Installer có thể cài BAR trên máy, nhưng bản thân nó không được cài sẵn trong mọi môi trường Root: https://barinstaller.online/ . Cung cấp đường bootstrap cho terminal Root hiện có để giải quyết lối vào lần đầu.
+- C++/QML gốc tham khảo ví dụ Cascades chính thức của BlackBerry: https://github.com/blackberry/Cascades-Samples . Build ưu tiên kiểm chứng toolchain container công khai có digest cố định: https://github.com/XIAZY/blackberry10-toolchain . SDK/toolchain bên thứ ba không đưa vào gói mã nguồn sản phẩm.
 
-## 二、目录与边界
+## Hai, thư mục và ranh giới
 
-- `mobile/native/`：Cascades C++、QML、BAR 描述、图标引用、CMake 构建。
-- `mobile/runtime/`：兼容 Python 3.2 的本机控制入口、安装事务、备份/导出、软件包验证、脱敏诊断、兼容性报告。普通 UI 不直接改无线配置。
-- `mobile/bootstrap/`：专用离线引导程序与打包元数据，仅安装本项目原生应用，验证系统安装结果，不执行通用 Root 重装脚本。
-- `tools/build_mobile.py`、`tools/package_mobile.py`：构建、校验、生成 BAR/引导 ZIP/更新包与回读报告。
-- `tests/test_mobile_*.py`：共享接口、故障注入、恢复、包验证、桌面兼容、状态呈现。
-- `docs/MOBILE*.md`、`materials/mobile-*.json`：流程、来源、验收与硬件支持记录。
+- `mobile/native/`: C++ Cascades, QML, mô tả BAR, tham chiếu biểu tượng, build CMake.
+- `mobile/runtime/`: lối vào điều khiển trên máy tương thích Python 3.2, giao dịch cài, sao lưu/xuất, kiểm chứng gói, chẩn đoán đã khử nhạy cảm, báo cáo tương thích. UI thông thường không sửa trực tiếp cấu hình vô tuyến.
+- `mobile/bootstrap/`: chương trình bootstrap offline chuyên dụng và metadata đóng gói, chỉ cài ứng dụng gốc của dự án này, kiểm chứng kết quả cài hệ thống, không chạy script cài lại Root chung.
+- `tools/build_mobile.py`, `tools/package_mobile.py`: build, kiểm chứng, tạo BAR/ZIP bootstrap/gói cập nhật và báo cáo đọc lại.
+- `tests/test_mobile_*.py`: giao diện dùng chung, tiêm lỗi, khôi phục, kiểm chứng gói, tương thích desktop, trình bày trạng thái.
+- `docs/MOBILE*.md`, `materials/mobile-*.json`: quy trình, nguồn, nghiệm thu và bản ghi hỗ trợ phần cứng.
 
-业务引擎只有一份。新增手机管理代码不复制/改写 IMS 算法。数据和服务位于现有 root 私有目录；UI 的 BAR 升级或退出不会删除服务数据。必须区分界面卸载与完整停用恢复。
+Engine nghiệp vụ chỉ có một. Code quản lý điện thoại mới không sao chép/viết lại thuật toán IMS. Dữ liệu và dịch vụ nằm trong thư mục riêng của root hiện có; nâng cấp BAR của UI hay thoát không xóa dữ liệu dịch vụ. Phải phân biệt gỡ cài đặt giao diện với dừng khôi phục đầy đủ.
 
-## 三、本机权限与控制接口
+## Ba, quyền trên máy và giao diện điều khiển
 
-UI 调用有界的本机命令接口，固定动作包括 inspect/status/install/enable/disable/update/rollback/uninstall/export/compatibility。响应使用带 schema/version/action/operation_id 的 JSON。禁止从 UI 传任意 shell 命令。文件路径使用固定允许目录和经过校验的包名；拒绝符号链接、目录穿越、超长输入和不属于本次操作的临时文件。
+UI gọi giao diện lệnh trên máy có giới hạn, các action cố định gồm inspect/status/install/enable/disable/update/rollback/uninstall/export/compatibility. Phản hồi dùng JSON có schema/version/action/operation_id. Cấm truyền lệnh shell tùy ý từ UI. Đường file dùng thư mục cho phép cố định và tên gói đã kiểm chứng; từ chối symlink, directory traversal, đầu vào quá dài và file tạm không thuộc thao tác lần này.
 
-首次调用探测实际 UID、QNX/ARM32、Python3.2、Root helper、pathtrust 和受保护 PPS 访问。只做读权限检查时不启停服务。Root helper 的 argv/stdin 行为已经实机核验；应用获准启动后遇到 helper 未就绪时显示等待页，仅在前台每 10 秒重试读取，后台、睡眠、确认框和文件选择期间暂停，不自动重试写操作或把未知写结果当失败重发。系统拒绝启动应用时，等待页无法运行，须先等系统 Root 成功通知再打开一次。App 获得 Root 后只运行经过验证的本项目代码；信任只授予精确文件，不信任整个根目录。
+Lần gọi đầu thăm dò UID thực tế, QNX/ARM32, Python3.2, Root helper, pathtrust và truy cập PPS được bảo vệ. Chỉ kiểm tra quyền đọc thì không khởi động/dừng dịch vụ. Hành vi argv/stdin của Root helper đã kiểm chứng trên máy thật; sau khi ứng dụng được phép khởi động mà gặp helper chưa sẵn sàng thì hiển thị trang chờ, chỉ thử lại đọc ở foreground mỗi 10 giây, tạm dừng trong lúc nền, ngủ, hộp xác nhận và chọn file, không tự thử lại thao tác ghi hay coi kết quả ghi chưa biết là lỗi rồi gửi lại. Khi hệ thống từ chối khởi động ứng dụng, trang chờ không chạy được, phải chờ thông báo Root thành công của hệ thống rồi mở lại một lần. Sau khi App có Root chỉ chạy code của dự án này đã kiểm chứng; tin cậy chỉ cấp cho file chính xác, không tin cậy toàn bộ thư mục gốc.
 
-安装/更新操作使用全局互斥与事务标记，绑定准确设备与本次开机。关闭界面不取消已经提交的事务；重开后读同一事务。桌面和手机不能并发修改。现有桌面未识别到的新事务必须可发现并拒绝重复写入；不占用未知旧锁。状态查询不产生额外 IMS 启动。
+Thao tác cài/cập nhật dùng mutex toàn cục và dấu giao dịch, gắn với thiết bị chính xác và lần khởi động này. Đóng giao diện không hủy giao dịch đã gửi; mở lại đọc cùng giao dịch. Desktop và điện thoại không thể sửa đồng thời. Giao dịch mới mà desktop hiện có chưa nhận diện được phải phát hiện được và từ chối ghi lặp; không chiếm khóa cũ chưa biết. Tra cứu trạng thái không tạo thêm lần khởi động IMS.
 
-## 四、首次安装与备份
+## Bốn, cài lần đầu và sao lưu
 
-原生 BAR 携带当前版本载荷和清单，不需在安装时下载固件、Python 或工具链。安装前重新核实设备、原厂文件、SIM、通话空闲、已安装版本、存储空间与包完整性。由现有 prepare 保存真正的原始配置；已安装用户保留第一份原始备份。
+BAR gốc mang tải trọng và danh sách của phiên bản hiện tại, không cần tải firmware, Python hay toolchain khi cài. Trước khi cài kiểm chứng lại thiết bị, file gốc, SIM, cuộc gọi rảnh, phiên bản đã cài, dung lượng lưu trữ và tính toàn vẹn của gói. prepare hiện có lưu cấu hình gốc thật; người dùng đã cài giữ bản sao lưu gốc đầu tiên.
 
-备份包含当前必需原件、清单及恢复信息，不携带无关用户数据。至少保留 root 私有副本和用户选定导出副本；优先 SD 卡，内部存储可用但必须明确其与系统同盘的恢复边界。导出后逐文件读回核验。手机与桌面备份记录必须明确来源、位置、清单哈希和验证结果；兼容历史 `desktop-backup-receipt.json`，不假称手机备份已经存在电脑。新增通用备份 schema 或兼容字段的确切方案由评审确定。
+Sao lưu gồm bản gốc cần thiết hiện tại, danh sách và thông tin khôi phục, không mang dữ liệu người dùng không liên quan. Giữ ít nhất bản sao riêng của root và bản xuất do người dùng chọn; ưu tiên thẻ SD, bộ nhớ trong dùng được nhưng phải nêu rõ ranh giới khôi phục khi cùng đĩa với hệ thống. Sau khi xuất đọc lại từng file để kiểm chứng. Bản ghi sao lưu của điện thoại và desktop phải nêu rõ nguồn, vị trí, hash danh sách và kết quả kiểm chứng; tương thích `desktop-backup-receipt.json` lịch sử, không giả vờ bản sao lưu điện thoại đã có trên máy tính. Phương án chính xác của schema sao lưu chung mới hay trường tương thích do đánh giá xác định.
 
-备份完成后 activate 提交安装和自启动。中断后按事务阶段恢复；无法判断操作结果时只检查，不重新执行写入。原厂 IMS 与补丁副本沿用现有检查，不覆盖原厂引擎。通话中不安装、切换、更新或恢复。
+Sau khi sao lưu xong activate gửi cài đặt và tự khởi động. Sau khi gián đoạn thì khôi phục theo giai đoạn giao dịch; khi không phán đoán được kết quả thao tác thì chỉ kiểm tra, không thực thi lại ghi. IMS gốc và bản sao patch dùng kiểm tra hiện có, không ghi đè engine gốc. Đang gọi thì không cài, chuyển, cập nhật hay khôi phục.
 
-## 五、用户交互
+## Năm, tương tác người dùng
 
-首页只展示：设备与 SIM 的运营商、整体状态、一句原因、一个主要操作。状态应包括等待 Root、未安装、需要备份位置、正在安装、需正常重启、等待注册、已注册待通话验证、可用、需要第二次重启、已停用、恢复中、安装中断、版本冲突和设备待适配。
+Trang chính chỉ hiển thị: nhà mạng của thiết bị và SIM, trạng thái tổng thể, một câu lý do, một thao tác chính. Trạng thái nên gồm đang chờ Root, chưa cài, cần vị trí sao lưu, đang cài, cần khởi động lại bình thường, đang chờ đăng ký, đã đăng ký chờ kiểm chứng cuộc gọi, dùng được, cần khởi động lại lần hai, đã dừng, đang khôi phục, cài bị gián đoạn, xung đột phiên bản và thiết bị đang chờ thích ứng.
 
-主要按钮依状态为“检查手机”“激活 VoLTE”“继续安装”“已重启，重新检查”“查看解决办法”。不让用户填写 IMSI、APN、IMPI、补丁地址等底层参数。安装/更新前显示将改变什么与备份位置；后续不重复无意义授权。系统授权与应用确认不混淆。
+Nút chính theo trạng thái là "kiểm tra điện thoại", "kích hoạt VoLTE", "tiếp tục cài", "đã khởi động lại, kiểm tra lại", "xem cách giải quyết". Không để người dùng điền tham số tầng dưới như IMSI, APN, IMPI, địa chỉ patch. Trước khi cài/cập nhật hiển thị sẽ thay đổi gì và vị trí sao lưu; sau đó không lặp ủy quyền vô nghĩa. Ủy quyền hệ thống và xác nhận ứng dụng không lẫn lộn.
 
-进度跟随实际阶段；不提供虚假的百分比。离线可以安装与管理，下载失败提供离线包入口。任何失败保留已成功的步骤。每次成功状态必须绑定当前启动、当前 SIM 和有效原生 IMS/LTE；“注册成功”与“实际通话验证通过”分开。通话验证由用户使用系统拨号器完成，不能自动拨号或制造收费通话。
+Tiến độ theo giai đoạn thực tế; không đưa phần trăm giả. Offline có thể cài và quản lý, tải xuống lỗi thì cung cấp lối vào gói offline. Mọi lỗi giữ lại các bước đã thành công. Mỗi trạng thái thành công phải gắn với lần khởi động hiện tại, SIM hiện tại và IMS/LTE gốc hợp lệ; "đăng ký thành công" và "kiểm chứng cuộc gọi thực tế pass" tách riêng. Kiểm chứng cuộc gọi do người dùng dùng trình quay số hệ thống hoàn tất, không tự quay số hay tạo cuộc gọi tính phí.
 
-高级页提供版本、当前引擎和机型支持等级、备份导出、脱敏诊断、停用/恢复、完整卸载、更新包导入。英文/中文、大小屏、键盘与触控都覆盖；长文本滚动，危险确认可取消，繁忙时不允许重复提交。
+Trang nâng cao cung cấp phiên bản, engine hiện tại và cấp hỗ trợ máy, xuất sao lưu, chẩn đoán đã khử nhạy cảm, dừng/khôi phục, gỡ cài đặt đầy đủ, nhập gói cập nhật. Tiếng Anh/Tiếng Trung, màn hình lớn nhỏ, bàn phím và cảm ứng đều bao phủ; văn bản dài cuộn được, xác nhận nguy hiểm có thể hủy, khi bận không cho gửi lặp.
 
-## 六、手机首次安装入口
+## Sáu, lối vào cài lần đầu trên điện thoại
 
-A. 已有 BAR Installer：手机浏览器下载 BAR → 本机安装器安装 → 打开应用 → 检查 → 备份并激活 → 正常重启 → 检查和通话验证。
+A. Đã có BAR Installer: trình duyệt điện thoại tải BAR → installer trên máy cài → mở ứng dụng → kiểm tra → sao lưu và kích hoạt → khởi động lại bình thường → kiểm tra và kiểm chứng cuộc gọi.
 
-B. 只有有效 Root 终端：下载包含 BAR 和清单的引导 ZIP → 在现有 Root 终端执行固定本地命令 → 校验目标包 → 提交系统安装任务 → 观察同一任务的 success 并核实应用注册 → 桌面出现图标。优先验证 AutoRoot v4 installer/pkg.bar 机制；不假设写入 PPS 文件即安装成功。超时保留包和任务用于继续检查。
+B. Chỉ có terminal Root hợp lệ: tải ZIP bootstrap gồm BAR và danh sách → chạy lệnh local cố định trong terminal Root hiện có → kiểm chứng gói mục tiêu → gửi nhiệm vụ cài hệ thống → quan sát success của cùng nhiệm vụ và kiểm chứng đăng ký ứng dụng → biểu tượng xuất hiện trên desktop. Ưu tiên kiểm chứng cơ chế installer/pkg.bar của AutoRoot v4; không giả định ghi file PPS là cài thành công. Hết thời gian giữ gói và nhiệm vụ để tiếp tục kiểm tra.
 
-实际安装判据为对应任务的 SUD 最终 success 与目标应用注册版本同时匹配。v6 至 v10 均取得安装证据；旧 v2 超时后打印 completed 但实际版本不变，不能当成功。每个最终 BAR 独立核对注册版本和 UI，记录见验收文档。
+Tiêu chí phán định cài thực tế là SUD success cuối của nhiệm vụ tương ứng đồng thời khớp với phiên bản đăng ký ứng dụng mục tiêu. v6 tới v10 đều có bằng chứng cài; v2 cũ sau khi timeout in completed nhưng phiên bản thực tế không đổi, không thể coi là thành công. Mỗi BAR cuối kiểm đối độc lập phiên bản đăng ký và UI, bản ghi xem tài liệu nghiệm thu.
 
-C. 已 Root 但没有有效终端或安装器：显示缺失条件及当前 Root 方案的恢复入口，不能从普通网页凭空取得系统执行权限。支持作者 Root 包预装本应用/引导器的集成方式。历史 v2/v3 按实际 helper 与启动机制分别适配，不强制重刷。
+C. Đã Root nhưng không có terminal hay installer hợp lệ: hiển thị điều kiện thiếu và lối vào khôi phục của phương án Root hiện tại, không thể từ trang web thông thường lấy được quyền thực thi hệ thống. Hỗ trợ cách tích hợp gói Root của tác giả cài sẵn ứng dụng/bootstrap này. v2/v3 lịch sử thích ứng riêng theo helper và cơ chế khởi động thực tế, không ép flash lại.
 
-按机主“不手输命令”的要求，源码增加独立桌面图形首装入口：沿用已授权的原生 Root SSH，核验完整 BAR/固定身份/手机绑定，复制经过核验的已有安装器到私有目录，持久记录后单次提交 SUD。重连只核对同一任务；同版逐文件匹配不重装，新版不降级，未知结果不重投。它只安装图标，不顺带激活无线服务。代码和专项测试通过不代表 QNX 或冻结桌面包已验收；当前 Q20 保留 v12 完成既有流程后再验证新入口。Android APK→Root helper 的 Q20 试验出现新的内核重启，已停止并移除试验 APK，不再作为候选实现。
+Theo yêu cầu "không gõ lệnh tay" của chủ máy, mã nguồn thêm lối vào cài lần đầu bằng GUI desktop độc lập: dùng Root SSH gốc đã ủy quyền, kiểm chứng BAR đầy đủ/danh tính cố định/gắn với điện thoại, sao chép installer hiện có đã kiểm chứng vào thư mục riêng, ghi bền rồi gửi SUD một lần. Kết nối lại chỉ đối chiếu cùng nhiệm vụ; cùng phiên bản khớp từng file thì không cài lại, phiên bản mới không hạ cấp, kết quả chưa biết không gửi lại. Nó chỉ cài biểu tượng, không kích hoạt kèm dịch vụ vô tuyến. Code và kiểm thử chuyên biệt pass không đại diện cho QNX hay gói desktop đóng băng đã nghiệm thu; Q20 hiện tại giữ v12 hoàn tất quy trình hiện có rồi mới kiểm chứng lối vào mới. Thử nghiệm Android APK→Root helper trên Q20 xuất hiện lần khởi động lại kernel mới, đã dừng và gỡ APK thử nghiệm, không còn là triển khai candidate.
 
-D. 原厂未 Root：保留电脑首次 Root 与准确机型确认，不承诺全手机从零 Root，不将刷写与本机 VoLTE 激活混为一步。
+D. Gốc chưa Root: giữ Root lần đầu bằng máy tính và xác nhận máy chính xác, không cam kết Root thuần điện thoại từ con số không, không gộp flash và kích hoạt VoLTE trên máy thành một bước.
 
-## 七、升级、回滚与完整卸载
+## Bảy, nâng cấp, rollback và gỡ cài đặt đầy đủ
 
-更新包必须验证可信发布者的数字签名与全部文件哈希，不能只检查包内自带 SHA256。采用独立的产品更新签名，与 BB10 平台 BAR 签名分开；生产签名私钥仅存在维护者私有目录，测试与发布密钥隔离。明确首个安装包信任来源；旧 TLS/CA 无法验证时不关闭证书验证，提供离线导入。
+Gói cập nhật phải kiểm chứng chữ ký số của nhà phát hành đáng tin và hash toàn bộ file, không thể chỉ kiểm tra SHA256 đi kèm trong gói. Dùng chữ ký cập nhật sản phẩm độc lập, tách khỏi chữ ký BAR nền tảng BB10; khóa riêng ký sản xuất chỉ ở thư mục riêng của maintainer, khóa kiểm thử và khóa phát hành tách riêng. Nêu rõ nguồn tin cậy của gói cài đầu tiên; khi TLS/CA cũ không kiểm chứng được thì không tắt kiểm chứng chứng chỉ, cung cấp nhập offline.
 
-在线检查仅读取小型版本清单；用户确认后下载。手机无网仍能导入已下载包。限制包大小、总展开量、成员集合、重复条目、路径、符号链接和压缩炸弹。校验完再写 root 私有暂存。版本与硬件绑定，任何回退都必须是受信任且兼容的已知版本。
+Kiểm tra online chỉ đọc danh sách phiên bản nhỏ; sau khi người dùng xác nhận mới tải xuống. Điện thoại không mạng vẫn import được gói đã tải. Giới hạn kích thước gói, tổng lượng giải nén, tập thành viên, mục trùng, đường dẫn, symlink và bom nén. Kiểm chứng xong mới ghi vào thư mục tạm riêng của root. Phiên bản gắn với phần cứng, mọi rollback phải là phiên bản đã biết đáng tin và tương thích.
 
-服务升级沿用旧管理器停止/恢复 → 正常重启清理原生组件 → 备份并装新版 → 正常重启的真实状态机。UI 必须跨多次重启继续流程。现有 update 只允许有限 Python 文件集合，扩展前需明确兼容迁移；不得绕过其门槛。界面升级使用稳定应用 ID/author ID，不能在替换自身时丢失结果或恢复入口。
+Nâng cấp dịch vụ dùng máy trạng thái thật dừng/khôi phục bằng trình quản lý cũ → khởi động lại bình thường dọn thành phần gốc → sao lưu và cài phiên bản mới → khởi động lại bình thường. UI phải tiếp tục quy trình qua nhiều lần khởi động lại. update hiện có chỉ cho phép tập file Python hữu hạn, trước khi mở rộng cần nêu rõ di chuyển tương thích; không được vòng qua ngưỡng của nó. Nâng cấp giao diện dùng App ID/author ID ổn định, không được mất kết quả hay lối vào khôi phục khi thay chính mình.
 
-旧服务准备好后，UI 主按钮和管理页提供当前 BAR 的内置更新入口，不强迫选择同版本 ZIP；普通组件 ZIP 更新仍要求更高版本。r14 → r17 与 r15 → r17 分开验收。当前 Passport 已完成 r14→r16 及原生 UI r16→r17 迁移，原件逐字核验保留。v7 发现掉话后撤回通话通过结论；r17 策略重启后的三次较长通话及短信已由机主确认通过，不能将单机单卡的本次结果外推其他组合或长期稳定性。
+Sau khi service cũ sẵn sàng, nút chính của UI và trang quản lý cung cấp lối vào cập nhật tích hợp của BAR hiện tại, không ép chọn ZIP cùng phiên bản; cập nhật ZIP thành phần thông thường vẫn yêu cầu phiên bản cao hơn. r14 → r17 và r15 → r17 nghiệm thu riêng. Passport hiện tại đã hoàn tất di chuyển r14→r16 và UI gốc r16→r17, bản gốc kiểm chứng từng chữ giữ lại. Sau khi v7 phát hiện rớt cuộc gọi thì rút lại kết luận pass cuộc gọi; ba cuộc gọi dài sau khi khởi động lại chính sách r17 và SMS đã được chủ máy xác nhận pass, không ngoại suy kết quả lần này của một máy một thẻ sang tổ hợp khác hay độ ổn định lâu dài.
 
-完整卸载先停用并恢复原始配置、检查恢复完成与重启需求，再移除本项目拥有且哈希匹配的启动入口/载荷；保留可导出的原始备份。未知文件、已有外部配置更改、活动通话或无法证明所有权时停止并给出明确原因。不得清理其他 Root 插件或共享目录。
+Gỡ cài đặt đầy đủ dừng trước và khôi phục cấu hình gốc, kiểm tra khôi phục hoàn tất và nhu cầu khởi động lại, rồi gỡ lối vào khởi động/tải trọng mà dự án sở hữu và hash khớp; giữ bản sao lưu gốc có thể xuất. Khi gặp file chưa biết, thay đổi cấu hình ngoài đã có, cuộc gọi đang hoạt động hay không chứng minh được quyền sở hữu thì dừng và nêu rõ lý do. Không được dọn plugin Root khác hay thư mục dùng chung.
 
-## 八、兼容性扩展
+## Tám, mở rộng tương thích
 
-现有 SQN100-3、SQC100-2、SQW100-4 / OS10.3.3.3216 / 三网 USIM 基线完整保留。手机端与桌面读取相同支持定义。现有已验收短信、声音、号码显示、换卡能力不能被手机 UI 降级。
+Giữ đầy đủ baseline SQN100-3, SQC100-2, SQW100-4 / OS10.3.3.3216 / USIM ba mạng hiện có. Đầu điện thoại và desktop đọc cùng định nghĩa hỗ trợ. SMS, âm thanh, hiển thị số, khả năng đổi thẻ đã nghiệm thu hiện có không bị UI điện thoại hạ cấp.
 
-新增设备采用能力检查与证据分层：识别到机型 → 原生映像/ABI和Root机制匹配 → 适配实现完成 → 实机功能验收。支持导出不含 IMEI/PIN/IMSI/号码/认证材料的适配报告，包含系统/型号/板型、原生文件哈希、架构、Root能力、SIM类型和服务可用性。
+Thiết bị mới dùng kiểm tra năng lực và phân tầng bằng chứng: nhận diện được máy → image gốc/ABI và cơ chế Root khớp → triển khai thích ứng hoàn tất → nghiệm thu chức năng trên máy thật. Hỗ trợ xuất báo cáo thích ứng không chứa IMEI/PIN/IMSI/số/tài liệu xác thực, gồm hệ thống/mẫu/bản mạch, hash file gốc, kiến trúc, năng lực Root, loại SIM và tính khả dụng của dịch vụ.
 
-有现成证据的其他硬件变体继续核查；原厂文件相同也不自动等于射频、入网和恢复行为相同。可以明确给出“可研究适配”的结论，但只有满足已定义设备适配条件才能写入配置，只有实机证据才能标为已验证。不得添加“忽略检查继续”按钮。新机型不足的证据要精确列出，使后续补足不需要重新设计前端。
+Biến thể phần cứng khác có bằng chứng sẵn tiếp tục kiểm tra; file gốc giống nhau cũng không tự bằng hành vi radio, vào mạng và khôi phục giống nhau. Có thể đưa kết luận rõ "có thể nghiên cứu thích ứng", nhưng chỉ khi thỏa điều kiện thích ứng thiết bị đã định nghĩa mới được ghi vào cấu hình, chỉ có bằng chứng trên máy thật mới được ghi là đã kiểm chứng. Không được thêm nút "bỏ qua kiểm tra để tiếp tục". Bằng chứng thiếu của máy mới phải liệt kê chính xác, để việc bổ sung sau không cần thiết kế lại frontend.
 
-整合 r15 时保留其精确机型检查、13 组受控试验、6 组 Passport 只读组合及反馈/教程。这些入口不自动成为手机版新增支持；实际可见动作继续受共享后端检查和各路径恢复边界约束。
+Khi tích hợp r15 giữ kiểm tra máy chính xác, 13 nhóm thử nghiệm có kiểm soát, 6 tổ hợp Passport chỉ đọc và phản hồi/hướng dẫn. Các lối vào này không tự thành hỗ trợ mới của bản điện thoại; hành động thực tế thấy được tiếp tục chịu kiểm tra backend dùng chung và ranh giới khôi phục của từng đường.
 
-v6 签名包从共享定义生成 19 个准确后缀 profile 与 catalog，原生实验页共 23 项（旧 4 配置 + 19 试测）。通用旧配置只接受三个基线后缀，其他必须选择 exact trial。legacy-start 每次重验兼容与已装配置；legacy-stop 调用既有停用并等待恢复；legacy-update 仅在先停用且无安装事务时更新；legacy-uninstall 只卸载旧启动入口并保留私有载荷/备份，不新增 legacy rollback。普通 13 试测没有 lte_attach 修改，启动时 PPS journal 的恢复不能冒充自动协议 2 原件导出回执。导出试测结果必须标为 last_checked_not_live。
+Gói chữ ký v6 từ định nghĩa dùng chung tạo 19 profile hậu tố chính xác và catalog, trang thử nghiệm gốc tổng 23 mục (4 cấu hình cũ + 19 thử nghiệm). Cấu hình cũ chung chỉ chấp nhận ba hậu tố baseline, còn lại phải chọn exact trial. legacy-start mỗi lần kiểm chứng lại tương thích và cấu hình đã cài; legacy-stop gọi dừng hiện có và chờ khôi phục; legacy-update chỉ cập nhật khi đã dừng trước và không có giao dịch cài; legacy-uninstall chỉ gỡ lối vào khởi động cũ và giữ tải trọng riêng/bản sao lưu, không thêm legacy rollback. 13 thử nghiệm thông thường không có sửa đổi lte_attach, khôi phục bằng journal PPS lúc khởi động không thể mạo nhận biên nhận xuất bản gốc tự động của giao thức 2. Kết quả thử nghiệm xuất phải ghi là last_checked_not_live.
 
-## 九、桌面共存与验证
+## Chín, cùng tồn tại với desktop và kiểm chứng
 
-- 手机创建安装后，桌面可识别、检查、备份和管理；桌面安装后手机可接管管理。接口版本不匹配时解释如何升级管理端，不覆盖未知状态。
-- 完整桌面单元测试、manifest 校验、公开 allowlist 和离线发行检查继续通过。手机目录显式加入源码发布清单，不意外纳入密钥、SDK、原始设备日志和生成物。
-- 自动测试覆盖：坏包/错签名/穿越/重复成员/错误机型；备份失败、写入失败、更新中断、重启边界；互斥、旧状态、UID或权限错误；脱敏与中英文状态；已有桌面与手机安装互相识别。
-- 构建验证：原生编译、ELF ARM32/QNX loader/动态库检查、BAR manifest和资产回读、引导包回读、更新签名验证。
-- 实机验证：本机首次安装入口；普通应用到Root；激活与正常重启；关闭界面继续服务；现有能力、两方向通话/声音/LTE、短信、换卡；更新失败恢复、停用与完整卸载。分别记录机型与版本，未测项不扩写。
-- 设备写入先有已核实备份、空闲检查和明确目标；不因开发测试随意刷机、改基带或重启其他设备。
+- Sau khi điện thoại tạo bản cài, desktop có thể nhận diện, kiểm tra, sao lưu và quản lý; sau khi desktop cài thì điện thoại có thể tiếp quản quản lý. Khi phiên bản giao diện không khớp thì giải thích cách nâng cấp đầu quản lý, không ghi đè trạng thái chưa biết.
+- Kiểm thử đơn vị desktop đầy đủ, kiểm chứng manifest, allowlist công khai và kiểm tra phát hành offline tiếp tục pass. Thư mục điện thoại ghi rõ vào danh sách phát hành mã nguồn, không vô tình gồm khóa, SDK, nhật ký thiết bị gốc và sản phẩm tạo ra.
+- Kiểm thử tự động bao phủ: gói hỏng/chữ ký sai/traversal/thành viên trùng/máy sai; sao lưu lỗi, ghi lỗi, cập nhật gián đoạn, ranh giới khởi động lại; loại trừ lẫn nhau, trạng thái cũ, lỗi UID hay quyền; khử nhạy cảm và trạng thái Trung–Anh; bản cài desktop và điện thoại hiện có nhận biết lẫn nhau.
+- Kiểm chứng build: biên dịch gốc, kiểm tra ELF ARM32/QNX loader/thư viện động, đọc lại manifest BAR và tài sản, đọc lại gói bootstrap, kiểm chứng chữ ký cập nhật.
+- Kiểm chứng trên máy thật: lối vào cài lần đầu trên máy; ứng dụng thông thường tới Root; kích hoạt và khởi động lại bình thường; đóng giao diện dịch vụ tiếp tục; khả năng hiện có, gọi hai hướng/âm thanh/LTE, SMS, đổi thẻ; khôi phục sau lỗi cập nhật, dừng và gỡ cài đặt đầy đủ. Ghi riêng theo máy và phiên bản, mục chưa kiểm tra không viết mở rộng.
+- Ghi lên thiết bị phải có trước bản sao lưu đã kiểm chứng, kiểm tra rảnh và mục tiêu rõ ràng; không vì kiểm thử phát triển mà flash bừa, sửa baseband hay khởi động lại thiết bị khác.
 
-## 十、实施顺序与评审
+## Mười, thứ tự triển khai và đánh giá
 
-1. 两位独立评审只读核查本方案、现有实现和证据，分别从事务/权限/恢复及兼容/体验/交付出发；交换发现并复核，先解决实质方案问题。
-2. 验证最小原生构建和真实本机权限/安装机制；确认接口后并行实现本机管理、原生界面、构建/包/桌面衔接。
-3. 执行完整测试与故障注入，构建可审查的安装包，再以真实设备完成能执行的验收。
-4. 两位评审在实际候选上再次交叉核查。报告已经实现与验证的能力，以及确实需要其他设备/人工通话的剩余验收，不能用方案通过代替产品验收。
+1. Hai reviewer độc lập chỉ đọc kiểm tra phương án này, triển khai hiện có và bằng chứng, lần lượt từ góc giao dịch/quyền/khôi phục và tương thích/trải nghiệm/bàn giao; trao đổi phát hiện và kiểm tra lại, giải quyết trước vấn đề phương án thực chất.
+2. Kiểm chứng build gốc tối thiểu và cơ chế quyền/cài trên máy thật; sau khi xác nhận giao diện thì triển khai song song quản lý trên máy, giao diện gốc, build/gói/nối desktop.
+3. Chạy kiểm thử đầy đủ và tiêm lỗi, build gói có thể xem xét, rồi dùng thiết bị thật hoàn tất nghiệm thu có thể thực hiện.
+4. Hai reviewer kiểm tra chéo lại trên candidate thực tế. Báo cáo khả năng đã triển khai và kiểm chứng, cùng nghiệm thu còn lại thực sự cần thiết bị khác/gọi thủ công, không dùng phương án pass thay cho nghiệm thu sản phẩm.
 
-## 十一、第一轮评审后的具体协议（实施约束）
+## Mười một, giao thức cụ thể sau vòng đánh giá đầu (ràng buộc triển khai)
 
-1. **共享回执**：新 `backup-receipt.json` 使用 schema 2，含 owner、installation_id/operation_id、source（desktop/mobile）、variant、backup_manifest_sha256、逐文件哈希、导出目的地类型/标识、逐文件回读结果。共享 `unified_service.verify()` 验证原件与回执；没有新回执时仍支持历史 desktop-backup-receipt.json。新桌面和手机均调用同一回执验证函数。手机内部导出明确标为 same_device，SD 卡为 removable；均不得声称已备份到电脑。
-2. **共享互斥与持久事务**：新设备入口使用同一个 root 私有 POSIX 文件锁，进程退出后内核释放；锁与跨重启持久 journal 分离。读写入口均固定 Python/environment，明确清除 PYTHONOPTIMIZE、PYTHONINSPECT 等继承变量，保留 assert 检查。只读检查不取得写权限或改变 enable 标记。
-3. **旧桌面边界**：原 r14/r15 没有本轮新锁，不能承诺与正在执行的旧版写操作并发安全。首次接管已有安装要求维护阶段：先停止并恢复旧服务，正常重启，拒绝已有安装/更新 pending 和仍在运行的管理器。新 manifest 的文件指纹、新事务 phase 与严格的 before/after 校验使尚未开始的旧客户端在写前拒绝；分别用原 r14/r15 入口验证拒绝行为。以后完整并发互斥仅对 r17 桌面/本轮手机版保证。不能把“旧hash不匹配”描述为能中断已越过验证的旧进程。
-4. **首次安装中断**：原子认领 BASE 后，先写 preparing-v2 所有权记录；先持久化原件/intent/哈希，再写候选载荷。恢复只使用已记录的原件，从未提交无线更改的阶段才允许补齐缺失采集。activate 使用 write-ahead journal，先记期望前后字节与精确路径，再逐项创建启动入口；中断后只接受 before/after 之一，未知内容停止。v2 btool 保留 inode/ACL，v4 addon 逐个文件和目录记录所有权。断电恢复不得重新把变更后的配置认作原厂备份。
-5. **更新/回滚**：备份旧Python、manifest和enable状态在替换前完成，逐文件回读，manifest最后提交。保留正常重启清理原生组件的门槛。回滚只使用同一安装归档中已验证的旧文件，允许旧/新混合但拒绝第三方字节；不能循环启动/结束原生IMS来模拟恢复。续接事务前核对同一设备与包摘要；旧多阶段任务若缺少新版任务保护则保留现场并导出诊断。旧服务回滚可以保留新版管理组件，不安全的管理组件单独降级会被拒绝。
-6. **卸载**：先停止服务、等待恢复，再正常重启，核对无残留自有原生/VPN/软件提供器及DCA/PPS还原。仅移除具有所有权与哈希证据的文件和hook，保留原件备份。发现未知成员不能递归删除，也不能把整个 BASE 移走而声称完整卸载；应保留并明确报告。
-7. **发布信任**：使用 RSA-2048 或更强、PKCS#1 v1.5/SHA-256，对包中 manifest 的精确 UTF-8 字节签名；Python3.2 verifier 固定允许的算法、长度、填充和公钥，不执行包内 verifier。公钥固定在版本化应用和 root 控制代码内，生产私钥只在维护者私有目录。SHA256只能证明完整性，不能替代发布者签名。共享目录输入复制到本项目 root 私有暂存，验证该副本并在执行前复核；不直接以Root执行可由其他应用改写的输入。测试密钥不进入发布信任列表。
-8. **本机入口**：v4 helper和系统安装接口需实测；v2/v3按能力及已核实脚本分别登记，未知入口不写入。bootstrap 超时保存任务，继续查询同一任务，而不是重复提交。基础环境缺少入口时明确说明原因，不能假装无条件一键。
-9. **原生构建**：固定容器digest，遵守目标Qt4.8/Cascades和gnu++98 ABI，不使用Qt5/6 API。首个BAR验证ELF QNX loader、ARM32、动态依赖和平台manifest。维护稳定 App ID/Author ID；两版BAR替换验证不丢任务/备份，不能从单次编译成功推断安装/升级成功。
-10. **真实状态**：读状态时重新核对当前SIM与选择记录，过期状态不得显示可用；用户通话验收记录绑定本次启动/SIM/载荷版本，与IMS注册区分。敏感字段用于机内比对不回传UI或诊断导出。
-11. **不支持设备报告**：独立只读采集入口先于安装准入，逐项捕获失败并保留经长度/字符校验的未知板型；不复用会提前抛错的 installer.identity 作为全部采集。报告将Root、OS、ABI、原件散列、SIM、硬件/功能证据分项呈现，给出缺少项。现有SQC100-4证据没有建立真实适配，不能列为已支持；报告机制为后续适配提供输入。
-12. **交付状态与版本**：手机管理协议版本为2，对应 r17 桌面；r14/r15及更旧桌面只允许被新载荷明确拒绝，不能称为可完整管理。UI与下载页按能力说明三种已有Root入口及原厂未Root路径，不能依赖尚未装好的App告知无法安装。支持表区分r7/r8历史九组合语音、r14两组合短信、r15受控试验/只读范围、新管理版本/Root与未测项。更新工作进程从已校验的root私有快照运行，不能依赖正在被替换的BAR资产目录。
+1. **Biên nhận dùng chung**: `backup-receipt.json` mới dùng schema 2, gồm owner, installation_id/operation_id, source (desktop/mobile), variant, backup_manifest_sha256, hash từng file, loại/định danh đích xuất, kết quả đọc lại từng file. `unified_service.verify()` dùng chung kiểm chứng bản gốc và biên nhận; khi không có biên nhận mới vẫn hỗ trợ desktop-backup-receipt.json lịch sử. Desktop mới và điện thoại đều gọi cùng hàm kiểm chứng biên nhận. Xuất nội bộ trên điện thoại ghi rõ là same_device, thẻ SD là removable; đều không được tuyên bố đã sao lưu lên máy tính.
+2. **Mutex dùng chung và giao dịch bền**: lối vào thiết bị mới dùng cùng một khóa file POSIX riêng của root, tiến trình thoát thì kernel giải phóng; khóa tách khỏi journal bền qua khởi động lại. Lối vào đọc/ghi đều cố định Python/environment, nêu rõ dọn các biến kế thừa PYTHONOPTIMIZE, PYTHONINSPECT, giữ kiểm tra assert. Kiểm tra chỉ đọc không lấy quyền ghi hay thay đổi cờ enable.
+3. **Ranh giới desktop cũ**: r14/r15 gốc không có khóa mới của vòng này, không thể cam kết an toàn đồng thời với thao tác ghi phiên bản cũ đang chạy. Lần tiếp quản bản cài hiện có yêu cầu giai đoạn bảo trì: dừng và khôi phục service cũ trước, khởi động lại bình thường, từ chối bản cài/cập nhật pending hiện có và trình quản lý vẫn đang chạy. Vân tay file của manifest mới, phase giao dịch mới và kiểm chứng before/after nghiêm ngặt khiến client cũ chưa bắt đầu bị từ chối trước khi ghi; kiểm chứng riêng hành vi từ chối bằng lối vào r14/r15 gốc. Sau này loại trừ đồng thời đầy đủ chỉ đảm bảo cho desktop r17 / bản điện thoại vòng này. Không được mô tả "hash cũ không khớp" là có thể ngắt tiến trình cũ đã qua kiểm chứng.
+4. **Gián đoạn cài lần đầu**: sau khi nhận BASE nguyên tử, ghi trước bản ghi quyền sở hữu preparing-v2; bền hóa bản gốc/intent/hash trước, rồi mới ghi tải trọng candidate. Khôi phục chỉ dùng bản gốc đã ghi, chỉ giai đoạn chưa gửi thay đổi vô tuyến mới được phép bổ sung thu thập thiếu. activate dùng write-ahead journal, ghi trước byte trước/sau mong đợi và đường dẫn chính xác, rồi tạo từng lối vào khởi động; sau khi gián đoạn chỉ chấp nhận một trong before/after, nội dung chưa biết thì dừng. btool v2 giữ inode/ACL, addon v4 ghi quyền sở hữu từng file và thư mục. Khôi phục sau mất điện không được nhận lại cấu hình đã thay đổi thành bản sao lưu gốc.
+5. **Cập nhật/rollback**: sao lưu Python cũ, manifest và trạng thái enable trước khi thay thế, đọc lại từng file, manifest gửi cuối. Giữ ngưỡng khởi động lại bình thường để dọn thành phần gốc. Rollback chỉ dùng file cũ đã kiểm chứng trong cùng bản lưu trữ cài, cho phép trộn cũ/mới nhưng từ chối byte bên thứ ba; không thể khởi động/kết thúc IMS gốc theo vòng để mô phỏng khôi phục. Trước khi nối tiếp giao dịch đối chiếu cùng thiết bị và digest gói; nhiệm vụ nhiều giai đoạn cũ nếu thiếu bảo vệ nhiệm vụ phiên bản mới thì giữ hiện trường và xuất chẩn đoán. Rollback service cũ có thể giữ thành phần quản lý phiên bản mới, hạ cấp riêng thành phần quản lý không an toàn sẽ bị từ chối.
+6. **Gỡ cài đặt**: dừng dịch vụ trước, chờ khôi phục, rồi khởi động lại bình thường, đối chiếu không còn provider gốc/VPN/phần mềm tự có và DCA/PPS đã hoàn nguyên. Chỉ gỡ file và hook có bằng chứng quyền sở hữu và hash, giữ bản sao lưu gốc. Phát hiện thành viên chưa biết không được xóa đệ quy, cũng không thể di chuyển toàn bộ BASE đi rồi tuyên bố gỡ đầy đủ; nên giữ lại và báo cáo rõ ràng.
+7. **Tin cậy phát hành**: dùng RSA-2048 trở lên, PKCS#1 v1.5/SHA-256, ký byte UTF-8 chính xác của manifest trong gói; verifier Python3.2 cố định thuật toán, độ dài, padding và khóa công khai được phép, không chạy verifier trong gói. Khóa công khai cố định trong ứng dụng đã version hóa và code điều khiển root, khóa riêng sản xuất chỉ ở thư mục riêng của maintainer. SHA256 chỉ chứng minh tính toàn vẹn, không thay chữ ký nhà phát hành. Đầu vào thư mục dùng chung sao chép vào thư mục tạm riêng root của dự án này, kiểm chứng bản sao đó và kiểm tra lại trước khi thực thi; không trực tiếp chạy bằng Root đầu vào mà ứng dụng khác có thể sửa. Khóa kiểm thử không vào danh sách tin cậy phát hành.
+8. **Lối vào trên máy**: helper v4 và giao diện cài hệ thống cần kiểm tra thực tế; v2/v3 đăng ký riêng theo năng lực và script đã kiểm chứng, lối vào chưa biết không ghi. bootstrap hết thời gian thì lưu nhiệm vụ, tiếp tục tra cứu cùng nhiệm vụ, thay vì gửi lặp. Khi môi trường cơ sở thiếu lối vào thì nêu rõ lý do, không thể giả vờ một chạm không điều kiện.
+9. **Build gốc**: cố định digest container, tuân thủ ABI Qt4.8/Cascades và gnu++98 mục tiêu, không dùng API Qt5/6. BAR đầu kiểm chứng ELF QNX loader, ARM32, dependency động và manifest nền tảng. Duy trì App ID/Author ID ổn định; hai phiên bản BAR thay thế kiểm chứng không mất nhiệm vụ/bản sao lưu, không thể từ một lần biên dịch thành công suy ra cài/nâng cấp thành công.
+10. **Trạng thái thật**: khi đọc trạng thái kiểm tra lại SIM hiện tại và bản ghi đã chọn, trạng thái hết hạn không được hiển thị là dùng được; bản ghi nghiệm thu cuộc gọi của người dùng gắn với lần khởi động/SIM/phiên bản tải trọng lần này, phân biệt với đăng ký IMS. Trường nhạy cảm dùng để đối chiếu trong máy, không trả về UI hay xuất chẩn đoán.
+11. **Báo cáo thiết bị không hỗ trợ**: lối vào thu thập chỉ đọc độc lập đi trước việc chấp nhận cài, thu từng mục lỗi và giữ bản mạch chưa biết đã kiểm chứng độ dài/ký tự; không dùng lại installer.identity vốn báo lỗi sớm làm toàn bộ thu thập. Báo cáo trình bày riêng Root, OS, ABI, hash bản gốc, SIM, bằng chứng phần cứng/chức năng, nêu mục thiếu. Bằng chứng SQC100-4 hiện có chưa thiết lập thích ứng thật, không thể liệt kê là đã hỗ trợ; cơ chế báo cáo cung cấp đầu vào cho thích ứng sau.
+12. **Trạng thái bàn giao và phiên bản**: phiên bản giao thức quản lý điện thoại là 2, tương ứng desktop r17; desktop r14/r15 trở về trước chỉ được phép bị tải trọng mới từ chối rõ ràng, không thể gọi là quản lý đầy đủ. UI và trang tải xuống theo năng lực nêu ba lối vào Root hiện có và đường gốc chưa Root, không thể dựa vào App chưa cài để thông báo không cài được. Bảng hỗ trợ phân biệt chín tổ hợp giọng nói lịch sử r7/r8, hai tổ hợp SMS r14, phạm vi thử nghiệm có kiểm soát/chỉ đọc r15, phiên bản quản lý mới/Root và mục chưa kiểm tra. Tiến trình cập nhật chạy từ snapshot riêng root đã kiểm chứng, không thể dựa vào thư mục tài sản BAR đang bị thay thế.
 
-这些是对方案的明确化；只有对应实现与测试通过才记录为交付。首次Root、未知硬件和系统无法启动时的救援边界沿用正文，不因用户希望全面支持而伪造实机结果。
+Đây là làm rõ cho phương án; chỉ khi triển khai và kiểm thử tương ứng pass mới ghi là đã bàn giao. Ranh giới cứu hộ khi Root lần đầu, phần cứng chưa biết và hệ thống không khởi động được dùng lại chính văn, không vì người dùng mong hỗ trợ toàn diện mà giả mạo kết quả trên máy thật.

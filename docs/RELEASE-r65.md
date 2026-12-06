@@ -1,8 +1,8 @@
-# Windows r65 与手机版 0.2.7.0
+# Windows r65 và bản điện thoại 0.2.7.0
 
-- **统一 OctoLab（`octoooo.com`）官方「Brand01 · 墨赭」应用图标与视觉体系**：手机端与桌面端启用全新透明圆角墨石底板（`#1C211D`）+ 宣纸暖白七点几何徽章（`#F7F5F0`）+ 右上角品牌赤铜 `4G`（`#CD7655`），并同步更新新版 OctoLab 官方支持徽标。
-- **Windows 桌面端界面全面切换为「墨赭」配色**：`ui_theme.py`、`gui.py` 及完成/海外配置对话框统一采用宣纸暖白画布（`#F6F3EC`）、暖白卡片（`#FFFDFA`）、墨黑文字（`#1C201D`）与品牌赤铜主按钮（`#9E4B2E`），同时完整保留 Windows 原生 `clam` 非平铺流畅绘制。
-- **官网全面换肤并同步配套通话录音 `v0.1.0-r2`**：`bb10-volte.octoooo.com` 浅色/深色模式与 BB10 手机静态页均切换为 `octoooo.com` 官方配色，修复深色模式首页卡片底栏对比度，并更新配套「BB10 通话录音」入口至 `v0.1.0-r2`（BAR `0.1.0.2`）。
-- **零引擎风险**：设备侧 `device/` 核心脚本与 `r64` 完全一致，保留 `r64` 海外多模兼容与可选 `lte_only` 开关、大陆三网行为不变及原厂 4 份备份机制。
+- **Thống nhất biểu tượng ứng dụng và hệ thống thị giác chính thức "Brand01 · Mực nâu đỏ" của OctoLab (`octoooo.com`)**: điện thoại và desktop dùng nền đá mực bo tròn trong suốt hoàn toàn mới (`#1C211D`) + huy hiệu hình học bảy điểm trắng ấm giấy tuyên (`#F7F5F0`) + chữ `4G` đồng đỏ thương hiệu ở góc trên bên phải (`#CD7655`), đồng thời cập nhật logo hỗ trợ chính thức mới của OctoLab.
+- **Giao diện desktop Windows chuyển toàn bộ sang phối màu "Mực nâu đỏ"**: `ui_theme.py`, `gui.py` và các hộp thoại hoàn tất/cấu hình nước ngoài thống nhất dùng nền giấy tuyên trắng ấm (`#F6F3EC`), thẻ trắng ấm (`#FFFDFA`), chữ đen mực (`#1C201D`) và nút chính đồng đỏ thương hiệu (`#9E4B2E`), đồng thời giữ nguyên đầy đủ khả năng vẽ mượt không xếp lớp (non-tiled) của `clam` gốc trên Windows.
+- **Trang web đổi toàn bộ giao diện và đồng bộ lối vào ghi âm cuộc gọi `v0.1.0-r2`**: `bb10-volte.octoooo.com` ở chế độ sáng/tối và trang tĩnh trên BB10 đều chuyển sang phối màu chính thức của `octoooo.com`, sửa độ tương phản của thanh dưới thẻ trên trang chủ chế độ tối, đồng thời cập nhật lối vào "Ghi âm cuộc gọi BB10" lên `v0.1.0-r2` (BAR `0.1.0.2`).
+- **Không rủi ro về bộ máy**: các tập lệnh lõi `device/` phía thiết bị hoàn toàn giống `r64`, giữ lại khả năng tương thích đa chế độ nước ngoài và công tắc `lte_only` tùy chọn của `r64`, hành vi ba nhà mạng đại lục không đổi và cơ chế 4 bản sao lưu gốc.
 
-macOS 下载继续固定为封板 r43。本版为视觉品牌统一与重新打包发行，不新增通话、短信或数据硬件验收。
+Tải xuống macOS tiếp tục cố định ở bản đóng băng r43. Bản này chỉ thống nhất thương hiệu thị giác và đóng gói lại để phát hành, không bổ sung nghiệm thu phần cứng về gọi, nhắn tin hay dữ liệu.

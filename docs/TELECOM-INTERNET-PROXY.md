@@ -1,13 +1,13 @@
-# 电信 CTNET 浏览器代理修复
+# Sửa proxy trình duyệt CTNET của Telecom
 
-2026-11-03，Passport SQW100-4、OS 10.3.3.3216、电信 460-11 的现场显示：普通数据 APN 为 `ctnet`，LTE、数据连接及 IMS 均在线。手机直接访问 HTTP 测试地址成功；系统公布的 `10.0.0.200:80` 代理拒绝连接，浏览器无法打开网页。清除本次连接的代理状态后，机主确认浏览器可以打开网页。
+Ngày 2026-11-03, hiện trường Passport SQW100-4, OS 10.3.3.3216, Telecom 460-11 cho thấy: APN dữ liệu thường là `ctnet`, LTE, kết nối dữ liệu và IMS đều trực tuyến. Điện thoại truy cập trực tiếp địa chỉ kiểm tra HTTP thành công; proxy `10.0.0.200:80` do hệ thống công bố bị từ chối kết nối, trình duyệt không mở được trang web. Sau khi xóa trạng thái proxy của lần kết nối này, chủ máy xác nhận trình duyệt có thể mở trang web.
 
-手机选用的原厂 `/etc/carrier/config/446.xml`，SHA-256 为 `d94f9b7eaa664a9ac496475e706bb837c364635400dd1af9a79608337d57f407`。该文件将此代理写入普通 `ctnet` 的 internet 配置。自动适配原本保留原厂普通数据配置，因此在生成的运营商 XML 中也保留了该代理。
+Điện thoại dùng file gốc `/etc/carrier/config/446.xml`, SHA-256 là `d94f9b7eaa664a9ac496475e706bb837c364635400dd1af9a79608337d57f407`. File này ghi proxy đó vào cấu hình internet của `ctnet` thường. Tính năng tự động thích ứng vốn giữ nguyên cấu hình dữ liệu thường gốc, nên trong XML nhà mạng đã tạo cũng giữ proxy đó.
 
-共用载荷对 `460-11`、上述原厂路径及哈希的组合，生成 IMS 运营商配置副本时，只移除 `ctnet` internet 条目的这个代理字段。原厂文件、普通 APN、IMS、彩信与其他字段均不修改。已知文件的结构不符合预期时停止；其他运营商、MNC、配置文件、哈希或代理保持原样。
+Payload dùng chung, với tổ hợp `460-11`, đường dẫn gốc nêu trên và hash đó, khi tạo bản sao cấu hình nhà mạng IMS chỉ loại bỏ trường proxy này khỏi mục internet `ctnet`. File gốc, APN thường, IMS, MMS và các trường khác đều không sửa. Khi cấu trúc của file đã biết không như kỳ vọng thì dừng lại; nhà mạng, MNC, file cấu hình, hash hay proxy khác giữ nguyên.
 
-离线检查中，原厂移动 `cmnet`、联通 `3gnet` 的普通 internet 条目没有这一代理；对应 `cmwap`、`3gwap` 条目中单独设置的代理保留。三款支持机型与三家运营商均经过共用配置逻辑的自动测试；这不等同于九组设备和 SIM 的新实机验收。其他地区、卡类型及不同哈希的运营商文件仍须单独验证。
+Trong kiểm tra ngoại tuyến, mục internet thường của `cmnet` di động gốc, `3gnet` Unicom gốc không có proxy này; proxy đặt riêng trong mục `cmwap`, `3gwap` tương ứng được giữ. Ba mẫu máy được hỗ trợ và ba nhà mạng đều đã qua kiểm tra tự động của logic cấu hình dùng chung; điều này không tương đương với nghiệm thu thực máy mới trên chín nhóm thiết bị và SIM. Khu vực khác, loại thẻ và file nhà mạng có hash khác vẫn cần kiểm chứng riêng.
 
-随后按既有停用、重启、更新和启用流程安装了新载荷。Passport 再次重启后，只读核验原厂配置保持原样，生成的 CTNET 项和系统代理均已清除该代理；机主在关闭 Wi-Fi 的条件下确认 HTTP、HTTPS 网页、通话和短信正常。待整合载荷的 18 个文件与这次 Passport 更新回执一致。此结果限于 Passport／电信，不能代替其他机型的验收。
+Sau đó đã cài payload mới theo quy trình dừng, khởi động lại, cập nhật và bật sẵn có. Sau khi Passport khởi động lại lần nữa, kiểm tra chỉ đọc xác nhận cấu hình gốc giữ nguyên, mục CTNET đã tạo và proxy hệ thống đều đã xóa proxy đó; chủ máy trong điều kiện tắt Wi-Fi xác nhận trang web HTTP, HTTPS, cuộc gọi và SMS đều bình thường. 18 file của payload chờ tích hợp khớp với biên nhận cập nhật Passport lần này. Kết quả này chỉ giới hạn ở Passport／Telecom, không thay thế nghiệm thu của mẫu máy khác.
 
-重刷后的 Q10／电信使用 v18/r18 时也出现 4G 浏览失败；其原厂配置哈希、运行时 CTNET 配置和系统代理与上述故障一致。Q10 尚未安装该修复载荷，需按正常更新流程重启后再实测网页、通话和短信。不要手工改写正在运行的载荷或它的恢复日志。
+Q10／Telecom sau khi flash lại dùng v18/r18 cũng xuất hiện lỗi duyệt 4G; hash cấu hình gốc, cấu hình CTNET lúc chạy và proxy hệ thống của nó khớp với sự cố nêu trên. Q10 chưa cài payload sửa này, cần khởi động lại theo quy trình cập nhật bình thường rồi thực đo lại trang web, cuộc gọi và SMS. Đừng tự sửa payload đang chạy hay nhật ký khôi phục của nó.

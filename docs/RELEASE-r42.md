@@ -1,19 +1,19 @@
 # r42 / mobile 0.1.0.43
 
-本版整合 r21 以来的本地代码和收机反馈。Q10、Classic/Q20、Passport、P’9983 全部目录型号开放移动 460-00/07、联通 460-01、电信 460-11。按完整后缀显示实测可用、实测有问题、实测未通过和未实测；开放入口不代替实测。最新 SQC100-1 与 SQK100-1 三网结果为机主报告通过。
+Bản này tích hợp mã local và phản hồi từ máy thu kể từ r21. Tất cả mẫu máy trong danh mục — Q10, Classic/Q20, Passport, P’9983 — đều được mở cho Mobile 460-00/07, Unicom 460-01, Telecom 460-11. Hiển thị theo đầy đủ hậu tố: đã thực nghiệm dùng được, đã thực nghiệm có vấn đề, đã thực nghiệm không qua và chưa thực nghiệm; việc mở lối vào không thay thế thực nghiệm. Kết quả ba mạng mới nhất trên SQC100-1 và SQK100-1 là do chủ máy báo cáo đã qua.
 
-## 改动
+## Thay đổi
 
-- 主应用内电脑配对，保留原授权。已 Root 手机日常独立使用不需要电脑配对。
-- 更稳妥的任务恢复、旧服务升级及换卡处理；启动后的状态和需要处理的消息提示。
-- 稳定连接时减少重复检查与写入，使用有界事件等待；没有量测整机耗电改善百分比，不宣称完全零资源占用。
-- 保留电信 CTNET 代理修正、短信 ACK 关联及部分冷启动短信忙状态恢复。已有问题场景有修复，不能声称所有型号和网络的重复短信已消失。
-- 用户主动安装/启用且确认移动网络关闭时，打开移动网络、核对回执并重新检查 SIM；后台观察不自动开关网络。
+- Ghép nối máy tính trong ứng dụng chính, giữ nguyên ủy quyền cũ. Điện thoại đã Root dùng độc lập hằng ngày không cần ghép nối máy tính.
+- Khôi phục tác vụ, nâng cấp dịch vụ cũ và xử lý đổi SIM ổn thỏa hơn; nhắc trạng thái sau khi khởi động và các thông báo cần xử lý.
+- Khi kết nối ổn định, giảm kiểm tra và ghi lặp lại, dùng chờ sự kiện có giới hạn; không đo phần trăm cải thiện hao pin toàn máy, không tuyên bố hoàn toàn không tốn tài nguyên.
+- Giữ lại bản sửa proxy CTNET của Telecom, liên kết ACK SMS và khôi phục một phần trạng thái SMS bận sau khởi động lạnh. Các kịch bản lỗi đã biết đã được sửa, không thể tuyên bố SMS trùng lặp đã biến mất trên mọi mẫu máy và mạng.
+- Khi người dùng chủ động cài đặt/bật và xác nhận mạng di động đang tắt, sẽ bật mạng di động, đối chiếu biên nhận và kiểm tra lại SIM; quá trình quan sát nền không tự động bật/tắt mạng.
 
-## 保留问题
+## Vấn đề còn tồn tại
 
-部分电信短信实际送达后仍显示发送中，后续可能排队。SQW100-1 还保留重复收信反馈；Q10 电信浏览器修复尚未在该型号复测；SQC100-4 移动/联通历史入网未通过。所有这些状态仍允许试用，细节见 [适配表](COMPATIBILITY.md)。Root、匹配原生文件、当前 SIM 身份和完整恢复备份属于运行条件，不因开放型号而跳过。
+Một số SMS của Telecom sau khi thực tế đã gửi đi vẫn hiển thị đang gửi, các tin sau có thể bị xếp hàng. SQW100-1 vẫn còn phản hồi nhận trùng tin; bản sửa trình duyệt Telecom trên Q10 chưa được kiểm thử lại trên mẫu máy đó; SQC100-4 lịch sử không qua nhập mạng Mobile/Unicom. Tất cả các trạng thái này vẫn cho phép dùng thử, chi tiết xem [Bảng tương thích](COMPATIBILITY.md). Root, file native khớp, danh tính SIM hiện tại và bản sao lưu khôi phục đầy đủ thuộc về điều kiện vận hành, không được bỏ qua chỉ vì đã mở mẫu máy.
 
-## 版本与验证
+## Phiên bản và kiểm tra
 
-历史实机结果按原版本保留。本版离线测试、包内自检、签名、下载哈希结果见 materials/open-model-release-validation-2026-11-08.json（发布完成时生成）；不把离线测试当成新版本整包硬件验收。Windows 未使用 Authenticode；BAR 为 development-mode 原生包。保留全部已知旧载荷升级指纹和恢复备份机制。
+Kết quả thực nghiệm lịch sử được giữ theo phiên bản gốc. Kết quả kiểm thử ngoại tuyến, tự kiểm tra trong gói, chữ ký và băm tải xuống của bản này xem tại materials/open-model-release-validation-2026-11-08.json (được tạo khi hoàn tất phát hành); không coi kiểm thử ngoại tuyến là nghiệm thu phần cứng nguyên gói cho phiên bản mới. Windows không dùng Authenticode; BAR là gói native ở chế độ development. Giữ lại toàn bộ vân tay nâng cấp tải trọng cũ đã biết và cơ chế sao lưu khôi phục.

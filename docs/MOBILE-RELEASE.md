@@ -1,25 +1,25 @@
-# 手机构建、签名与发布
+# Build, ký và phát hành trên điện thoại
 
-v12/r18 的 Passport／移动和 Q20／联通均已完成完整恢复、卸载、全新安装、IMS、三次较长通话、短信和验收记录保留；Q20 换移动卡后的通话、短信及验收保存也已通过，范围见[验收记录](MOBILE-VALIDATION.md)。Passport 换联通卡后经一次额外正常重启完成策略恢复，通话、短信及验收保存也已通过；v14 已补明确且有次数限制的重启提示，尚待真机交互验收。Q10 的 v13 应用安装、旧版恢复及更新到 r18 已通过；机主报告电信卡通话和短信正常，通话验收记录已保存。重刷后的 Q10 v18/r18 已有安装、缓存、通话和短信记录，4G 浏览仍失败；Passport 的 r21 电信代理修复已实测。不能外推为三机型、三运营商全部通过。机主已接受 Passport 此前孤立的唤醒重启，不声称修复其根因。旧 review-only 压缩包是历史不可变记录，不用新结论覆盖其原字节。
+Passport / Mobile và Q20 / Unicom của v12/r18 đều đã hoàn thành khôi phục đầy đủ, gỡ cài đặt, cài mới hoàn toàn, IMS, ba cuộc gọi dài, SMS và giữ bản ghi nghiệm thu; cuộc gọi, SMS và lưu nghiệm thu sau khi Q20 đổi sang thẻ di động cũng đã pass, phạm vi xem [bản ghi nghiệm thu](MOBILE-VALIDATION.md). Passport sau khi đổi sang thẻ Unicom đã hoàn tất khôi phục chính sách nhờ một lần khởi động lại bình thường thêm, cuộc gọi, SMS và lưu nghiệm thu cũng đã pass; v14 đã bổ sung lời nhắc khởi động lại rõ ràng và có giới hạn số lần, vẫn chờ nghiệm thu tương tác trên máy thật. Việc cài ứng dụng v13, khôi phục phiên bản cũ và cập nhật lên r18 trên Q10 đã pass; chủ máy báo cuộc gọi và SMS trên thẻ Telecom bình thường, bản ghi nghiệm thu cuộc gọi đã lưu. Q10 sau khi flash lại với v18/r18 đã có bản ghi cài đặt, bộ nhớ đệm, cuộc gọi và SMS, duyệt 4G vẫn lỗi; bản sửa proxy Telecom r21 trên Passport đã kiểm tra thực tế. Không ngoại suy thành cả ba máy, ba nhà mạng đều pass. Chủ máy đã chấp nhận lần khởi động lại do đánh thức đơn lẻ trước đây trên Passport, không tuyên bố đã sửa nguyên nhân gốc của nó. Gói nén review-only cũ là bản ghi lịch sử bất biến, không dùng kết luận mới ghi đè lên byte gốc của nó.
 
-v13 BAR 已包含手机阻断等待及通话验收保存反馈修复，并完成真实 SDK 构建、签名成员回读和两位独立 reviewer 核包；r19 桌面增加“安装手机应用”入口。旧 v12 BAR/r18 桌面产物不包含这些修改。Q10 首次图形安装暴露并修正了 QNX 进程启动、ZIP 普通文件类型及 PPS 初始权限通知兼容问题。原图形任务现已取得 SUD success、实际 v13 版本与 69 项文件核验通过的回执，机主已打开应用；此次采用受控通知恢复原任务，新助手全新安装路径仍须实机验证。v14 在 v13 基础上增加受严格条件限制的恢复提示，已完成真实 SDK 构建；最终桌面冻结包及 v14 手机交互也须单独验收，不能无声覆盖同名旧发行物。
+BAR v13 đã gồm bản sửa chờ chặn trên điện thoại và phản hồi lưu nghiệm thu cuộc gọi, và đã hoàn thành build SDK thật, đọc lại thành viên có chữ ký và kiểm tra gói bởi hai reviewer độc lập; desktop r19 thêm lối vào "cài ứng dụng điện thoại". Sản phẩm BAR v12 cũ / desktop r18 không gồm các sửa đổi này. Lần cài đồ họa đầu tiên trên Q10 lộ ra và sửa các vấn đề tương thích khởi động tiến trình QNX, loại file thông thường của ZIP và thông báo quyền ban đầu PPS. Nhiệm vụ đồ họa gốc hiện đã đạt biên nhận SUD success, phiên bản v13 thực tế và kiểm chứng 69 file pass, chủ máy đã mở ứng dụng; lần này dùng khôi phục thông báo có kiểm soát cho nhiệm vụ gốc, đường cài mới hoàn toàn của trợ lý mới vẫn cần kiểm chứng trên máy thật. v14 trên nền v13 thêm lời nhắc khôi phục với điều kiện giới hạn nghiêm ngặt, đã hoàn thành build SDK thật; gói đóng băng desktop cuối và tương tác điện thoại v14 cũng cần nghiệm thu riêng, không thể ghi đè lặng lẽ lên bản phát hành cũ cùng tên.
 
-此流程生成手机 **0.1.0.19 / 桌面 0.5.0-r21 / 后台服务 r21 / 协议 2** 的可审查候选，不会自动上传、创建 Release、修改线上下载或发送通知。v18 普通打开显示标明上次的缓存状态，按需手动检查；Root 请求在 150 秒没有实际校验进度时超时，整次请求上限为 15 分钟，独立底层超时保持原值。应用与管理组件版本、后台服务检测状态分别显示；在线更新绑定元数据、签名版本和下载字节。桌面保留已有机型检查、受控试验、反馈与教程。安装方法见[中文指南](MOBILE-INSTALL.md)和[英文指南](MOBILE-INSTALL.en.md)。
+Quy trình này tạo candidate có thể kiểm tra lại của điện thoại **0.1.0.19 / desktop 0.5.0-r21 / service nền r21 / giao thức 2**, không tự động tải lên, tạo Release, sửa nội dung tải xuống online hay gửi thông báo. v18 khi mở bình thường hiển thị trạng thái bộ nhớ đệm đã ghi lần trước, kiểm tra thủ công khi cần; yêu cầu Root hết thời gian khi 150 giây không có tiến độ kiểm chứng thực tế, toàn bộ yêu cầu giới hạn 15 phút, timeout tầng dưới độc lập giữ nguyên giá trị. Phiên bản ứng dụng và thành phần quản lý, trạng thái phát hiện service nền hiển thị riêng; cập nhật online gắn metadata, phiên bản chữ ký và byte tải xuống. Desktop giữ kiểm tra máy có sẵn, thử nghiệm có kiểm soát, phản hồi và hướng dẫn. Cách cài xem [hướng dẫn tiếng Trung](MOBILE-INSTALL.md) và [hướng dẫn tiếng Anh](MOBILE-INSTALL.en.md).
 
-v11 已通过 Windows 759 项测试（2 项平台专用跳过）、最终 93 项手机专项回归、真实 SDK ARM BAR 构建、59 个签名成员与安装注册版本回读。两位 reviewer 对本次语言、原生界面与组件交互复评通过。r17 的 Passport 原生更新、策略重启、三次至少两分钟通话及短信在 v10 已通过，v11 无线载荷保持一致。网站 18 项静态与 25 项浏览器检查通过；最终 Mac 源码、冻结包、签名公证及其余人工验收按同版候选的独立回执记录，详见[验收记录](MOBILE-VALIDATION.md)。
+v11 đã pass kiểm thử Windows 759 mục (2 mục bỏ qua theo nền tảng), hồi quy chuyên biệt điện thoại cuối 93 mục, build ARM BAR bằng SDK thật, đọc lại 59 thành viên có chữ ký và phiên bản đăng ký cài đặt. Hai reviewer kiểm tra lại ngôn ngữ, giao diện gốc và tương tác thành phần lần này pass. Cập nhật gốc Passport r17, khởi động lại chính sách, ba cuộc gọi ít nhất hai phút và SMS đã pass trên v10, tải trọng vô tuyến v11 giữ nhất quán. Kiểm tra tĩnh website 18 mục và kiểm tra trình duyệt 25 mục pass; Mac mã nguồn cuối, gói đóng băng, ký công chứng và các nghiệm thu thủ công còn lại ghi theo biên nhận độc lập của cùng phiên bản candidate, xem chi tiết [bản ghi nghiệm thu](MOBILE-VALIDATION.md).
 
-## 固定依赖与身份
+## Dependency cố định và danh tính
 
-- ARMv7/QNX、C++98、Qt 4.8/Cascades；设备 Python 3.2。
-- 构建镜像：`ghcr.io/xiazy/blackberry10-toolchain@sha256:60ce49510a37ed92368cca010bbaabf97b12d209b9fab179e8491b266bb2578f`，来源 [XIAZY/blackberry10-toolchain](https://github.com/XIAZY/blackberry10-toolchain)。构建容器无网络、无额外 capability。
-- 应用 ID `com.octolab.bb10volte`，作者 `OctoLab`，作者 ID `gYAOctoLabBB10VoLTE20261102`。不要为改名或重构改变升级身份。
-- 固定公钥在 `materials/mobile-release-key.json`。发行指纹为 `9e512df0eab3abcbe651a5bc30790c9412bb3fa74ffc8ddc9541e7b56a2fd6be`。Root 中使用 RSA-3072 / PKCS#1 v1.5 / SHA-256 校验完整 manifest 原始字节。
+- ARMv7/QNX, C++98, Qt 4.8/Cascades; Python 3.2 trên thiết bị.
+- Image build: `ghcr.io/xiazy/blackberry10-toolchain@sha256:60ce49510a37ed92368cca010bbaabf97b12d209b9fab179e8491b266bb2578f`, nguồn [XIAZY/blackberry10-toolchain](https://github.com/XIAZY/blackberry10-toolchain). Container build không mạng, không capability thêm.
+- ID ứng dụng `com.octolab.bb10volte`, tác giả `OctoLab`, ID tác giả `gYAOctoLabBB10VoLTE20261102`. Đừng thay đổi danh tính nâng cấp vì đổi tên hay tái cấu trúc.
+- Khóa công khai cố định trong `materials/mobile-release-key.json`. Vân tay phát hành là `9e512df0eab3abcbe651a5bc30790c9412bb3fa74ffc8ddc9541e7b56a2fd6be`. Root dùng RSA-3072 / PKCS#1 v1.5 / SHA-256 kiểm chứng byte gốc của manifest đầy đủ.
 
-私钥仅保存在本机忽略的 `private/mobile-signing/`，不能进入 Git、BAR、ZIP、日志或公开备份。应单独安全备份；丢失私钥不能用新私钥无声替换现有用户的发行身份。首个 BAR 的信任来自可信发行渠道及公开指纹，不能由包内自带公钥自证。
+Khóa riêng chỉ lưu trong `private/mobile-signing/` bị bỏ qua trên máy này, không được vào Git, BAR, ZIP, nhật ký hay bản sao lưu công khai. Nên sao lưu an toàn riêng; mất khóa riêng thì không thể dùng khóa riêng mới thay lặng lẽ danh tính phát hành của người dùng hiện có. Niềm tin vào BAR đầu tiên đến từ kênh phát hành đáng tin và vân tay công khai, không thể tự chứng minh bằng khóa công khai đi kèm trong gói.
 
-## 复现候选
+## Tái tạo candidate
 
-本次整合电信 CTNET 代理修复，后台载荷为 r21；保留 r18 清单供受控迁移。不得把新版描述为 r18 原字节。以下构建命令应在隔离的干净检出中执行，不能覆盖已核验的同版本候选产物。
+Lần tích hợp này sửa proxy CTNET của Telecom, tải trọng nền là r21; giữ danh sách r18 cho di chuyển có kiểm soát. Không được mô tả phiên bản mới thành byte gốc r18. Các lệnh build dưới đây nên chạy trong bản checkout sạch, cô lập, không ghi đè lên sản phẩm candidate cùng phiên bản đã kiểm chứng.
 
 ```powershell
 python -m unittest discover -s tests -q
@@ -28,43 +28,43 @@ python tools/check_release.py
 python tools/build_mobile.py --key private/mobile-signing/release-private.pem --version 0.1.0.19
 ```
 
-已有发行私钥时不要运行生成新密钥命令。新项目首次建立发行身份可使用 `tools/package_mobile.py generate-key`，该命令拒绝覆盖已有私钥/公钥。
+Khi đã có khóa riêng phát hành thì đừng chạy lệnh tạo khóa mới. Dự án mới lần đầu thiết lập danh tính phát hành có thể dùng `tools/package_mobile.py generate-key`, lệnh này từ chối ghi đè khóa riêng/khóa công khai đã có.
 
-原生构建明确设置 `BB10_ALLOW_INCOMPLETE_BUNDLE=OFF`，避免 UI-only 测试缓存污染交付。每次生成入口编译哈希，并在打包后逐字节回读 BAR 中的所有签名组件，与发行 ZIP 比对。UI-only 编译不算可用 BAR。
+Build gốc đặt tường minh `BB10_ALLOW_INCOMPLETE_BUNDLE=OFF`, tránh bộ nhớ đệm kiểm thử UI-only làm nhiễm bản giao. Mỗi lần tạo hash biên dịch của điểm vào, và sau khi đóng gói đọc lại từng byte mọi thành phần có chữ ký trong BAR, đối chiếu với ZIP phát hành. Build UI-only không tính là BAR dùng được.
 
-`mobile/bootstrap/INSTALL.txt` 是包内输入；修改后 bootstrap 字节和 SHA-256 会变化。所有文档收尾后再生成并回读最终产物，不沿用旧 bootstrap 哈希。打包器替换命令与目标版本的 VERSION 占位符，发布前检查实际说明的文件名、目标版本和安装成功判据一致。
+`mobile/bootstrap/INSTALL.txt` là đầu vào trong gói; sau khi sửa thì byte bootstrap và SHA-256 sẽ thay đổi. Tạo và đọc lại sản phẩm cuối sau khi hoàn tất mọi tài liệu, không dùng lại hash bootstrap cũ. Trình đóng gói thay thế lệnh và placeholder VERSION của phiên bản mục tiêu, trước khi phát hành kiểm tra tên file, phiên bản mục tiêu và tiêu chí phán định cài thành công trong hướng dẫn thực tế khớp nhau.
 
-`dist/mobile/` 包含：
+`dist/mobile/` gồm:
 
-| 文件 | 用途 |
+| File | Mục đích |
 | --- | --- |
-| `bb10-volte-<版本>.bar` | 原生应用首次安装及界面更新 |
-| `bb10-volte-<版本>-bootstrap.zip` | 已有 AutoRoot v4 Root 终端用户的本机引导包，含 `pkg.bar`、包 manifest 和版本对应的 `INSTALL.txt` |
-| `bb10-volte-<版本>-update.zip` | 已安装应用的离线/在线签名运行组件更新；不替换 C++/QML |
-| `latest.json` | 手机在线更新元数据 |
-| `SHA256SUMS.txt` | 各候选文件哈希 |
-| `package-validation.json` | 构建镜像、签名回读和产物哈希；不自动声称硬件验收 |
+| `bb10-volte-<phiên-bản>.bar` | Cài lần đầu ứng dụng gốc và cập nhật giao diện |
+| `bb10-volte-<phiên-bản>-bootstrap.zip` | Gói bootstrap trên máy cho người dùng terminal Root AutoRoot v4 hiện có, gồm `pkg.bar`, manifest gói và `INSTALL.txt` tương ứng phiên bản |
+| `bb10-volte-<phiên-bản>-update.zip` | Cập nhật thành phần chạy đã ký offline/online cho ứng dụng đã cài; không thay C++/QML |
+| `latest.json` | Metadata cập nhật online trên điện thoại |
+| `SHA256SUMS.txt` | Hash từng file candidate |
+| `package-validation.json` | Image build, đọc lại chữ ký và hash sản phẩm; không tự tuyên bố nghiệm thu phần cứng |
 
-v17 及后续入口将自身和版本绑定到签名包核心内容，不会切回缺少任务结果保护或活动组件选择保护的旧管理组件；需要后台继续执行的旧任务若不能验证安全能力，则保留任务并导出诊断。回滚旧服务时保留新版管理组件；仅管理组件回退到无保护版本会被拒绝。手动降装旧 BAR 后，新入口保护不再适用。
+v17 trở đi, điểm vào tự gắn mình và phiên bản với nội dung cốt lõi của gói đã ký, không quay lại thành phần quản lý cũ thiếu bảo vệ kết quả nhiệm vụ hay bảo vệ chọn thành phần đang hoạt động; nhiệm vụ cũ cần nền tiếp tục chạy mà không kiểm chứng được năng lực an toàn thì giữ nhiệm vụ và xuất chẩn đoán. Khi rollback service cũ thì giữ thành phần quản lý phiên bản mới; chỉ rollback thành phần quản lý về phiên bản không có bảo vệ sẽ bị từ chối. Sau khi hạ cấp thủ công BAR cũ, bảo vệ của điểm vào mới không còn áp dụng.
 
-v18 首次创建 Root 私有快照时仍完整检查来源；后续命中同一签名清单时只完整检查实际执行的快照，并在确定回退时不读取被舍弃旧组件的正文。因而未执行副本的正文损坏不一定立即被发现；不要把此优化描述为所有副本每次都全量校验。执行快照每次均验签、哈希并检查权限及目录结构。首次创建和升级后真实手机耗时须独立验收。
+v18 khi lần đầu tạo snapshot riêng của Root vẫn kiểm tra đầy đủ nguồn; các lần trúng cùng danh sách chữ ký sau đó chỉ kiểm tra đầy đủ snapshot thực thi thực tế, và khi xác định rollback thì không đọc phần thân của thành phần cũ bị loại bỏ. Vì vậy nội dung hỏng của bản sao chưa thực thi không nhất thiết bị phát hiện ngay; đừng mô tả tối ưu này thành mọi bản sao đều được kiểm chứng đầy đủ mỗi lần. Snapshot thực thi mỗi lần đều được ký kiểm chứng, băm và kiểm tra quyền cùng cấu trúc thư mục. Thời gian thực tế trên điện thoại của lần tạo đầu và sau khi nâng cấp cần nghiệm thu độc lập.
 
-组件版本使用四段数字。更高协议版本必须同时规划最低客户端兼容性，不能发布让旧 native 客户端误解的响应。普通降级不能通过“更新”绕过；回滚使用已记录的私有归档。
+Phiên bản thành phần dùng bốn đoạn số. Phiên bản giao thức cao hơn phải đồng thời lập kế hoạch tương thích tối thiểu của client, không được phát hành phản hồi khiến client native cũ hiểu sai. Hạ cấp thông thường không thể vòng qua bằng "cập nhật"; rollback dùng bản lưu trữ riêng đã ghi.
 
-桌面图形首装还需要固定完整 BAR，内层组件签名不能替代 C++/QML 的完整包验证。最终 BAR 经过审查后，维护者运行 `python tools/mobile_app_install.py --pin-bar <最终BAR>`，更新 `materials/mobile-app-artifact.json`，再运行 `test_mobile_app_install.py` 与 `test_mobile_app_gui.py` 并打包桌面。清单绑定完整包、全部实际安装成员、应用身份、目标版本和固定设备助手。普通用户不能导入或重封该清单。手机侧安装器必须复制到 Root 私有任务目录后验哈希、PathTrust 和执行；任务落盘后只提交一次，超时保留同一任务，后续核对 SUD 及实际安装内容。真实 QNX、断线恢复和最终冻结包仍是单独验收项。
+Cài lần đầu bằng GUI desktop còn cần BAR đầy đủ cố định, chữ ký thành phần lớp trong không thay thế kiểm chứng đầy đủ gói của C++/QML. Sau khi BAR cuối được xem xét, maintainer chạy `python tools/mobile_app_install.py --pin-bar <BAR-cuối>`, cập nhật `materials/mobile-app-artifact.json`, rồi chạy `test_mobile_app_install.py` và `test_mobile_app_gui.py` rồi đóng gói desktop. Danh sách gắn với gói đầy đủ, toàn bộ thành viên cài thực tế, danh tính ứng dụng, phiên bản mục tiêu và trợ lý thiết bị cố định. Người dùng thông thường không thể import hay đóng gói lại danh sách đó. Installer phía điện thoại phải sao chép vào thư mục nhiệm vụ riêng của Root rồi kiểm chứng hash, PathTrust và thực thi; sau khi nhiệm vụ ghi xuống đĩa chỉ gửi một lần, hết thời gian giữ cùng nhiệm vụ, sau đó đối chiếu SUD và nội dung cài thực tế. QNX thật, khôi phục khi mất kết nối và gói đóng băng cuối vẫn là hạng mục nghiệm thu riêng.
 
-v6 还从共享 variant_trials 定义生成并签入 19 个精确后缀 profile 与 catalog；与旧 4 配置组成 23 个原生选项。回读需确认 13 组受控手动、6 组 Passport 只读和实际 UI 选项一致。不得用新增名称代替原生哈希/ABI/恢复门槛。普通试测的 PPS journal、旧实验更新/卸载边界与自动协议 2 的原件回执、完整回滚/卸载分开发布说明，不能合并成一个能力承诺。
+v6 còn tạo và ký nhập 19 profile hậu tố chính xác và catalog từ định nghĩa variant_trials dùng chung; cùng 4 cấu hình cũ thành 23 tùy chọn gốc. Đọc lại cần xác nhận 13 nhóm thủ công có kiểm soát, 6 nhóm Passport chỉ đọc và tùy chọn UI thực tế nhất quán. Không được dùng tên mới thay cho ngưỡng hash/ABI/khôi phục gốc. Journal PPS của thử nghiệm thông thường, ranh giới cập nhật/gỡ cài đặt thử nghiệm cũ và biên nhận gốc của giao thức 2 tự động, rollback/gỡ cài đặt đầy đủ phát hành ghi chú riêng, không gộp thành một cam kết khả năng duy nhất.
 
-## 发布前同一次人工验收
+## Nghiệm thu thủ công cùng lần trước khi phát hành
 
-最终产物必须有同一组哈希的自动检查和包回读记录。机主已明确免除本轮额外实机复验；[人工验收清单](MOBILE-MANUAL-ACCEPTANCE.md)保留供以后使用，现有设备结果按实际版本记录，未测项不推定通过。
+Sản phẩm cuối phải có bản ghi kiểm tra tự động và đọc lại gói cùng một bộ hash. Chủ máy đã miễn trừ rõ việc kiểm tra lại trên máy thật thêm trong vòng này; [danh sách kiểm tra nghiệm thu thủ công](MOBILE-MANUAL-ACCEPTANCE.md) giữ lại để dùng sau, kết quả thiết bị hiện có ghi theo phiên bản thực tế, mục chưa kiểm tra không mặc định pass.
 
-安装通过需对应任务的 **SUD 最终 success + 实际注册版本 0.1.0.19 + 全部安装文件匹配**。仅安装器进程存在、等待状态、completed 字样或图标可见都不能算通过。v1 安装成功、v2 未验证升级、v5 仅复制和首次启动停在系统权限的历史事实均需保留。实际新引擎迁移或通话未完成时，不由探针结果推定成功。缺少某机型或运营商的证据时，不把该组合写成新增硬件已验收。
+Cài pass cần **SUD success cuối của nhiệm vụ tương ứng + phiên bản đăng ký thực tế 0.1.0.19 + toàn bộ file cài khớp**. Chỉ tiến trình installer tồn tại, trạng thái đang chờ, chữ completed hay biểu tượng nhìn thấy đều không tính là pass. Sự thật lịch sử v1 cài thành công, v2 nâng cấp chưa kiểm chứng, v5 chỉ sao chép và lần khởi động đầu dừng ở quyền hệ thống đều cần giữ lại. Khi di chuyển engine mới hay cuộc gọi thực tế chưa hoàn tất, không suy ra thành công từ kết quả thăm dò. Khi thiếu bằng chứng của một máy hay nhà mạng, không viết tổ hợp đó thành phần cứng mới đã nghiệm thu.
 
-通过后再发布相同字节的 BAR/ZIP 和 SHA256SUMS，把运行组件 ZIP 上传到 `https://bb10-downloads.octoooo.com/mobile/` 的版本路径，把经核验的 `latest.json` 部署到 `https://bb10-volte.octoooo.com/mobile/latest.json`。必须先上传不可变版本文件，再更新 latest；避免用户下载到半份包。发布前后回读下载字节和签名。当前候选构建不会创建这些线上文件。
+Sau khi pass mới phát hành BAR/ZIP và SHA256SUMS cùng byte, tải ZIP thành phần chạy lên đường dẫn phiên bản của `https://bb10-downloads.octoooo.com/mobile/`, triển khai `latest.json` đã kiểm chứng lên `https://bb10-volte.octoooo.com/mobile/latest.json`. Phải tải lên trước file phiên bản bất biến, rồi mới cập nhật latest; tránh người dùng tải về gói dở. Trước và sau khi phát hành đọc lại byte tải xuống và chữ ký. Candidate build hiện tại không tạo các file online này.
 
-同时提供对应 r21 桌面包，让新管理协议可由两端共同管理。后台载荷按实际 r21 清单校验，不能把桌面外壳版本当作无线载荷版本。旧 r14/r15 可继续使用其原有安装，但不能负责新协议的写操作。保留既有 r15 发布，不复用其版本号或无声替换旧发行文件。
+Đồng thời cung cấp gói desktop r21 tương ứng, để giao thức quản lý mới có thể quản lý chung từ hai đầu. Tải trọng nền kiểm chứng theo danh sách r21 thực tế, không được coi phiên bản vỏ desktop là phiên bản tải trọng vô tuyến. r14/r15 cũ có thể tiếp tục dùng bản cài gốc của chúng, nhưng không thể phụ trách thao tác ghi của giao thức mới. Giữ bản phát hành r15 hiện có, không dùng lại số phiên bản của nó hay thay lặng lẽ file phát hành cũ.
 
-## 固定边界
+## Ranh giới cố định
 
-原厂未 Root 用户的首次 Root 仍需桌面流程；本产品不提供手机漏洞利用。AutoRoot v2/v3 的本机安装入口需要独立验证。新硬件名称、模拟测试或旧版本通话记录不构成新版本验收。首次系统权限对话框和设备密码锁需通过正常用户操作；不得修改系统安全设置来跳过测试。
+Người dùng gốc chưa Root lần Root đầu vẫn cần quy trình desktop; sản phẩm này không cung cấp khai thác trên điện thoại. Lối vào cài trên máy của AutoRoot v2/v3 cần kiểm chứng độc lập. Tên phần cứng mới, kiểm thử mô phỏng hay bản ghi cuộc gọi phiên bản cũ không cấu thành nghiệm thu phiên bản mới. Hộp thoại quyền hệ thống lần đầu và khóa mật khẩu thiết bị cần thao tác người dùng bình thường; không được sửa cài đặt bảo mật hệ thống để bỏ qua kiểm thử.

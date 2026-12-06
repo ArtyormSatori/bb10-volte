@@ -1,45 +1,45 @@
-# 手机系统升级与型号匹配
+# Nâng cấp hệ thống điện thoại và khớp mẫu máy
 
-[English](FIRMWARE-UPGRADE.en.md) · [首次使用](FIRST-RUN.md) · [连接恢复](RECOVER-CONNECTION.md)
+**Tiếng Việt** | [简体中文](FIRMWARE-UPGRADE.zh.md) | [English](FIRMWARE-UPGRADE.en.md) · [Lần đầu sử dụng](FIRST-RUN.md) · [Khôi phục kết nối](RECOVER-CONNECTION.md)
 
-`0.5.0-r13` 提供原版系统升级流程，整合 Q10、Classic / Q20、Passport / Q30 的个人 Root 镜像准备。当前目标是 **OS 10.3.3.3216**，不是软件发布版本号，也不是“至少这个版本”。程序按数字比较 OS，兼容固件文件名中的 `10.3.03.3216` 写法。
+`0.5.0-r13` cung cấp quy trình nâng cấp hệ thống gốc, tích hợp việc chuẩn bị image Root cá nhân cho Q10, Classic / Q20, Passport / Q30. Mục tiêu hiện tại là **OS 10.3.3.3216**, không phải số phiên bản phát hành phần mềm, cũng không phải "ít nhất phiên bản này". Chương trình so sánh OS bằng số, chấp nhận cách viết `10.3.03.3216` trong tên file firmware.
 
-这是需要机主确认的完整固件重刷，会清空手机数据、现有 Root 和授权。准备材料可以自动完成；插上手机不会自动开始刷写。软件测试、固件离线校验和打包验证不代表旧系统真机升级已经通过。候选界面保留该项未验收提示。
+Đây là lần flash lại firmware đầy đủ cần chủ máy xác nhận, sẽ xóa dữ liệu điện thoại, Root và ủy quyền hiện có. Việc chuẩn bị tài liệu có thể tự động hoàn thành; cắm điện thoại vào sẽ không tự bắt đầu flash. Kiểm thử phần mềm, kiểm chứng firmware offline và kiểm chứng đóng gói không có nghĩa việc nâng cấp hệ thống cũ trên máy thật đã đạt. Giao diện candidate vẫn giữ nhắc chưa nghiệm thu cho mục này.
 
-## 版本如何处理
+## Cách xử lý phiên bản
 
-| 检测结果 | 行为 |
+| Kết quả phát hiện | Hành vi |
 | --- | --- |
-| 低于 10.3.3.3216 | 连接页进入系统升级，匹配原版固件；禁止直接刷 Root |
-| 等于 10.3.3.3216 | 不重复升级；按实际 Root / 连接状态继续 |
-| 高于 10.3.3.3216 | 停止自动处理，不自动降级 |
-| 版本缺失、格式不完整或多台设备 | 禁止系统及 Root 刷写，要求重新检测 |
+| Thấp hơn 10.3.3.3216 | Trang kết nối chuyển sang nâng cấp hệ thống, khớp firmware gốc; cấm flash Root trực tiếp |
+| Bằng 10.3.3.3216 | Không nâng cấp lại; tiếp tục theo trạng thái Root / kết nối thực tế |
+| Cao hơn 10.3.3.3216 | Dừng xử lý tự động, không tự hạ cấp |
+| Thiếu phiên bản, định dạng không đầy đủ hoặc nhiều thiết bị | Cấm flash hệ thống và Root, yêu cầu phát hiện lại |
 
-读取的是直接 USB 连接的匿名设备信息。不能仅凭终端截图、Root helper 名称或“权限不足”报错推断 OS 版本。
+Thông tin đọc được là thông tin thiết bị ẩn danh của kết nối USB trực tiếp. Không được chỉ dựa vào ảnh chụp terminal, tên Root helper hay lỗi "không đủ quyền" để suy ra phiên bản OS.
 
-## 准备与执行
+## Chuẩn bị và thực hiện
 
-1. 只连接一台手机，解锁并建立 USB 网络。选择“连接帮助 → 查看对应机型的系统升级”；也可从首次使用向导选择“系统升级 / 继续升级记录”。
-2. 核对准确型号。Q10 使用 SQN100-1～5 对应固件；Q20 使用 SQC100-1～5 对应固件；Passport 使用 SQW100-1～4 对应固件。检测到的设备优先，手动选项不能覆盖检测结果。各型号 VoLTE 实机验收状态以 [兼容性矩阵](../materials/compatibility-matrix.json) 为准。
-3. 点击“准备升级与 Root 材料”。至少留出 **24 GB** 可用空间。应用获取并校验固定来源，生成本次个人密钥和 Root 镜像，同时准备原版系统。也可从固件下载与导入入口先导入原始文件，再回到升级页准备。离线手动选择型号只授权电脑端准备。
-4. 完成备份，勾选清空数据确认，再确认显示的机型和旧 OS → 目标 OS。刷写开始前会重新读取设备，状态变化则停止。Windows 运行该型号原版 EXE；Mac 使用已校验的原生工具，先写原版签名 OS，再写对应 radio。密码只在工具窗口输入。
-5. 写入结束后等待开机，完成必要的手机设置、解锁并恢复 USB 网络，点击“手机已开机，验证系统版本”。工具退出成功只表示写入阶段完成；读回精确目标 OS 后，才可继续 Root。
-6. 点击“系统已验证，继续 Root”，再次核对与确认清空操作。应用复用同次准备的个人镜像，Root 完成后另行验证手机身份和有效 UID 0，再返回 VoLTE 检查。
+1. Chỉ kết nối một điện thoại, mở khóa và thiết lập mạng USB. Chọn "Trợ giúp kết nối → Xem nâng cấp hệ thống cho mẫu máy tương ứng"; cũng có thể chọn "Nâng cấp hệ thống / Tiếp tục bản ghi nâng cấp" từ hướng dẫn lần đầu sử dụng.
+2. Đối chiếu mẫu máy chính xác. Q10 dùng firmware tương ứng SQN100-1～5; Q20 dùng SQC100-1～5; Passport dùng SQW100-1～4. Kết quả phát hiện được ưu tiên, lựa chọn thủ công không được ghi đè kết quả phát hiện. Trạng thái nghiệm thu VoLTE trên máy thật của từng mẫu lấy [ma trận tương thích](../materials/compatibility-matrix.json) làm chuẩn.
+3. Nhấn "Chuẩn bị tài liệu nâng cấp và Root". Để trống ít nhất **24 GB** dung lượng trống. Ứng dụng lấy và kiểm chứng nguồn cố định, tạo khóa cá nhân và image Root của lần này, đồng thời chuẩn bị hệ thống gốc. Cũng có thể nhập file gốc trước từ cổng tải và nhập firmware, rồi quay lại trang nâng cấp để chuẩn bị. Việc chọn mẫu thủ công offline chỉ cho phép chuẩn bị phía máy tính.
+4. Sao lưu xong, tích xác nhận xóa dữ liệu, rồi xác nhận mẫu máy và OS cũ → OS đích đang hiển thị. Trước khi flash sẽ đọc lại thiết bị, nếu trạng thái thay đổi thì dừng. Windows chạy EXE gốc của mẫu đó; Mac dùng công cụ gốc đã kiểm chứng, ghi OS gốc đã ký trước, rồi ghi radio tương ứng. Mật khẩu chỉ nhập trong cửa sổ công cụ.
+5. Sau khi ghi xong, chờ khởi động, hoàn thành cài đặt điện thoại cần thiết, mở khóa và khôi phục mạng USB, rồi nhấn "Điện thoại đã bật, kiểm chứng phiên bản hệ thống". Công cụ thoát thành công chỉ có nghĩa giai đoạn ghi đã xong; chỉ sau khi đọc lại đúng OS đích mới được tiếp tục Root.
+6. Nhấn "Hệ thống đã kiểm chứng, tiếp tục Root", đối chiếu và xác nhận lại thao tác xóa. Ứng dụng dùng lại image cá nhân của cùng lần chuẩn bị, sau khi Root xong sẽ kiểm chứng riêng danh tính điện thoại và UID 0 hợp lệ, rồi quay lại kiểm tra VoLTE.
 
-本流程不提供无损 OTA，不自动接受手机上的首次设置或密码提示。已有正常 Root 且达到基线的手机无需重刷，应使用连接恢复。
+Quy trình này không cung cấp OTA không mất dữ liệu, không tự chấp nhận cài đặt lần đầu hay nhắc mật khẩu trên điện thoại. Điện thoại đã có Root bình thường và đạt baseline thì không cần flash lại, nên dùng khôi phục kết nối.
 
-## 中断与继续
+## Gián đoạn và tiếp tục
 
-准备完成、等待开机、已验证 OS 的记录均保存在电脑个人目录。关闭后通过“继续选中的准备记录”恢复；恢复记录不会自动开始刷写，也不会沿用之前的清空确认。
+Bản ghi đã chuẩn bị xong, đang chờ bật máy, đã kiểm chứng OS đều lưu trong thư mục cá nhân trên máy tính. Đóng rồi khôi phục qua "Tiếp tục bản ghi chuẩn bị đã chọn"; bản ghi khôi phục sẽ không tự bắt đầu flash, cũng không dùng lại xác nhận xóa dữ liệu trước đó.
 
-任何工具错误、非零退出、结果缺失、超时或中断都会保留日志和共享刷写锁，禁止再次启动原版或 Root 刷写（Windows 仍允许从当前窗口直接点击 **安装 Windows 驱动…**）。窗口关闭不能撤销已写入的数据。不要手动删除锁或盲目重试；请点击顶部 **查看刷写日志并解除暂停…**，核对工具是否已进入写入阶段及手机状态后再决定是否解除暂停并重新准备。
+Mọi lỗi công cụ, thoát khác không, thiếu kết quả, quá thời gian hay gián đoạn đều giữ nhật ký và khóa flash chung, cấm khởi động lại lần flash hệ thống gốc hay Root (Windows vẫn cho phép nhấn trực tiếp **Cài driver Windows…** từ cửa sổ hiện tại). Đóng cửa sổ không hoàn tác dữ liệu đã ghi. Đừng xóa khóa thủ công hay thử lại mù; hãy nhấn **Xem nhật ký flash và gỡ tạm dừng…** ở đầu trang, đối chiếu xem công cụ đã vào giai đoạn ghi chưa và trạng thái điện thoại rồi mới quyết định có gỡ tạm dừng và chuẩn bị lại không.
 
-原版系统升级必须完整成功，**不使用 AutoRoot 特有的 Windows OS 退出 73 例外**。Mac 同样必须得到完整的原生写入证据。
+Nâng cấp hệ thống gốc phải thành công hoàn toàn, **không áp dụng ngoại lệ thoát 73 đặc thù của AutoRoot trên Windows**. Mac cũng phải có bằng chứng ghi gốc đầy đủ.
 
-## 校验边界
+## Ranh giới kiểm chứng
 
-原版 EXE 绑定来源 SHA-256，Mac 拆出的签名 OS / radio 还绑定独立的固定 SHA-256 和大小。字段及绑定见 [stock-upgrade.json](../materials/stock-upgrade.json)。这证明与已固定材料一致，不等于另行取得制造商签名认证。Root 镜像使用每次独立密钥，按同次构建回执、型号、平台和文件散列核验。
+EXE gốc ràng buộc nguồn SHA-256, OS / radio đã ký tách ra trên Mac còn ràng buộc SHA-256 và kích thước cố định độc lập. Trường và ràng buộc xem [stock-upgrade.json](../materials/stock-upgrade.json). Điều này chứng minh khớp với tài liệu đã cố định, không có nghĩa đã được nhà sản xuất chứng thực chữ ký riêng. Image Root dùng khóa độc lập mỗi lần, kiểm chứng theo biên nhận build cùng lần, mẫu máy, nền tảng và hàm băm file.
 
-下载始终验证 HTTPS 证书和主机名。自带 Python 的 Mac 应用若没有默认 CA，使用 macOS 管理的系统证书；已有 CA 或显式证书配置保持优先，无需用户另行安装 Python 证书。
+Việc tải xuống luôn kiểm chứng chứng chỉ và tên host HTTPS. Ứng dụng Mac kèm Python nếu không có CA mặc định sẽ dùng chứng chỉ hệ thống do macOS quản lý; CA đã có hoặc cấu hình chứng chỉ tường minh vẫn được ưu tiên, người dùng không cần cài thêm chứng chỉ Python.
 
-Q10、Q20、Passport 三份真实原版固件已离线重新拆分并比对。版本、机型、损坏文件、取消、中断、重复执行及 OS 回读均有故障注入测试。旧 OS → 原版系统 → 开机 → Root → 有效连接的真实设备闭环仍须单独验收，不能用现有 VoLTE 九项功能验收替代。
+Ba firmware gốc thật của Q10, Q20, Passport đã được tách lại offline và đối chiếu. Phiên bản, mẫu máy, file hỏng, hủy, gián đoạn, chạy lặp và đọc lại OS đều có kiểm thử chèn lỗi. Vòng kín thiết bị thật OS cũ → hệ thống gốc → bật máy → Root → kết nối hợp lệ vẫn phải nghiệm thu riêng, không được thay bằng chín mục nghiệm thu chức năng VoLTE hiện có.

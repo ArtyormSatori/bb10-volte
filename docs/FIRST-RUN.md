@@ -1,112 +1,112 @@
-# 首次使用与连接准备
+# Lần đầu sử dụng và chuẩn bị kết nối
 
-当前版本已开放 Q10、Q20 Classic、Passport 与 P’9983 全部 **16 个目录型号**的三网自动适配入口（详见[兼容性矩阵](../materials/compatibility-matrix.json)与[三网自动适配](AUTO-CARRIERS.md)），并在下载和刷写前显示准确型号的支持状态与实机验证记录。未在目录中或仅做系统恢复／独立 Root 时可明确选择对应用途。macOS 版已封板停留在 `v0.5.0-r43`；Windows 版持续维护。
+Phiên bản hiện tại đã mở cổng tự động tương thích ba mạng cho toàn bộ **16 mẫu máy trong danh mục** gồm Q10, Q20 Classic, Passport và P'9983 (chi tiết xem [ma trận tương thích](../materials/compatibility-matrix.json) và [Tự động tương thích ba mạng](AUTO-CARRIERS.md)), đồng thời hiển thị trạng thái hỗ trợ của đúng mẫu máy và bản ghi kiểm chứng trên máy thật trước khi tải và flash. Mẫu máy chưa có trong danh mục, hoặc chỉ khôi phục hệ thống / Root độc lập, có thể chọn rõ mục đích sử dụng tương ứng. Bản macOS đã đóng băng ở `v0.5.0-r43`; bản Windows tiếp tục được bảo trì.
 
-`0.3.3-r3` 从“连接手机 / 连接帮助”进入，SSH 文件路径移至高级设置。已发布 r6 及更早应用仍使用下文部分旧入口名称；本版 Windows EXE、Mac DMG 与源码共用新流程。重新打开时会复查上次成功连接，授权和已完成的镜像准备可以继续；完整场景见[连接流程](CONNECTION-FLOW.md)。
+`0.3.3-r3` vào từ "Kết nối điện thoại / Trợ giúp kết nối", đường dẫn file SSH chuyển sang cài đặt nâng cao. Ứng dụng r6 đã phát hành trở về trước vẫn dùng một phần tên cổng cũ dưới đây; bản Windows EXE, Mac DMG và mã nguồn của bản này dùng chung quy trình mới. Khi mở lại sẽ kiểm tra lại lần kết nối thành công trước, ủy quyền và lần chuẩn bị image đã xong có thể tiếp tục; kịch bản đầy đủ xem [Quy trình kết nối](CONNECTION-FLOW.md).
 
-[English](FIRST-RUN.en.md) · [GUI](GUI.md)
+**Tiếng Việt** | [简体中文](FIRST-RUN.zh.md) | [English](FIRST-RUN.en.md) · [GUI](GUI.md)
 
-`0.5.0-r12` 候选新增[系统升级](FIRMWARE-UPGRADE.md)：低于 OS 10.3.3.3216 时先准备对应原版固件，经清空确认升级并读回版本，再另行确认 Root。版本未知或更高时停止。升级与 Root 联合准备需至少 24 GB；以下只做 Root 的 15 GB 要求不适用于联合准备。旧 OS 真机升级尚待验收。
+Candidate `0.5.0-r12` bổ sung [Nâng cấp hệ thống](FIRMWARE-UPGRADE.md): khi thấp hơn OS 10.3.3.3216 thì chuẩn bị firmware gốc tương ứng trước, xác nhận xóa dữ liệu rồi nâng cấp và đọc lại phiên bản, sau đó xác nhận riêng để Root. Khi phiên bản chưa biết hoặc cao hơn thì dừng. Việc chuẩn bị chung nâng cấp và Root cần ít nhất 24 GB; yêu cầu 15 GB chỉ làm Root dưới đây không áp dụng cho chuẩn bị chung. Việc nâng cấp OS cũ trên máy thật vẫn chờ nghiệm thu.
 
-“首次使用”向导负责连接检查、Windows 连接组件、USB 驱动和初次 Root。`0.5.0-r11` 本地候选已接入 Q10、Q20、Q30 的对应固件、镜像准备及分阶段刷写。主界面的日常检查与通话服务安装不需要重复下载这些材料。
+Hướng dẫn "Lần đầu sử dụng" phụ trách kiểm tra kết nối, thành phần kết nối Windows, driver USB và Root lần đầu. Candidate nội bộ `0.5.0-r11` đã nối firmware tương ứng, chuẩn bị image và flash theo giai đoạn cho Q10, Q20, Q30. Việc kiểm tra hằng ngày và cài đặt dịch vụ gọi trên màn hình chính không cần tải lại các tài liệu này.
 
-## Mac 首次连接
+## Kết nối lần đầu trên Mac
 
-Mac 用户先看[手机连接指南](MACOS.md)：源码已接入 Q10、Q20、Q30 在 macOS 14+ 的实验原生准备与确认后分阶段执行（r14 已完成 Apple 芯片 Mac／Q20 原生首刷，其他组合尚待验证）；已 Root 且有个人配置可导入或直接检查；已 Root 但无任何旧 Windows 文件，可由这台 Mac 生成独立密钥，在手机已有有效 Root 终端中明确授权。无材料且无有效 Root 终端时不能直接连接。新授权会持久追加手机 SSH 公钥，须本人决定后输入 `PAIR`；不会把开发模式当作 Root。
+Người dùng Mac xem trước [Hướng dẫn kết nối điện thoại](MACOS.md): mã nguồn đã nối phần chuẩn bị gốc thử nghiệm và thực thi theo giai đoạn sau khi xác nhận cho Q10, Q20, Q30 trên macOS 14+ (r14 đã hoàn thành lần flash gốc đầu tiên trên Mac Apple Silicon / Q20, các tổ hợp khác vẫn chờ kiểm chứng); đã Root và có cấu hình cá nhân thì có thể nhập hoặc kiểm tra trực tiếp; đã Root nhưng không có file Windows cũ nào thì Mac này có thể tạo khóa độc lập, ủy quyền rõ ràng trong terminal Root hợp lệ đã có trên điện thoại. Không có tài liệu và không có terminal Root hợp lệ thì không kết nối trực tiếp được. Ủy quyền mới sẽ thêm bền vững khóa công khai SSH của điện thoại, phải do chính mình quyết định rồi nhập `PAIR`; không coi chế độ nhà phát triển là Root.
 
-新 Mac 与手机可用 microSD 读卡器和手机文件管理器传递公开脚本及结果，不假定 Finder 能挂载内部存储，不需要旧 Link；具体来回步骤和未测试范围见[连接恢复](RECOVER-CONNECTION.md#mac-没有旧文件时如何传递授权脚本与结果)。
+Mac mới và điện thoại có thể dùng đầu đọc thẻ microSD và trình quản lý file trên điện thoại để chuyển script công khai và kết quả, không giả định Finder gắn được bộ nhớ trong, không cần Link cũ; các bước chuyển cụ thể và phạm vi chưa kiểm thử xem [Khôi phục kết nối](RECOVER-CONNECTION.md#mac-không-có-file-cũ-thì-truyền-script-ủy-quyền-và-kết-quả-như-thế-nào).
 
-已发布 `0.3.2-r5` 的主界面已通过 Mac 日常连接验收，但首次向导有 Root 诊断误报和 USB 信息不足；仓库源码修复不代表旧 DMG 已更新，见[Mac 验收记录](../materials/macos-device-validation-2026-10-28.json)。
+Màn hình chính của `0.3.2-r5` đã phát hành đã đạt nghiệm thu kết nối hằng ngày trên Mac, nhưng hướng dẫn lần đầu có báo sai chẩn đoán Root và thiếu thông tin USB; mã nguồn trong kho đã sửa không có nghĩa DMG cũ đã cập nhật, xem [Bản ghi nghiệm thu Mac](../materials/macos-device-validation-2026-10-28.json).
 
-## 已经 Root 或已启用 VoLTE
+## Đã Root hoặc đã bật VoLTE
 
-已有 Root 但没有连接文件时，可点击“恢复连接”：用现有私钥补建配置，或通过手机已有 Root 终端授权本电脑。Windows 和 Mac 共用此流程，见[连接恢复指南](RECOVER-CONNECTION.md)。
+Khi đã Root nhưng không có file kết nối, có thể nhấn "Khôi phục kết nối": dùng khóa riêng hiện có để dựng lại cấu hình, hoặc ủy quyền máy tính này qua terminal Root đã có trên điện thoại. Windows và Mac dùng chung quy trình này, xem [Hướng dẫn khôi phục kết nối](RECOVER-CONNECTION.md).
 
-连接并解锁手机，点击“检查设备”。应用会查找本机保存的连接、个人 Root 工作目录、便携程序旁的配置以及明确的 `bb10-root` / `q10-root` 别名；不会递归搜索磁盘或使用共用私钥。未保存的自动连接仅限直接 USB 地址，并保留主机密钥校验。自定义地址请主动导入自己的配置。
+Kết nối và mở khóa điện thoại, nhấn "Kiểm tra thiết bị". Ứng dụng sẽ tìm kết nối đã lưu trên máy, thư mục làm việc Root cá nhân, cấu hình bên cạnh chương trình portable và alias `bb10-root` / `q10-root` rõ ràng; không tìm đệ quy trên đĩa hay dùng khóa riêng dùng chung. Kết nối tự động chưa lưu chỉ giới hạn ở địa chỉ USB trực tiếp, và giữ kiểm chứng khóa host. Địa chỉ tùy chỉnh hãy chủ động nhập cấu hình của mình.
 
-旧配置只定义 `q10-root` 时会自动匹配。连接成功后仅保存配置路径和别名，私钥留在原目录。已安装服务会读取当前状态：注册与 LTE 正常时显示已启用，启动中显示等待；运行中占用通话配置是预期状态，不会作为安装失败。
+Cấu hình cũ chỉ định nghĩa `q10-root` sẽ tự khớp. Sau khi kết nối thành công chỉ lưu đường dẫn cấu hình và alias, khóa riêng ở lại thư mục gốc. Dịch vụ đã cài sẽ đọc trạng thái hiện tại: đăng ký và LTE bình thường thì hiện đã bật, đang khởi động thì hiện đang chờ; việc đang chạy chiếm cấu hình cuộc gọi là trạng thái dự kiến, không tính là cài đặt thất bại.
 
-**连接配置可以留空。** 点击“检查设备”会检查个人目录中的 `root-kit/ssh_config` 与 `root-kit-*/ssh_config`，验证与手机的连接后自动填写；下次打开会恢复上次成功的配置。首次向导在“自动准备 Root 镜像”时生成这些文件，完成刷写并验证 Root 后自动带回主界面。即使在保存连接前关闭了程序，下次检查仍能查找带编号的工作目录。有多套文件时按实际连接验证选择，不能仅凭文件较新就认定匹配。没有对应密钥的已 Root 手机需导入原有个人材料，或在已有有效 Root 终端中授权本电脑。
+**Cấu hình kết nối có thể để trống.** Nhấn "Kiểm tra thiết bị" sẽ kiểm tra `root-kit/ssh_config` và `root-kit-*/ssh_config` trong thư mục cá nhân, kiểm chứng kết nối với điện thoại rồi tự điền; lần mở sau sẽ khôi phục cấu hình thành công lần trước. Hướng dẫn lần đầu tạo các file này ở bước "Tự động chuẩn bị image Root", sau khi flash xong và kiểm chứng Root sẽ tự mang về màn hình chính. Ngay cả khi đóng chương trình trước lúc lưu kết nối, lần kiểm tra sau vẫn tìm được thư mục làm việc có số hiệu. Khi có nhiều bộ file, chọn theo kiểm chứng kết nối thực tế, không được chỉ vì file mới hơn mà cho là khớp. Điện thoại đã Root mà không có khóa tương ứng cần nhập tài liệu cá nhân gốc, hoặc ủy quyền máy tính này trong terminal Root hợp lệ đã có.
 
-USB、开发模式、SSH、Root 与 IMS 是不同层次。**开发模式关闭不表示 Root 失效；已有有效 Root SSH 时无需一直开启开发模式。** 程序通过匿名 USB 发现信息读取型号、系统与开发模式标志，通过正常 SSH 验证访问；不会建立后立即丢弃开发服务会话。
+USB, chế độ nhà phát triển, SSH, Root và IMS là các tầng khác nhau. **Tắt chế độ nhà phát triển không có nghĩa Root mất hiệu lực; khi đã có SSH Root hợp lệ thì không cần giữ bật chế độ nhà phát triển.** Chương trình đọc mẫu máy, hệ thống và cờ chế độ nhà phát triển qua thông tin phát hiện USB ẩn danh, kiểm chứng quyền truy cập qua SSH bình thường; không tạo rồi bỏ ngay phiên dịch vụ nhà phát triển.
 
-如果手机刚重启，请等待 Root 和 IMS 先后启动，再重新检查。已有 AutoRoot 可打开一次 BlackBerry World 触发本地启动；商店“无网络连接”或持续加载不等于 Root 失败。SSH 仍拒绝时，可从手机电源菜单正常重启后再等 Root。密钥不匹配应导入原有配置，不能关闭校验或据此重复刷写。
+Nếu điện thoại vừa khởi động lại, hãy chờ Root và IMS khởi động lần lượt rồi kiểm tra lại. Với AutoRoot có sẵn, có thể mở BlackBerry World một lần để kích hoạt khởi động nội bộ; cửa hàng báo "không có kết nối mạng" hay loading mãi không có nghĩa Root thất bại. Khi SSH vẫn từ chối, có thể khởi động lại bình thường từ menu nguồn trên điện thoại rồi chờ Root. Khi khóa không khớp, hãy nhập cấu hình gốc, không được tắt kiểm chứng hay flash lặp lại vì lý do đó.
 
-## Mac 实验首次准备与执行
+## Chuẩn bị và thực hiện lần đầu thử nghiệm trên Mac
 
-当前源码可在 macOS 14+ 的“首次使用 → 首次 Root”准备 Q10、Q20、Q30 各自的个人材料及镜像，应用按架构获取并校验原生 bb10mt/7-Zip、私有 libusb/LZO，不需要安装 Homebrew。准备本身不接触 BootROM，不刷机；保留 AppWorld，并核对原版分区散列。刷写须再次核对唯一手机、具体变体、`169.254.0.2` USB 地址及备份；Mac 另须勾选“已核对手机尚未 Root，理解实验性刷写的验证范围”，单独确认清空后才打开 Terminal 按阶段执行。
+Mã nguồn hiện tại có thể chuẩn bị tài liệu và image cá nhân cho Q10, Q20, Q30 trên macOS 14+ ở "Lần đầu sử dụng → Root lần đầu", ứng dụng lấy và kiểm chứng bb10mt/7-Zip gốc theo kiến trúc, libusb/LZO riêng, không cần cài Homebrew. Bản thân việc chuẩn bị không chạm BootROM, không flash; giữ AppWorld, và đối chiếu hàm băm phân vùng gốc. Việc flash phải đối chiếu lại điện thoại duy nhất, biến thể cụ thể, địa chỉ USB `169.254.0.2` và bản sao lưu; Mac còn phải tích "Đã đối chiếu điện thoại chưa Root, hiểu phạm vi kiểm chứng của lần flash thử nghiệm", xác nhận riêng việc xóa dữ liệu rồi mới mở Terminal thực thi theo giai đoạn.
 
-`0.5.0-r14`已接入 Q10、Classic（Q20）、Passport（Q30）的自动 Root 准备和分阶段刷写。请按准确硬件型号选择对应固件；首次刷写会清空数据。Windows 三款固件的离线构建与校验已通过。r14 已完成 Windows／Passport SQW100-4 与 Apple 芯片 Mac／Q20 SQC100-2 的首次 Root、新密钥 UID 0、首次安装及正常菜单重启自动启动；原生阶段使用验收入口执行，完整 GUI 首次使用、Q10 首刷及 Intel USB 刷写尚未验收。 Q20 使用已校验的 STA100/Z30 原版 EXE，Passport 使用自己的压缩包与分区基线；不会取用 Q10 镜像。
+`0.5.0-r14` đã nối phần chuẩn bị Root tự động và flash theo giai đoạn cho Q10, Classic (Q20), Passport (Q30). Hãy chọn firmware tương ứng theo đúng mẫu phần cứng; lần flash đầu sẽ xóa dữ liệu. Việc build và kiểm chứng offline firmware Windows của ba mẫu đã đạt. r14 đã hoàn thành Root lần đầu, UID 0 khóa mới, cài đặt lần đầu và tự khởi động sau khi khởi động lại từ menu bình thường trên Windows / Passport SQW100-4 và Mac Apple Silicon / Q20 SQC100-2; giai đoạn gốc chạy qua cổng nghiệm thu, nghiệm thu đầy đủ lần đầu dùng GUI, lần flash đầu Q10 và flash USB trên Intel vẫn chưa xong. Q20 dùng EXE gốc STA100/Z30 đã kiểm chứng, Passport dùng gói nén và baseline phân vùng của riêng mình; không lấy image Q10.
 
-Mac 任何原生错误、缺少完成证据、取消或未知状态都暂停并保留现场，不重试、不自动续 radio；**Windows 的退出 73 例外不能用于 Mac**。r6尚未进行 Mac 实机首刷，旧 r5 不含新集成。完整条件及边界见[Mac 首次 Root](MACOS.md#mac-能否首次-root)。
+Mọi lỗi gốc, thiếu bằng chứng hoàn thành, hủy hay trạng thái chưa biết trên Mac đều tạm dừng và giữ hiện trường, không thử lại, không tự tiếp nối radio; **ngoại lệ thoát 73 của Windows không dùng được cho Mac**. r6 chưa làm lần flash gốc đầu tiên trên Mac, r5 cũ không có tích hợp mới này. Điều kiện và ranh giới đầy đủ xem [Root lần đầu trên Mac](MACOS.md#mac-có-thể-root-lần-đầu-không).
 
-## Windows 初次准备
+## Chuẩn bị lần đầu trên Windows
 
-1. 打开“首次使用”，检测手机与 USB 网络。**即使开机时 USB 网络已正常，首次 Root 或原版系统升级进入 Bootrom 阶段仍依赖 BlackBerry 原厂 USB（`RimUsb`）驱动与 `BlackBerry Device Manager`**。如未安装或刷写时连接 Bootrom 超时，请进入“Windows 驱动”页，应用会自动下载固定材料，核验 BlackBerry 安装包、MSI 和微软驱动目录签名，随后通过正常 Windows UAC 安装。已就绪的驱动无需重复安装。
-2. 按手机提示解锁；首次开发连接可在“设置 → 安全和隐私 → 开发模式”操作。应用会显示读取到的状态，不能远程代替手机上的必要确认。源码用户缺少 SSH 时，可点“准备连接组件”自动获取，不必另装 OpenSSH。
-3. 未 Root 的 Q10、Q20 或 Q30 进入“首次 Root”，核对实际 `SQN100-*`、`SQC100-*` 或 `SQW100-*` 变体。准备至少 15 GB 可用空间并备份手机。
-4. 点击“自动准备 Root 镜像”。应用自动获取 AutoRoot v4、所选机型的固定固件、libusb、LZO、便携 7-Zip 和 MinGit 内的固定 OpenSSL DLL；校验所有散列。无需用户另装 Git、7-Zip 或其他 Root 项目。每次生成独立个人密钥，并构建、校验同次生成的 OS / radio 镜像。**这一步不会刷写手机。**
-5. 确认备份、机型及清空数据后，才可进入刷写。应用再次核对唯一 USB 手机的型号、镜像散列和 Root 状态；已验证 Root 或明确的密钥问题会阻止刷写。OS 与 radio 顺序运行。设备密码只在厂商刷写窗口输入，不通过应用命令参数传递。
-6. 手机首次开机后完成必要设置，打开一次 BlackBerry World，回到“连接检查”验证有效 UID 0。然后返回主界面，重新检查并安装 VoLTE。Root 成功本身不证明运营商注册或通话通过。
+1. Mở "Lần đầu sử dụng", phát hiện điện thoại và mạng USB. **Ngay cả khi mạng USB đã bình thường lúc bật máy, Root lần đầu hay nâng cấp hệ thống gốc vào giai đoạn Bootrom vẫn phụ thuộc driver USB gốc của BlackBerry (`RimUsb`) và `BlackBerry Device Manager`**. Nếu chưa cài hoặc kết nối Bootrom hết thời gian khi flash, hãy vào trang "Driver Windows", ứng dụng sẽ tự tải tài liệu cố định, kiểm chứng gói cài đặt BlackBerry, MSI và chữ ký thư mục driver của Microsoft, rồi cài qua UAC Windows bình thường. Driver đã sẵn sàng thì không cần cài lại.
+2. Mở khóa theo nhắc trên điện thoại; lần kết nối nhà phát triển đầu có thể thao tác ở "Cài đặt → Bảo mật và riêng tư → Chế độ nhà phát triển". Ứng dụng hiển thị trạng thái đọc được, không thay điện thoại xác nhận những điều cần thiết. Người dùng mã nguồn thiếu SSH có thể nhấn "Chuẩn bị thành phần kết nối" để tự lấy, không cần cài riêng OpenSSH.
+3. Q10, Q20 hay Q30 chưa Root thì vào "Root lần đầu", đối chiếu biến thể `SQN100-*`, `SQC100-*` hay `SQW100-*` thực tế. Chuẩn bị ít nhất 15 GB dung lượng trống và sao lưu điện thoại.
+4. Nhấn "Tự động chuẩn bị image Root". Ứng dụng tự lấy AutoRoot v4, firmware cố định của mẫu đã chọn, libusb, LZO, 7-Zip portable và DLL OpenSSL cố định trong MinGit; kiểm chứng toàn bộ hàm băm. Người dùng không cần cài thêm Git, 7-Zip hay dự án Root khác. Mỗi lần tạo khóa cá nhân độc lập, đồng thời build và kiểm chứng image OS / radio của cùng lần tạo. **Bước này không flash điện thoại.**
+5. Sau khi xác nhận sao lưu, mẫu máy và xóa dữ liệu, mới được vào flash. Ứng dụng đối chiếu lại mẫu máy của điện thoại USB duy nhất, hàm băm image và trạng thái Root; Root đã kiểm chứng hay vấn đề khóa rõ ràng sẽ chặn flash. OS và radio chạy theo thứ tự. Mật khẩu thiết bị chỉ nhập trong cửa sổ flash của nhà cung cấp, không truyền qua tham số lệnh của ứng dụng.
+6. Sau khi điện thoại khởi động lần đầu, hoàn thành cài đặt cần thiết, mở BlackBerry World một lần, quay lại "Kiểm tra kết nối" để kiểm chứng UID 0 hợp lệ. Rồi quay về màn hình chính, kiểm tra lại và cài VoLTE. Bản thân Root thành công không chứng minh đăng ký nhà mạng hay cuộc gọi đã đạt.
 
-未知退出、中断或与已记录流程不符的结果会暂停并保留状态，禁止盲目重试。对于此固定 AutoRoot 配方，只有 OS 已写到 100%、随后同时出现已记录的两条安全错误且退出码为 73，才按作者说明接续 radio；其他错误不忽略。源代码中的这条分类有回归测试。依据见 [AutoRoot v4](https://bb10.root.sx/blog/autoroot-v4) 与原有 Q10 刷写记录；最终仍需检查 radio、开机和 UID 0。
+Kết quả thoát chưa biết, bị gián đoạn hay không khớp quy trình đã ghi sẽ tạm dừng và giữ trạng thái, cấm thử lại mù. Với công thức AutoRoot cố định này, chỉ khi OS đã ghi tới 100%, sau đó đồng thời xuất hiện hai lỗi an toàn đã ghi và mã thoát là 73, mới nối tiếp radio theo hướng dẫn của tác giả; các lỗi khác không bỏ qua. Phân loại này trong mã nguồn có kiểm thử hồi quy. Căn cứ xem [AutoRoot v4](https://bb10.root.sx/blog/autoroot-v4) và bản ghi flash Q10 trước đây; cuối cùng vẫn cần kiểm tra radio, khởi động và UID 0.
 
-## 按硬件型号准备固件
+## Chuẩn bị firmware theo mẫu phần cứng
 
-`0.3.3-r8` 统一按硬件型号选择自动下载、浏览器链接和本地导入校验；不使用应用包名或默认 Q10 决定目标。识别到一台手机时选择检测结果；未知型号、多台手机或选择冲突时停止。离线准备时先断开手机，再明确选择型号。
+`0.3.3-r8` thống nhất chọn tải tự động, liên kết trình duyệt và kiểm chứng nhập nội bộ theo mẫu phần cứng; không dùng tên gói ứng dụng hay Q10 mặc định để quyết định đích. Khi nhận diện được một điện thoại thì chọn kết quả phát hiện; khi mẫu chưa biết, nhiều điện thoại hay lựa chọn xung đột thì dừng. Khi chuẩn bị offline, ngắt điện thoại trước rồi chọn rõ mẫu máy.
 
-| 手机 | 硬件型号 | 固定固件 | 大小 |
+| Điện thoại | Mẫu phần cứng | Firmware cố định | Kích thước |
 | --- | --- | --- | --- |
-| Q10 | SQN100-1 至 SQN100-5 | `Q10_10.3.03.3216_SQN100-1-2-3-4-5.7z` | 1.57 GB |
-| Classic / Q20 | SQC100-1 至 SQC100-5 | `Q20_10.3.03.3216_STA100-1-2-3-4-5-6.exe` | 3.07 GB |
-| Passport / Q30 | SQW100-1 至 SQW100-4 | `Passport_10.3.03.3216.7z` | 1.57 GB |
+| Q10 | SQN100-1 đến SQN100-5 | `Q10_10.3.03.3216_SQN100-1-2-3-4-5.7z` | 1,57 GB |
+| Classic / Q20 | SQC100-1 đến SQC100-5 | `Q20_10.3.03.3216_STA100-1-2-3-4-5-6.exe` | 3,07 GB |
+| Passport / Q30 | SQW100-1 đến SQW100-4 | `Passport_10.3.03.3216.7z` | 1,57 GB |
 
-Q20 的 STA100/Z30 命名来自共享原厂包；这里下载的是完整原版 EXE，不会运行它。导入成功只完成原版固件校验；还需点击“自动准备 Root 镜像”，再确认刷写。Root 与 VoLTE 验收是独立步骤。每份固件在[来源清单](../materials/sources.json)中固定大小和 SHA-256，缓存按文件和散列隔离；选错机型文件会被拒绝。
+Tên STA100/Z30 của Q20 lấy từ gói gốc dùng chung; ở đây tải về là EXE gốc đầy đủ, không chạy nó. Nhập thành công chỉ hoàn thành kiểm chứng firmware gốc; vẫn cần nhấn "Tự động chuẩn bị image Root", rồi xác nhận flash. Nghiệm thu Root và VoLTE là hai bước độc lập. Mỗi firmware có kích thước và SHA-256 cố định trong [danh sách nguồn](../materials/sources.json), cache tách theo file và hàm băm; chọn sai file mẫu máy sẽ bị từ chối.
 
-源码可预先获取材料：`python tools/fetch_materials.py --variant SQC100-1 --with-usb-drivers`；将型号改为实际手机型号。省略 `--variant` 只下载公共工具，不再默认获取 Q10 固件。
+Mã nguồn có thể lấy trước tài liệu: `python tools/fetch_materials.py --variant SQC100-1 --with-usb-drivers`; đổi mẫu máy thành mẫu thực tế của điện thoại. Bỏ `--variant` chỉ tải công cụ công cộng, không còn mặc định lấy firmware Q10.
 
-国内网络可点击应用的“国内下载（极空间）”，或打开[原版固件分享](https://t3.znas.cn/9jkbxczhAK4)，按界面显示的文件名下载后导入。目录包含三份原版固件和校验清单，免登录、免提取码、只读；2026-10-30 创建时设为 180 天、最多 1000 次，实际有效性以分享页为准。网页分享不参与自动下载测速或断点续传节点选择。长期自动下载镜像应提供固定 HTTPS 文件直链及 Range 支持。
+Mạng trong nước có thể nhấn "Tải trong nước (Không gian cực)" trong ứng dụng, hoặc mở [chia sẻ firmware gốc](https://t3.znas.cn/9jkbxczhAK4), tải file theo tên hiển thị trên giao diện rồi nhập. Thư mục gồm ba firmware gốc và danh sách kiểm chứng, không cần đăng nhập, không cần mã trích xuất, chỉ đọc; tạo ngày 2026-10-30, đặt 180 ngày, tối đa 1000 lần, hiệu lực thực tế lấy trang chia sẻ làm chuẩn. Trang chia sẻ không tham gia chọn nút đo tốc độ tải tự động hay tiếp tục ngắt quãng. Việc tự động tải image lâu dài nên cung cấp liên kết file HTTPS cố định và hỗ trợ Range.
 
-备用入口为[百度网盘固件分享](https://pan.baidu.com/s/1zLsoynq3nkOs7AwgSM7rqw?pwd=fp4r)，提取码 `fp4r`。也可点击应用的“备用下载（百度网盘）”或“复制备用链接”，后者会一并复制提取码。按目标机型下载界面显示的完整原文件，再选择“校验并导入固件”；分享有效期以网盘页面为准，分享网页不作为自动下载直链。
+Cổng dự phòng là [chia sẻ firmware Baidu Netdisk](https://pan.baidu.com/s/1zLsoynq3nkOs7AwgSM7rqw?pwd=fp4r), mã trích xuất `fp4r`. Cũng có thể nhấn "Tải dự phòng (Baidu Netdisk)" hay "Sao chép liên kết dự phòng" trong ứng dụng, thao tác sau sẽ sao chép luôn mã trích xuất. Tải file gốc đầy đủ theo mẫu máy đích như giao diện hiển thị, rồi chọn "Kiểm chứng và nhập firmware"; thời hạn chia sẻ lấy trang netdisk làm chuẩn, trang chia sẻ không phải liên kết trực tiếp để tải tự động.
 
-## 下载中断或一直失败
+## Tải bị gián đoạn hoặc luôn thất bại
 
-桌面版 `0.3.3-r3` 支持自动测速、备用节点切换、跨节点续传，以及浏览器下载后离线导入。旧 EXE / DMG 需要更新。Q10 固件约 1.57 GB，状态栏显示当前节点、已下载大小、百分比、速度与切换原因。
+Bản desktop `0.3.3-r3` hỗ trợ đo tốc độ tự động, chuyển nút dự phòng, tiếp tục qua nút, và nhập offline sau khi tải bằng trình duyệt. EXE / DMG cũ cần cập nhật. Firmware Q10 khoảng 1,57 GB, thanh trạng thái hiển thị nút hiện tại, kích thước đã tải, phần trăm, tốc độ và lý do chuyển.
 
-- 未缓存的文件有多个来源时，并行读取每个节点最多 256 KiB 的样本，包含连接耗时比较速度；测速整体最多等待 6 秒。优先使用本次实测更快的可用节点；测速失败的节点仍可作为后备尝试。测速结果不保证整个文件下载始终最快。
-- 超时、断网、HTTP 错误、证书错误或无效响应会自动尝试其他已配置节点。多节点下载连续 15 秒收不到数据会重试；每 20 秒观察一次速度，低于 16 KiB/s 时尝试其他节点。每个节点只因低速切换一次，避免所有线路都慢时反复打断有效进度。
-- 每个文件最多尝试 `max(5, 节点数 × 2)` 次传输。临时错误逐步退避，`Retry-After` 最多等待 60 秒，但不拖延其他可用节点。全部失败后保留进度，下次准备或重启后可继续。磁盘和权限错误直接停止，不作为网络错误反复尝试。
-- 下载进度绑定固定 SHA-256。跨节点续传不复用其他节点的 ETag，而是核对末尾最多 64 KiB 的重叠内容后追加。服务器不支持续传时从头下载；只有完整 SHA-256 匹配的文件才能解包或执行。r42 及旧版将损坏内容保留为 `.invalid-*`；r43 起清除无效大文件，仅保留小型记录，见[磁盘清理说明](DISK-CLEANUP.md)。
-- 已验证缓存不测速、不联网。两个应用不能同时写入同一文件。Q10 的备用节点仍属于 Internet Archive；工具使用清华、中科大、华为云或 SourceForge 的指定同版本镜像。若所有来源均不可达，可使用下载代理或下方手动导入。没有使用维护者自建服务器，也没有采用未经校验的公共代理或其他版本固件。
+- Khi file chưa cache có nhiều nguồn, đọc song song mỗi nút tối đa mẫu 256 KiB, so sánh tốc độ gồm cả thời gian kết nối; toàn bộ lần đo tốc độ chờ tối đa 6 giây. Ưu tiên nút nhanh hơn đo được lần này và đang dùng được; nút đo tốc độ thất bại vẫn có thể thử làm dự phòng. Kết quả đo tốc độ không đảm bảo toàn bộ file luôn tải nhanh nhất.
+- Hết thời gian, mất mạng, lỗi HTTP, lỗi chứng chỉ hay phản hồi không hợp lệ sẽ tự thử nút khác đã cấu hình. Tải qua nhiều nút liên tục 15 giây không nhận được dữ liệu sẽ thử lại; mỗi 20 giây quan sát tốc độ một lần, dưới 16 KiB/s thì thử nút khác. Mỗi nút chỉ vì chậm mà chuyển một lần, tránh khi mọi đường đều chậm lại ngắt quãng tiến độ đang có.
+- Mỗi file thử tối đa `max(5, số nút × 2)` lần truyền. Lỗi tạm thời lùi dần, `Retry-After` chờ tối đa 60 giây, nhưng không làm chậm nút khác đang dùng được. Khi tất cả thất bại thì giữ tiến độ, lần chuẩn bị sau hay khởi động lại có thể tiếp tục. Lỗi đĩa và quyền dừng ngay, không thử lại nhiều lần như lỗi mạng.
+- Tiến độ tải ràng buộc với SHA-256 cố định. Việc tiếp tục qua nút không dùng lại ETag của nút khác, mà đối chiếu tối đa 64 KiB nội dung chồng ở cuối rồi mới nối thêm. Máy chủ không hỗ trợ tiếp tục thì tải lại từ đầu; chỉ file khớp SHA-256 đầy đủ mới được giải nén hay thực thi. r42 trở về trước giữ nội dung hỏng thành `.invalid-*`; từ r43 xóa file lớn không hợp lệ, chỉ giữ bản ghi nhỏ, xem [Giải thích dọn dẹp đĩa](DISK-CLEANUP.md).
+- Cache đã kiểm chứng không đo tốc độ, không lên mạng. Hai ứng dụng không thể ghi cùng một file. Nút dự phòng của Q10 vẫn thuộc Internet Archive; công cụ dùng image cùng phiên bản chỉ định của Tsinghua, USTC, Huawei Cloud hay SourceForge. Nếu mọi nguồn đều không tới được, có thể dùng proxy tải hoặc nhập thủ công dưới đây. Không dùng máy chủ tự dựng của người bảo trì, cũng không dùng proxy công cộng chưa kiểm chứng hay firmware phiên bản khác.
 
-手动下载与导入：
+Tải và nhập thủ công:
 
-1. 在“连接手机 / 连接帮助 → 首次 Root”先检测或明确选择硬件型号，找到“对应机型固件：浏览器下载或本地导入”。
-2. 在“浏览器下载来源”选择原站或备用节点，再点击“在浏览器下载固件”下载界面列出的对应机型完整固件。也可“复制下载链接”到支持续传的下载工具。**不要解压**。
-3. 点击“选择文件…”或粘贴本地文件完整路径，再点“校验并导入固件”。支持 Windows“复制文件地址”带的双引号，以及浏览器自动添加的 `(1)` 文件名后缀；按内容校验并保存为标准缓存名。
-4. 导入通过后，Q10、Q20、Q30 均点击导入区域下方的“自动准备 Root 镜像”。镜像就绪后，勾选已备份并同意清空数据，再点击“开始刷写 Root”；弹窗显示准确目标型号。按钮旁会持续说明尚未满足的条件。应用会复用固件；其他缺少的工具仍需下载。导入本身完全离线，只复制、校验文件，不会准备镜像或刷写手机。
+1. Ở "Kết nối điện thoại / Trợ giúp kết nối → Root lần đầu", phát hiện hoặc chọn rõ mẫu phần cứng trước, tìm "Firmware mẫu tương ứng: tải bằng trình duyệt hoặc nhập nội bộ".
+2. Ở "Nguồn tải bằng trình duyệt", chọn trang gốc hay nút dự phòng, rồi nhấn "Tải firmware bằng trình duyệt" để tải firmware đầy đủ của mẫu tương ứng như giao diện liệt kê. Cũng có thể "Sao chép liên kết tải" sang công cụ tải hỗ trợ tiếp tục. **Đừng giải nén**.
+3. Nhấn "Chọn file…" hoặc dán đường dẫn đầy đủ của file nội bộ, rồi nhấn "Kiểm chứng và nhập firmware". Hỗ trợ dấu ngoặc kép khi Windows "Sao chép địa chỉ file", và hậu tố tên file `(1)` do trình duyệt tự thêm; kiểm chứng theo nội dung và lưu thành tên cache chuẩn.
+4. Sau khi nhập đạt, Q10, Q20, Q30 đều nhấn "Tự động chuẩn bị image Root" bên dưới vùng nhập. Khi image sẵn sàng, tích đã sao lưu và đồng ý xóa dữ liệu, rồi nhấn "Bắt đầu flash Root"; popup hiển thị đúng mẫu máy đích. Bên cạnh nút sẽ liên tục nêu điều kiện chưa thỏa. Ứng dụng sẽ dùng lại firmware; công cụ khác còn thiếu vẫn cần tải. Bản thân việc nhập hoàn toàn offline, chỉ sao chép và kiểm chứng file, không chuẩn bị image hay flash điện thoại.
 
-镜像已准备但按钮仍因连接未核对而置灰时，可在“首次 Root”页点击“重新检测连接与机型”。断连、多设备或临时读不到型号时，向导保留当前镜像选择并取消清空数据确认；重新核对唯一手机后仍需再次确认。检测到另一准确机型时，旧镜像选择会清除。重新检测本身不刷写手机。
+Khi image đã chuẩn bị nhưng nút vẫn xám vì kết nối chưa đối chiếu, có thể nhấn "Phát hiện lại kết nối & mẫu máy" trên trang "Root lần đầu". Khi mất kết nối, nhiều thiết bị hay tạm thời không đọc được mẫu máy, hướng dẫn giữ lựa chọn image hiện tại và hủy xác nhận xóa dữ liệu; sau khi đối chiếu lại điện thoại duy nhất vẫn cần xác nhận lại. Khi phát hiện mẫu máy chính xác khác, lựa chọn image cũ sẽ bị xóa. Bản thân việc phát hiện lại không flash điện thoại.
 
-导入期间显示进度，所选原文件不移动或删除。未完成、损坏或选错版本的文件会被拒绝，已有缓存与续传进度保留。首次导入需要有足够空间容纳一份完整固件；后续源码发现已有正确缓存时只校验，不再复制，成功后清理冗余续传文件。
+Trong lúc nhập hiển thị tiến độ, file gốc đã chọn không di chuyển hay xóa. File chưa xong, hỏng hay sai phiên bản sẽ bị từ chối, cache hiện có và tiến độ tiếp tục được giữ. Lần nhập đầu cần đủ chỗ cho một firmware đầy đủ; lần sau mã nguồn phát hiện cache đúng thì chỉ kiểm chứng, không sao chép nữa, thành công sẽ dọn file tiếp tục dư thừa.
 
-旧版也可从 [Root 材料清单](../materials/sources.json) 中的原地址取得完整压缩包，**保留清单中的文件名，不要解压**，手动放入以下目录后重新准备。应用会先检查 SHA-256；已有完整且正确的文件不再下载。
+Bản cũ cũng có thể lấy gói nén đầy đủ từ địa chỉ gốc trong [Danh sách tài liệu Root](../materials/sources.json), **giữ nguyên tên file trong danh sách, đừng giải nén**, rồi đặt thủ công vào thư mục dưới đây và chuẩn bị lại. Ứng dụng sẽ kiểm tra SHA-256 trước; file đã đầy đủ và đúng thì không tải lại.
 
-| 使用方式 | 下载目录 |
+| Cách dùng | Thư mục tải |
 | --- | --- |
-| Windows EXE | `%LOCALAPPDATA%\bb10-volte\private\downloads`（可粘贴到资源管理器地址栏） |
-| macOS 应用 | `~/Library/Application Support/bb10-volte/private/downloads` |
-| 源码 | 仓库根目录的 `downloads/` |
+| Windows EXE | `%LOCALAPPDATA%\bb10-volte\private\downloads` (có thể dán vào thanh địa chỉ Explorer) |
+| Ứng dụng macOS | `~/Library/Application Support/bb10-volte/private/downloads` |
+| Mã nguồn | `downloads/` ở thư mục gốc kho |
 
-这些重试只用于下载材料。手机刷写中断或状态未知仍按原有规则暂停，不能自动重试刷写。
+Các lần thử lại này chỉ dùng để tải tài liệu. Việc flash điện thoại bị gián đoạn hay trạng thái chưa biết vẫn tạm dừng theo quy tắc cũ, không tự thử lại flash.
 
-## 平台和验证边界
+## Nền tảng và ranh giới kiểm chứng
 
-- `0.5.0-r14`已接入 Q10、Classic（Q20）、Passport（Q30）的自动 Root 准备和分阶段刷写。请按准确硬件型号选择对应固件；首次刷写会清空数据。Windows 三款固件的离线构建与校验已通过。r14 已完成 Windows／Passport SQW100-4 与 Apple 芯片 Mac／Q20 SQC100-2 的首次 Root、新密钥 UID 0、首次安装及正常菜单重启自动启动；原生阶段使用验收入口执行，完整 GUI 首次使用、Q10 首刷及 Intel USB 刷写尚未验收。
-- Mac 应用提供已 Root 手机的连接、状态、VoLTE 流程和手机操作提示；macOS 14+ 原生首次准备和分阶段执行已在 r14 完成 Apple 芯片 Mac／Q20 实机验证，旧 r5 无此新集成，见[步骤与未验收范围](MACOS.md#mac-能否首次-root)。不能把双架构 DMG 的启动或镜像构建当作 Mac 首刷验收。
-- 本轮已验证固定下载和便携工具校验、生成独立个人密钥、构建并核对两份 Root 镜像、驱动材料与签名校验，以及已 Root Q10 的连接与服务读取。自动刷写分支完成了模拟回归，**未在未 Root 手机上实刷，也没有重刷当前已启用手机**。新向导仍是实验功能。
-- Root、驱动首次准备需要互联网或预先缓存的固定材料；程序没有在线激活、收费校验或 AI 运行依赖。原厂固件和个人密钥不会打进公开安装包。
+- `0.5.0-r14` đã nối phần chuẩn bị Root tự động và flash theo giai đoạn cho Q10, Classic (Q20), Passport (Q30). Hãy chọn firmware tương ứng theo đúng mẫu phần cứng; lần flash đầu sẽ xóa dữ liệu. Việc build và kiểm chứng offline firmware Windows của ba mẫu đã đạt. r14 đã hoàn thành Root lần đầu, UID 0 khóa mới, cài đặt lần đầu và tự khởi động sau khi khởi động lại từ menu bình thường trên Windows / Passport SQW100-4 và Mac Apple Silicon / Q20 SQC100-2; giai đoạn gốc chạy qua cổng nghiệm thu, nghiệm thu đầy đủ lần đầu dùng GUI, lần flash đầu Q10 và flash USB trên Intel vẫn chưa xong.
+- Ứng dụng Mac cung cấp kết nối, trạng thái, quy trình VoLTE và nhắc thao tác trên điện thoại cho máy đã Root; phần chuẩn bị gốc và thực thi theo giai đoạn trên macOS 14+ đã hoàn thành kiểm chứng trên máy thật Mac Apple Silicon / Q20 ở r14, r5 cũ không có tích hợp mới này, xem [Các bước và phạm vi chưa nghiệm thu](MACOS.md#mac-có-thể-root-lần-đầu-không). Không được lấy việc khởi động DMG hai kiến trúc hay build image làm nghiệm thu lần flash đầu trên Mac.
+- Lần này đã kiểm chứng tải cố định và kiểm chứng công cụ portable, tạo khóa cá nhân độc lập, build và đối chiếu hai image Root, tài liệu driver và kiểm chứng chữ ký, cùng kết nối và đọc dịch vụ của Q10 đã Root. Nhánh flash tự động đã hoàn thành hồi quy mô phỏng, **chưa flash thật trên điện thoại chưa Root, cũng không flash lại điện thoại đang bật hiện tại**. Hướng dẫn mới vẫn là tính năng thử nghiệm.
+- Root, lần chuẩn bị driver đầu cần internet hoặc tài liệu cố định đã cache trước; chương trình không có kích hoạt online, kiểm tra trả phí hay phụ thuộc chạy AI. Firmware gốc và khóa cá nhân không đóng vào gói cài công khai.
 
-下载来源与散列：[首次工具](../materials/first-run-tools.json)、[Root 材料](../materials/sources.json)、[驱动](../materials/usb-drivers.json)。源码使用仓库 `downloads/` 与 `private/`；Windows EXE 使用本用户 `%LOCALAPPDATA%\bb10-volte\private`。保留个人工作目录，以便连接及恢复。
+Nguồn tải và hàm băm: [Công cụ lần đầu](../materials/first-run-tools.json), [Tài liệu Root](../materials/sources.json), [Driver](../materials/usb-drivers.json). Mã nguồn dùng `downloads/` và `private/` trong kho; Windows EXE dùng `%LOCALAPPDATA%\bb10-volte\private` của người dùng hiện tại. Giữ thư mục làm việc cá nhân để tiện kết nối và khôi phục.
 
-极空间与百度网盘均通过系统浏览器下载。点击“国内下载（极空间）”后进入 `BB10-Stock-Firmware-10.3.3.3216` 文件夹，点击目标固件右侧“下载”。“复制极空间链接”可在浏览器未打开时手动使用；如分享配置了提取码，也会显示并复制。保存原文件后回到应用校验导入；不要运行 Q20 原版 EXE。分享页面不作为自动下载直链，分享有效期和次数以网页为准。
+Không gian cực và Baidu Netdisk đều tải qua trình duyệt hệ thống. Sau khi nhấn "Tải trong nước (Không gian cực)", vào thư mục `BB10-Stock-Firmware-10.3.3.3216`, nhấn "Tải" ở bên phải firmware đích. "Sao chép liên kết Không gian cực" có thể dùng thủ công khi trình duyệt chưa mở; nếu chia sẻ đặt mã trích xuất, mã cũng sẽ hiển thị và sao chép. Lưu file gốc xong quay lại ứng dụng để kiểm chứng nhập; đừng chạy EXE gốc của Q20. Trang chia sẻ không phải liên kết trực tiếp tải tự động, thời hạn và số lần chia sẻ lấy trang làm chuẩn.

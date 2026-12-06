@@ -1,74 +1,74 @@
-# 收机手动测试进度
+# Tiến độ kiểm tra thủ công khi thu máy
 
-按实机案例分别记录；同型号的另一台机器另建记录。勾选来自机主明确反馈，开启测试入口不等于手动验收通过。版本变更只补测受影响项目，已完成项目不重复要求。
+Ghi riêng theo từng ca máy thật; máy khác cùng model thì lập hồ sơ riêng. Dấu tick đến từ phản hồi rõ ràng của chủ máy, mở lối vào kiểm tra không đồng nghĩa với nghiệm thu thủ công đã qua. Khi đổi phiên bản chỉ kiểm tra bổ sung các mục bị ảnh hưởng, các mục đã xong không yêu cầu lặp lại.
 
-| 实机案例 | 移动 | 联通 | 电信 |
+| Ca máy thật | Mobile | Unicom | Telecom |
 | --- | --- | --- | --- |
-| SQW100-1 · 2026-11-06 | ✓ 460-00；✓ 460-07 携转卡 | ✓ 460-01 | 已接受；短信问题保留 |
-| SQW100-1 · 2026-11-23 新实机 | 460-07，机主报告正常，仪器读到 LTE／IMS 200 OK | 待测 | 待测 |
-| SQW100-4 · 2026-11-07 新样机 | ✓ 460-00 | ✓ 机主报告全部通过（11月8日） | 已接受；发送状态问题保留 |
-| SQC100-3 · 2026-11-08 | ✓ 机主换卡测试通过 | ✓ 460-01 通话/声音/LTE/数据/网页；基础短信正常 | ✓ 机主换卡测试通过 |
-| SQC100-1 · 2026-11-08 | ✓ 机主确认通话/短信/上网 | ✓ 机主确认通话/短信/上网 | ✓ 机主确认通话/短信/上网 |
-| SQN100-3 · 2026-11-09 新样机 | 待测 | 待测 | 460-11 基础通话／短信／数据通过，细项待测 |
-| SQC100-5 · 2026-11-10 新样机 | 待测 | 460-01 待测 | 待测 |
+| SQW100-1 · 2026-11-06 | ✓ 460-00; ✓ thẻ chuyển mạng 460-07 | ✓ 460-01 | Đã chấp nhận; vấn đề SMS giữ lại |
+| SQW100-1 · 2026-11-23 máy thật mới | 460-07, chủ máy báo bình thường, thiết bị đọc được LTE/IMS 200 OK | Chờ kiểm tra | Chờ kiểm tra |
+| SQW100-4 · 2026-11-07 máy mẫu mới | ✓ 460-00 | ✓ Chủ máy báo toàn bộ qua (ngày 8 tháng 11) | Đã chấp nhận; vấn đề trạng thái gửi giữ lại |
+| SQC100-3 · 2026-11-08 | ✓ Chủ máy kiểm tra đổi thẻ qua | ✓ 460-01 gọi/âm thanh/LTE/dữ liệu/trang web; SMS cơ bản bình thường | ✓ Chủ máy kiểm tra đổi thẻ qua |
+| SQC100-1 · 2026-11-08 | ✓ Chủ máy xác nhận gọi/SMS/lên mạng | ✓ Chủ máy xác nhận gọi/SMS/lên mạng | ✓ Chủ máy xác nhận gọi/SMS/lên mạng |
+| SQN100-3 · 2026-11-09 máy mẫu mới | Chờ kiểm tra | Chờ kiểm tra | 460-11 gọi/SMS/dữ liệu cơ bản qua, mục chi tiết chờ kiểm tra |
+| SQC100-5 · 2026-11-10 máy mẫu mới | Chờ kiểm tra | 460-01 chờ kiểm tra | Chờ kiểm tra |
 
-SQW100-4 联通结果由机主在换走设备后反馈；没有补采其实际 PLMN 或新遥测，不把反馈伪装成仪器采样。其手动清单已完成，不要求换回重复测试。
+Kết quả Unicom của SQW100-4 do chủ máy phản hồi sau khi đã mang thiết bị đi; không thu thập bổ sung PLMN thực tế hay telemetry mới, không ngụy trang phản hồi thành mẫu lấy từ thiết bị. Danh sách thủ công của máy này đã xong, không yêu cầu mang về kiểm tra lặp lại.
 
-每卡手动清单：呼出、呼入、双向声音、通话保持 LTE、通话上网、HTTP/HTTPS、短短信发送完成且只收一次、双向长短信完整且各收一次、两条相同内容短信恰好收到两条、应用连接页面。遇到卡住或重复时记录对应失败，不重发已经送达的短信。
+Danh sách thủ công mỗi thẻ: gọi đi, gọi đến, âm thanh hai chiều, cuộc gọi giữ trên LTE, gọi trong khi lên mạng, HTTP/HTTPS, SMS ngắn gửi xong và chỉ nhận một lần, SMS dài hai chiều đầy đủ và mỗi bên nhận một lần, hai SMS cùng nội dung nhận đúng hai tin, trang kết nối của ứng dụng. Khi gặp kẹt hay trùng lặp thì ghi lỗi tương ứng, không gửi lại SMS đã tới nơi.
 
-逐项状态、版本与来源保存在 [机器可读进度](../materials/device-intake-manual-progress.json)；完整自动验收另见 [验收登记](../materials/device-intake-validation.json)。机主已接受的电信短信限制不写成短信通过，也不继承为新型号的默认结果。
+Trạng thái từng mục, phiên bản và nguồn được lưu trong [tiến độ máy đọc được](../materials/device-intake-manual-progress.json); nghiệm thu tự động đầy đủ xem thêm [đăng ký nghiệm thu](../materials/device-intake-validation.json). Giới hạn SMS Telecom mà chủ máy đã chấp nhận không được viết thành SMS đã qua, cũng không kế thừa thành kết quả mặc định cho model mới.
 
-SQC100-3 联通：0.1.0.39／r38，本轮应用关闭、断 USB 的通话和数据结果按机主反馈登记；接回后服务及短信底层正常。已完成的基础项目不重测。短短信本机完成与精确条数、长短信、同内容两条短信、应用页面及后续生命周期项目尚未单独确认；基础短信正常不替代这些细项。按机主安排先继续其他运营商，详见 [本台记录](SQC100-3-INTAKE-2026-11-08.md)。
+SQC100-3 Unicom: 0.1.0.39/r38, kết quả gọi và dữ liệu trong đợt này khi ứng dụng đóng, rút USB được đăng ký theo phản hồi của chủ máy; sau khi cắm lại thì dịch vụ và tầng dưới của SMS bình thường. Các mục cơ bản đã xong không kiểm tra lại. SMS ngắn hoàn thành trên máy và số lượng chính xác, SMS dài, hai SMS cùng nội dung, trang ứng dụng và các mục vòng đời tiếp theo chưa xác nhận riêng; SMS cơ bản bình thường không thay thế các mục chi tiết này. Theo sắp xếp của chủ máy, tiếp tục nhà mạng khác trước, chi tiết xem [hồ sơ máy này](SQC100-3-INTAKE-2026-11-08.md).
 
 
-2026-11-08 后续：机主明确反馈“SQC100-3的移动和电信换卡都完美”，本台两网登记为机主整体手动测试通过，不再要求换回重复测。设备已拔下并换为 SQC100-1；未补采移动/电信阶段的实际 PLMN、遥测或版本，仍引用最后安装的 0.1.0.39／r38。整体反馈没有逐项短信计数和生命周期细节，不虚填未报告项目，也不生成完整 17 项仪器验收。联通此前的逐项证据保持原范围。
+Tiếp theo sau 2026-11-08: chủ máy phản hồi rõ ràng "đổi thẻ Mobile và Telecom của SQC100-3 đều hoàn hảo", hai mạng của máy này được đăng ký là kiểm tra thủ công tổng thể của chủ máy đã qua, không yêu cầu mang về kiểm tra lặp lại. Thiết bị đã rút ra và đổi sang SQC100-1; chưa thu thập bổ sung PLMN thực tế, telemetry hay phiên bản của giai đoạn Mobile/Telecom, vẫn trích dẫn bản 0.1.0.39/r38 đã cài cuối cùng. Phản hồi tổng thể không có số lượng SMS từng mục và chi tiết vòng đời, không điền khống các mục chưa được báo cáo, cũng không tạo nghiệm thu thiết bị đầy đủ 17 mục. Bằng chứng từng mục trước đó của Unicom giữ nguyên phạm vi.
 
 
 ## SQK100-1／2026-11-08
 
-P’9983／KHANE／10.3.3.3216，已安装手机版 0.1.0.40／r39 后台。Root UID 0、六个原生文件、75 个应用文件、18 个后台文件、启动入口及电脑/手机原始配置备份均已核验。最近一次仪器读到 SIM 为电信 460-11，此次反馈未补采。
+P'9983／KHANE／10.3.3.3216, đã cài bản mobile 0.1.0.40／r39 chạy nền. Root UID 0, sáu file gốc, 75 file ứng dụng, 18 file chạy nền, lối vào khởi động và bản sao lưu cấu hình gốc của máy tính/điện thoại đều đã kiểm tra. Lần đọc gần nhất bằng thiết bị cho thấy SIM là Telecom 460-11, phản hồi lần này chưa thu thập bổ sung.
 
-031 机主确认：安装后已重启，Root 成功，移动网络已开启，激活正常。这些本台准备步骤已完成，不重复要求；机主继续使用现有候选换卡测试。该反馈没有指定运营商，“移动网络开启”不登记为中国移动测试通过。三网通话、声音、数据、短信及其他生命周期项目仍按后续实测反馈分别登记。依据见 materials/sqk100-1-intake-2026-11-08.json 和案例 031-owner-reboot-activation-confirmed.json。
-
-
-SQC100-1：原版3216升级、实际Root UID 0、六原生文件、手机版72文件和四份启用前原配置快照均核验。机主自行激活，后台和开机入口尚未安装；当前移动网络读回OFF，须先打开。应用首次激活仍会创建并校验它自己的恢复备份。三网手动项均待反馈，不沿用其他样机结果，也不要求已通过的SQC100-3换回重测。
+031 Chủ máy xác nhận: sau khi cài đã khởi động lại, Root thành công, mạng di động đã bật, kích hoạt bình thường. Các bước chuẩn bị này của máy đã xong, không yêu cầu lặp lại; chủ máy tiếp tục dùng ứng viên hiện có để kiểm tra đổi thẻ. Phản hồi này không chỉ định nhà mạng, "mạng di động đã bật" không được đăng ký thành kiểm tra China Mobile đã qua. Gọi, âm thanh, dữ liệu, SMS ba mạng và các mục vòng đời khác vẫn đăng ký riêng theo phản hồi thực đo tiếp theo. Căn cứ xem materials/sqk100-1-intake-2026-11-08.json và ca 031-owner-reboot-activation-confirmed.json.
 
 
-最新补充：SQC100-1 机主明确确认三网通话、短信和上网均正常，引用最后安装的 0.1.0.41／r40；上文安装时“待反馈／网络 OFF”属于历史快照。未补采实际 PLMN、短信精确计数和生命周期，不虚填；基础功能无需重测。
+SQC100-1: nâng cấp lên bản gốc 3216, Root thực tế UID 0, sáu file gốc, 72 file bản mobile và bốn ảnh chụp cấu hình gốc trước khi bật đều đã kiểm tra. Chủ máy tự kích hoạt, chạy nền và lối vào khởi động chưa cài; mạng di động hiện đọc về là OFF, cần bật trước. Lần kích hoạt đầu tiên của ứng dụng vẫn sẽ tạo và kiểm tra bản sao lưu khôi phục của chính nó. Các mục thủ công ba mạng đều chờ phản hồi, không dùng chung kết quả của máy mẫu khác, cũng không yêu cầu SQC100-3 đã qua mang về kiểm tra lại.
 
 
-最新反馈：机主明确确认“P9983实测三网通过了”。SQK100-1／2026-11-08 案例三网登记为机主报告通过，引用最后安装的 0.1.0.40／r39，不新增未采集的遥测、精确短信条数或生命周期结论。已完成基础功能不重测。
+Bổ sung mới nhất: Chủ máy SQC100-1 xác nhận rõ ràng gọi, SMS và lên mạng ba mạng đều bình thường, trích dẫn bản 0.1.0.41／r40 đã cài cuối cùng; dòng "chờ phản hồi／mạng OFF" lúc cài đặt ở trên thuộc về ảnh chụp lịch sử. Chưa thu thập bổ sung PLMN thực tế, số lượng SMS chính xác và vòng đời, không điền khống; chức năng cơ bản không cần kiểm tra lại.
 
 
-SQN100-3／2026-11-09 为另一台实机：重刷系统后仍发生重启丢文件及蓝灯；BlackBerryFix 后首次重启两枚标记消失，第二次重启无蓝灯且新标记保留。重新安装 0.1.0.43／r43 后，重启读回手机、后台文件及双端备份一致；电信 460-11 的 LTE IMS 注册通过，机主确认呼入／呼出、双方声音、基础短信收发和通话中移动数据网页正常。短信条数／长短信／同内容短信、LTE 图标、HTTP 与 HTTPS 分项及恢复往返未单独确认；移动和联通待测。
+Phản hồi mới nhất: chủ máy xác nhận rõ ràng "P9983 kiểm tra thực tế ba mạng đã qua". Ca SQK100-1／2026-11-08 được đăng ký ba mạng là chủ máy báo qua, trích dẫn bản 0.1.0.40／r39 đã cài cuối cùng, không thêm telemetry chưa thu thập, số lượng SMS chính xác hay kết luận vòng đời. Chức năng cơ bản đã xong không kiểm tra lại.
 
 
-SQC100-5／2026-11-10：CLASSICVZWNC、10.3.3.3216，Root UID 0 和六个原生文件已核验；手机版从 0.1.0.19 升级到 0.1.0.43，安装文件已校验。升级前保存四份当前配置快照；本次没有安装或启用后台；当前激活状态与应用管理的恢复备份尚未确认。当前联通 460-01；移动、联通、电信的人工通话、声音、短信和数据均待测。
+SQN100-3／2026-11-09 là một máy thật khác: sau khi flash lại hệ thống vẫn xảy ra mất file khi khởi động lại và đèn xanh; sau BlackBerryFix, lần khởi động đầu tiên hai dấu đánh dấu biến mất, lần khởi động thứ hai không còn đèn xanh và dấu mới được giữ lại. Sau khi cài lại 0.1.0.43／r43, khởi động lại đọc về thấy điện thoại, file chạy nền và sao lưu hai đầu nhất quán; đăng ký LTE IMS của Telecom 460-11 qua, chủ máy xác nhận gọi đến／gọi đi, âm thanh hai bên, SMS cơ bản gửi/nhận và trang web dữ liệu di động trong lúc gọi bình thường. Số lượng SMS／SMS dài／SMS cùng nội dung, biểu tượng LTE, mục con HTTP và HTTPS và khôi phục khứ hồi chưa xác nhận riêng; Mobile và Unicom chờ kiểm tra.
 
 
-SQW100-1／2026-11-10 回访：物理 USB 身份、设备属性及 SSH 主机密钥与 2026-11-06 案例吻合，为同一实机；手机版从 0.1.0.30 升至 0.1.0.43，83 个应用文件核验通过。当前移动 460-07／kind 2，原后台 r29、启动入口及四份原始恢复备份保留，IMS connected／200 OK；本次未升级后台或重启。机主将自行测试新版应用，人工结果待反馈。旧版本的同机结果仍按原范围保留，不把它们或 IMS 状态写成新版人工验收通过。
+SQC100-5／2026-11-10: CLASSICVZWNC, 10.3.3.3216, Root UID 0 và sáu file gốc đã kiểm tra; bản mobile nâng cấp từ 0.1.0.19 lên 0.1.0.43, file cài đặt đã kiểm tra. Trước khi nâng cấp đã lưu bốn ảnh chụp cấu hình hiện tại; lần này không cài hay bật chạy nền; trạng thái kích hoạt hiện tại và bản sao lưu khôi phục do ứng dụng quản lý chưa xác nhận. Hiện tại Unicom 460-01; gọi, âm thanh, SMS và dữ liệu thủ công của Mobile, Unicom, Telecom đều chờ kiểm tra.
 
 
-SQC100-5 后续：已发现已发布 0.1.0.43 对部分开放型号的旧服务检查遗漏。本台安装 0.1.0.44 后，签名运行时实测返回“准备开启 VoLTE”；后台尚未由本会话启用。三网通话、声音、短信、数据和生命周期仍待机主反馈，不能把检查通过等同功能验收。0.1.0.44／r44 现为公开版本，这次界面结果仍不等于功能验收。
+SQW100-1／2026-11-10 thăm lại: danh tính USB vật lý, thuộc tính thiết bị và khóa máy chủ SSH khớp với ca 2026-11-06, là cùng một máy thật; bản mobile nâng từ 0.1.0.30 lên 0.1.0.43, 83 file ứng dụng kiểm tra qua. Hiện tại Mobile 460-07／kind 2, chạy nền cũ r29, lối vào khởi động và bốn bản sao lưu khôi phục gốc được giữ, IMS connected／200 OK; lần này không nâng cấp chạy nền hay khởi động lại. Chủ máy sẽ tự kiểm tra bản ứng dụng mới, kết quả thủ công chờ phản hồi. Kết quả cùng máy của phiên bản cũ vẫn giữ nguyên phạm vi, không viết chúng hay trạng thái IMS thành nghiệm thu thủ công của bản mới đã qua.
 
 
-机主已确认 SQC100-5 试测版页面显示“准备开启 VoLTE”；这仅确认检查界面，不代表已经激活或通过通话、声音、短信和数据测试。
+SQC100-5 tiếp theo: đã phát hiện bản 0.1.0.43 đã phát hành thiếu bước kiểm tra dịch vụ cũ trên một số model mở. Sau khi máy này cài 0.1.0.44, kiểm tra lúc chạy có chữ ký trả về "sẵn sàng bật VoLTE"; chạy nền chưa được phiên này bật. Gọi, âm thanh, SMS, dữ liệu ba mạng và vòng đời vẫn chờ phản hồi của chủ máy, không được coi kiểm tra qua là nghiệm thu chức năng. 0.1.0.44／r44 hiện là bản công khai, kết quả giao diện lần này vẫn không đồng nghĩa với nghiệm thu chức năng.
 
 
-SQW100-4／2026-11-10 为不同于 11 月 7 日案例的独立实机。手机版从 0.1.0.17 升至 0.1.0.44，65 个文件核验通过；升级时未检测到 SIM，原后台 r21、启动入口与四份原始恢复备份保留。本次未启用后台或重启，三网和新版人工功能结果待机主反馈。
+Chủ máy đã xác nhận trang bản thử nghiệm của SQC100-5 hiển thị "sẵn sàng bật VoLTE"; điều này chỉ xác nhận giao diện kiểm tra, không đại diện cho việc đã kích hoạt hay đã qua kiểm tra gọi, âm thanh, SMS và dữ liệu.
 
 
-SQC100-3／2026-11-10 回访：USB 身份、设备属性及 SSH 主机密钥与 2026-11-08 案例吻合，为同一实机；手机版从 0.1.0.39 升至 0.1.0.43，83 个应用文件核验通过。当前联通 460-01／kind 2，原后台 r38、启动入口和四份原始恢复备份保留；四份当前配置升级前后相同。本次未升级后台或重启。IMS 注册状态读回 200 OK，但系统及引擎状态为 IDLE；不以此推断人工功能。机主将自行测试新版应用，结果待反馈；旧版本的三网人工结果保持原范围。
+SQW100-4／2026-11-10 là máy thật độc lập, khác ca ngày 7 tháng 11. Bản mobile nâng từ 0.1.0.17 lên 0.1.0.44, 65 file kiểm tra qua; lúc nâng cấp không phát hiện SIM, chạy nền cũ r21, lối vào khởi động và bốn bản sao lưu khôi phục gốc được giữ. Lần này không bật chạy nền hay khởi động lại, kết quả thủ công ba mạng và chức năng bản mới chờ phản hồi của chủ máy.
 
 
-SQC100-3／2026-11-10 后续：发现另一任务已备好签名手机版 0.1.0.44 本地试测版，故在 0.1.0.43 后继续升级；65 个应用文件核验通过。该版本现已公开。旧版 r38 后台、开机入口、四份当前配置与原始恢复备份均保留，未重启或更新后台。联通卡当前新版人工测试待机主反馈，0.1.0.39 原范围的历史结果仍保留，不以 IMS 状态或安装回执推断功能通过。
+SQC100-3／2026-11-10 thăm lại: danh tính USB, thuộc tính thiết bị và khóa máy chủ SSH khớp với ca 2026-11-08, là cùng một máy thật; bản mobile nâng từ 0.1.0.39 lên 0.1.0.43, 83 file ứng dụng kiểm tra qua. Hiện tại Unicom 460-01／kind 2, chạy nền cũ r38, lối vào khởi động và bốn bản sao lưu khôi phục gốc được giữ; bốn cấu hình hiện tại trước và sau nâng cấp giống nhau. Lần này không nâng cấp chạy nền hay khởi động lại. Trạng thái đăng ký IMS đọc về 200 OK, nhưng trạng thái hệ thống và engine là IDLE; không suy ra chức năng thủ công từ đó. Chủ máy sẽ tự kiểm tra bản ứng dụng mới, kết quả chờ phản hồi; kết quả thủ công ba mạng của phiên bản cũ giữ nguyên phạm vi.
 
 
-SQC100-4／2026-11-10 回访：USB 身份、主机密钥与 11 月 6 日案例一致，为同一台；手机版从 0.1.0.31 升至 0.1.0.44，65 个文件核验通过。升级时未识别 SIM；旧后台 r29、启动入口、四份当前配置与原始恢复备份均保留，未重启或更新后台。新版人工结果待机主反馈；旧版电信人工结果、已接受的短信发送状态问题及历史地点网络观察仍按原范围保留，不推断本次运营商功能。
+SQC100-3／2026-11-10 tiếp theo: phát hiện một nhiệm vụ khác đã chuẩn bị sẵn bản thử nghiệm tại local của bản mobile có chữ ký 0.1.0.44, nên sau 0.1.0.43 tiếp tục nâng cấp; 65 file ứng dụng kiểm tra qua. Phiên bản này hiện đã công khai. Chạy nền r38 cũ, lối vào khởi động, bốn cấu hình hiện tại và bản sao lưu khôi phục gốc đều được giữ, không khởi động lại hay cập nhật chạy nền. Kiểm tra thủ công bản mới trên thẻ Unicom chờ phản hồi của chủ máy, kết quả lịch sử trong phạm vi gốc của 0.1.0.39 vẫn giữ, không suy ra chức năng qua từ trạng thái IMS hay biên nhận cài đặt.
 
 
-SQW100-3／2026-11-10：实机 WINDERMERENA／10.3.3.3216，已完成原版和本台专属 Root 环境写入，实测 UID 0、六个原生文件匹配；新安装手机版 0.1.0.44，65 个文件核验通过。安装时未检测到 SIM，四份当前配置快照已保存且安装前后不变；该快照不等同应用激活备份。尚未启用后台，三网人工功能待机主插卡、按应用提示备份和激活后反馈。
+SQC100-4／2026-11-10 thăm lại: danh tính USB, khóa máy chủ khớp với ca ngày 6 tháng 11, là cùng một máy; bản mobile nâng từ 0.1.0.31 lên 0.1.0.44, 65 file kiểm tra qua. Lúc nâng cấp không nhận ra SIM; chạy nền cũ r29, lối vào khởi động, bốn cấu hình hiện tại và bản sao lưu khôi phục gốc đều được giữ, không khởi động lại hay cập nhật chạy nền. Kết quả thủ công bản mới chờ phản hồi của chủ máy; kết quả thủ công Telecom của bản cũ, vấn đề trạng thái gửi SMS đã chấp nhận và quan sát mạng tại địa điểm lịch sử vẫn giữ nguyên phạm vi, không suy ra chức năng nhà mạng lần này.
 
-SQN100-3／2026-11-11 为另一台独立实机（不是 11 月 9 日那台）。旧系统 10.3.1.2243 已按机主要求清空并刷到原版 10.3.3.3216；硬件 ID 8600270A／051D0001，原版 OS 与 radio 写入均完成并开机读回 3216。随后写入本台独立 Root 镜像（OS 退出 73 为已知 AutoRoot v4 结果，radio 正常完成），实测有效 UID 0 与六个原生文件全部匹配。已安装已发布手机版 0.1.0.44，65 个文件核验通过。安装时联通 460-01／kind 2 在位、无线电源 OFF，后台未安装未启用；机主将自行打开应用按提示备份、激活并测试，三网通话、声音、短信和数据全部保持未知。刷写时电量 40%，低于 11 月 9 日 Q10 使用的 50% 门槛，实际电量和理由已记录在案例 007。
 
-SQN100-3／2026-11-11 后续：机主正常重启后手机版消失且开机亮蓝灯（数据区回退，Root 和系统分区未受影响），与 11-09 那台同类故障一致。核对工具哈希后运行同一 BlackBerryFix，工具显示 Fixed；修复后第一次重启不再亮蓝灯，两枚新标记在第二次重启后完整保留。随后重新安装手机版 0.1.0.44（65 文件），第三次重启应用与标记均留存；机主在应用内完成备份与激活，后台 45 文件、开机入口和四份原配置备份出现，第四次重启后服务管理器由开机入口重启并达到 IMS connected／200 OK、LTE。修复后的数据持久性、应用留存和后台开机自启已实测通过；三网通话、声音、短信和数据仍待机主人工反馈，不能以 IMS 注册代替。
+SQW100-3／2026-11-10: máy thật WINDERMERENA／10.3.3.3216, đã hoàn thành ghi bản gốc và môi trường Root riêng của máy này, kiểm tra thực tế UID 0, sáu file gốc khớp; mới cài bản mobile 0.1.0.44, 65 file kiểm tra qua. Lúc cài không phát hiện SIM, bốn ảnh chụp cấu hình hiện tại đã lưu và trước/sau khi cài không đổi; ảnh chụp đó không tương đương với bản sao lưu kích hoạt của ứng dụng. Chưa bật chạy nền, chức năng thủ công ba mạng chờ chủ máy lắp thẻ, làm sao lưu theo hướng dẫn của ứng dụng và kích hoạt rồi phản hồi.
+
+SQN100-3／2026-11-11 là một máy thật độc lập khác (không phải máy ngày 9 tháng 11). Hệ thống cũ 10.3.1.2243 đã xóa theo yêu cầu của chủ máy và flash lên bản gốc 10.3.3.3216; hardware ID 8600270A／051D0001, ghi OS gốc và radio đều hoàn thành và khởi động đọc về 3216. Sau đó ghi image Root riêng của máy này (OS thoát 73 là kết quả đã biết của AutoRoot v4, radio hoàn thành bình thường), kiểm tra thực tế UID 0 hiệu lực và sáu file gốc đều khớp. Đã cài bản mobile đã phát hành 0.1.0.44, 65 file kiểm tra qua. Lúc cài Unicom 460-01／kind 2 đang lắp, nguồn vô tuyến OFF, chạy nền chưa cài chưa bật; chủ máy sẽ tự mở ứng dụng làm sao lưu, kích hoạt và kiểm tra theo hướng dẫn, gọi, âm thanh, SMS và dữ liệu ba mạng đều giữ trạng thái chưa biết. Lúc flash pin 40%, thấp hơn ngưỡng 50% mà Q10 ngày 9 tháng 11 đã dùng, mức pin thực tế và lý do đã ghi trong ca 007.
+
+SQN100-3／2026-11-11 tiếp theo: chủ máy khởi động lại bình thường thì bản mobile biến mất và lúc khởi động sáng đèn xanh (vùng dữ liệu bị quay lui, Root và phân vùng hệ thống không bị ảnh hưởng), giống lỗi cùng loại của máy ngày 11-09. Sau khi đối chiếu hash công cụ rồi chạy cùng BlackBerryFix, công cụ hiển thị Fixed; sau khi sửa, lần khởi động đầu tiên không còn sáng đèn xanh, hai dấu mới được giữ đầy đủ sau lần khởi động thứ hai. Sau đó cài lại bản mobile 0.1.0.44 (65 file), lần khởi động thứ ba ứng dụng và dấu đều còn; chủ máy hoàn thành sao lưu và kích hoạt trong ứng dụng, 45 file chạy nền, lối vào khởi động và bốn bản sao lưu cấu hình gốc xuất hiện, sau lần khởi động thứ tư trình quản lý dịch vụ được lối vào khởi động khởi động lại và đạt IMS connected／200 OK, LTE. Tính bền dữ liệu sau sửa, ứng dụng còn lại và tự khởi động của chạy nền lúc mở máy đã kiểm tra thực tế qua; gọi, âm thanh, SMS và dữ liệu ba mạng vẫn chờ phản hồi thủ công của chủ máy, không được lấy đăng ký IMS thay thế.

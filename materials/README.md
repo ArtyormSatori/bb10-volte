@@ -1,34 +1,34 @@
-# 材料集中清单
+# Danh sách vật liệu tập trung
 
-机器可读的版本、来源和 SHA-256 在 [sources.json](sources.json)。安装载荷的逐文件哈希在 [payload-manifest.json](payload-manifest.json)。
+Phiên bản, nguồn gốc và SHA-256 mà máy có thể đọc nằm tại [sources.json](sources.json). Hàm băm từng file của payload cài đặt nằm tại [payload-manifest.json](payload-manifest.json).
 
-原版固件提供极空间与百度网盘手动下载入口。百度备用分享及提取码记录在每个固件条目的 `backup_manual_download_url`、`backup_manual_download_code` 中；分享网页不进入自动下载节点。用户下载后仍须按机型进行完整 SHA-256 校验导入。
+Firmware gốc cung cấp lối vào tải thủ công qua ZSpace và Baidu Netdisk. Link chia sẻ dự phòng Baidu và mã trích xuất được ghi trong `backup_manual_download_url`, `backup_manual_download_code` của từng mục firmware; trang chia sẻ không đi vào node tải tự động. Sau khi người dùng tải về vẫn phải kiểm tra SHA-256 đầy đủ theo mẫu máy rồi mới nhập.
 
-## 已有匹配 Root 的 BB10 设备
+## Thiết bị BB10 đã có Root khớp
 
-需要已验证的 BB10 设备 Root SSH 密钥、SSH 配置和 USB 网络。Windows EXE 已内置 Python 与 SSH；源码运行则需自行准备。手机端使用 BB10 自带 Python 3.2。安装器会在手机上读取并核验原厂文件，再生成 IMS 副本和 APN 文件。
+Cần khóa SSH Root BB10 đã xác minh, cấu hình SSH và mạng USB. EXE Windows đã tích hợp Python và SSH; chạy từ mã nguồn thì tự chuẩn bị. Trên điện thoại dùng Python 3.2 đi kèm BB10. Trình cài sẽ đọc và kiểm tra file gốc trên điện thoại, rồi tạo bản sao IMS và file APN.
 
-`driver/devnp-volte_swcrypto_probe.so` 是本项目由 C 源码构建的 5,264 字节模块。SHA-256：
+`driver/devnp-volte_swcrypto_probe.so` là module 5.264 byte do dự án này build từ mã nguồn C. SHA-256:
 
 `504a6f5bdfb55f03aaf64b1a73f423e1a802e4786433f2621cd701c993224254`
 
-## 从原版 Q10 系统开始（其他机型需对应固件与 Root）
+## Bắt đầu từ hệ thống Q10 gốc (mẫu máy khác cần firmware và Root tương ứng)
 
-| 材料 | 固定版本 / 用途 |
+| Vật liệu | Phiên bản cố định / công dụng |
 | --- | --- |
-| [AutoRoot v4](https://bb10.root.sx/blog/autoroot-v4) | 2026-10-22 发布包；保留 AppWorld 触发入口 |
-| [Classic / Q20 固件存档](https://archive.org/details/black-berry-classic-sqc-100) | `Q20_10.3.03.3216_STA100-1-2-3-4-5-6.exe`，完整原版系统文件；不自动运行 |
-| [Passport / Q30 固件存档](https://archive.org/details/blackberry-passport-apps-software) | `Passport_10.3.03.3216.7z`，含 SQW100-1/2/3/4 原版包；不自动刷写 |
-| [Q10 固件存档](https://archive.org/details/black-berry-q20) | `Q10_10.3.03.3216_SQN100-1-2-3-4-5.7z`，解出同名 EXE |
-| [libusb](https://github.com/libusb/libusb/releases/tag/v1.0.30) | 1.0.30；选 `VS2022/MS64/dll/libusb-1.0.dll` |
-| [MSYS2 LZO](https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-lzo2-2.10-3-any.pkg.tar.zst) | 2.10-3；将 `liblzo2-2.dll` 作为 `lzo2.dll` 放入构建器目录 |
-| [Git for Windows](https://gitforwindows.org/) | 本次使用 2.55.0.windows.5 自带 OpenSSL 3.5.7；两个 DLL 与工作副本逐字节一致 |
-| [7-Zip](https://www.7-zip.org/) | 解压 7z 固件和 libusb |
-| [Python](https://www.python.org/) | 本次电脑使用 Python 3.14；材料准备使用其 Zstandard tar 支持 |
-| [BlackBerry Windows USB 驱动](../docs/WINDOWS-USB.md) | 5.0.0.2 x64；七个来源分卷、EXE与CAT签名、MSI完整性均有核验步骤 |
+| [AutoRoot v4](https://bb10.root.sx/blog/autoroot-v4) | Gói phát hành ngày 2026-10-22; giữ cổng kích hoạt AppWorld |
+| [Lưu trữ firmware Classic / Q20](https://archive.org/details/black-berry-classic-sqc-100) | `Q20_10.3.03.3216_STA100-1-2-3-4-5-6.exe`, file hệ thống gốc đầy đủ; không tự chạy |
+| [Lưu trữ firmware Passport / Q30](https://archive.org/details/blackberry-passport-apps-software) | `Passport_10.3.03.3216.7z`, chứa gói gốc SQW100-1/2/3/4; không tự flash |
+| [Lưu trữ firmware Q10](https://archive.org/details/black-berry-q20) | `Q10_10.3.03.3216_SQN100-1-2-3-4-5.7z`, giải ra file EXE cùng tên |
+| [libusb](https://github.com/libusb/libusb/releases/tag/v1.0.30) | 1.0.30; chọn `VS2022/MS64/dll/libusb-1.0.dll` |
+| [MSYS2 LZO](https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-lzo2-2.10-3-any.pkg.tar.zst) | 2.10-3; đặt `liblzo2-2.dll` làm `lzo2.dll` vào thư mục builder |
+| [Git for Windows](https://gitforwindows.org/) | Lần này dùng 2.55.0.windows.5 kèm OpenSSL 3.5.7; hai DLL khớp từng byte với bản làm việc |
+| [7-Zip](https://www.7-zip.org/) | Giải nén firmware 7z và libusb |
+| [Python](https://www.python.org/) | Lần này máy tính dùng Python 3.14; bước chuẩn bị vật liệu dùng hỗ trợ tar Zstandard của nó |
+| [Driver USB BlackBerry cho Windows](../docs/WINDOWS-USB.md) | 5.0.0.2 x64; bảy nguồn chia nhỏ, chữ ký EXE và CAT, tính toàn vẹn MSI đều có bước kiểm tra |
 
-OpenSSL 的两个文件是 `libcrypto-3-x64.dll`、`libssl-3-x64.dll`。准备脚本从 `git --exec-path` 定位，并逐个校验哈希，不从任意 DLL 下载站取文件。
+Hai file OpenSSL là `libcrypto-3-x64.dll`, `libssl-3-x64.dll`. Script chuẩn bị xác định vị trí từ `git --exec-path` rồi kiểm tra hàm băm từng file, không lấy file từ trang tải DLL tùy ý.
 
-完整 Root 构建的本地工作集建议预留 15 GB。将下载材料放入 `downloads/`；Root 镜像、个人密钥与 SSH 配置由准备脚本放入 `private/`。已有匹配 Root 的手机不需要重复准备大固件。
+Bộ làm việc cục bộ cho build Root đầy đủ nên dự trữ 15 GB. Đặt vật liệu đã tải vào `downloads/`; image Root, khóa cá nhân và cấu hình SSH do script chuẩn bị đặt vào `private/`. Điện thoại đã có Root khớp thì không cần chuẩn bị lại firmware lớn.
 
-固件存档的下载散列和解压校验已通过；这不表示本项目验证过制造商签名。发布代码时，第三方固件与个人 Root 镜像保留在本地材料目录。
+Hàm băm tải về và kiểm tra giải nén của lưu trữ firmware đã đạt; điều đó không có nghĩa dự án này đã xác minh chữ ký của nhà sản xuất. Khi phát hành mã, firmware bên thứ ba và image Root cá nhân được giữ lại trong thư mục vật liệu cục bộ.

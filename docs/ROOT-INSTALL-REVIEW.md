@@ -1,34 +1,34 @@
-# Root 后的原生安装路线复核
+# Rà soát lại lộ trình cài đặt gốc sau khi Root
 
-复核日期：2026-11-02（Asia/Shanghai）。本轮读取产品源码、当前验收材料与机主在独立验收会话中的最终反馈，没有操作手机、重新安装、重启或修改无线服务。
+Ngày rà soát: 2026-11-02 (Asia/Shanghai). Đợt này đọc mã nguồn sản phẩm, tài liệu nghiệm thu hiện tại và phản hồi cuối cùng của chủ máy trong phiên nghiệm thu độc lập, không thao tác điện thoại, cài lại, khởi động lại hay sửa dịch vụ vô tuyến.
 
-## 结论
+## Kết luận
 
-主推 **Root 就绪 → 原生 BAR → BB10 系统安装服务注册 → 手机应用内备份、启用和恢复**。应用为 Cascades/C++/QML 原生应用，固定应用 ID `com.octolab.bb10volte` 和作者身份用于升级。它不是 Android APK、浏览器捷径或手动复制一个可执行文件来冒充已安装应用。
+Lộ trình khuyến nghị là **Root sẵn sàng → BAR gốc → đăng ký với dịch vụ cài đặt hệ thống BB10 → sao lưu, bật và khôi phục trong ứng dụng trên điện thoại**. Ứng dụng là ứng dụng gốc Cascades/C++/QML, dùng ID ứng dụng cố định `com.octolab.bb10volte` và danh tính tác giả cho việc nâng cấp. Nó không phải APK Android, shortcut trình duyệt hay việc chép tay một file thực thi để giả làm ứng dụng đã cài.
 
-这是与所用 AutoRoot 环境一致的原生安装路线，适合作为本项目推荐方式。“最标准”没有覆盖所有 Root 方案的官方认证含义。AutoRoot v4 作者明确记录：Root 成功通知后允许未签名 BAR、本地权限 helper、含 `MANIFEST` 与可选 `pkg.bar` 的包格式。来源：[AutoRoot v4 作者文档](https://bb10.root.sx/blog/autoroot-v4)。应用内组件另外验证项目发行者签名；这不等同于 BlackBerry 商店签名。
+Đây là lộ trình cài đặt gốc phù hợp với môi trường AutoRoot đang dùng, thích hợp làm cách khuyến nghị của dự án này. "Chuẩn nhất" không mang nghĩa chứng nhận chính thức cho mọi phương án Root. Tác giả AutoRoot v4 ghi rõ: sau thông báo Root thành công thì cho phép BAR chưa ký, helper quyền local, định dạng gói gồm `MANIFEST` và `pkg.bar` tùy chọn. Nguồn: [tài liệu của tác giả AutoRoot v4](https://bb10.root.sx/blog/autoroot-v4). Thành phần trong ứng dụng còn kiểm tra thêm chữ ký của nhà phát hành dự án; điều này không tương đương với chữ ký của cửa hàng BlackBerry.
 
-## 已核对的安装边界
+## Ranh giới cài đặt đã đối chiếu
 
-- 可信来源与完整 BAR 校验在首次安装之前进行；包内公钥不能自行证明初始 BAR 的来源。
-- 桌面安装助手只把固定完整 BAR 和 manifest 交给既有 AutoRoot 安装器，先复制进 Root 私有任务目录并验哈希。安装只提交一次，结果不明时查询同一任务。
-- 成功判据是同一任务的 **SUD 最终 success、实际注册版本以及全部安装文件匹配**。`completed` 文案、解压成功、旧图标或进程退出都不能替代它。
-- 安装应用与启用无线服务分开；Root、原件备份、设备/系统/SIM 准入及服务操作保持原有检查。支持页不调用 Root、无线服务或安装助手。
-- 有兼容本机 BAR 安装器可以从本机入口安装；没有时使用匹配新版桌面辅助一次。公开 r15 尚无新菜单。终端 bootstrap 保留为有经验用户的替代入口，不把 ZIP 宣称为可点击安装器。
-- 重启后先解锁、等 Root 成功通知，再打开应用。原生安装成功、纯手机首装、日常不连电脑是三个需要分别核实的结论。
+- Nguồn đáng tin và kiểm tra BAR đầy đủ được thực hiện trước lần cài đầu tiên; khóa công khai trong gói không tự chứng minh được nguồn gốc của BAR ban đầu.
+- Trợ lý cài đặt desktop chỉ đưa BAR đầy đủ cố định và manifest cho trình cài đặt AutoRoot hiện có, sao chép trước vào thư mục nhiệm vụ riêng của Root và kiểm tra hash. Việc cài đặt chỉ gửi một lần, khi kết quả chưa rõ thì truy vấn cùng nhiệm vụ đó.
+- Tiêu chí thành công là **success cuối cùng của SUD trong cùng nhiệm vụ, phiên bản đăng ký thực tế và toàn bộ file cài đặt khớp nhau**. Dòng chữ `completed`, giải nén thành công, biểu tượng cũ hay tiến trình thoát đều không thay thế được.
+- Cài ứng dụng và bật dịch vụ vô tuyến tách riêng; Root, sao lưu file gốc, điều kiện vào của thiết bị/hệ thống/SIM và thao tác dịch vụ giữ nguyên kiểm tra cũ. Trang hỗ trợ không gọi Root, dịch vụ vô tuyến hay trợ lý cài đặt.
+- Có trình cài BAR tương thích trên máy thì cài từ lối vào trên máy; không có thì dùng trợ lý desktop phiên bản mới phù hợp một lần. Bản r15 công khai chưa có menu mới. Bootstrap qua terminal giữ lại làm lối vào thay thế cho người dùng có kinh nghiệm, không quảng cáo ZIP là trình cài đặt bấm được.
+- Sau khi khởi động lại thì mở khóa trước, chờ thông báo Root thành công, rồi mới mở ứng dụng. Cài đặt gốc thành công, lần cài đầu tiên thuần trên điện thoại, dùng hằng ngày không cần nối máy tính là ba kết luận cần xác minh riêng.
 
-## 三款手机的当前证据
+## Bằng chứng hiện tại của ba điện thoại
 
-| 设备 | 当前可确认的手机端范围 | 仍需区分 |
+| Thiết bị | Phạm vi phía điện thoại hiện có thể xác nhận | Vẫn cần phân biệt |
 | --- | --- | --- |
-| Q20 SQC100-2 | v12/r18：联通卡恢复、卸载、全新安装、通话、短信及验收记录保留；换移动卡通话/短信/记录保留已确认 | 图标安装证据包含电脑经 Root SSH 调用手机安装器，不等于纯手机点击首装已验收 |
-| Passport SQW100-4 | v12/r18：移动卡完整流程；换联通卡经过正常重启完成策略切换，机主确认通话、短信和记录保留，最终只读记录为 IMS 200/LTE/已验收 | 历史孤立唤醒重启的根因未宣称修复；不能外推其他 SIM、后缀或长期稳定性 |
-| Q10 SQN100-3 | 既有服务与语音验收保留；另一会话正在处理原生应用首装 | QNX 进程启动、ZIP 文件类型和系统安装服务回执仍在闭环，当前不能标为新版首装通过 |
+| Q20 SQC100-2 | v12/r18: khôi phục thẻ Unicom, gỡ cài đặt, cài mới, gọi, SMS và giữ hồ sơ nghiệm thu; đổi sang thẻ Mobile gọi/SMS/giữ hồ sơ đã xác nhận | Bằng chứng cài biểu tượng có việc máy tính gọi trình cài trên điện thoại qua Root SSH, không bằng với lần cài đầu tiên thuần bằng thao tác chạm trên điện thoại đã nghiệm thu |
+| Passport SQW100-4 | v12/r18: quy trình đầy đủ trên thẻ Mobile; đổi sang thẻ Unicom chuyển chính sách qua lần khởi động lại bình thường, chủ máy xác nhận gọi, SMS và giữ hồ sơ, hồ sơ chỉ-đọc cuối cùng là IMS 200/LTE/đã nghiệm thu | Nguyên nhân gốc của lần khởi động lại do đánh thức cô lập trong lịch sử chưa tuyên bố đã sửa; không suy rộng sang SIM, hậu tố khác hay độ ổn định dài hạn |
+| Q10 SQN100-3 | Dịch vụ hiện có và nghiệm thu thoại được giữ; phiên khác đang xử lý lần cài đầu tiên của ứng dụng gốc | Việc khởi động tiến trình QNX, loại file ZIP và biên nhận của dịch vụ cài đặt hệ thống vẫn đang khép vòng, hiện chưa thể gắn nhãn là lần cài đầu tiên của bản mới đã qua |
 
-Q10 的待处理问题属于安装实现兼容性，不改变 BAR/系统安装服务这条路线。修复和实际手机验收由原会话继续，本分支不覆盖其未提交文件，不提交新的手机安装任务。
+Vấn đề đang chờ của Q10 thuộc về tương thích của cách triển khai cài đặt, không làm thay đổi lộ trình BAR/dịch vụ cài đặt hệ thống. Việc sửa và nghiệm thu thực tế trên điện thoại do phiên gốc tiếp tục, nhánh này không ghi đè file chưa commit của nó, không gửi nhiệm vụ cài đặt điện thoại mới.
 
-## 本轮交付边界
+## Ranh giới bàn giao đợt này
 
-官网中英文首页将手机安装指南设为主入口，保留现有桌面下载、精确型号兼容性、试测说明及教程。手机页说明原生安装、条件、结果核对和以上按机型区分的范围。官网说明更新不代表发布新 BAR 或新桌面版本。
+Trang chủ tiếng Trung và tiếng Anh của website đặt hướng dẫn cài đặt trên điện thoại làm lối vào chính, giữ phần tải desktop hiện có, tính tương thích chính xác theo model, hướng dẫn thử nghiệm và bài hướng dẫn. Trang điện thoại giải thích cách cài đặt gốc, điều kiện, đối chiếu kết quả và phạm vi phân biệt theo model nêu trên. Cập nhật giải thích trên website không có nghĩa phát hành BAR mới hay phiên bản desktop mới.
 
-新增支持页由首页右上角「OctoLab」主动打开，见 [支持入口说明](SUPPORT.md)。本轮独立构建使用 `0.1.0.14` 作为本地支持页预览包标识，后台服务保持 r18。没有替换验收中的 v12 手机或原会话的 v13 候选，没有发布该预览包或更新线上 latest。真实屏幕交互及新版安装仍需与原会话最终候选一起核验。
+Trang hỗ trợ mới được mở chủ động từ nút "OctoLab" ở góc trên bên phải của trang chủ, xem [Giải thích lối vào hỗ trợ](SUPPORT.md). Bản build độc lập đợt này dùng `0.1.0.14` làm mã định danh gói xem trước của trang hỗ trợ tại local, dịch vụ chạy nền giữ r18. Không thay thế điện thoại v12 đang nghiệm thu hay ứng viên v13 của phiên gốc, không phát hành gói xem trước đó hay cập nhật latest trên mạng. Tương tác màn hình thật và lần cài bản mới vẫn cần kiểm tra cùng ứng viên cuối cùng của phiên gốc.

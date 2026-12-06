@@ -1,33 +1,33 @@
-# 手机版后台开销、网络模式与克制通知
+# Chi phí nền, chế độ mạng và thông báo tiết chế trên bản mobile
 
-后续 r36/mobile37 的可靠性优先方案见[激活可靠性与后台等待](MOBILE-LIFECYCLE-2026-11-08.md)。下文保留 r35/mobile36 的历史行为；30 秒完整观察、60 秒重复写盘及日志扫描已由后续候选调整。
+Phương án ưu tiên độ tin cậy sau này cho r36/mobile37 xem [Độ tin cậy kích hoạt và chờ nền](MOBILE-LIFECYCLE-2026-11-08.md). Dưới đây giữ hành vi lịch sử của r35/mobile36; việc quan sát đầy đủ 30 giây, ghi đĩa lặp lại 60 giây và quét nhật ký đã được candidate sau điều chỉnh.
 
-2026-11-07 本地候选：手机版 0.1.0.36 / Windows r35-preview-idle1107。基于 r34/mobile35 已保存的适配源码；本次没有连接、刷写、重启或更换测试机后台，也没有发布。既有型号、系统和运营商范围保持原有证据边界。本候选的实机验收仍未知。
+Candidate nội bộ 2026-11-07: mobile 0.1.0.36 / Windows r35-preview-idle1107. Dựa trên mã nguồn tương thích đã lưu của r34/mobile35; lần này không kết nối, flash, khởi động lại hay thay máy kiểm tra nền, cũng không phát hành. Phạm vi mẫu máy, hệ thống và nhà mạng hiện có giữ nguyên ranh giới bằng chứng. Nghiệm thu trên máy thật của candidate này vẫn chưa biết.
 
-## 用户可见行为
+## Hành vi người dùng thấy được
 
-- 打开或重新回到前台，界面最多保持亮屏 10 分钟，然后释放应用的亮屏请求，实际息屏由系统接管。不修改全局息屏时间。自动刷新、网络响应和后台任务不会续时；手动锁屏或切到后台立即释放。解锁回到前台会开始新的一次 10 分钟窗口。
-- 切到后台或锁屏后停止界面轮询。原有的一次冷启动任务查询、手动查询和需要完成的配置任务保留。界面无需一直打开，系统原生 IMS 继续处理注册、呼叫和网络变化。
-- 首次激活和未确认稳定时保留每 3 秒检查。连续 60 秒确认 IMS connected、REGISTER 200 OK、LTE 和无线电 ON 后，管理器每 30 秒观察一次；观察到失联或信息缺失后恢复 3 秒。不会为了省电退出 IMS，也不主动切换无线电或反复启动服务。
-- 状态不变时最多每 60 秒更新一次持久状态，变化立即保存；手动查状态仍直接读取当前系统状态。稳定后的日志/资源证据收集由每约 30 秒降至每 60 秒，启动前几次与退出时保留。
-- 新后台启用时默认仅 LTE。只在已有空闲、原生指纹、资源和恢复条件均通过时设置，并核对接口回复及双重读回。管理页的“恢复原网络模式（停用 VoLTE）”沿用原停用/恢复流程：原来是自动选择就恢复自动选择；原来并非自动模式则恢复其真实原值，不伪造一个“自动”值。重新启用会再次使用仅 LTE。LTE 无覆盖时不回落 2G/3G，不能声称这个设置在任何网络下都能保证通话。
+- Mở hoặc quay lại foreground, giao diện giữ sáng màn hình tối đa 10 phút, rồi thả yêu cầu giữ sáng của ứng dụng, việc tắt màn hình thực tế do hệ thống tiếp quản. Không sửa thời gian tắt màn hình toàn cục. Làm mới tự động, phản hồi mạng và nhiệm vụ nền không gia hạn; khóa màn hình thủ công hoặc chuyển sang nền sẽ thả ngay. Mở khóa quay lại foreground sẽ bắt đầu một cửa sổ 10 phút mới.
+- Chuyển sang nền hoặc khóa màn hình thì dừng thăm dò giao diện. Lần truy vấn nhiệm vụ khởi động lạnh, truy vấn thủ công và nhiệm vụ cấu hình cần hoàn thành ban đầu vẫn giữ. Giao diện không cần mở liên tục, IMS gốc của hệ thống tiếp tục xử lý đăng ký, cuộc gọi và thay đổi mạng.
+- Lần kích hoạt đầu và khi chưa xác nhận ổn định thì giữ kiểm tra mỗi 3 giây. Sau khi liên tục 60 giây xác nhận IMS connected, REGISTER 200 OK, LTE và radio ON, trình quản lý quan sát mỗi 30 giây một lần; khi quan sát thấy mất kết nối hoặc thiếu thông tin thì quay lại 3 giây. Không thoát IMS để tiết kiệm pin, cũng không chủ động chuyển radio hay khởi động lại dịch vụ nhiều lần.
+- Khi trạng thái không đổi, tối đa mỗi 60 giây cập nhật trạng thái bền một lần, thay đổi thì lưu ngay; kiểm tra trạng thái thủ công vẫn đọc trực tiếp trạng thái hệ thống hiện tại. Sau khi ổn định, việc thu thập bằng chứng nhật ký/tài nguyên giảm từ khoảng mỗi 30 giây xuống mỗi 60 giây, giữ lại vài lần đầu khi khởi động và lúc thoát.
+- Khi bật nền mới, mặc định chỉ LTE. Chỉ đặt khi đã đạt điều kiện chờ, vân tay gốc, tài nguyên và khôi phục, đồng thời đối chiếu phản hồi giao diện và đọc lại hai lần. Mục "Khôi phục chế độ mạng gốc (tắt VoLTE)" trên trang quản lý vẫn dùng quy trình tắt/khôi phục cũ: ban đầu là tự động chọn thì khôi phục tự động chọn; ban đầu không phải chế độ tự động thì khôi phục đúng giá trị gốc thật của nó, không bịa ra một giá trị "tự động". Bật lại sẽ lại dùng chỉ LTE. Khi không có phủ sóng LTE thì không rơi về 2G/3G, không được tuyên bố cài đặt này đảm bảo gọi được trên mọi mạng.
 
-## 只通知已知结果
+## Chỉ thông báo kết quả đã biết
 
-原有“VoLTE 已连接”门槛不变。新增通知复用 Hub 与约 1.5 秒收起的非模态轻提示，不振铃、不发送消息、不修改通知设置。
+Ngưỡng "VoLTE đã kết nối" ban đầu không đổi. Thông báo mới dùng lại Hub và toast nhẹ không modal tự thu sau khoảng 1,5 giây, không đổ chuông, không gửi tin nhắn, không sửa cài đặt thông báo.
 
-后台仅在本次开机、当前 SIM、服务启用、管理器存活、无线电 ON、明确未连接且原生进程未运行均确认时，考虑已终止且需要用户操作的结果：配置已完成但需要正常重启、已知配置错误且恢复完成、或明确的恢复未完成。未知异常、等待 SIM/LTE/IMS、注册超时、短信忙、单独 SIP 非 200、原生退出/关机以及证据读取失败不推断为激活失败。
+Nền chỉ cân nhắc kết quả đã kết thúc và cần người dùng thao tác khi lần khởi động này, SIM hiện tại, dịch vụ được bật, trình quản lý còn sống, radio ON, rõ ràng chưa kết nối và tiến trình gốc không chạy đều đã xác nhận: cấu hình đã xong nhưng cần khởi động lại bình thường, lỗi cấu hình đã biết và đã khôi phục xong, hoặc khôi phục rõ ràng chưa xong. Lỗi chưa biết, đang chờ SIM/LTE/IMS, đăng ký quá hạn, tin nhắn bận, SIP riêng lẻ không phải 200, tiến trình gốc thoát/tắt máy và đọc bằng chứng thất bại thì không suy ra kích hoạt thất bại.
 
-后台同次开机最多尝试一次需处理通知；已通知成功连接时压制后续需处理提醒。尝试先持久化，发送回执不明也不重试。通知失败不会进入通话服务的恢复或重启路径。
+Nền trong cùng một lần khởi động tối đa thử một thông báo cần xử lý; khi đã thông báo kết nối thành công thì chặn các nhắc nhở cần xử lý sau đó. Lần thử được lưu bền trước, biên nhận gửi không rõ cũng không thử lại. Thông báo thất bại sẽ không đi vào đường khôi phục hay khởi động lại của dịch vụ gọi.
 
-手机端独立配置任务在保存“已完成该步骤，需要重启”之后，也可提示用户查看应用，覆盖首次安装后界面已关闭的情形。仅明确的备份导出/读回失败可提示任务未完成；中断、提交结果不明、旧开机任务和未完成任务保持静默。同一任务同次开机最多尝试一次，轮询和重开应用不会补弹。此提示只说明配置步骤结果，不宣称激活或通话验收通过。
+Nhiệm vụ cấu hình độc lập trên điện thoại sau khi lưu "Đã xong bước này, cần khởi động lại" cũng có thể nhắc người dùng xem ứng dụng, bao phủ trường hợp giao diện đã đóng sau lần cài đầu. Chỉ lỗi xuất/đọc lại sao lưu rõ ràng mới được nhắc nhiệm vụ chưa xong; thao tác bị gián đoạn, kết quả gửi không rõ, nhiệm vụ khởi động cũ và nhiệm vụ chưa xong vẫn giữ im lặng. Cùng một nhiệm vụ trong cùng một lần khởi động tối đa thử một lần, việc thăm dò và mở lại ứng dụng sẽ không bật thêm. Nhắc này chỉ nói kết quả bước cấu hình, không tuyên bố kích hoạt hay nghiệm thu cuộc gọi đã đạt.
 
-2026-11-08 补充换卡提醒：利用已有换卡检查和开机选择流程，不添加常驻观察器。只有保存的旧卡摘要与两次一致的 READY 状态有效身份不同，才提示换卡。同一开机中换卡提示正常重启；换卡后已正常重启则提示打开应用查看当前状态，不自行判定还需再重启。不支持的运营商也可提示“查看状态”，不会因此开放激活。首次安装没有旧卡记录、同卡普通重启、暂时读不到卡、身份冲突以及正在通话时不弹。每次开机仅尝试一条换卡提醒，不因重连或通知回执不明重复；通知内容和回执不含 SIM 标识。
+Bổ sung nhắc đổi thẻ ngày 2026-11-08: dùng kiểm tra đổi thẻ và quy trình lựa chọn khởi động đã có, không thêm watcher thường trú. Chỉ khi tóm tắt thẻ cũ đã lưu khác với định danh hợp lệ của hai trạng thái READY liên tiếp thì mới nhắc đổi thẻ. Trong cùng một lần khởi động, nhắc đổi thẻ sẽ khởi động lại bình thường; sau khi đổi thẻ đã khởi động lại bình thường thì nhắc mở ứng dụng xem trạng thái hiện tại, không tự kết luận còn cần khởi động lại nữa không. Nhà mạng không được hỗ trợ cũng có thể nhắc "xem trạng thái", nhưng không vì thế mà mở kích hoạt. Lần cài đầu chưa có bản ghi thẻ cũ, khởi động lại bình thường cùng thẻ, tạm thời không đọc được thẻ, xung đột định danh và đang gọi thì không bật. Mỗi lần khởi động chỉ thử một nhắc đổi thẻ, không lặp lại do nối lại hay biên nhận thông báo không rõ; nội dung thông báo và biên nhận không chứa định danh SIM.
 
-## 结果与限制
+## Kết quả và giới hạn
 
-源码和模拟时钟能证实检查次数、写入频率和亮屏请求已减少，不能据此给出节电百分比或“绝无卡顿”的保证。正常 VoLTE 所需的系统 IMS、网络注册和通话开销仍存在。显式停用最多增加约 30 秒等待，仍在原 180 秒恢复观察预算内。
+Mã nguồn và đồng hồ mô phỏng có thể chứng thực số lần kiểm tra, tần suất ghi và yêu cầu giữ sáng đã giảm, nhưng không thể từ đó đưa ra tỷ lệ tiết kiệm pin hay đảm bảo "tuyệt đối không giật". Chi phí hệ thống IMS, đăng ký mạng và cuộc gọi mà VoLTE bình thường cần vẫn còn. Việc dừng tường minh tăng thêm tối đa khoảng 30 giây chờ, vẫn trong ngân sách quan sát khôi phục 180 giây ban đầu.
 
-自动检查与编译记录见 `research/mobile-idle-notices-20261107/`（开发工作区内，不含设备标识）。最终验证记录会分别列出主机测试、QNX 编译、包校验与未进行的实机项目。
+Kiểm tra tự động và bản ghi biên dịch xem `research/mobile-idle-notices-20261107/` (trong workspace phát triển, không chứa định danh thiết bị). Bản ghi kiểm chứng cuối cùng sẽ liệt kê riêng kiểm thử host, biên dịch QNX, kiểm chứng gói và các mục máy thật chưa làm.
 
-后续在当前适配会话选择一组冻结候选进行一次集中复核：同一完整型号/板型/系统/PLMN 的首次激活、原生呼入呼出和声音、短信、数据、关闭界面后的正常启动、仅 LTE 与停用恢复、实际通知。待机对照应保持同卡、相近信号、相同 Wi-Fi/同步/屏幕条件，记录时间、电量和进程占用；未测项保留未知。安装 BAR 只更新界面，后台须按已有“更新手机服务”流程更新后才运行新策略。
+Sau đó, trong phiên tương thích hiện tại chọn một nhóm candidate đóng băng để làm một lần rà soát tập trung: kích hoạt lần đầu, gọi đến/gọi đi và âm thanh gốc, tin nhắn, dữ liệu, khởi động bình thường sau khi đóng giao diện, chỉ LTE và dừng khôi phục, thông báo thực tế — trên cùng một tổ hợp đầy đủ mẫu máy/bản mạch/hệ thống/PLMN. Đối chiếu chờ nên giữ cùng thẻ, tín hiệu gần nhau, điều kiện Wi-Fi/đồng bộ/màn hình giống nhau, ghi thời gian, pin và mức chiếm dụng tiến trình; mục chưa đo giữ nguyên chưa biết. Cài BAR chỉ cập nhật giao diện, nền phải cập nhật theo quy trình "cập nhật dịch vụ điện thoại" hiện có thì mới chạy chính sách mới.

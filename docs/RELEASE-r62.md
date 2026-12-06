@@ -1,9 +1,9 @@
-# Windows r62 与手机版 0.2.5.0
+# Windows r62 và bản điện thoại 0.2.5.0
 
-- Windows 可以另选一个文件夹，存放之后开始的自动下载，以及新的 Root 和原版升级准备。不选择时仍使用原来的位置，连接、安装和状态查看不受影响。
-- 选择不抢占主窗口，不搬走已有文件，也不改道已经开始的下载、准备或刷写。所选文件夹缺失、是符号链接或目录联接、位于程序自身目录或个人材料目录内部，或者不能写入时，新的文件回到原来的位置，界面会说明。
-- 清理按项勾选，每一项显示用途和大小，默认不勾选。密钥、连接、日志、备份和刷写记录不会列出。正在下载、准备或刷写的项不能勾选。Root 或原版系统写入完成后可以打开同一次的清理窗口，默认不清理；窗口打不开不会改掉已经完成的结果。
+- Windows có thể chọn thêm một thư mục để chứa các lần tải xuống tự động bắt đầu sau đó, cùng các lần chuẩn bị Root và nâng cấp gốc mới. Không chọn thì vẫn dùng vị trí cũ, việc kết nối, cài đặt và xem trạng thái không bị ảnh hưởng.
+- Lựa chọn không chiếm cửa sổ chính, không di chuyển tệp hiện có, cũng không đổi đường các lần tải xuống, chuẩn bị hoặc ghi firmware đã bắt đầu. Khi thư mục đã chọn bị thiếu, là liên kết tượng trưng hoặc directory junction, nằm trong thư mục của chương trình hoặc thư mục vật liệu cá nhân, hoặc không ghi được, tệp mới sẽ quay về vị trí cũ và giao diện sẽ giải thích.
+- Việc dọn dẹp theo từng mục được tích chọn, mỗi mục hiển thị công dụng và kích thước, mặc định không tích. Khóa, kết nối, nhật ký, sao lưu và bản ghi ghi firmware sẽ không được liệt kê. Mục đang tải xuống, chuẩn bị hoặc ghi firmware không thể tích chọn. Sau khi Root hoặc ghi hệ thống gốc hoàn tất, có thể mở cửa sổ dọn dẹp của cùng lần đó, mặc định không dọn; cửa sổ không mở được sẽ không làm thay đổi kết quả đã hoàn tất.
 
-手机版仍是 0.2.5.0，没有新的手机载荷。macOS 下载继续固定为封板 r43。本版没有新的通话、短信或数据验收。
+Bản điện thoại vẫn là 0.2.5.0, không có tải trọng điện thoại mới. Tải xuống macOS tiếp tục cố định ở bản đóng băng r43. Bản này không có nghiệm thu mới về gọi, nhắn tin hay dữ liệu.
 
-r61 的安装包已生成，但公开检查未通过。请使用 r62。
+Gói cài đặt r61 đã tạo nhưng kiểm tra công khai không đạt. Hãy dùng r62.

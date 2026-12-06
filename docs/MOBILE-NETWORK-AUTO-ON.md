@@ -1,15 +1,15 @@
-# 激活时自动打开移动网络
+# Tự động bật mạng di động khi kích hoạt
 
-2026-11-08 本地候选：桌面 r41 / 手机版 0.1.0.42（networkon1108）。
+Bản candidate nội bộ 2026-11-08: desktop r41 / mobile 0.1.0.42 (networkon1108).
 
-用户点击安装、启用或继续未完成的 VoLTE 激活任务时，若移动网络的公开状态明确为 OFF，客户端会尝试打开移动网络。只有收到本次请求的确认并读回 ON，才重新核对 SIM 和原有适配条件、继续原任务。已开启时不重复发送请求；SIM 暂时不可读时仅允许开启网络后重新检查，不提前认定支持。
+Khi người dùng nhấn cài đặt, bật hoặc tiếp tục một nhiệm vụ kích hoạt VoLTE chưa hoàn thành, nếu trạng thái công khai của mạng di động rõ ràng là OFF, client sẽ thử bật mạng di động. Chỉ khi nhận được xác nhận của đúng yêu cầu này và đọc lại trạng thái ON, client mới kiểm tra lại SIM và các điều kiện tương thích gốc, rồi tiếp tục nhiệm vụ ban đầu. Khi đã bật thì không gửi lại yêu cầu; khi SIM tạm thời chưa đọc được thì chỉ cho phép bật mạng rồi kiểm tra lại, không kết luận sớm là được hỗ trợ.
 
-开启动作通过固定哈希的 BB10 cellular-control 原生 `power` PPS 命令执行，只发送 ON。状态刷新、开机后台、停用和卸载不会触发此动作。不开关循环、不修改数据服务或漫游设置，也不另外修改飞行模式设置。系统拒绝、超时、状态不明或通话忙时保留任务；用户可检查系统开关后继续。备份导出后若网络再次关闭，会保留备份并停止本次激活，不在同一次操作中反复打开。
+Hành động bật được thực hiện qua lệnh PPS `power` gốc của BB10 cellular-control có hàm băm cố định, chỉ gửi ON. Việc làm mới trạng thái, chạy nền khi khởi động, tắt và gỡ cài đặt không kích hoạt hành động này. Không bật tắt lặp, không sửa đổi dịch vụ dữ liệu hay cài đặt chuyển vùng, cũng không sửa đổi riêng cài đặt chế độ máy bay. Khi hệ thống từ chối, hết thời gian chờ, trạng thái không rõ hoặc đang bận gọi thì giữ lại nhiệm vụ; người dùng có thể kiểm tra công tắc hệ thống rồi tiếp tục. Sau khi xuất bản sao lưu, nếu mạng tắt trở lại thì giữ bản sao lưu và dừng lần kích hoạt này, không bật lại nhiều lần trong cùng một thao tác.
 
-请求意图写入原任务记录。进程中断或回执丢失后，继续任务会重新读取状态和 SIM；已经 ON 时不重发命令。已完成激活的回执优先于网络检查，避免把完成的操作误报为失败。旧版 r40 的实际载荷映射保留在 `materials/unified-payload-r40.json`，仍使用原有升级与恢复约束。
+Ý định của yêu cầu được ghi vào bản ghi nhiệm vụ gốc. Sau khi tiến trình bị gián đoạn hoặc mất biên nhận, việc tiếp tục nhiệm vụ sẽ đọc lại trạng thái và SIM; khi đã ON thì không gửi lại lệnh. Biên nhận đã hoàn thành kích hoạt được ưu tiên hơn kiểm tra mạng, tránh báo nhầm một thao tác đã xong thành thất bại. Ánh xạ tải trọng thực tế của bản cũ r40 giữ trong `materials/unified-payload-r40.json`, vẫn dùng các ràng buộc nâng cấp và khôi phục ban đầu.
 
-验证结果：Windows 相关测试共 318 项，279 项通过、39 项因平台或工具条件跳过；手机任务、引擎及相关 POSIX/签名测试在 Linux 容器执行，原生 Qt 控制器交互、Windows 成品离线自检、签名及两端 18 个后台文件一致性检查通过。独立 BAR 与 Windows 内置 BAR 相同。
+Kết quả kiểm chứng: tổng cộng 318 hạng mục kiểm thử liên quan Windows, 279 hạng mục đạt, 39 hạng mục bỏ qua do điều kiện nền tảng hoặc công cụ; nhiệm vụ trên điện thoại, engine và các kiểm thử POSIX/chữ ký liên quan chạy trong container Linux, còn kiểm thử tương tác bộ điều khiển Qt gốc, tự kiểm tra offline thành phẩm Windows, chữ ký và kiểm tra tính nhất quán của 18 file backend hai đầu đều đạt. BAR độc lập giống hệt BAR tích hợp trong Windows.
 
-扩展全量容器检查没有全通过：875 项中有 45 个错误、2 个失败、18 个跳过。主要原因是该 Qt 容器缺少 Tkinter、Python 3.11 缺少 `Path.is_junction`、只读挂载不支持两项临时文件测试；另一个 r18 升级测试仍断言旧文件差异集，任务开始前的 r40 映射已经具有相同差异。原始输出保留于工作区 `research/mobile-network-auto-on-20261108/`，没有将这些结果报告为通过。
+Lần kiểm tra toàn bộ container mở rộng không đạt toàn bộ: trong 875 hạng mục có 45 lỗi, 2 thất bại, 18 bỏ qua. Nguyên nhân chính là container Qt đó thiếu Tkinter, Python 3.11 thiếu `Path.is_junction`, mount chỉ đọc không hỗ trợ hai kiểm thử file tạm; một kiểm thử nâng cấp r18 khác vẫn khẳng định tập khác biệt file cũ, trong khi ánh xạ r40 trước khi nhiệm vụ bắt đầu đã có cùng khác biệt đó. Kết quả đầu ra gốc giữ trong thư mục làm việc `research/mobile-network-auto-on-20261108/`, không báo cáo các kết quả này là đạt.
 
-本次未连接、安装或操作实机。自动开启后的设置界面、入网、VoLTE 通话/声音/短信/数据、生命周期结果仍待具体型号和运营商验收。已有型号与运营商范围不扩大，r40/mobile41 的设备记录不自动转为本版本通过。未公开发布。
+Lần này không kết nối, cài đặt hay thao tác máy thật. Giao diện cài đặt, đăng nhập mạng, cuộc gọi/âm thanh/tin nhắn/dữ liệu VoLTE và kết quả vòng đời sau khi tự động bật vẫn chờ nghiệm thu theo từng mẫu máy và nhà mạng cụ thể. Phạm vi mẫu máy và nhà mạng hiện có không mở rộng; bản ghi thiết bị của r40/mobile41 không tự động chuyển thành đạt cho phiên bản này. Chưa phát hành công khai.

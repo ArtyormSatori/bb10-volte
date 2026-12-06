@@ -1,22 +1,22 @@
-# r49 / 手机版 0.1.0.49
+# r49 / bản điện thoại 0.1.0.49
 
-Windows 与手机版更新；macOS 继续封板于 v0.5.0-r43。
+Cập nhật Windows và bản điện thoại; macOS tiếp tục đóng băng ở v0.5.0-r43.
 
-## 变化
+## Thay đổi
 
-- 开机先等待系统搜网，超时后继续监听网络状态；同卡且完整恢复、尚未使用原生 IMS 资源的前置失败可安全重试。
-- 保留原始射频恢复记录，提供显式、可撤销的手动选网辅助；补齐启动交接尚无 IMS 日志时的停用恢复。
-- 动态 USB 地址继续校验原主机密钥；手机端区分组件升级与激活，增加脱敏频段、选网和漫游诊断。
-- 新增来电拒接的离线分析与原生回归测试。反复来电界面的反馈尚未复现，不能宣称已修复；本轮没有新增真机验收。
+- Khi khởi động, chờ hệ thống dò mạng trước, hết thời gian chờ thì tiếp tục lắng nghe trạng thái mạng; lỗi tiền điều kiện chưa dùng tài nguyên IMS gốc, cùng SIM và đã khôi phục đầy đủ thì có thể thử lại an toàn.
+- Giữ lại bản ghi khôi phục sóng gốc, cung cấp tính năng hỗ trợ chọn mạng thủ công rõ ràng, có thể thu hồi; bổ sung khôi phục sau khi tạm dừng khi quá trình bàn giao lúc khởi động chưa có nhật ký IMS.
+- Địa chỉ USB động tiếp tục kiểm tra khóa máy chủ gốc; phía điện thoại phân biệt nâng cấp thành phần với kích hoạt, bổ sung chẩn đoán băng tần, chọn mạng và chuyển vùng đã ẩn thông tin nhạy cảm.
+- Bổ sung phân tích ngoại tuyến cho cuộc gọi đến bị từ chối và kiểm tra hồi quy gốc. Phản hồi về giao diện cuộc gọi lặp lại vẫn chưa tái hiện được, không được tuyên bố đã sửa; đợt này không có thêm nghiệm thu trên máy thật.
 
-## 升级与恢复
+## Nâng cấp và khôi phục
 
-保留 r48 的三网 12 号段准入、APN 引导、短信和语音路径。r42–r48 后台通过原始备份与载荷核验后可原地升级：在应用中检查状态，按提示停用、更新和正常重启；不要删除启动令牌或强卸载加密提供器。新版 BAR 更新界面与运行组件；仅更新组件 ZIP 不会替换原生界面。
+Giữ lại quyền truy cập 12 đầu số ba nhà mạng, hướng dẫn APN, đường SMS và thoại của r48. Các bản nền r42–r48 sau khi kiểm tra sao lưu gốc và tải trọng có thể nâng cấp tại chỗ: kiểm tra trạng thái trong ứng dụng, làm theo hướng dẫn để tạm dừng, cập nhật và khởi động lại bình thường; không xóa mã thông báo khởi động hay gỡ mạnh nhà cung cấp mã hóa. Bản BAR mới cập nhật giao diện và thành phần chạy; chỉ cập nhật ZIP thành phần sẽ không thay thế giao diện gốc.
 
-手动选网仅在明确请求后使用 `volte lock-network`／`unlock-network`，要求正确身份、匹配原生文件、当前 SIM、备份及空闲无线资源。用户已有 MANUAL 设置保持不变。IMS 连接不能替代双向通话、声音、短信和移动数据验收。
+Chọn mạng thủ công chỉ dùng `volte lock-network`/`unlock-network` khi được yêu cầu rõ ràng, cần đúng danh tính, tệp gốc khớp, đúng SIM hiện tại, có sao lưu và tài nguyên vô tuyến đang rảnh. Cài đặt MANUAL mà người dùng đã có được giữ nguyên. Kết nối IMS không thay thế nghiệm thu gọi hai chiều, âm thanh, tin nhắn và dữ liệu di động.
 
-## 核验范围
+## Phạm vi kiểm tra
 
-本版执行完整 Python 回归、原生 ARM/Thumb 矩阵、公开文件与隐私检查、手机签名资产及 BAR 回读、Windows EXE 离线自检和中英文官网静态／浏览器检查；最终流水线结果见同标签 GitHub Actions。原始设备、三网和生命周期证据沿用其真实版本范围。
+Bản này chạy hồi quy Python đầy đủ, ma trận ARM/Thumb gốc, kiểm tra tệp công khai và quyền riêng tư, tài nguyên đã ký trên điện thoại và đọc lại BAR, tự kiểm tra Windows EXE ngoại tuyến và kiểm tra tĩnh/trình duyệt đối với trang web song ngữ Trung–Anh; kết quả pipeline cuối cùng xem trong GitHub Actions của cùng thẻ. Bằng chứng trên thiết bị gốc, ba nhà mạng và vòng đời vẫn theo đúng phạm vi phiên bản thực tế của chúng.
 
-网络等待、射频模式协调、同卡重试、手动选网及动态 USB 的新版真机效果仍待实测；不宣称测得续航改善。来电界面问题的现有线索和反证见[调查记录](CALL-REJECTION-INVESTIGATION-2026-11-17.md)，操作边界见[等网与选网指南](NETWORK-RESILIENCE.md)。Windows EXE 尚无 Authenticode 发布者签名。
+Hiệu quả thực tế trên máy thật của chờ mạng, điều phối chế độ sóng, thử lại cùng SIM, chọn mạng thủ công và USB động vẫn chờ kiểm tra; không tuyên bố có cải thiện thời lượng pin. Các manh mối và bằng chứng phản bác hiện có về sự cố giao diện cuộc gọi đến xem [biên bản điều tra](CALL-REJECTION-INVESTIGATION-2026-11-17.md), giới hạn thao tác xem [hướng dẫn chờ mạng và chọn mạng](NETWORK-RESILIENCE.md). Windows EXE vẫn chưa có chữ ký nhà phát hành Authenticode.

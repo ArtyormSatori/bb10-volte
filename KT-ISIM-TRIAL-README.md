@@ -1,50 +1,60 @@
-# Experimental ISIM + KT (450-08) VoLTE Trial Build
+# Bản thử nghiệm ISIM + KT (450-08) VoLTE
 
-> **Experimental build for Issue #10 (`SQC100-5` / OS `10.3.3.3216` / KT M Mobile `450-08` with ISIM).**
-> Stock `/radio/bin/ims_rrm`, `/etc/carrier/config/0.xml`, and `/base` remain **100% read-only**.
-> Full 4-file desktop + phone backups and one-command `restore` are preserved.
+> **Bản thử nghiệm cho Issue #10 (`SQC100-5` / OS `10.3.3.3216` / KT M Mobile `450-08` dùng ISIM).**
+> File `/radio/bin/ims_rrm`, `/etc/carrier/config/0.xml` và `/base` gốc vẫn **100% chỉ đọc**.
+> Vẫn giữ đầy đủ bản sao lưu 4 file trên desktop + điện thoại và lệnh `restore` một bước.
 
-## What this experimental build adds (on top of `v0.5.0-r52`)
+## Bản thử nghiệm này bổ sung gì (trên nền `v0.5.0-r52`)
 
-1. **Opt-in ISIM trial gate (`allow_isim: true`)**: Controlled strictly by `/var/bb10_volte-exp-trial.json` (root-only). Without that file, stock `r52` behavior is unchanged.
-2. **Verified stock `0.xml` runtime copy (`allow_stock_default_xml: true`)**: Stock BB10 `10.3.3.3216` does not ship a KT `450-08` XML (only SKT `450-05` / `175.xml`), so KT SIMs fall back to `0.xml`. This build verifies `0.xml`'s exact SHA-256 and generates a managed runtime copy with your `data_apns` and `ims` settings without modifying the stock file.
-3. **Editable JSON parameters (`kt-45008-trial.json`)**: You can switch `ims.apn`, `ims.ip_family`, `ims.home_domain`, `data_apns`, or `ims.sms` without waiting for a new build.
-4. **Sanitized diagnostic trace**: Captures `isim_status`, `preloaded_carrier_config`, `observed_data_apn`, and redacted `ims_rrm` registration events (`UICCRequired`, `ISIM`, `P-CSCF`, `REGISTER` status codes) without exposing IMSI, IMEI, IMPI, IMPU, phone numbers, or IPs.
+1. **Cổng thử ISIM theo yêu cầu (`allow_isim: true`)**: Chỉ được kiểm soát chặt chẽ bởi file `/var/bb10_volte-exp-trial.json` (chỉ root mới có). Không có file đó thì hành vi của `r52` gốc không đổi.
+2. **Bản sao runtime đã xác minh của `0.xml` gốc (`allow_stock_default_xml: true`)**: BB10 `10.3.3.3216` gốc không kèm XML KT `450-08` (chỉ có XML SKT `450-05` / `175.xml`), nên SIM KT sẽ dùng dự phòng `0.xml`. Bản này xác minh SHA-256 chính xác của `0.xml` và tạo bản sao runtime được quản lý với các cài đặt `data_apns` và `ims` của bạn mà không sửa file gốc.
+3. **Tham số JSON chỉnh được (`kt-45008-trial.json`)**: Bạn có thể đổi `ims.apn`, `ims.ip_family`, `ims.home_domain`, `data_apns` hoặc `ims.sms` mà không cần chờ bản build mới.
+4. **Trace chẩn đoán đã ẩn thông tin nhạy cảm**: Ghi lại `isim_status`, `preloaded_carrier_config`, `observed_data_apn` và các sự kiện đăng ký `ims_rrm` đã che bớt (`UICCRequired`, `ISIM`, `P-CSCF`, mã trạng thái `REGISTER`) mà không để lộ IMSI, IMEI, IMPI, IMPU, số điện thoại hay IP.
 
-## Step-by-step instructions
+## Hướng dẫn từng bước
 
-Keep the Classic connected over USB with Root SSH working (same pairing used by the desktop app).
+Giữ Classic kết nối qua USB với Root SSH đang hoạt động (cùng cặp ghép mà ứng dụng desktop dùng).
 
-### Step 1 — Read-only probe first
+### Bước 1 — Chạy probe chỉ đọc trước
+
 ```bash
 python tools/kt_isim_trial.py probe
 ```
-Check `observed_data_apn`, `isim_status`, `preloaded_carrier_config`, and `downloaded_carrier_config_present`.
-- If `observed_data_apn` is different from `lte.ktfwing.com`, update `data_apns` in `kt-45008-trial.json` first.
 
-### Step 2 — Apply experimental config & install
+Kiểm tra `observed_data_apn`, `isim_status`, `preloaded_carrier_config` và `downloaded_carrier_config_present`.
+- Nếu `observed_data_apn` khác `lte.ktfwing.com`, hãy cập nhật `data_apns` trong `kt-45008-trial.json` trước.
+
+### Bước 2 — Áp cấu hình thử nghiệm và cài đặt
+
 ```bash
 python tools/kt_isim_trial.py apply --config kt-45008-trial.json
 ```
-This backs up your 4 original carrier files (phone + computer), installs the experimental backend, and pushes `kt-45008-trial.json`.
 
-### Step 3 — Normal restart & check status
-1. Use the phone's **power menu** to restart normally.
-2. Unlock the phone, wait 2–3 minutes on LTE, then run:
+Lệnh này sao lưu 4 file nhà mạng gốc của bạn (điện thoại + máy tính), cài đặt backend thử nghiệm và đẩy `kt-45008-trial.json` lên.
+
+### Bước 3 — Khởi động lại bình thường và kiểm tra trạng thái
+
+1. Dùng **menu nguồn** của điện thoại để khởi động lại bình thường.
+2. Mở khóa điện thoại, chờ 2–3 phút trên LTE, rồi chạy:
+
 ```bash
 python tools/kt_isim_trial.py status
 ```
-- **If `ims == "connected"` and `register_status == "200 OK"`**: unplug USB and test an outbound call, inbound call (check if 4G stays on LTE instead of dropping to 3G CSFB, and check two-way audio), and SMS!
 
-### Step 4 — If it does not register on the first try
-Before reporting back, you can optionally test the two most common KT parameter tweaks by editing `kt-45008-trial.json` and re-running `apply` → normal restart → `status`:
-1. Change `"apn": "ims.ktfwing.com"` → `"apn": "ims"` (if `status` stays in `waiting_for_ims_apn`).
-2. Change `"ip_family": "IPv4v6"` → `"ip_family": "IPv6"` (or `"home_domain": "auto"` → `"ims.kt.com"`).
+- **Nếu `ims == "connected"` và `register_status == "200 OK"`**: rút cáp USB và thử gọi đi, gọi đến (kiểm tra xem 4G có ở trên LTE thay vì rớt xuống 3G CSFB không, và kiểm tra âm thanh hai chiều), và SMS!
 
-If it still fails, please paste the sanitized JSON output of `probe` and `status` directly into Issue #10 (no IMSI/IMEI/phone numbers/raw logs needed).
+### Bước 4 — Nếu lần đầu thử không đăng ký được
 
-### Step 5 — Clean rollback to stock anytime
+Trước khi báo lại, bạn có thể thử hai tinh chỉnh tham số KT phổ biến nhất bằng cách sửa `kt-45008-trial.json` rồi chạy lại `apply` → khởi động lại bình thường → `status`:
+1. Đổi `"apn": "ims.ktfwing.com"` → `"apn": "ims"` (nếu `status` vẫn kẹt ở `waiting_for_ims_apn`).
+2. Đổi `"ip_family": "IPv4v6"` → `"ip_family": "IPv6"` (hoặc `"home_domain": "auto"` → `"ims.kt.com"`).
+
+Nếu vẫn lỗi, vui lòng dán trực tiếp output JSON đã ẩn thông tin nhạy cảm của `probe` và `status` vào Issue #10 (không cần IMSI/IMEI/số điện thoại/log gốc).
+
+### Bước 5 — Khôi phục sạch về gốc bất cứ lúc nào
+
 ```bash
 python tools/kt_isim_trial.py restore
 ```
-Then restart the phone normally from the power menu.
+
+Sau đó khởi động lại điện thoại bình thường từ menu nguồn.

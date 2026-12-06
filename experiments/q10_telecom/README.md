@@ -1,36 +1,36 @@
-# Q10 电信实机移植记录
+# Bản ghi chuyển sang máy thật Q10 Telecom
 
-本目录归档 2026-10-31 的 Q10 SQN100-3 / 10.3.3.3216 / AutoRoot v4 维护与取证工具。记录见 [实机证据](../../materials/q10-telecom-validation-2026-10-31.json)。核心入网功能已接入通用载荷；它仍在配置 IMS 前要求正常 LTE 数据连接。
+Thư mục này lưu trữ công cụ bảo trì và lấy bằng chứng ngày 2026-10-31 cho Q10 SQN100-3 / 10.3.3.3216 / AutoRoot v4. Bản ghi xem tại [bằng chứng máy thật](../../materials/q10-telecom-validation-2026-10-31.json). Chức năng vào mạng cốt lõi đã nối vào payload chung; nó vẫn yêu cầu kết nối dữ liệu LTE bình thường trước khi cấu hình IMS.
 
-当前已在与 Q20 同一张 460-11 电信卡上复现 UE EFS 1、voice EFS 3 和 modem 重载后的入网、独立 IMS 200/LTE、双向短通话及声音。手动轮接听后呼出 5.012 秒、呼入 4.217 秒；20 秒持续通话尚未验收。正常菜单重启后已确认新开机、新管理器和原生 IMS，自动恢复 200 OK/LTE，电脑启动命令为零。管理器至注册 311.549 秒。重启后拔 USB 的双向声音／LTE 已由机主确认，系统记录两次 IMS／IR92 接通与断开；事件间隔 7.475/6.710 秒。本轮完整双向 SIP 未保留，不与手动轮完整 SIP 混记。当前参数和原始日志留在私有目录，公开证据不含号码、IMSI、ICCID、IMEI 或密钥。
+Hiện đã tái hiện trên cùng một SIM Telecom 460-11 như Q20 việc vào mạng sau UE EFS 1, voice EFS 3 và tải lại modem, IMS 200/LTE độc lập, gọi thoại hai chiều ngắn và âm thanh. Gọi đi 5,012 giây và gọi đến 4,217 giây sau khi bắt máy thủ công theo lượt; cuộc gọi liên tục 20 giây chưa nghiệm thu. Sau khi khởi động lại bình thường bằng menu đã xác nhận máy mới bật, trình quản lý mới và IMS gốc, tự khôi phục 200 OK/LTE, số lệnh máy tính khởi động bằng 0. Thời gian từ trình quản lý tới đăng ký là 311,549 giây. Sau khi khởi động lại và rút USB, âm thanh hai chiều/LTE đã được chủ máy xác nhận, nhật ký hệ thống ghi hai lần kết nối và ngắt IMS/IR92; khoảng cách sự kiện là 7,475/6,710 giây. SIP hai chiều đầy đủ của lần này chưa được giữ lại, không ghi chung với SIP đầy đủ của lượt thủ công. Tham số hiện tại và log gốc ở thư mục riêng, bằng chứng công khai không chứa số, IMSI, ICCID, IMEI hay khóa.
 
-## 维护连接
+## Duy trì kết nối
 
-电脑还连接 Passport 时不能只靠默认 169.254.0.1 选择设备。使用已有的 Q10 私人 SSH 会话，保留其原主机密钥和授权，并在 `session.json` 写明已经识别的 USB 接口编号。socket 必须用 IP_UNICAST_IF 固定该接口，不额外绑定重复的本机源地址。每条远程命令再次检查 SQN100-3。
+Khi máy tính còn kết nối Passport thì không thể chỉ dựa vào `169.254.0.1` mặc định để chọn thiết bị. Dùng phiên SSH riêng của Q10 đã có, giữ nguyên host key và ủy quyền gốc của nó, và ghi rõ số hiệu interface USB đã nhận diện trong `session.json`. Socket phải dùng IP_UNICAST_IF để cố định interface đó, không gắn thêm địa chỉ nguồn cục bộ trùng lặp. Mỗi lệnh từ xa kiểm tra lại SQN100-3.
 
 ```powershell
-$env:BB10_Q10_REPO = '<此仓库的绝对路径>'
-$env:BB10_Q10_SESSION = '<已准备的 Q10 私人会话目录>'
-$env:BB10_Q10_REPORTS = '<本地报告目录>'
+$env:BB10_Q10_REPO = '<đường dẫn tuyệt đối của kho này>'
+$env:BB10_Q10_SESSION = '<thư mục phiên riêng của Q10 đã chuẩn bị>'
+$env:BB10_Q10_REPORTS = '<thư mục báo cáo cục bộ>'
 python experiments/q10_telecom/q10_telecom_control.py refresh
 python experiments/q10_telecom/q10_telecom_control.py telecom-preflight
 ```
 
-`refresh` 只在指定接口读取现有 /30 地址并查询 discovery，确认 SQN100-3 后更新私人会话目标。Root 启动前后 USB 地址可能不同。首次换卡后本次 SSH 未自行出现，机主打开一次 BlackBerry World 才恢复；这一步不计为电信自动重启验收。后续重启必须保持不打开辅助程序，再独立核验新开机标识、管理器/原生进程、当前 IMS 以及电脑端零启动命令。
+`refresh` chỉ đọc địa chỉ /30 hiện có trên interface đã chỉ định và truy vấn discovery, sau khi xác nhận SQN100-3 thì cập nhật mục tiêu phiên riêng. Địa chỉ USB có thể khác nhau trước và sau khi Root khởi động. Sau lần đổi SIM đầu tiên, SSH lần này không tự xuất hiện, chủ máy mở BlackBerry World một lần mới khôi phục; bước này không tính là nghiệm thu tự khởi động lại của Telecom. Các lần khởi động lại sau đó phải giữ nguyên việc không mở chương trình hỗ trợ, rồi kiểm chứng độc lập dấu hiệu bật máy mới, trình quản lý/tiến trình gốc, IMS hiện tại và tuyên bố máy tính không có lệnh khởi động.
 
-## 文件职责
+## Trách nhiệm từng file
 
-- `q10_readonly_archive_phone.py`：在原联通服务在线时冻结 78 个文件及必要的私有状态，并确认服务状态未被改变。电脑逐份校验散列。
-- `q10_stop_owned_phone.py`：仅针对当次准确散列与档案的旧 0.3.2 联通安装，空闲后调用原安装器停用；其他版本保留并拒绝处理。
-- `q10_call_recorder_phone.py`：仅记录当前开机、自有原生 IMS PID 的 SIP 和 LTE 样本，不发起电话、不修改服务或网络；finish 只结束记录器。
-- `q10_enable_controlled_reboot_phone.py`：严格核对人工双向声音/LTE、完整 SIP、当前 profile/开机/PID、同一张 SIM、原始备份、已拥有的 UE1/voice3 和开机入口，才启用本轮受控重启。它不等同于通用安装器已开放所有电信机型的自动启动。
-- `q10_accept_autostart_phone.py`：仅供维护者在完成正常重启及拔 USB 双向声音／LTE 验收后写入回执。核对手动轮完整 SIP、重启后 IMS 通话事件、受控开机记录、当前开机/PID/SIM、电脑端零启动命令声明及全部关键文件，写入后回读；不修改网络或启动服务。本轮回执已写入，明确记录重启后完整 SIP 未保留。
-- `q10_install_phase_probe_phone.py`、`q10_finish_prepared_install_phone.py`：归档当次安装准备错误的调查与收尾。后者只接受已知载荷的精确散列、完整文件、确切事务、无运行实例和原始策略；电脑验证原文备份回执后才完成该事务。它不是任意中断点的自动修复器。
+- `q10_readonly_archive_phone.py`: Đóng băng 78 file và trạng thái riêng cần thiết khi dịch vụ Unicom gốc đang trực tuyến, đồng thời xác nhận trạng thái dịch vụ không bị thay đổi. Máy tính kiểm tra hàm băm từng file.
+- `q10_stop_owned_phone.py`: Chỉ xử lý bản cài Unicom 0.3.2 cũ đúng hàm băm và hồ sơ của lần đó, gọi trình cài gốc dừng lại khi đã rỗi; phiên bản khác được giữ nguyên và từ chối xử lý.
+- `q10_call_recorder_phone.py`: Chỉ ghi mẫu SIP và LTE của lần bật máy hiện tại, IMS gốc thuộc sở hữu, không gọi điện, không sửa dịch vụ hay mạng; finish chỉ kết thúc trình ghi.
+- `q10_enable_controlled_reboot_phone.py`: Chỉ bật khởi động lại có kiểm soát trong lần này sau khi đối chiếu chặt chẽ âm thanh hai chiều/LTE do người kiểm tra thủ công, SIP đầy đủ, profile/lần bật máy/PID hiện tại, cùng SIM, bản sao lưu gốc, UE1/voice3 đã có và cổng bật máy. Nó không đồng nghĩa với việc trình cài chung đã mở tự khởi động cho mọi mẫu máy Telecom.
+- `q10_accept_autostart_phone.py`: Chỉ dành cho người bảo trì ghi biên nhận sau khi hoàn tất khởi động lại bình thường và nghiệm thu âm thanh hai chiều/LTE khi rút USB. Đối chiếu SIP đầy đủ của lượt thủ công, sự kiện gọi thoại IMS sau khởi động lại, bản ghi bật máy có kiểm soát, lần bật máy/PID/SIM hiện tại, tuyên bố máy tính không có lệnh khởi động và toàn bộ file then chốt, ghi xong thì đọc lại; không sửa mạng hay dịch vụ khởi động. Biên nhận của lần này đã ghi, nêu rõ SIP đầy đủ sau khởi động lại chưa được giữ lại.
+- `q10_install_phase_probe_phone.py`, `q10_finish_prepared_install_phone.py`: Lưu trữ quá trình điều tra và kết thúc lỗi chuẩn bị cài đặt của lần đó. File sau chỉ chấp nhận hàm băm chính xác của payload đã biết, file đầy đủ, giao dịch chính xác, không có instance đang chạy và chính sách gốc; máy tính chỉ hoàn tất giao dịch đó sau khi xác minh biên nhận sao lưu văn bản gốc. Nó không phải bộ sửa tự động cho bất kỳ điểm gián đoạn nào.
 
-本次修复了两个实际集成问题：数据设置 ON、实际服务 OFF 时应允许执行恢复入网的前置流程；手机 Python 的安装准备应从已校验并授予 scoped PathTrust 的安装目录导入 service。修正后正常更新与回读已经通过。
+Lần này đã sửa hai vấn đề tích hợp thực tế: khi cài đặt dữ liệu BẬT mà dịch vụ thực tế TẮT thì nên cho phép chạy quy trình tiền kiểm để khôi phục vào mạng; phần chuẩn bị cài đặt trong Python trên điện thoại nên import service từ thư mục cài đặt đã kiểm tra và được cấp PathTrust theo phạm vi. Sau khi sửa, cập nhật và đọc lại bình thường đã đạt.
 
-Q20 保留自己的成功配置，换出电信卡后保持关机。Passport 属于另一个活动会话，本轮没有向其发送命令。Q30 的提供器生命周期限制继续保留。
+Q20 giữ cấu hình thành công của riêng nó, sau khi rút SIM Telecom thì giữ tắt máy. Passport thuộc một phiên hoạt động khác, lần này không gửi lệnh nào tới nó. Giới hạn vòng đời provider của Q30 tiếp tục giữ nguyên.
 
-`device/operator_name.py` 与独立 `operator-name-start.sh` 管理本机 460-11 的名称补全：保留原厂表，只追加缺失的一行映射；用可撤销的 QNX 路径链接及 ONS 名称通知显示“中国电信”。未改动原有 12 个通话／入网／启动关键文件。r5 实测发现入口缺少 Root 完成等待；r6 补齐后，实际正常重启已核验新开机和全部新进程、IMS 200／LTE、名称自动恢复及机主顶部确认，电脑端启动／enable 均为零。
+`device/operator_name.py` cùng `operator-name-start.sh` độc lập quản lý việc bổ sung tên 460-11 trên máy này: giữ nguyên bảng gốc, chỉ nối thêm một dòng ánh xạ còn thiếu; dùng link đường dẫn QNX có thể thu hồi và thông báo tên ONS để hiển thị “中国电信”. Không thay đổi 12 file then chốt về gọi thoại/vào mạng/khởi động hiện có. Kiểm tra thực tế ở r5 phát hiện cổng thiếu bước chờ Root hoàn tất; r6 bổ sung xong, lần khởi động lại bình thường thực tế đã kiểm chứng máy mới bật và toàn bộ tiến trình mới, IMS 200/LTE, tên tự khôi phục và xác nhận trên đầu máy của chủ máy, máy tính khởi động/enable đều bằng 0.
 
-`q10_accept_final_name_boot_phone.py` 是最终核验器：电脑先核对本轮启动审计及机主确认，再构造 `state/final-name-boot-request.json`。核验器检查完整载荷与两个 addon 的散列、新开机和进程身份、同卡验收记录、名称的三处系统回读、UE1／voice3 及提供器归属，只保存验收元数据，不启动服务或修改网络。请求中的机主确认和零启动声明必须来自真实证据。
+`q10_accept_final_name_boot_phone.py` là bộ kiểm chứng cuối: máy tính đối chiếu trước nhật ký khởi động lần này và xác nhận của chủ máy, rồi tạo `state/final-name-boot-request.json`. Bộ kiểm chứng kiểm tra hàm băm của payload đầy đủ và hai addon, lần bật máy và danh tính tiến trình mới, bản ghi nghiệm thu cùng SIM, tên ở ba vị trí đọc lại của hệ thống, UE1/voice3 và thuộc quyền provider, chỉ lưu metadata nghiệm thu, không khởi động dịch vụ hay sửa mạng. Xác nhận của chủ máy và tuyên bố không khởi động trong yêu cầu phải lấy từ bằng chứng thật.

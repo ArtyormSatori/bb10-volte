@@ -1,7 +1,7 @@
-# Windows r63 与手机版 0.2.5.0
+# Windows r63 và bản điện thoại 0.2.5.0
 
-- 反馈包收集器不再读取处于隐藏状态的横幅文案（如未触发时的“刷写暂停”提示），`SetupWizard` 与 `FirmwareDialog` 在未锁定时同步清空该标签文本，避免误导排查。
-- Windows 驱动安装因冲突进程（例如 `nginx`、`RimDeviceManager`、`PeerManager`、`tunmgr`）停止时，状态栏直接显示具体冲突进程名称，并在“Windows 驱动”页补充安装前关闭冲突程序的提示。
-- USB 已连上但未能识别机型时，本地 USB 探测记录脱敏原因码（`discovery_reason`，如 `no_link_local_30`、`http_401`、`http_403`、`timeout`、`connection_refused`、`multiple_usb_links`），在连接检查与反馈包中明确提示排查方向，并说明离线下载固件可先拔线手动选型号。
+- Trình thu thập gói phản hồi không còn đọc văn bản biểu ngữ đang ở trạng thái ẩn (ví dụ gợi ý "tạm dừng ghi firmware" khi chưa kích hoạt), `SetupWizard` và `FirmwareDialog` khi chưa khóa sẽ đồng bộ xóa sạch văn bản của nhãn đó, tránh gây hiểu lầm khi khắc phục sự cố.
+- Khi cài đặt trình điều khiển Windows dừng vì tiến trình xung đột (ví dụ `nginx`, `RimDeviceManager`, `PeerManager`, `tunmgr`), thanh trạng thái hiển thị trực tiếp tên tiến trình xung đột cụ thể, đồng thời trang "Trình điều khiển Windows" bổ sung gợi ý đóng chương trình xung đột trước khi cài đặt.
+- Khi USB đã kết nối nhưng chưa nhận diện được mẫu máy, bản ghi dò USB cục bộ ghi lại mã lý do đã ẩn thông tin nhạy cảm (`discovery_reason`, ví dụ `no_link_local_30`, `http_401`, `http_403`, `timeout`, `connection_refused`, `multiple_usb_links`), nêu rõ hướng xử lý trong kiểm tra kết nối và gói phản hồi, đồng thời giải thích có thể rút cáp rồi chọn mẫu máy thủ công để tải firmware ngoại tuyến trước.
 
-手机版仍是 0.2.5.0，没有新的手机载荷。macOS 下载继续固定为封板 r43。本版没有新的通话、短信或数据验收。
+Bản điện thoại vẫn là 0.2.5.0, không có tải trọng điện thoại mới. Tải xuống macOS tiếp tục cố định ở bản đóng băng r43. Bản này không có nghiệm thu mới về gọi, nhắn tin hay dữ liệu.

@@ -1,66 +1,66 @@
-# 社区研究与适配进展（0.3.3）
+# Nghiên cứu cộng đồng và tiến độ thích ứng (0.3.3)
 
-**简体中文** | [English](COMMUNITY-RESEARCH.en.md)
+**Tiếng Việt** | [简体中文](COMMUNITY-RESEARCH.zh.md) | [English](COMMUNITY-RESEARCH.en.md)
 
-> **历史档案说明**：本文记录 0.3.3 阶段旧版单卡引擎的社区研究整合与早期 Passport 暂缓策略。自 r42 起，统一引擎（顶部「三网自动适配」及手机端 App）已采用「重启保留软件加密提供器」生命周期并开放 Q10、Q20、Passport（含 SQW100-1/3/4）及 P’9983 全 16 个目录型号；Passport 用户请直接使用「三网自动适配」或手机应用，而非旧版单卡预检入口。
+> **Ghi chú hồ sơ lịch sử**: bài này ghi lại quá trình tích hợp nghiên cứu cộng đồng của engine đơn SIM phiên bản cũ ở giai đoạn 0.3.3 cùng chiến lược tạm hoãn Passport ban đầu. Từ r42 trở đi, engine thống nhất (mục "Ba nhà mạng tự động thích ứng" ở đầu trang và App trên điện thoại) đã áp dụng vòng đời "giữ lại provider mã hóa phần mềm khi khởi động lại" và mở toàn bộ 16 mẫu trong danh mục của Q10, Q20, Passport (gồm SQW100-1/3/4) và P'9983; người dùng Passport hãy dùng trực tiếp "Ba nhà mạng tự động thích ứng" hoặc ứng dụng trên điện thoại, chứ không dùng lối vào kiểm tra trước đơn SIM phiên bản cũ.
 
-本次整合来自 [imqinyu/BB10DeviceVoLTEResearch](https://github.com/imqinyu/BB10DeviceVoLTEResearch)，由 [issue #1](https://github.com/Octo-o-o-o/bb10-volte/issues/1) 提供。引用固定在提交 [376f492](https://github.com/imqinyu/BB10DeviceVoLTEResearch/tree/376f492ade10efad371dca64d49fe39549820844)，日期为 2026-10-28。机器可读的来源、证据等级、限制和待验证项目见 [community-research.json](../materials/community-research.json)。
+Lần tích hợp này lấy từ [imqinyu/BB10DeviceVoLTEResearch](https://github.com/imqinyu/BB10DeviceVoLTEResearch), do [issue #1](https://github.com/Octo-o-o-o/bb10-volte/issues/1) cung cấp. Trích dẫn được cố định tại commit [376f492](https://github.com/imqinyu/BB10DeviceVoLTEResearch/tree/376f492ade10efad371dca64d49fe39549820844), ngày 2026-10-28. Nguồn, mức độ bằng chứng, giới hạn và các mục chờ xác minh ở dạng máy đọc được xem tại [community-research.json](../materials/community-research.json).
 
-2026-10-29 发布的 bb10root VoLTE Addon 已另作[源码与方案对照](UPSTREAM-ADDON-COMPARISON.md)。该记录属于源码观察，不加入这里的硬件成功案例，也不改变兼容性或恢复门槛。
+Bản bb10root VoLTE Addon phát hành ngày 2026-10-29 đã được [đối chiếu mã nguồn và phương án](UPSTREAM-ADDON-COMPARISON.md) riêng. Bản ghi đó thuộc về quan sát mã nguồn, không được đưa vào các trường hợp thành công phần cứng ở đây, cũng không làm thay đổi khả năng tương thích hay ngưỡng khôi phục.
 
-## 本版本已经整合
+## Phiên bản này đã tích hợp
 
-- 在桌面预检、CLI 和导出的报告中附上精确匹配的社区记录。匹配要求公开 Board_Type（或 Z30 型号）、系统版本及实际 SIM 的 MCC/MNC 同时一致，不使用所选模板代替实际网络身份。无精确匹配时不推断支持。
-- 读取白名单中的 Board_Type 以补充型号信息。它不能替代型号、ABI、系统版本和原生文件哈希；若与原有机型身份冲突则拒绝安装。
-- 只读采集 IMS 注册状态、LTE 大小写归一后的网络类型、VoLTE provisioning、工程语音域、DCA 语音域及 IR92 preconditions 的有限枚举。未知字段记为 null；不导出任意 PPS 内容、SIM 身份或异常原文。
-- 桌面注册判断兼容已观察到的 LTE/lte 两种拼写，仍要求本项目管理器和原生 IMS 存活、200 OK 及当前 LTE。
-- 暂停 Passport 自动安装、更新、启动及会触发提供器注销的恢复操作；继续允许预检、状态查看和报告导出。GUI、CLI、手机安装入口和启动入口执行一致的限制。
-- 保留现有 Q10 的补丁、语音策略、提供器实现和恢复流程。此次没有复制上游程序、二进制、发行 ZIP 或原厂运营商 XML。
+- Trong phần kiểm tra trước trên desktop, CLI và báo cáo xuất ra, đính kèm bản ghi cộng đồng khớp chính xác. Việc khớp yêu cầu Board_Type công khai (hoặc mẫu Z30), phiên bản hệ thống và MCC/MNC của SIM thực tế phải đồng thời trùng nhau, không dùng mẫu đã chọn để thay cho danh tính mạng thực tế. Khi không có khớp chính xác thì không suy luận là được hỗ trợ.
+- Đọc Board_Type trong danh sách cho phép để bổ sung thông tin mẫu máy. Nó không thay thế được mẫu máy, ABI, phiên bản hệ thống và hash file gốc; nếu xung đột với danh tính mẫu máy sẵn có thì từ chối cài đặt.
+- Chỉ thu thập ở chế độ chỉ đọc, với danh sách liệt kê hữu hạn: trạng thái đăng ký IMS, loại mạng sau khi chuẩn hóa chữ hoa/thường của LTE, VoLTE provisioning, miền thoại kỹ thuật, miền thoại DCA và IR92 preconditions. Trường không xác định ghi là null; không xuất nội dung PPS tùy ý, danh tính SIM hay văn bản gốc của lỗi.
+- Việc phán đoán đăng ký trên desktop tương thích với cả hai cách viết LTE/lte đã quan sát được, vẫn yêu cầu trình quản lý của dự án này và IMS gốc còn sống, 200 OK và LTE hiện tại.
+- Tạm dừng việc tự động cài đặt, cập nhật, khởi động Passport cùng thao tác khôi phục có thể kích hoạt việc hủy đăng ký provider; vẫn cho phép kiểm tra trước, xem trạng thái và xuất báo cáo. GUI, CLI, lối vào cài đặt trên điện thoại và lối vào khởi động thực thi cùng một giới hạn.
+- Giữ nguyên bản vá Q10 hiện có, chính sách thoại, triển khai provider và quy trình khôi phục. Lần này không sao chép chương trình, nhị phân, ZIP phát hành hay XML nhà mạng gốc của upstream.
 
-这些社区记录不会设置本项目的 hardware_validation 为已验收，不会改变原生哈希白名单，也不会自动拨号或修改手机配置。新版本尚未进行实机复测；既有 Q10 通话验收属于 0.3.2 及以前版本。
+Các bản ghi cộng đồng này sẽ không đặt `hardware_validation` của dự án này thành đã nghiệm thu, không làm thay đổi danh sách cho phép hash gốc, cũng không tự động quay số hay sửa cấu hình điện thoại. Phiên bản mới chưa thực hiện kiểm tra lại trên thực máy; nghiệm thu cuộc gọi Q10 hiện có thuộc về phiên bản 0.3.2 trở về trước.
 
-## 证据如何解释
+## Cách diễn giải bằng chứng
 
-| 精确组合（OS 均为 10.3.3.3216） | 来源等级 | 已报告结果 | 不能推断的结论 |
+| Tổ hợp chính xác (OS đều là 10.3.3.3216) | Mức nguồn | Kết quả đã báo cáo | Kết luận không thể suy ra |
 | --- | --- | --- | --- |
-| Classic AT&T / CLASSICATT / 移动 460-00 | 上游作者本地实验 | 注册、人工呼出和双向 RTP 的会话记录 | 来电成功、重启自动恢复、本工具安装成功 |
-| Classic Verizon / CLASSICVZW / 联通 460-01 | 上游贡献者报告＋作者 issue 补充 | 原档案记载注册，作者后续确认接打成功 | 本项目独立验收；新原始通话证据尚未提供 |
-| Passport / WINDERMERE4ROW / 联通 460-01 | 上游收录的贡献者报告 | 呼出及普通手机主叫的呼入成功 | 所有 Passport 可用、参数各自的因果关系、本工具恢复安全 |
-| Z30 STA100-3 / 移动 460-00 | 上游作者本地失败记录 | 当地网络未附着 LTE，报告能力为 B4/B13 | 所有 Z30 不支持 VoLTE，或更改 IMS 配置能解决频段问题 |
+| Classic AT&T / CLASSICATT / di động 460-00 | Thí nghiệm tại chỗ của tác giả upstream | Bản ghi phiên gồm đăng ký, cuộc gọi đi thủ công và RTP hai chiều | Cuộc gọi đến thành công, tự khôi phục sau khởi động lại, công cụ này cài đặt thành công |
+| Classic Verizon / CLASSICVZW / Unicom 460-01 | Báo cáo của cộng tác viên upstream + tác giả bổ sung trong issue | Hồ sơ gốc ghi đã đăng ký, tác giả sau đó xác nhận gọi đi gọi đến đều thành công | Dự án này nghiệm thu độc lập; chưa cung cấp bằng chứng cuộc gọi gốc mới |
+| Passport / WINDERMERE4ROW / Unicom 460-01 | Báo cáo cộng tác viên do upstream thu thập | Cuộc gọi đi và cuộc gọi đến từ điện thoại thường do máy chủ gọi đều thành công | Mọi Passport đều dùng được, quan hệ nhân quả của từng tham số, công cụ này khôi phục an toàn |
+| Z30 STA100-3 / di động 460-00 | Bản ghi thất bại tại chỗ của tác giả upstream | Mạng địa phương không bám LTE, khả năng báo cáo là B4/B13 | Mọi Z30 đều không hỗ trợ VoLTE, hoặc đổi cấu hình IMS có thể giải quyết vấn đề băng tần |
 
-10 月 28 日的 Q20 新快照处于 LTE 已附着、IMS idle 状态，不能把它算作当天再次通话成功。Q20 来电失败反馈缺少完整的逐变体诊断。表中“上游作者本地”不是本项目维护者的独立实测；来源详见固定提交中的 [验证记录](https://github.com/imqinyu/BB10DeviceVoLTEResearch/blob/376f492ade10efad371dca64d49fe39549820844/docs/05-validation-and-evidence.md)。
+Ảnh chụp nhanh Q20 mới ngày 28 tháng 10 ở trạng thái LTE đã bám, IMS idle, không thể tính là cuộc gọi thành công lần nữa trong ngày hôm đó. Phản hồi cuộc gọi đến Q20 thất bại thiếu chẩn đoán đầy đủ theo từng biến thể. Cụm "tại chỗ của tác giả upstream" trong bảng không phải là thực đo độc lập của người duy trì dự án này; chi tiết nguồn xem [bản ghi xác minh](https://github.com/imqinyu/BB10DeviceVoLTEResearch/blob/376f492ade10efad371dca64d49fe39549820844/docs/05-validation-and-evidence.md) trong commit cố định.
 
-## Passport 为什么暂缓自动操作
+## Vì sao Passport tạm hoãn thao tác tự động
 
-上游的 Passport 贡献记录描述了注销软件加密提供器后 io-pkt 重启、USB 连接中断，并选择让提供器保留至重启。我们的 Q10 流程在停止自有 IMS、清理自有 VPN 并检查无活动 VPN 后注销提供器；这些检查尚不能证明 Passport 不会复现该问题。
+Bản ghi đóng góp Passport của upstream mô tả việc sau khi hủy đăng ký provider mã hóa phần mềm thì io-pkt khởi động lại, kết nối USB bị ngắt, và chọn cách để provider giữ lại tới khi khởi động lại. Quy trình Q10 của chúng ta hủy đăng ký provider sau khi dừng IMS tự có, dọn VPN tự có và kiểm tra không còn VPN đang hoạt động; các kiểm tra này chưa đủ để chứng minh Passport sẽ không tái hiện vấn đề đó.
 
-当前按 Passport 家族保守暂停，而不是声称所有 Passport 都必然失败。恢复策略及真实设备验证完成前，实验试用选项不能绕过。已有旧版本服务也不会被新桌面工具自动停止、覆盖或迁移；请保留现场、查看状态并提供脱敏报告，由维护者依据实际 Root/addon、IMS/SA 清理和模块加载状态制定恢复步骤。仅更换电脑端程序不能修改旧手机端代码；不要把新限制理解为旧版本自动获得修复。
+Hiện tại tạm dừng một cách thận trọng theo họ Passport, chứ không tuyên bố mọi Passport đều chắc chắn thất bại. Trước khi hoàn tất chiến lược khôi phục và xác minh trên thiết bị thật, tùy chọn dùng thử nghiệm không thể vượt qua. Dịch vụ phiên bản cũ đã có cũng sẽ không bị công cụ desktop mới tự động dừng, ghi đè hay di chuyển; hãy giữ nguyên hiện trường, xem trạng thái và cung cấp báo cáo đã khử nhạy cảm, để người duy trì căn cứ vào trạng thái Root/addon thực tế, việc dọn IMS/SA và trạng thái tải module mà đưa ra bước khôi phục. Chỉ đổi chương trình phía máy tính không thể sửa code phía điện thoại của phiên bản cũ; đừng hiểu giới hạn mới là phiên bản cũ tự động được sửa.
 
-重新开放至少需要明确的注销复现条件、清理后状态、网络/USB 可用性、重复启用、正常重启和真实双向通话结果。另一条路线是提供器保留至重启，但这需要单独的状态模型，不能仍报告“已完全恢复”。
+Để mở lại, ít nhất cần điều kiện tái hiện việc hủy đăng ký rõ ràng, trạng thái sau khi dọn, tính khả dụng của mạng/USB, việc bật lại nhiều lần, khởi động lại bình thường và kết quả cuộc gọi hai chiều thật. Một hướng khác là để provider giữ lại tới khi khởi động lại, nhưng hướng này cần mô hình trạng thái riêng, không thể vẫn báo là "đã khôi phục hoàn toàn".
 
-## 来电诊断与后续验证
+## Chẩn đoán cuộc gọi đến và xác minh tiếp theo
 
-报告的 incoming_diagnostics 只描述配置快照；call_acceptance 始终为 not_assessed。Provisioning=1 或 UsePreconditions=0 不等于可接电话。
+`incoming_diagnostics` đã báo cáo chỉ mô tả ảnh chụp nhanh cấu hình; `call_acceptance` luôn là `not_assessed`. Provisioning=1 hay UsePreconditions=0 không tương đương với việc nghe được điện thoại.
 
-1. 用真实手机主叫，先判断 INVITE 是否到达 BB10。
-2. 到达后区分设备拒绝、振铃、主叫 CANCEL、接听/ACK 和音频问题。
-3. 对照当前运营商自己的用户配置，逐项验证 provisioning、工程语音域、IR92 参数；每次只改变一个变量并保留原状态。
-4. 完成双方声音、全程 LTE、拔 USB、正常重启和较长通话的验证。
+1. Dùng điện thoại thật gọi đến trước, phán đoán xem INVITE có tới được BB10 hay không.
+2. Sau khi tới, phân biệt thiết bị từ chối, đổ chuông, máy chủ CANCEL, nghe máy/ACK và vấn đề âm thanh.
+3. Đối chiếu cấu hình người dùng của chính nhà mạng đó, kiểm tra từng mục provisioning, miền thoại kỹ thuật, tham số IR92; mỗi lần chỉ đổi một biến và giữ nguyên trạng thái gốc.
+4. Hoàn tất việc xác minh âm thanh hai bên, LTE suốt cuộc gọi, rút USB, khởi động lại bình thường và cuộc gọi dài hơn.
 
-上游工程枚举 override=5 与 DCA 的 voice_domain_preference_EUTRAN=3 属于不同接口，不能互换。联通 carrier 36 的文件不能复制到移动 carrier 404。上游最终成功的来电仍出现 183/PRACK，因此没有证据把关闭 preconditions 归为唯一修复；本版本不写这些候选参数。
+Liệt kê kỹ thuật của upstream `override=5` và DCA `voice_domain_preference_EUTRAN=3` thuộc về hai giao diện khác nhau, không thể thay thế cho nhau. File carrier 36 của Unicom không thể sao chép sang carrier 404 của di động. Cuộc gọi đến thành công cuối cùng của upstream vẫn xuất hiện 183/PRACK, nên không có bằng chứng quy việc tắt preconditions là cách sửa duy nhất; phiên bản này không ghi các tham số ứng cử viên đó.
 
-黑莓小点作为注册指示的方案已记录为可选功能候选；本版本没有安装监控器或写入 Navigator。图标代表注册状态的设计也必须区分通话验收，并验证大小写、状态过期、停止恢复和飞行模式切换。
+Phương án dùng dấu chấm nhỏ của BlackBerry làm chỉ báo đăng ký đã được ghi là ứng cử viên tính năng tùy chọn; phiên bản này không cài đặt trình giám sát hay ghi vào Navigator. Thiết kế biểu tượng đại diện cho trạng thái đăng ký cũng phải phân biệt với nghiệm thu cuộc gọi, đồng thời xác minh chữ hoa/thường, trạng thái hết hạn, việc dừng khôi phục và chuyển đổi chế độ máy bay.
 
-## 来源与许可
+## Nguồn và giấy phép
 
-上游 NOTICE 明确未选择项目级许可证，且收录了其他贡献者材料。作者已在 [issue 回复](https://github.com/Octo-o-o-o/bb10-volte/issues/1#issuecomment-6472554806) 明确允许复用其材料；项目级许可证仍未更新，其他贡献者材料的单独授权范围尚未核实。我们在 [确认问题](https://github.com/Octo-o-o-o/bb10-volte/issues/1#issuecomment-6472384217) 记录了许可及第三方贡献的授权问题。
+NOTICE của upstream nêu rõ chưa chọn giấy phép cấp dự án, và đã thu thập tài liệu của các cộng tác viên khác. Tác giả đã [trả lời trong issue](https://github.com/Octo-o-o-o/bb10-volte/issues/1#issuecomment-6472554806) cho phép rõ ràng việc tái sử dụng tài liệu của mình; giấy phép cấp dự án vẫn chưa được cập nhật, phạm vi ủy quyền riêng của tài liệu các cộng tác viên khác chưa được xác minh. Chúng ta đã ghi vấn đề giấy phép và ủy quyền đóng góp của bên thứ ba trong [issue xác nhận](https://github.com/Octo-o-o-o/bb10-volte/issues/1#issuecomment-6472384217).
 
-本次新增代码由本项目编写，资料表是自行整理的事实摘要及链接，未将上游内容重新声明为本项目许可证或重新分发。后续若复制代码或构建产物，必须按确认后的许可保留署名、通知和来源。中英文 README 最下方保留致谢。
+Code mới thêm lần này do chính dự án này viết, bảng tài liệu là bản tóm tắt sự thật và liên kết do chúng ta tự sắp xếp; không tuyên bố lại nội dung upstream theo giấy phép của dự án này hay phân phối lại. Về sau nếu sao chép code hay sản phẩm build, phải giữ lại ghi công, thông báo và nguồn theo giấy phép đã xác nhận. Phần cuối README tiếng Trung và tiếng Anh vẫn giữ lời cảm ơn.
 
-## 作者补充与自启动限制
+## Bổ sung của tác giả và giới hạn tự khởi động
 
-作者在 [issue 回复](https://github.com/Octo-o-o-o/bb10-volte/issues/1#issuecomment-6472554806) 确认：移动卡设备（称为 sqc-2）只实现呼出，另外两台已实现接打。此处保留为作者陈述，不升级为本工具独立实测，也不据简称新增型号映射。
+Tác giả [trả lời trong issue](https://github.com/Octo-o-o-o/bb10-volte/issues/1#issuecomment-6472554806) xác nhận: thiết bị dùng thẻ di động (gọi là sqc-2) chỉ thực hiện được cuộc gọi đi, hai máy còn lại đã thực hiện được cả gọi đi và gọi đến. Chỗ này giữ nguyên lời tác giả, không nâng lên thành thực đo độc lập của công cụ này, cũng không dựa vào tên gọi tắt để thêm ánh xạ mẫu máy mới.
 
-作者随后[确认](https://github.com/Octo-o-o-o/bb10-volte/issues/1#issuecomment-6472916859)：卡开机动画的是其移动卡 Classic（称为 sqc-2），使用 addon 启动；他怀疑配置方式有问题，原因仍未查清，不建议重新冒险复现。这不是所有机型都会失败的证据。为此，所有未验收的机型／运营商组合仅允许手动启动，须将配置 runtime.autostart 设为 false；三个试用模板已默认关闭自动启动。Q20 使用默认联通配置时，也需在“自定义 → 运行选项”关闭自动启动后重新检查。CLI 的 enable 和手机端入口同样不能绕过此限制。已有验收的 Q10 SQN100-3＋默认联通参数保留原有自动启动。Passport 还受到独立的提供器生命周期限制，关闭自动启动并不会放行其自动操作。
+Tác giả sau đó [xác nhận](https://github.com/Octo-o-o-o/bb10-volte/issues/1#issuecomment-6472916859): máy bị kẹt ở hoạt ảnh khởi động là chiếc Classic dùng thẻ di động của anh ấy (gọi là sqc-2), dùng addon để khởi động; anh ấy nghi ngờ cách cấu hình có vấn đề, nguyên nhân vẫn chưa làm rõ, không khuyến nghị tái hiện mạo hiểm. Đây không phải là bằng chứng cho thấy mọi mẫu máy đều sẽ thất bại. Vì vậy, mọi tổ hợp mẫu máy／nhà mạng chưa nghiệm thu chỉ cho phép khởi động thủ công, phải đặt cấu hình `runtime.autostart` thành false; ba mẫu dùng thử đã mặc định tắt tự khởi động. Khi Q20 dùng cấu hình Unicom mặc định, cũng cần tắt tự khởi động trong "Tùy chỉnh → Tùy chọn chạy" rồi kiểm tra lại. Lệnh enable của CLI và lối vào trên điện thoại cũng không thể vượt qua giới hạn này. Tổ hợp đã nghiệm thu Q10 SQN100-3 + tham số Unicom mặc định giữ nguyên tự khởi động như cũ. Passport còn chịu giới hạn vòng đời provider độc lập, việc tắt tự khởi động không làm cho thao tác tự động của nó được phép.
 
-旧版本安装不会因更新电脑程序而自动变更配置；请先按当前可用的恢复流程处理旧配置，再在关闭自动启动的请求下更新。Passport 旧安装继续保留现场，由维护者确认恢复方案。受影响设备与 addon 入口已获作者补充；提供器注销故障和完整恢复过程仍需既有脱敏证据，不要求重新触发故障。
+Việc cài đặt phiên bản cũ sẽ không tự đổi cấu hình chỉ vì cập nhật chương trình máy tính; hãy xử lý cấu hình cũ theo quy trình khôi phục hiện có trước, rồi cập nhật theo yêu cầu đã tắt tự khởi động. Cài đặt cũ trên Passport tiếp tục giữ nguyên hiện trường, để người duy trì xác nhận phương án khôi phục. Thiết bị bị ảnh hưởng và lối vào addon đã nhận được bổ sung của tác giả; sự cố hủy đăng ký provider và quy trình khôi phục đầy đủ vẫn cần bằng chứng đã khử nhạy cảm sẵn có, không yêu cầu kích hoạt lại sự cố.

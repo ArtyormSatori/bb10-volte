@@ -1,86 +1,86 @@
-# BB10 短信域选择与重复接收排查
+# Lựa chọn miền SMS và điều tra nhận trùng trên BB10
 
-**r14 发布范围：** 服务启用原生 MT ACK 关联修复。Q20／联通与 Passport／移动的原生短短信、两段长短信、相同内容两条独立消息、无重复观察及双向短通话已通过。完整范围见[实机验收](SMS-ROOT-ACCEPTANCE-2026-11-01.md)。离线验证器仍只证明指令和 ELF 条件，构造器默认保留语音模式供显式比较。
+**Phạm vi phát hành r14:** dịch vụ bật sửa liên kết ACK gốc của MT. SMS ngắn gốc, SMS dài hai đoạn, hai tin nhắn độc lập cùng nội dung, không quan sát thấy trùng lặp và cuộc gọi ngắn hai chiều trên Q20／Unicom và Passport／di động đã qua. Phạm vi đầy đủ xem [nghiệm thu thực máy](SMS-ROOT-ACCEPTANCE-2026-11-01.md). Trình kiểm tra ngoại tuyến vẫn chỉ chứng minh điều kiện lệnh và ELF, trình tạo mặc định giữ chế độ thoại để so sánh một cách tường minh.
 
 [English](SMS-DIAGNOSTICS.en.md)
 
-2026-11-01：已加入发送侧配置候选修复和离线诊断工具；后续已定位并实现[MT ACK 原生关联修复候选](SMS-ACK-NATIVE.md)。初次离线调查没有连接、改写手机或发送短信；随后完成的两机实测见上方 r14 范围。此前九项组合的验收范围是语音、换卡和显示，不能当作短信验收。
+Ngày 2026-11-01: đã thêm ứng cử viên sửa cấu hình phía gửi và công cụ chẩn đoán ngoại tuyến; sau đó đã xác định vị trí và triển khai [ứng cử viên sửa liên kết ACK gốc của MT](SMS-ACK-NATIVE.md). Lần điều tra ngoại tuyến đầu tiên không kết nối, ghi đè điện thoại hay gửi SMS; hai lần thực đo sau đó xem phạm vi r14 ở trên. Trước đây phạm vi nghiệm thu của chín tổ hợp là thoại, đổi SIM và hiển thị, không thể coi là nghiệm thu SMS.
 
-反馈为 Q20、10.3.3.3216、AutoRoot v4、联通 460-01：MT 每隔约 30 秒重投，共四次且 RP 参考号变化；MO 先尝试 CS，随后出现 `no retry default`。只有反馈摘要，没有该设备原始日志，以下区分静态分析、历史日志与尚待验证的推断。
+Phản hồi là Q20, 10.3.3.3216, AutoRoot v4, Unicom 460-01: MT gửi lại khoảng mỗi 30 giây, tổng cộng bốn lần và số tham chiếu RP thay đổi; MO thử CS trước, sau đó xuất hiện `no retry default`. Chỉ có tóm tắt phản hồi, không có nhật ký gốc của thiết bị đó, dưới đây phân biệt phân tích tĩnh, nhật ký lịch sử và suy luận vẫn chờ kiểm chứng.
 
-## 发送侧：配置声明与实际域选择是两步
+## Phía gửi: khai báo cấu hình và lựa chọn miền thực tế là hai bước
 
-固定版本的原厂 `ims_rrm` 中，LTE 的短信域选择位于 `0x63378`。已注册且内部 `smsIP` 状态为真时返回 PS（2）；否则返回 CS（1）。这与语音域选择分开，现有语音补丁不会自动启用短信 PS。这里讨论本项目支持的 LTE 路径，不能推广到其他固件或 WFC。
+Trong `ims_rrm` gốc của phiên bản cố định, lựa chọn miền SMS của LTE nằm tại `0x63378`. Khi đã đăng ký và trạng thái `smsIP` nội bộ là đúng thì trả về PS (2); nếu không thì trả về CS (1). Việc này tách biệt với lựa chọn miền thoại, bản vá thoại hiện có sẽ không tự bật SMS PS. Ở đây chỉ bàn đường LTE mà dự án này hỗ trợ, không mở rộng sang firmware khác hay WFC.
 
-`IMS_services` 中声明 `sms` 只声明能力。本仓库此前没有显式应用下面的原生短信策略：
+Việc khai báo `sms` trong `IMS_services` chỉ khai báo năng lực. Kho này trước đây chưa áp dụng tường minh chính sách SMS gốc dưới đây:
 
 ```text
-PPS 对象：/pps/services/carrier_config/ims/ims
-字段：SMS_Over_IP_Network_Indication:b:true
+Đối tượng PPS: /pps/services/carrier_config/ims/ims
+Trường: SMS_Over_IP_Network_Indication:b:true
 ```
 
-证据链为 IMS carrier 字典 ID `0x45` → `0x105692` 调用配置 setter `0x93cda` → 配置 ID `0x66` 经 `0x9091c` 写入域选择对象的 byte `+9`（`0x9097e`）。原厂二进制 SHA-256 与定位记录见[脱敏证据](../materials/sms-investigation-2026-11-01.json)。
+Chuỗi bằng chứng là từ điển IMS carrier ID `0x45` → `0x105692` gọi setter cấu hình `0x93cda` → ID cấu hình `0x66` qua `0x9091c` ghi byte `+9` của đối tượng lựa chọn miền (`0x9097e`). SHA-256 của nhị phân gốc và bản ghi xác định vị trí xem [bằng chứng đã khử nhạy cảm](../materials/sms-investigation-2026-11-01.json).
 
-另一个输入是 `/pps/services/carrier_config/radio_common/cellular_protocol_configuration` 的 `sms_over_ip_indication:b:true`，其原生应用路径也进入上述 setter。候选修复选择 IMS 对象的字段，没有额外写 radio_common。它修正的是原生 IMS 的短信域决策；外层蜂窝服务是否仍先尝试 CS，需要在实机 MO 日志中验证。
+Một đầu vào khác là `sms_over_ip_indication:b:true` của `/pps/services/carrier_config/radio_common/cellular_protocol_configuration`, đường áp dụng gốc của nó cũng đi vào setter nêu trên. Ứng cử viên sửa chọn trường của đối tượng IMS, không ghi thêm radio_common. Nó sửa quyết định miền SMS của IMS gốc; dịch vụ di động lớp ngoài có còn thử CS trước hay không cần kiểm chứng trong nhật ký MO thực máy.
 
-[service.py](../device/service.py) 现在让 `ims.sms=true` 同时声明 SMS 服务并写入这个布尔值；关闭 SMS 时写 `b:false`。初次应用前保存字段原值，停用时恢复原值或原来的缺失状态，遇到并发配置冲突拒绝覆盖。旧安装必须先恢复再扩展配置日志；统一升级器支持备份并更新这份服务文件。
+[service.py](../device/service.py) hiện để `ims.sms=true` vừa khai báo dịch vụ SMS vừa ghi giá trị boolean này; khi tắt SMS thì ghi `b:false`. Trước lần áp dụng đầu tiên, lưu giá trị gốc của trường, khi dừng thì khôi phục giá trị gốc hoặc trạng thái thiếu ban đầu, gặp xung đột cấu hình đồng thời thì từ chối ghi đè. Cài đặt cũ phải khôi phục trước rồi mới mở rộng nhật ký cấu hình; trình nâng cấp thống nhất hỗ trợ sao lưu và cập nhật file dịch vụ này.
 
-这不是无条件强制 PS：仍要求 IMS 注册和原生网络状态允许 SMS。`SmsConfig: smsOverIp[0]=1` 的默认值日志也不能证明 setter 已运行：历史日志中它与 `domain 1` 同时出现。修改 `routingPreference`、看到 `allowVoLteProvisioning=0` 或补造 `imsconfig`，均不足以证明短信域已改变。
+Đây không phải ép PS vô điều kiện: vẫn yêu cầu IMS đã đăng ký và trạng thái mạng gốc cho phép SMS. Nhật ký giá trị mặc định `SmsConfig: smsOverIp[0]=1` cũng không chứng minh setter đã chạy: trong nhật ký lịch sử, nó xuất hiện cùng lúc với `domain 1`. Việc sửa `routingPreference`, thấy `allowVoLteProvisioning=0` hay tự tạo `imsconfig` đều không đủ để chứng minh miền SMS đã đổi.
 
-`ImsApiSmsSend` 的 `no retry default` 出现在构造函数 `0x7cfa8`：CS 已尝试时把默认重试策略置零。它本身并非“禁止首次 IMS 发送”的总开关。`process`（`0x7c0de`）还检查域选择、网络失败禁用状态和之前的 IMS 尝试次数。应先确认一次 MO 是否进入 `domain 2`、`sendSms=1`；若仍失败，再定位该次实际拒绝原因。本次没有修改原生重试次数，也没有加入自动重发短信。
+`no retry default` của `ImsApiSmsSend` xuất hiện trong constructor `0x7cfa8`: khi CS đã thử thì đặt chính sách thử lại mặc định thành 0. Bản thân nó không phải là "công tắc tổng cấm lần gửi IMS đầu tiên". `process` (`0x7c0de`) còn kiểm tra lựa chọn miền, trạng thái vô hiệu do lỗi mạng và số lần thử IMS trước đó. Nên xác nhận trước một lần MO có vào `domain 2`, `sendSms=1` hay không; nếu vẫn thất bại thì xác định vị trí nguyên nhân từ chối thực tế của lần đó. Lần này không sửa số lần thử lại gốc, cũng không thêm tự gửi lại SMS.
 
-## 接收侧：RP 参考号正确仍不足以完成关联
+## Phía nhận: số tham chiếu RP đúng vẫn chưa đủ để hoàn tất liên kết
 
-根据 [ETSI TS 124 341 V12.6.0 §5.3.2.4](https://www.etsi.org/deliver/etsi_ts/124300_124399/124341/12.06.00_60/ts_124341v120600p.pdf)，MT 的 RP-ACK/RP-ERROR 通过另一条 SIP MESSAGE 上报：`In-Reply-To` 对应下行 MESSAGE 的 `Call-ID`，Request-URI 和 To 使用下行 `P-Asserted-Identity` 指示的 IP-SM-GW。ACK 使用新的自身 Call-ID，并不能单独判为错误。
+Theo [ETSI TS 124 341 V12.6.0 §5.3.2.4](https://www.etsi.org/deliver/etsi_ts/124300_124399/124341/12.06.00_60/ts_124341v120600p.pdf), RP-ACK/RP-ERROR của MT được báo cáo qua một SIP MESSAGE khác: `In-Reply-To` ứng với `Call-ID` của MESSAGE chiều xuống, Request-URI và To dùng IP-SM-GW mà `P-Asserted-Identity` chiều xuống chỉ ra. Việc ACK dùng Call-ID mới của chính nó không thể một mình phán là lỗi.
 
-需要在同一事务中核对 RP 参考号、关联头、网关目标和实际 SIP 响应。“delivered over SIP” 的日志文案不能替代这些检查。若网关无法关联，重投是合理怀疑；但当前证据不能把这次四次重投定性为联通 IP-SM-GW 的已知缺陷，也不能认定所有 SIP 400 都是相同原因。
+Cần đối chiếu số tham chiếu RP, header liên kết, mục tiêu gateway và phản hồi SIP thực tế trong cùng một giao dịch. Văn bản nhật ký "delivered over SIP" không thay thế được các kiểm tra này. Nếu gateway không liên kết được, việc gửi lại là nghi ngờ hợp lý; nhưng bằng chứng hiện tại không thể định tính bốn lần gửi lại lần này là khiếm khuyết đã biết của IP-SM-GW Unicom, cũng không thể kết luận mọi SIP 400 đều cùng nguyên nhân.
 
-不能仅按 RP 参考号去重：反馈中的重投每次都换参考号。按正文去重又可能吞掉用户确实收到的相同内容短信。本次未给 Hub 加掩盖症状的去重层。
+Không thể chỉ khử trùng lặp theo số tham chiếu RP: các lần gửi lại trong phản hồi mỗi lần đều đổi số tham chiếu. Khử trùng lặp theo nội dung lại có thể nuốt mất SMS cùng nội dung mà người dùng thực sự nhận được. Lần này không thêm lớp khử trùng lặp che triệu chứng cho Hub.
 
-## 其他设备与运营商
+## Thiết bị và nhà mạng khác
 
-离线检查了 19 份不同 SHA-256 的历史日志，覆盖三机三网，其中仅两份捕获了 SMS 事务。它们来自此前的语音验收，采样窗口有限。
+Đã kiểm tra ngoại tuyến 19 nhật ký lịch sử có SHA-256 khác nhau, bao phủ ba máy ba mạng, trong đó chỉ hai nhật ký bắt được giao dịch SMS. Chúng lấy từ lần nghiệm thu thoại trước đây, cửa sổ lấy mẫu có hạn.
 
-| 设备 | 移动 460-00 | 联通 460-01 | 电信 460-11 |
+| Thiết bị | Di động 460-00 | Unicom 460-01 | Telecom 460-11 |
 | --- | --- | --- | --- |
-| Q10 SQN100-3 | 窗口内无 SMS 事务 | 窗口内无 SMS 事务 | 窗口内无 SMS 事务 |
-| Q20 SQC100-2 | RP-ACK 收到 SIP 400 | 本次用户反馈；历史窗口无 SMS 事务 | 窗口内无 SMS 事务 |
-| Passport SQW100-4 | 窗口内无 SMS 事务 | 窗口内无 SMS 事务 | RP-ACK 收到 `400 Cannot find In-Reply-To` |
+| Q10 SQN100-3 | Trong cửa sổ không có giao dịch SMS | Trong cửa sổ không có giao dịch SMS | Trong cửa sổ không có giao dịch SMS |
+| Q20 SQC100-2 | RP-ACK nhận SIP 400 | Phản hồi của người dùng lần này; cửa sổ lịch sử không có giao dịch SMS | Trong cửa sổ không có giao dịch SMS |
+| Passport SQW100-4 | Trong cửa sổ không có giao dịch SMS | Trong cửa sổ không có giao dịch SMS | RP-ACK nhận `400 Cannot find In-Reply-To` |
 
-用户没有给出 Q20 的硬件变体，不能用反馈确认 SQC100-2 已复现。Q20 移动证据为 `capture-19`（下行 4300 行、ACK 4347 行）；Passport 电信为 `capture-01`（下行 797 行、ACK 844 行、明确拒绝 868 行）。日志哈希、元数据来源及脱敏解析结果见[证据文件](../materials/sms-investigation-2026-11-01.json)。两份均显示默认 `smsOverIp[0]=1`、实际短信 `domain 1`，随后通过“MT 来自 IMS”的例外路径发送 ACK。
+Người dùng không cho biết biến thể phần cứng của Q20, không thể dùng phản hồi để xác nhận SQC100-2 đã tái hiện. Bằng chứng di động của Q20 là `capture-19` (chiều xuống dòng 4300, ACK dòng 4347); Telecom của Passport là `capture-01` (chiều xuống dòng 797, ACK dòng 844, từ chối rõ ràng dòng 868). Hash nhật ký, nguồn siêu dữ liệu và kết quả phân tích đã khử nhạy cảm xem [file bằng chứng](../materials/sms-investigation-2026-11-01.json). Cả hai đều hiển thị mặc định `smsOverIp[0]=1`, SMS thực tế dùng `domain 1`, sau đó gửi ACK qua đường ngoại lệ "MT đến từ IMS".
 
-三机使用相同受校验的原生 IMS 二进制和公共配置路径，因此发送侧遗漏可能跨机型、跨运营商出现。后续静态分析也确认九种组合共用缺少关联头构造的 raw 3GPP ACK 路径，见[原生定位与候选](SMS-ACK-NATIVE.md)。已观察到的 ACK 拒绝跨越两家运营商和两款设备；移动的 `Decode SIP message Fail` 不能仅凭状态码归因，其余组合是未知，不能计作短信通过。
+Ba máy dùng cùng nhị phân IMS gốc đã kiểm tra và đường cấu hình chung, nên việc bỏ sót phía gửi có thể xuất hiện xuyên mẫu máy, xuyên nhà mạng. Phân tích tĩnh sau đó cũng xác nhận chín tổ hợp dùng chung đường ACK 3GPP raw thiếu cấu trúc header liên kết, xem [xác định vị trí gốc và ứng cử viên](SMS-ACK-NATIVE.md). Việc từ chối ACK đã quan sát được trải qua hai nhà mạng và hai thiết bị; `Decode SIP message Fail` của di động không thể chỉ dựa vào mã trạng thái mà quy nguyên nhân, các tổ hợp còn lại là chưa biết, không được tính là SMS đã qua.
 
-## 查看 SIP 与 In-Reply-To
+## Xem SIP và In-Reply-To
 
-先在已有可信 Root shell 中只读采集 `/bin/slog2info -b ims_rrm`，保留当前 IMS PID、时间戳和完整的 `<<<<<< IN` / `>>>>>> OUT` 块。避免只截取包含 `ACK` 的几行，事务关联还需要下行 Call-ID、CSeq、Via branch 和响应。
+Trước hết, trong shell Root đáng tin đã có, chỉ thu thập ở chế độ chỉ đọc `/bin/slog2info -b ims_rrm`, giữ lại PID IMS hiện tại, dấu thời gian và toàn bộ khối `<<<<<< IN` / `>>>>>> OUT`. Tránh chỉ cắt vài dòng có chứa `ACK`, việc liên kết giao dịch còn cần Call-ID chiều xuống, CSeq, Via branch và phản hồi.
 
-原生 `SipLogger`（`0x132e50`）会在 slog2 输出前将 `In-Reply-To` 值替换为 `PII`（`0x133060` → `0x1330a8`）。PII 不是实际发出的值；日志缺字段也不能单凭这一点证明线上报文缺字段。
+`SipLogger` gốc (`0x132e50`) sẽ thay giá trị `In-Reply-To` thành `PII` trước khi xuất ra slog2 (`0x133060` → `0x1330a8`). PII không phải giá trị thực tế đã gửi; việc nhật ký thiếu trường cũng không thể chỉ dựa vào điểm này để chứng minh bản tin trên đường thiếu trường.
 
-原生还识别以下文件日志设置，位于 `/pps/services/ims/status_persistent`：
+Phía gốc còn nhận diện các cài đặt nhật ký file dưới đây, nằm trong `/pps/services/ims/status_persistent`:
 
-| 字段 | 类型／用途 |
+| Trường | Loại / Mục đích |
 | --- | --- |
-| `logSipToFile` | 布尔值；请求写入原生 SIP 文件 |
-| `logSipBody` | 布尔值；是否记录正文，核对 RPDU 时才需要 |
-| `logSipMaxFileSize`、`logSipMaxNumFiles` | 整数；原生轮转控制，本次未验证单位与合适取值 |
+| `logSipToFile` | Giá trị boolean; yêu cầu ghi SIP gốc ra file |
+| `logSipBody` | Giá trị boolean; có ghi phần thân hay không, chỉ cần khi đối chiếu RPDU |
+| `logSipMaxFileSize`, `logSipMaxNumFiles` | Số nguyên; điều khiển luân chuyển gốc, lần này chưa kiểm chứng đơn vị và giá trị phù hợp |
 
-文件头在脱敏前追加（`0x133024..0x13304e`），日志目录为 `/var/ims/log/`。受控取证时先保存这些字段的原值，用 PPS 字段更新设置 `logSipToFile:b:true`；需要 RPDU 时才设置 `logSipBody:b:true`。短时采集结束后逐字段恢复原值，原来不存在的字段删除，遇到其他修改保留冲突，不要回放覆盖整个 PPS 对象。
+Phần đầu file được thêm trước khi khử nhạy cảm (`0x133024..0x13304e`), thư mục nhật ký là `/var/ims/log/`. Khi lấy chứng cứ có kiểm soát, lưu giá trị gốc của các trường này trước, dùng cập nhật trường PPS để đặt `logSipToFile:b:true`; chỉ khi cần RPDU mới đặt `logSipBody:b:true`. Sau khi thu thập ngắn hạn, khôi phục từng trường về giá trị gốc, trường vốn không tồn tại thì xóa, gặp sửa đổi khác thì giữ lại xung đột, đừng phát lại ghi đè toàn bộ đối tượng PPS.
 
-开关还受 quip role 限制。必须同时检查文件是否实际生成，以及 `sipLogToFile failed`、`logToFile / fd / quipRole` 等日志；不能把写入成功当作捕获成功。本次没有实机验证该开关，也不修改设备角色。原始文件可能包含号码、鉴权和短信正文，只在本地保管。
+Công tắc còn bị giới hạn bởi quip role. Phải đồng thời kiểm tra file có thực sự được tạo hay không, cùng các nhật ký như `sipLogToFile failed`, `logToFile / fd / quipRole`; không được coi việc ghi thành công là thu thập thành công. Lần này không kiểm chứng thực máy công tắc này, cũng không sửa vai trò thiết bị. File gốc có thể chứa số, thông tin xác thực và nội dung SMS, chỉ lưu trữ tại chỗ.
 
-在电脑上运行新增的只读工具：
+Chạy công cụ chỉ đọc mới thêm trên máy tính:
 
 ```powershell
 python tools/sms_diagnostics.py private/owned-ims.log --output private/sms-report.json
 ```
 
-工具支持 slog2 的 SIP 块和带上述方向标记的原生 SIP 文件；若正文是空格分隔的十六进制 RPDU，会提取类型和参考号。它按进程、Call-ID、CSeq 和 Via branch 关联响应，不导出号码、地址、Call-ID、正文或源文件名。缺失或脱敏值保持未知，URI 比较只是文本比对，报告始终标记 `sms_delivery_verified=false`。它不连接手机，不发短信，也不判定 Hub 已去重。
+Công cụ hỗ trợ khối SIP của slog2 và file SIP gốc có dấu hướng nêu trên; nếu phần thân là RPDU hex cách nhau bằng khoảng trắng, nó sẽ trích loại và số tham chiếu. Nó liên kết phản hồi theo tiến trình, Call-ID, CSeq và Via branch, không xuất số, địa chỉ, Call-ID, nội dung hay tên file nguồn. Giá trị thiếu hay đã khử nhạy cảm giữ nguyên là chưa biết, so sánh URI chỉ là so sánh văn bản, báo cáo luôn đánh dấu `sms_delivery_verified=false`. Nó không kết nối điện thoại, không gửi SMS, cũng không phán Hub đã khử trùng lặp.
 
-## 实机验收仍需完成
+## Nghiệm thu thực máy vẫn cần hoàn thành
 
-对每个准确机型／运营商组合分别验证：一次人工 MO 的实际域、首次 IMS 尝试及对端收到一次；一次 MT 的 RPDU、关联头、网关响应及 Hub 只入库一次；随后持续观察至少 180 秒以覆盖反馈中的重投窗口。再验证连续相同内容短信、长短信分段、正常重启与关机换卡，并回归语音和停用恢复。180 秒只覆盖这次反馈的窗口，不代表网络重试的通用上限。
+Với từng tổ hợp mẫu máy／nhà mạng chính xác, kiểm tra riêng: một lần MO thủ công về miền thực tế, lần thử IMS đầu tiên và đối tác nhận một lần; một lần MT về RPDU, header liên kết, phản hồi gateway và Hub chỉ ghi một lần; sau đó quan sát liên tục ít nhất 180 giây để bao phủ cửa sổ gửi lại trong phản hồi. Rồi kiểm tra SMS cùng nội dung liên tiếp, phân đoạn SMS dài, khởi động lại bình thường và tắt máy đổi SIM, và hồi quy thoại cùng dừng khôi phục. 180 giây chỉ bao phủ cửa sổ phản hồi lần này, không đại diện cho giới hạn thử lại chung của mạng.
 
-后续已通过原生数据流确定两个修改点，并完成 ARM 指令仿真与 ELF 结构检查。现在需要实机确认 QNX 加载和完整 SIP 事务，判断候选是否消除实际重投；[验证记录](../materials/sms-ack-native-verification.json) 明确保留这些未验证项。
+Sau đó đã xác định hai điểm sửa qua luồng dữ liệu gốc, và hoàn thành mô phỏng lệnh ARM cùng kiểm tra cấu trúc ELF. Hiện cần xác nhận thực máy việc tải QNX và giao dịch SIP đầy đủ, phán đoán ứng cử viên có loại bỏ việc gửi lại thực tế hay không; [bản ghi kiểm tra](../materials/sms-ack-native-verification.json) giữ rõ các mục chưa kiểm chứng này.
 
-初始候选基于 `0091630`；r13 已整合配置与诊断，原生候选默认关闭。用户提到的 PR 仓库尚未确认；若指 [bb10root/bb10-volte PR #1](https://github.com/bb10root/bb10-volte/pull/1)，核对的 head 为 `5e2ecaf5ad6c6e56e05d206e8939dbcad336d1ed`，内容涉及 carrier 选择、IR92 和 VoLTE provisioning 门槛，并没有短信关联修复。本项目的 Python 载荷不能直接覆盖该 C 项目的安装。本次未复制其 GPL 实现。
+Ứng cử viên ban đầu dựa trên `0091630`; r13 đã tích hợp cấu hình và chẩn đoán, ứng cử viên gốc mặc định tắt. Kho PR mà người dùng nhắc tới chưa được xác nhận; nếu chỉ [bb10root/bb10-volte PR #1](https://github.com/bb10root/bb10-volte/pull/1), head đã đối chiếu là `5e2ecaf5ad6c6e56e05d206e8939dbcad336d1ed`, nội dung liên quan tới lựa chọn carrier, IR92 và ngưỡng VoLTE provisioning, không có sửa liên kết SMS. Payload Python của dự án này không thể ghi đè trực tiếp cài đặt của dự án C đó. Lần này không sao chép triển khai GPL của họ.

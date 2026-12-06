@@ -1,99 +1,99 @@
-# macOS 应用与手机连接
+# Ứng dụng macOS và kết nối điện thoại
 
-**macOS 版停止维护（2026-11-09）：**由于维护精力有限，macOS 版封板于 **v0.5.0-r43**，后续不再维护或发布更新。该版安装包与源码继续保留下载。Windows 版和手机版不受此次调整影响。
+**Bản macOS ngừng bảo trì (2026-11-09):** Do hạn chế về nhân lực bảo trì, bản macOS đóng băng ở **v0.5.0-r43**, sau này không bảo trì hay phát hành cập nhật nữa. Gói cài và mã nguồn của bản này tiếp tục giữ để tải. Bản Windows và bản điện thoại không bị ảnh hưởng bởi điều chỉnh này.
 
-r14：Apple 芯片 Mac／Q20 SQC100-2 已完成原生首次 Root、手机新密钥 UID 0、正常菜单重启及短信／短时双向通话。完整 GUI 首次使用、其他机型首次 Root 和 Intel USB 刷写尚未验证。下方注明 r5／r6／2026-10-29 的内容为历史记录；最新范围见[实机验收](SMS-ROOT-ACCEPTANCE-2026-11-01.md)。
+r14: Mac Apple Silicon / Q20 SQC100-2 đã hoàn thành Root lần đầu gốc, UID 0 khóa mới trên điện thoại, khởi động lại bình thường từ menu và SMS / gọi ngắn hai chiều. Việc dùng GUI đầy đủ lần đầu, Root lần đầu trên mẫu máy khác và flash USB trên Intel vẫn chưa kiểm chứng. Nội dung ghi r5/r6/2026-10-29 dưới đây là bản ghi lịch sử; phạm vi mới nhất xem [Nghiệm thu trên máy thật](SMS-ROOT-ACCEPTANCE-2026-11-01.md).
 
 <!-- unified-current:start -->
-**最终 macOS 版本：`bb10-volte-0.5.0-r43-macos-universal.dmg`。** 下载与固定源码见 [v0.5.0-r43](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.5.0-r43)。该版使用三网自动适配流程及手机版 0.1.0.43 载荷；以后其他平台的更新不代表 macOS 也有更新。首次安装及关机换卡见[统一流程](AUTO-CARRIERS.md)。r43 的签名、公证和离线自检通过，没有新增 Mac 实机手机验收。下文历史记录保留原版本及验证范围。
+**Phiên bản macOS cuối cùng: `bb10-volte-0.5.0-r43-macos-universal.dmg`.** Tải và mã nguồn cố định xem [v0.5.0-r43](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.5.0-r43). Bản này dùng quy trình tự động tương thích ba mạng và tải trọng mobile 0.1.0.43; cập nhật sau này của nền tảng khác không có nghĩa macOS cũng có cập nhật. Lần cài đầu và tắt máy đổi thẻ xem [Quy trình thống nhất](AUTO-CARRIERS.md). Chữ ký, công chứng và tự kiểm tra offline của r43 đã đạt, không có thêm nghiệm thu điện thoại thật trên Mac. Bản ghi lịch sử dưới đây giữ nguyên phiên bản và phạm vi kiểm chứng gốc.
 <!-- unified-current:end -->
 
 
-[English](MACOS.en.md) · [首次使用](FIRST-RUN.md) · [连接恢复](RECOVER-CONNECTION.md)
+**Tiếng Việt** | [简体中文](MACOS.zh.md) | [English](MACOS.en.md) · [Lần đầu sử dụng](FIRST-RUN.md) · [Khôi phục kết nối](RECOVER-CONNECTION.md)
 
-本轮候选提供 macOS 通用 `.dmg` 和同名 `.dmg.sha256`；已发布版本见 [Releases](https://github.com/Octo-o-o-o/bb10-volte/releases)。核对 SHA-256 后打开 DMG，将 `bb10-volte.app` 拖到“应用程序”后启动。不需要另装 Python、Tk 或 OpenSSH，也不需要自行构建应用。应用使用系统 `/usr/bin/ssh` 和 `/usr/bin/scp`；私有文件保存在 `~/Library/Application Support/bb10-volte/private`。
+Bản candidate lần này cung cấp `.dmg` universal cho macOS và `.dmg.sha256` cùng tên; phiên bản đã phát hành xem [Releases](https://github.com/Octo-o-o-o/bb10-volte/releases). Đối chiếu SHA-256 xong mở DMG, kéo `bb10-volte.app` vào "Ứng dụng" rồi khởi động. Không cần cài thêm Python, Tk hay OpenSSH, cũng không cần tự build ứng dụng. Ứng dụng dùng `/usr/bin/ssh` và `/usr/bin/scp` của hệ thống; file riêng lưu trong `~/Library/Application Support/bb10-volte/private`.
 
-## 已有连接的日常使用
+## Dùng hằng ngày khi đã có kết nối
 
-1. 用 USB 数据线连接手机并解锁，允许 macOS 提示的附件连接。等待 USB 网络就绪；若没有网络，在手机“设置 → 存储和访问 → USB 连接”核对“连接至 Mac”。能充电或看到存储盘不等于 USB 网络成功。
-2. 打开应用，连接配置可留空，点击“检查设备”；应用会验证本机保存的个人配置，成功后自动填写，下次启动会恢复。也可“手动选择”本机有效的 `ssh_config`；旧 `q10-root` 别名可自动匹配，自定义别名在“更多 → 连接选项”。
-3. 核对型号、系统和服务状态。已有服务显示“4G 通话服务已启用”时可以直接使用系统拨号器，不必重装、重新授权或重新 Root。首次安装另按[GUI 指南](GUI.md)通过预检并确认；IMS 注册仍需真实呼入、呼出、双向声音及 LTE 验证。
-4. 拔插 USB 后点击“重新检查”或“检查设备”，再按需“查看状态”。界面保留的上次检查结果不是实时在线指示。
+1. Kết nối điện thoại bằng cáp dữ liệu USB và mở khóa, cho phép nhắc kết nối phụ kiện của macOS. Chờ mạng USB sẵn sàng; nếu không có mạng, kiểm tra "Kết nối tới Mac" trong "Cài đặt → Lưu trữ và truy cập → Kết nối USB" trên điện thoại. Sạc được hay thấy ổ lưu trữ không có nghĩa mạng USB thành công.
+2. Mở ứng dụng, cấu hình kết nối có thể để trống, nhấn "Kiểm tra thiết bị"; ứng dụng sẽ kiểm chứng cấu hình cá nhân đã lưu trên máy, thành công sẽ tự điền, lần khởi động sau sẽ khôi phục. Cũng có thể "Chọn thủ công" `ssh_config` hợp lệ trên máy; alias `q10-root` cũ tự khớp, alias tùy chỉnh ở "Thêm → Tùy chọn kết nối".
+3. Đối chiếu mẫu máy, hệ thống và trạng thái dịch vụ. Khi dịch vụ đã có hiển thị "Dịch vụ gọi 4G đã bật" thì có thể dùng thẳng trình quay số hệ thống, không cần cài lại, ủy quyền lại hay Root lại. Lần cài đầu thì theo [Hướng dẫn GUI](GUI.md) để qua kiểm tra trước và xác nhận; đăng ký IMS vẫn cần kiểm chứng gọi đến, gọi đi, âm thanh hai chiều và LTE thật.
+4. Sau khi rút/cắm lại USB, nhấn "Kiểm tra lại" hay "Kiểm tra thiết bị", rồi "Xem trạng thái" khi cần. Kết quả kiểm tra lần trước mà giao diện giữ không phải chỉ báo đang online theo thời gian thực.
 
-2026-10-28 的单机实测中，Mac mini / Apple M6 / macOS 27.2 与 Q10 SQN100-3 / BB10 10.3.3.3216 / 联通 460-01 通过 Apple 内置 CDC-NCM 驱动自动建立 USB 网络，电脑 DHCP 获得 `169.254.0.2/30`。本轮**没有额外安装驱动，也没有手动改 IP**。这不是对所有 Mac、macOS 版本或手机 USB 模式的免驱承诺；不要预先安装旧 BlackBerry Link、把 libusb 当成 USB 网络驱动，或降低系统安全设置。
+Trong lần thực nghiệm một máy ngày 2026-10-28, Mac mini / Apple M6 / macOS 27.2 với Q10 SQN100-3 / BB10 10.3.3.3216 / Unicom 460-01 tự thiết lập mạng USB qua driver CDC-NCM tích hợp của Apple, DHCP phía máy tính nhận `169.254.0.2/30`. Lần này **không cài thêm driver, cũng không sửa IP thủ công**. Đây không phải cam kết miễn driver cho mọi Mac, phiên bản macOS hay chế độ USB của điện thoại; đừng cài trước BlackBerry Link cũ, coi libusb là driver mạng USB, hay hạ cài đặt bảo mật hệ thống.
 
-## 第一次在这台 Mac 使用：按手机现状选择
+## Lần đầu dùng trên Mac này: chọn theo trạng thái điện thoại
 
-### 手机尚未 Root
+### Điện thoại chưa Root
 
-`0.5.0-r14`已接入 Q10、Classic（Q20）、Passport（Q30）的自动 Root 准备和分阶段刷写。请按准确硬件型号选择对应固件；首次刷写会清空数据。三款固件离线构建通过；r14 已完成 Windows／Passport 与 Apple 芯片 Mac／Q20 原生首次 Root、新密钥验证及正常重启自动启动。完整 GUI 首次使用、Q10 首刷与 Intel USB 刷写尚未验收。 macOS 14+ 使用原生工具，单独确认后打开 Terminal 按阶段执行，见[Mac 首次 Root](#mac-能否首次-root)。USB 网络和开发模式都不能代替 Root。
+`0.5.0-r14` đã nối phần chuẩn bị Root tự động và flash theo giai đoạn cho Q10, Classic (Q20), Passport (Q30). Hãy chọn firmware tương ứng theo đúng mẫu phần cứng; lần flash đầu sẽ xóa dữ liệu. Việc build offline ba firmware đã đạt; r14 đã hoàn thành Root lần đầu gốc trên Windows / Passport và Mac Apple Silicon / Q20, kiểm chứng khóa mới và tự khởi động sau khi khởi động lại bình thường. Việc dùng GUI đầy đủ lần đầu, lần flash đầu Q10 và flash USB trên Intel vẫn chưa nghiệm thu. macOS 14+ dùng công cụ gốc, sau khi xác nhận riêng sẽ mở Terminal thực thi theo giai đoạn, xem [Root lần đầu trên Mac](#mac-có-thể-root-lần-đầu-không). Mạng USB và chế độ nhà phát triển đều không thay thế Root.
 
-### 手机已 Root，有本人的连接材料
+### Điện thoại đã Root, có tài liệu kết nối của mình
 
-- **本机已有完整、有效的 `ssh_config`**：按上面的日常步骤检查，或在“首次使用 → 导入已有连接”选择它。配置引用的登录私钥和可信 `known_hosts` 必须存在，主机密钥校验保留。
-- **材料在本人另一台电脑，或只有登录私钥**：经本人控制的安全方式取回这台手机的个人登录私钥及可信 RSA 主机公钥/`known_hosts`，使用“首次使用 → 恢复连接 → 有登录私钥”补建配置。Windows 配置中的 `C:\…` 绝对路径不能原样在 Mac 使用；此入口会为 Mac 创建受保护目录和正确路径。不要使用他人的共享私钥，也不要把手机的 `ssh_host_rsa_key` 服务端私钥当作电脑登录私钥。
+- **Trên máy đã có `ssh_config` đầy đủ, hợp lệ**: kiểm tra theo các bước dùng hằng ngày ở trên, hoặc chọn nó ở "Lần đầu sử dụng → Nhập kết nối đã có". Khóa riêng đăng nhập mà cấu hình tham chiếu và `known_hosts` tin cậy phải tồn tại, kiểm chứng khóa host được giữ.
+- **Tài liệu ở máy tính khác của mình, hoặc chỉ có khóa riêng đăng nhập**: lấy lại khóa riêng đăng nhập cá nhân của điện thoại này và khóa công khai host RSA tin cậy / `known_hosts` qua cách an toàn do mình kiểm soát, dùng "Lần đầu sử dụng → Khôi phục kết nối → Có khóa riêng đăng nhập" để dựng lại cấu hình. Đường dẫn tuyệt đối `C:\…` trong cấu hình Windows không dùng nguyên trên Mac được; cổng này sẽ tạo thư mục được bảo vệ và đường dẫn đúng cho Mac. Đừng dùng khóa riêng dùng chung của người khác, cũng đừng lấy khóa riêng phía server `ssh_host_rsa_key` của điện thoại làm khóa riêng đăng nhập của máy tính.
 
-补建配置会在 Mac 保存受保护的个人副本，核对可信来源和主机指纹后才验证手机身份及有效 UID 0；不会为此追加手机授权。详见[连接恢复](RECOVER-CONNECTION.md)。
+Việc dựng lại cấu hình sẽ lưu bản sao cá nhân được bảo vệ trên Mac, đối chiếu nguồn tin cậy và vân tay host rồi mới kiểm chứng danh tính điện thoại và UID 0 hợp lệ; không vì việc này mà thêm ủy quyền trên điện thoại. Chi tiết xem [Khôi phục kết nối](RECOVER-CONNECTION.md).
 
-### 手机已 Root，没有旧 Windows 文件或任何连接材料
+### Điện thoại đã Root, không có file Windows cũ hay bất kỳ tài liệu kết nối nào
 
-**不需要旧 Windows 文件，但需要手机已有可用的 Root 终端及受支持的 SSH 配置。** 在“首次使用 → 恢复连接 → 没有连接文件”生成这台 Mac 的独立密钥，只导出含公钥的 `bb10-pair-编号.py`。在手机已有 Root 终端运行脚本后，由本人输入 `PAIR` 才追加授权：这会持久修改手机的 SSH 授权文件，先备份并保留原授权。新授权不会重新 Root、刷机或改通话参数。若 SSH 未运行，可另行输入 `START` 临时启动已有服务；这不保证重启后 SSH 自动开启。
+**Không cần file Windows cũ, nhưng cần điện thoại đã có terminal Root dùng được và cấu hình SSH được hỗ trợ.** Ở "Lần đầu sử dụng → Khôi phục kết nối → Không có file kết nối", tạo khóa độc lập cho Mac này, chỉ xuất `bb10-pair-số hiệu.py` chứa khóa công khai. Sau khi chạy script trong terminal Root đã có trên điện thoại, phải do chính mình nhập `PAIR` thì mới thêm ủy quyền: việc này sửa bền vững file ủy quyền SSH trên điện thoại, hãy sao lưu trước và giữ ủy quyền gốc. Ủy quyền mới không Root lại, flash lại hay sửa tham số cuộc gọi. Nếu SSH chưa chạy, có thể nhập thêm `START` để tạm khởi động dịch vụ đã có; việc này không đảm bảo SSH tự bật sau khi khởi động lại.
 
-新 Mac 不必通过 Finder 浏览手机内部盘，也不必安装旧 Link。可用已有可读写 microSD 卡和 Mac 读卡器传文件：Mac 导出脚本到卡并安全推出 → 卡放回手机 → 手机文件管理器将脚本复制到**设备内部存储 Downloads** → 在已有 Root 终端按应用显示的精确命令运行 → 手机文件管理器把内部 Downloads 中同编号的 `-result.json` 复制到卡 → 安全取出卡，用 Mac 读卡器导入到**原来生成请求的同一台 Mac**。保持编号与文件名不变，私钥始终留在 Mac，不要格式化或清空卡。
+Mac mới không cần duyệt ổ trong điện thoại qua Finder, cũng không cần cài Link cũ. Có thể dùng thẻ microSD đọc/ghi được và đầu đọc thẻ trên Mac để chuyển file: Mac xuất script ra thẻ rồi đẩy an toàn → lắp thẻ lại vào điện thoại → trình quản lý file trên điện thoại sao chép script vào **Downloads trong bộ nhớ thiết bị** → chạy trong terminal Root đã có theo đúng lệnh ứng dụng hiển thị → trình quản lý file trên điện thoại sao chép `-result.json` cùng số hiệu trong Downloads nội bộ ra thẻ → lấy thẻ ra an toàn, dùng đầu đọc thẻ Mac nhập vào **đúng Mac đã tạo yêu cầu ban đầu**. Giữ nguyên số hiệu và tên file, khóa riêng luôn ở trên Mac, đừng định dạng hay xóa thẻ.
 
-应用核对结果来源、请求编号、本机公钥和手机主机公钥，再以严格主机校验验证有效 UID 0。没有可用登录材料、也没有有效 Root 终端时，不能直接连接；先在手机原有 Root 工具中恢复访问。卡传文件、新授权写入和第三方 Root 布局的完整流程本轮未做实机验收，具体步骤及限制见[连接恢复](RECOVER-CONNECTION.md)。
+Ứng dụng đối chiếu nguồn kết quả, số hiệu yêu cầu, khóa công khai trên máy và khóa công khai host của điện thoại, rồi kiểm chứng UID 0 hợp lệ bằng kiểm chứng host nghiêm ngặt. Khi không có tài liệu đăng nhập dùng được, cũng không có terminal Root hợp lệ thì không kết nối trực tiếp được; hãy khôi phục quyền truy cập trong công cụ Root gốc trên điện thoại trước. Quy trình đầy đủ gồm chuyển file bằng thẻ, ghi ủy quyền mới và bố cục Root của bên thứ ba lần này chưa nghiệm thu trên máy thật, các bước cụ thể và giới hạn xem [Khôi phục kết nối](RECOVER-CONNECTION.md).
 
-## 连接失败时按层排查
+## Khi kết nối thất bại, gỡ lỗi theo từng tầng
 
-- **USB 设备未出现**：检查解锁、数据线、附件许可及手机 USB 模式。拔插对比系统信息中的 BlackBerry USB 设备，不能只凭充电判断。
-- **设备出现但无网络接口**：检查实际驱动绑定和“连接至 Mac”模式。不要猜 `enX`；接口编号因电脑和插拔而变。未确认原因前不安装旧驱动或系统扩展。
-- **网络接口存在**：手机默认 `169.254.0.1`，电脑默认 `169.254.0.2`；确认到手机的路由和实际源地址属于该 USB 接口。部分旧授权限制来源为 `169.254.0.2`，换成其他电脑地址后认证失败不能据此判定密钥坏了。应用不会自动改其他网卡、默认路由或 DNS；需要临时配置时先记录原值并在结束后恢复。
-- **SSH 失败**：网络不通、TCP 22 拒绝、主机指纹不符、登录私钥未授权和 Root 未就绪分别处理。主机指纹变化时核对原有可信材料，不关闭校验；已有有效 Root SSH 不要求一直开启开发模式。
-- **已连接但权限诊断未完成**：保留报错，不把远程命令失败当成网络断开，不为消除报错降低手机安全设置。已安装服务运行时占用通话配置是预期状态，不应据此重装。
+- **Thiết bị USB không xuất hiện**: kiểm tra mở khóa, cáp dữ liệu, quyền phụ kiện và chế độ USB trên điện thoại. Rút/cắm để đối chiếu thiết bị USB BlackBerry trong Thông tin hệ thống, đừng chỉ dựa vào việc sạc được.
+- **Thiết bị xuất hiện nhưng không có giao diện mạng**: kiểm tra driver gắn thực tế và chế độ "Kết nối tới Mac". Đừng đoán `enX`; số hiệu giao diện thay đổi theo máy tính và lần rút/cắm. Trước khi xác nhận nguyên nhân, đừng cài driver cũ hay phần mở rộng hệ thống.
+- **Đã có giao diện mạng**: điện thoại mặc định `169.254.0.1`, máy tính mặc định `169.254.0.2`; xác nhận tuyến tới điện thoại và địa chỉ nguồn thực tế thuộc giao diện USB đó. Một số ủy quyền cũ giới hạn nguồn ở `169.254.0.2`, sau khi đổi sang địa chỉ máy tính khác mà xác thực thất bại thì không được kết luận khóa hỏng vì lý do đó. Ứng dụng không tự sửa card mạng khác, tuyến mặc định hay DNS; khi cần cấu hình tạm, hãy ghi lại giá trị gốc rồi khôi phục sau khi xong.
+- **SSH thất bại**: mạng không thông, TCP 22 bị từ chối, vân tay host không khớp, khóa riêng đăng nhập chưa được ủy quyền và Root chưa sẵn sàng xử lý riêng từng cái. Khi vân tay host thay đổi, đối chiếu tài liệu tin cậy gốc, đừng tắt kiểm chứng; SSH Root hợp lệ đã có không yêu cầu giữ bật chế độ nhà phát triển.
+- **Đã kết nối nhưng chẩn đoán quyền chưa xong**: giữ nguyên lỗi, đừng coi lệnh từ xa thất bại thành mất mạng, đừng hạ cài đặt bảo mật điện thoại để xóa lỗi. Khi dịch vụ đã cài đang chạy mà chiếm cấu hình cuộc gọi là trạng thái dự kiến, không nên cài lại vì lý do đó.
 
-## 当前发布包与验证范围
+## Gói phát hành hiện tại và phạm vi kiểm chứng
 
-真实测试的是与 GitHub `v0.3.2-r5` 附件字节一致的 DMG：签名、公证、Apple Silicon 实际运行、严格 SSH/UID 0、设备与现有服务读取、机主手动双向通话及 USB 重连通过。机主确认双向声音正常、全程 LTE；本轮没有记录实际通话时长，也没有重启手机。Intel 仅核验随包架构，没有 Intel 实机结论。
+DMG được kiểm thử thật là DMG có byte giống hệt tệp đính kèm `v0.3.2-r5` trên GitHub: chữ ký, công chứng, chạy thực tế trên Apple Silicon, SSH/UID 0 nghiêm ngặt, đọc thiết bị và dịch vụ hiện có, gọi hai chiều thủ công của chủ máy và nối lại USB đều đạt. Chủ máy xác nhận âm thanh hai chiều bình thường, toàn trình LTE; lần này không ghi thời lượng gọi thực tế, cũng không khởi động lại điện thoại. Intel chỉ kiểm chứng kiến trúc đi kèm gói, không có kết luận trên máy Intel thật.
 
-**已发布 r5 的“首次使用”向导仍有已知缺陷**：使用 Python `-c` 检测 Root，被当前手机的安全限制拒绝后误报连接问题；USB 字段也可能显示“待确认”。日常主界面的“检查设备”已实测可用。r6 包含这些问题的源码修复和界面指引；新包的构建、自检及公证记录随 Release 提供。下述 r5 实机记录不能代替 r6 新包的手机验收。初次授权、初次 Root、安装/重装服务、长时间稳定性、其他机型/运营商仍不在本次 Mac 验收内。
+**Hướng dẫn "Lần đầu sử dụng" của r5 đã phát hành vẫn có lỗi đã biết**: dùng Python `-c` để phát hiện Root, bị giới hạn bảo mật hiện tại của điện thoại từ chối rồi báo sai vấn đề kết nối; trường USB cũng có thể hiển thị "Chờ xác nhận". "Kiểm tra thiết bị" trên màn hình chính hằng ngày đã kiểm thử trên máy thật và dùng được. r6 gồm bản sửa mã nguồn và hướng dẫn giao diện cho các vấn đề này; bản build, tự kiểm tra và bản ghi công chứng của gói mới đi kèm Release. Bản ghi máy thật r5 dưới đây không thay thế nghiệm thu điện thoại của gói mới r6. Ủy quyền lần đầu, Root lần đầu, cài/cài lại dịch vụ, ổn định lâu dài, mẫu máy/nhà mạng khác vẫn ngoài phạm vi nghiệm thu Mac lần này.
 
-详见[逐层验收](VALIDATION.md#2026-10-28mac-发布包与-q10-日常实机连接)、[脱敏证据](../materials/macos-device-validation-2026-10-28.json)；构建方法在下方，普通用户无需执行。
+Chi tiết xem [Nghiệm thu theo từng tầng](VALIDATION.md#2026-10-28-gói-phát-hành-mac-và-kết-nối-q10-thực-tế-hàng-ngày), [bằng chứng đã khử nhạy cảm](../materials/macos-device-validation-2026-10-28.json); cách build ở dưới, người dùng thông thường không cần thực hiện.
 
-## Mac 能否首次 Root？
+## Mac có thể Root lần đầu không?
 
-上游有 Mac 原生技术路径，**r6已集成实验性的首次准备与分阶段刷写，但未进行 Mac 首刷实机验收**。已发布 `0.3.2-r5` DMG 不包含这部分代码，不要把本指南当成旧 DMG 已有的功能。
+Upstream có đường kỹ thuật gốc cho Mac, **r6 đã tích hợp phần chuẩn bị lần đầu và flash theo giai đoạn thử nghiệm, nhưng chưa nghiệm thu lần flash đầu trên Mac bằng máy thật**. DMG `0.3.2-r5` đã phát hành không chứa phần mã này, đừng coi hướng dẫn này là tính năng DMG cũ đã có.
 
-### 实验流程与条件
+### Quy trình thử nghiệm và điều kiện
 
-1. 先从手机“关于”核对 Q10 `SQN100-*`、Q20 `SQC100-*` 或 Passport `SQW100-*` 的准确变体并备份数据。准备至少 15 GB 空间。**首次刷写会清空手机数据**；已 Root 只缺连接材料时使用恢复连接，不用首刷修复密钥。
-2. 在“首次使用 → 首次 Root”选择实际变体，点击“自动准备 Root 镜像”。**此步骤只在 Mac 准备文件，不连接 BootROM、不刷手机**。工具链要求 macOS 14+，与日常 GUI 的系统范围分开；应用获取固定官方 AutoRoot/7-Zip 和匹配架构的 bb10mt，以及固定 Homebrew 官方 libusb/LZO 包。只解包到个人工作目录，保留许可并核验 SHA-256，不需要安装 Homebrew、全局库或关闭安全设置。
-3. 每套工作目录生成独立个人登录密钥和手机主机密钥，替换默认授权、保留 AppWorld。构建后核对原厂分区和 radio 散列；原生执行使用构建出的 unsigned OS 载荷及原版 signed radio，不在 Mac 双击 Windows `.exe` autoloader。镜像构建与实际刷入分别验收。
-4. 核对备份和机型后，勾选“已备份并核对机型，同意清空手机数据”；Mac 还须勾选“已核对手机尚未 Root，理解实验性刷写的验证范围”。点击“开始刷写 Root”后仍需单独确认清空。程序再次验证唯一 USB 手机及实际变体、镜像/工具散列和电脑 USB 地址 `169.254.0.2`；已有有效 Root 或明确密钥问题会阻止重刷。不能通过更改其他网卡、默认网关或 DNS 来消除错误。
-5. Mac 打开可见 Terminal 运行 OS/radio 阶段，密码只在原生终端需要时输入，输入隐藏，不进入 GUI 参数或日志。**任何原生错误、缺少逐文件完成证据、取消或未知退出都会暂停并保留状态，不自动重试或继续 radio**。上游可能在报错后仍输出 success，程序不以这一行或 exit 0 单独判定成功。Windows 固定配方的“100% + 两条安全提示 + 退出 73”续跑例外不适用于 Mac 原生工具。
-6. 真正刷写完成后仍需手机开机完成必要设置，按原 Root 方法启动，回到连接检查严格验证手机身份及有效 UID 0。Root 成功不等于 VoLTE 通过，通话服务需另按预检和真实通话流程验收。
+1. Kiểm tra biến thể chính xác Q10 `SQN100-*`, Q20 `SQC100-*` hay Passport `SQW100-*` trong "Giới thiệu" trên điện thoại rồi sao lưu dữ liệu. Chuẩn bị ít nhất 15 GB dung lượng. **Lần flash đầu sẽ xóa dữ liệu điện thoại**; đã Root mà chỉ thiếu tài liệu kết nối thì dùng khôi phục kết nối, đừng dùng lần flash đầu để sửa khóa.
+2. Ở "Lần đầu sử dụng → Root lần đầu", chọn biến thể thực tế, nhấn "Tự động chuẩn bị image Root". **Bước này chỉ chuẩn bị file trên Mac, không kết nối BootROM, không flash điện thoại**. Chuỗi công cụ yêu cầu macOS 14+, tách khỏi phạm vi hệ thống của GUI hằng ngày; ứng dụng lấy AutoRoot/7-Zip chính thức cố định và bb10mt khớp kiến trúc, cùng gói libusb/LZO chính thức cố định của Homebrew. Chỉ giải nén vào thư mục làm việc cá nhân, giữ giấy phép và kiểm chứng SHA-256, không cần cài Homebrew, thư viện toàn cục hay tắt cài đặt bảo mật.
+3. Mỗi thư mục làm việc tạo khóa riêng đăng nhập cá nhân và khóa host của điện thoại độc lập, thay ủy quyền mặc định, giữ AppWorld. Sau khi build, đối chiếu hàm băm phân vùng gốc và radio; việc thực thi gốc dùng tải trọng OS unsigned đã build và radio signed gốc, không nhấn đúp `.exe` autoloader của Windows trên Mac. Việc build image và việc flash thực tế nghiệm thu riêng.
+4. Sau khi đối chiếu sao lưu và mẫu máy, tích "Đã sao lưu và đối chiếu mẫu máy, đồng ý xóa dữ liệu điện thoại"; Mac còn phải tích "Đã đối chiếu điện thoại chưa Root, hiểu phạm vi kiểm chứng của lần flash thử nghiệm". Sau khi nhấn "Bắt đầu flash Root" vẫn cần xác nhận riêng việc xóa. Chương trình kiểm chứng lại điện thoại USB duy nhất và biến thể thực tế, hàm băm image/công cụ và địa chỉ USB máy tính `169.254.0.2`; Root hợp lệ đã có hay vấn đề khóa rõ ràng sẽ chặn flash lại. Không được xóa lỗi bằng cách đổi card mạng khác, gateway mặc định hay DNS.
+5. Mac mở Terminal nhìn thấy được để chạy giai đoạn OS/radio, mật khẩu chỉ nhập khi terminal gốc cần, nhập ẩn, không vào tham số GUI hay nhật ký. **Mọi lỗi gốc, thiếu bằng chứng hoàn thành từng file, hủy hay thoát chưa biết đều tạm dừng và giữ trạng thái, không tự thử lại hay tiếp nối radio**. Upstream có thể vẫn xuất success sau khi báo lỗi, chương trình không chỉ dựa vào dòng này hay exit 0 để kết luận thành công. Ngoại lệ nối tiếp "100% + hai nhắc an toàn + thoát 73" của công thức Windows cố định không áp dụng cho công cụ gốc trên Mac.
+6. Sau khi flash thật xong vẫn cần bật điện thoại để hoàn thành cài đặt cần thiết, khởi động theo cách Root gốc, quay lại kiểm tra kết nối để kiểm chứng nghiêm ngặt danh tính điện thoại và UID 0 hợp lệ. Root thành công không có nghĩa VoLTE đạt, dịch vụ gọi cần nghiệm thu riêng theo quy trình kiểm tra trước và gọi thật.
 
-该实验入口不代表所有 Mac、Root 包或 Q10 变体已通过实刷，也不会重新刷写本轮已启用的手机。若 OS 签名阶段出现原生错误，当前必须停下；在单独的未 Root 备机验收之前，不猜测可忽略的异常或自动接续 radio。固定工具和依赖见[Mac Root 工具清单](../materials/macos-root-tools.json)。
+Cổng thử nghiệm này không có nghĩa mọi Mac, gói Root hay biến thể Q10 đều đã qua flash thật, cũng không flash lại điện thoại đã bật trong lần này. Nếu giai đoạn ký OS xuất hiện lỗi gốc, hiện tại phải dừng lại; trước khi nghiệm thu trên máy dự phòng chưa Root riêng, không đoán lỗi có thể bỏ qua hay tự nối tiếp radio. Công cụ và phụ thuộc cố định xem [Danh sách công cụ Root trên Mac](../materials/macos-root-tools.json).
 
-### 原作者与源码依据
+### Tác giả gốc và căn cứ mã nguồn
 
-[AutoRoot v4 原作者说明](https://bb10.root.sx/blog/autoroot-v4)给出 Linux/macOS 的 `bb10mt batch` 镜像构建用法。固定提交 [`d45b66b` 的 README](https://github.com/bb10root/bb10mt/blob/d45b66ba9594a2912dd005e3607da1d4825fb06e/README.md)、[Darwin 构建目标](https://github.com/bb10root/bb10mt/blob/d45b66ba9594a2912dd005e3607da1d4825fb06e/bb10mt.lpi)与 [USB 刷写实现](https://github.com/bb10root/bb10mt/blob/d45b66ba9594a2912dd005e3607da1d4825fb06e/uflash.pas)包含 Apple Silicon/Intel 原生目标及 flash/BootROM 逻辑。源码存在这些能力不等于本机实刷成功。
+[Giải thích của tác giả gốc AutoRoot v4](https://bb10.root.sx/blog/autoroot-v4) đưa ra cách dùng `bb10mt batch` để build image trên Linux/macOS. README của commit cố định [`d45b66b`](https://github.com/bb10root/bb10mt/blob/d45b66ba9594a2912dd005e3607da1d4825fb06e/README.md), [mục tiêu build Darwin](https://github.com/bb10root/bb10mt/blob/d45b66ba9594a2912dd005e3607da1d4825fb06e/bb10mt.lpi) và [triển khai flash USB](https://github.com/bb10root/bb10mt/blob/d45b66ba9594a2912dd005e3607da1d4825fb06e/uflash.pas) gồm mục tiêu gốc Apple Silicon/Intel và logic flash/BootROM. Việc mã nguồn có các khả năng này không có nghĩa lần flash thật trên máy này thành công.
 
-2026-10-29 的 Mac 验证记录：arm64 原生工具 `--help`、Q10 离线准备与 `batch` 构建已完成；4 个原厂分区的大小/散列及 radio 原散列核对通过，产出个人密钥对应的 unsigned OS 与原版 signed radio。源码 Root 诊断另外通过已有可信连接只读验证有效 UID 0，临时目录检查前后均为原有 22 个。**这些不证明 Mac 首刷成功**；没有执行会连接 BootROM/重启手机的 `info`、`loader` 或 `flash`。已启动操作自然结束后，按用户选择只开发、不再新增测试；当时 Q30 的具体变体和匹配首刷材料尚未就绪。本次已接入三类机型的对应材料和构建分支，Mac 原生构建与实刷仍需另行验收。见[开发检查记录](../materials/macos-development-2026-10-29.json)及[独立验收范围](VALIDATION.md#本分支-mac-首次-root-集成不代表实刷验收)。
+Bản ghi kiểm chứng Mac ngày 2026-10-29: công cụ gốc arm64 `--help`, chuẩn bị offline Q10 và build `batch` đã xong; kích thước/hàm băm của 4 phân vùng gốc và hàm băm radio gốc đối chiếu đạt, tạo ra OS unsigned và radio signed gốc tương ứng với khóa cá nhân. Chẩn đoán Root của mã nguồn còn kiểm chứng chỉ đọc UID 0 hợp lệ qua kết nối tin cậy đã có, thư mục tạm kiểm tra trước và sau đều là 22 mục gốc. **Các điều này không chứng minh lần flash đầu trên Mac thành công**; chưa chạy `info`, `loader` hay `flash` vốn sẽ kết nối BootROM/khởi động lại điện thoại. Sau khi thao tác đã khởi động tự kết thúc, theo lựa chọn của người dùng chỉ phát triển, không thêm kiểm thử nữa; lúc đó biến thể Q30 cụ thể và tài liệu flash đầu khớp vẫn chưa sẵn sàng. Lần này đã nối tài liệu và nhánh build tương ứng cho ba loại máy, việc build gốc và flash thật trên Mac vẫn cần nghiệm thu riêng. Xem [Bản ghi kiểm tra phát triển](../materials/macos-development-2026-10-29.json) và [Phạm vi nghiệm thu độc lập](VALIDATION.md#tích-hợp-root-lần-đầu-trên-mac-của-nhánh-này-không-đại-diện-cho-nghiệm-thu-flash-thật).
 
-## 在 Mac 上准备构建
+## Chuẩn bị build trên Mac
 
-使用新的独立工作目录。以下脚本从 [固定清单](../materials/macos-runtime.json) 获取 Python Software Foundation 的官方 Python 3.14.9 安装包，核验 SHA-256 和 Installer 签名，仅解包到用户工作目录，不运行安装器、不更改系统 Python。安装包内含 Tcl/Tk 及 universal2 运行时；脚本在同一工作目录创建独立 venv 并安装[固定构建依赖](../tools/macos-freeze-requirements.txt)。首次下载依赖需要联网。
+Dùng thư mục làm việc độc lập mới. Script dưới đây lấy gói cài Python 3.14.9 chính thức của Python Software Foundation từ [danh sách cố định](../materials/macos-runtime.json), kiểm chứng SHA-256 và chữ ký Installer, chỉ giải nén vào thư mục làm việc của người dùng, không chạy trình cài, không sửa Python hệ thống. Gói cài gồm Tcl/Tk và runtime universal2; script tạo venv độc lập trong cùng thư mục làm việc và cài [phụ thuộc build cố định](../tools/macos-freeze-requirements.txt). Lần tải phụ thuộc đầu cần mạng.
 
 ```bash
 python3 tools/prepare_macos_runtime.py --build-root "$HOME/WorkSpace/bb10-volte-build"
 ```
 
-如果工作目录已存在，请选择新的目录，脚本不会覆盖。已提前下载官方包时可加 `--installer /path/to/python-3.14.9-macos11.pkg`，仍会核验哈希与签名。Python 3.14.9 的原生运行库最低版本为 Intel macOS 10.15 / Apple Silicon macOS 11；最终应用的系统范围仍以实际构建和验收为准。
+Nếu thư mục làm việc đã tồn tại, hãy chọn thư mục mới, script sẽ không ghi đè. Khi đã tải gói chính thức trước, có thể thêm `--installer /path/to/python-3.14.9-macos11.pkg`, vẫn kiểm chứng hàm băm và chữ ký. Thư viện chạy gốc của Python 3.14.9 yêu cầu tối thiểu Intel macOS 10.15 / Apple Silicon macOS 11; phạm vi hệ thống của ứng dụng cuối cùng vẫn lấy lần build và nghiệm thu thực tế làm chuẩn.
 
-## 构建、签名与公证
+## Build, ký và công chứng
 
-1. 确认钥匙串中有站外分发所需的 **Developer ID Application** 身份，并已配置 `notarytool` Keychain profile。私钥和公证凭据留在钥匙串，不放入仓库。
-2. 以登录用户 GUI 会话运行构建；SSH 会话可能无法访问数据保护钥匙串。`macos_session_job.py` 为每次操作创建独立任务目录并输出日志与退出码：
+1. Xác nhận keychain có danh tính **Developer ID Application** cần cho phân phối ngoài store, và đã cấu hình Keychain profile cho `notarytool`. Khóa riêng và thông tin công chứng ở lại keychain, không đưa vào kho.
+2. Chạy build trong phiên GUI của người dùng đã đăng nhập; phiên SSH có thể không truy cập keychain được bảo vệ dữ liệu. `macos_session_job.py` tạo thư mục task độc lập cho mỗi thao tác và xuất nhật ký cùng mã thoát:
 
    ```bash
    build="$HOME/WorkSpace/bb10-volte-build"
@@ -102,10 +102,10 @@ python3 tools/prepare_macos_runtime.py --build-root "$HOME/WorkSpace/bb10-volte-
      "$build/venv/bin/python" "$PWD/tools/build_macos.py" --identity 'Developer ID Application: YOUR NAME (TEAMID)'
    ```
 
-   构建器采用显式资源清单，生成 universal2 `.app`，签署内嵌组件、启用 Hardened Runtime，并逐项回读资源和开源许可。输入或哈希不符会停止。
-3. 用 `codesign --verify --deep --strict --verbose=2 dist/bb10-volte.app` 检查签名。使用 `ditto -c -k --keepParent` 压缩 `.app` 并以 `xcrun notarytool submit --keychain-profile <profile>` 提交；等待状态为 **Accepted** 后对 `.app` 执行 `xcrun stapler staple` 和 `validate`。
-4. 在新的 staging 目录中放置已附票据的 `.app` 与指向 `/Applications` 的快捷入口，用 `hdiutil create -format UDZO -srcfolder <staging>` 创建 DMG；用同一 Developer ID 签名 DMG，并提交 Apple 公证。接受后对 DMG 执行 `stapler staple` 与 `validate`。
-5. 使用 `codesign`、`spctl`、`stapler` 检查应用和 DMG。以只读方式挂载 DMG，并在拒绝网络连接的进程沙盒中运行应用的 `--self-test`；另外验证图标、配置编辑、帮助和内置文件。沙盒限制的是应用进程，不等于整个 Mac 已断网。
-6. 发布 DMG、SHA-256、构建和验收记录。未在真实手机上执行的步骤保持未验证标记。公证提交与签名时间戳需要维护者联网；附加票据后用户可在离线状态取得随包的公证证据。
+   Trình build dùng danh sách tài nguyên tường minh, tạo `.app` universal2, ký thành phần nhúng, bật Hardened Runtime, và đọc lại từng tài nguyên cùng giấy phép nguồn mở. Đầu vào hay hàm băm không khớp sẽ dừng.
+3. Dùng `codesign --verify --deep --strict --verbose=2 dist/bb10-volte.app` để kiểm tra chữ ký. Dùng `ditto -c -k --keepParent` để nén `.app` rồi dùng `xcrun notarytool submit --keychain-profile <profile>` để gửi; chờ trạng thái **Accepted** rồi chạy `xcrun stapler staple` và `validate` cho `.app`.
+4. Đặt `.app` đã gắn ticket và lối tắt tới `/Applications` trong thư mục staging mới, dùng `hdiutil create -format UDZO -srcfolder <staging>` để tạo DMG; ký DMG bằng cùng Developer ID, rồi gửi công chứng Apple. Sau khi chấp nhận, chạy `stapler staple` và `validate` cho DMG.
+5. Dùng `codesign`, `spctl`, `stapler` để kiểm tra ứng dụng và DMG. Gắn DMG ở chế độ chỉ đọc, chạy `--self-test` của ứng dụng trong sandbox tiến trình từ chối kết nối mạng; kiểm tra thêm biểu tượng, sửa cấu hình, trợ giúp và file tích hợp. Sandbox giới hạn tiến trình ứng dụng, không có nghĩa toàn bộ Mac đã ngắt mạng.
+6. Phát hành DMG, SHA-256, bản ghi build và nghiệm thu. Bước chưa thực hiện trên điện thoại thật giữ dấu chưa kiểm chứng. Việc gửi công chứng và dấu thời gian chữ ký cần người bảo trì có mạng; sau khi gắn ticket, người dùng có thể lấy bằng chứng công chứng kèm gói khi offline.
 
-[PyInstaller 架构与签名](https://pyinstaller.org/en/stable/feature-notes.html#macos-multi-arch-support) · [Apple Developer ID](https://developer.apple.com/developer-id/) · [Apple 公证流程](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow)
+[Kiến trúc & chữ ký PyInstaller](https://pyinstaller.org/en/stable/feature-notes.html#macos-multi-arch-support) · [Apple Developer ID](https://developer.apple.com/developer-id/) · [Quy trình công chứng Apple](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow)

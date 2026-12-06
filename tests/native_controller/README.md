@@ -1,14 +1,8 @@
-# Native controller isolation test
+# Kiểm tra cô lập controller gốc
 
-This test compiles the production controller against Qt and runs its real event
-loop, process handling and settings. It checks cold launch, cached observations,
-pending operations, request failures and call-confirmation reconciliation. It
-also checks foreground/background screen-idle mode transitions using a fake
-Cascades window. It does not render Cascades controls or replace QNX and
-physical-device acceptance.
+Bài kiểm tra này biên dịch controller dùng trong thực tế với Qt rồi chạy vòng lặp sự kiện thật, xử lý tiến trình và cài đặt của nó. Nó kiểm tra khởi động lạnh, quan sát đã lưu trong bộ nhớ đệm, thao tác đang chờ, lỗi yêu cầu và đối chiếu xác nhận cuộc gọi. Nó cũng kiểm tra chuyển đổi chế độ rảnh màn hình nền trước/nền sau bằng cửa sổ Cascades giả. Nó không vẽ control Cascades hay thay thế việc nghiệm thu trên QNX và thiết bị vật lý.
 
-Build the disposable image from this directory, then run it with this repository
-mounted read-only at `/work` and an executable temporary filesystem:
+Build image dùng một lần từ thư mục này, rồi chạy nó với kho này được mount chỉ đọc tại `/work` và hệ thống file tạm có thể thực thi:
 
 ```sh
 docker build -t bb10-controller-qt-harness tests/native_controller
@@ -19,15 +13,9 @@ docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
   --entrypoint sh bb10-controller-qt-harness /work/tests/native_controller/run.sh
 ```
 
-The image installs an inert fake `/bin/__root` solely inside the disposable
-container. Never install that fake on the host or a phone. The image starts from
-a pinned base image, while its Debian package repository is not a pinned snapshot.
-The explicit helper mount keeps the test in sync with the checkout even when an
-existing local image was built with an older fake helper.
+Image cài một `/bin/__root` giả trơ chỉ bên trong container dùng một lần. Không bao giờ cài file giả đó trên host hay điện thoại. Image bắt đầu từ base image đã chốt, trong khi kho gói Debian của nó không phải snapshot đã chốt. Mount helper tường minh giữ bài kiểm tra đồng bộ với checkout ngay cả khi image cục bộ hiện có được build bằng helper giả cũ hơn.
 
-The following separate process test uses the actual job and management record
-locks against disposable `/tmp` files. It needs UID 0 inside the isolated
-container because the production management lock checks its owner:
+Bài kiểm tra tiến trình riêng sau đây dùng khóa job và bản ghi quản lý thật với các file `/tmp` dùng một lần. Nó cần UID 0 bên trong container đã cô lập vì khóa quản lý trong thực tế kiểm tra chủ sở hữu của nó:
 
 ```sh
 docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
@@ -37,6 +25,4 @@ docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
   /work/tests/native_controller/context_race.py --after
 ```
 
-Run `tests/native_controller/job_observation_race.py` in the same UID 0
-container to check completed-job and reboot-transition observations against a
-concurrent submit using the actual POSIX job lock and temporary journals.
+Chạy `tests/native_controller/job_observation_race.py` trong cùng container UID 0 đó để kiểm tra quan sát job đã hoàn tất và chuyển đổi khi khởi động lại với một lần submit đồng thời, dùng khóa job POSIX thật và journal tạm.

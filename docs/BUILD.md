@@ -1,10 +1,10 @@
-# 从源码构建与检查
+# Xây dựng từ mã nguồn và kiểm tra
 
-**简体中文** | [English](BUILD.en.md)
+**Tiếng Việt** | [简体中文](BUILD.zh.md) | [English](BUILD.en.md)
 
-设备脚本依赖 BB10 自带 Python3.2 和已校验的原生库，安装不需要电脑上安装 QNX SDK。桌面工具和测试使用 Python3.14 验证。
+Script trên thiết bị phụ thuộc Python 3.2 có sẵn của BB10 và thư viện gốc đã kiểm chứng; cài đặt không cần cài QNX SDK trên máy tính. Công cụ desktop và kiểm thử dùng Python 3.14 để xác minh.
 
-## 运行测试
+## Chạy kiểm thử
 
 ```powershell
 python -m pip install unicorn==2.1.4
@@ -13,29 +13,29 @@ python -m compileall -q device tools tests
 python tools/check_release.py
 ```
 
-## 重建辅助模块
+## Xây dựng lại module phụ trợ
 
-安装或解压 Zig **0.13.0**，然后：
+Cài đặt hoặc giải nén Zig **0.13.0**, rồi chạy:
 
 ```powershell
-python tools/build_helper.py --zig C:\Tools\zig-0.13.0\zig.exe
+python tools/build_helper.py --zig C:\\Tools\\zig-0.13.0\\zig.exe
 ```
 
-输出应为5,264字节，SHA-256为 `504a6f5bdfb55f03aaf64b1a73f423e1a802e4786433f2621cd701c993224254`。构建器逐字节散列检查；不匹配时不会覆盖仓库中已验证的模块。
+Kết quả phải là 5.264 byte, SHA-256 là `504a6f5bdfb55f03aaf64b1a73f423e1a802e4786433f2621cd701c993224254`. Trình xây dựng kiểm tra từng byte bằng hàm băm; nếu không khớp sẽ không ghi đè module đã kiểm chứng trong kho.
 
-模块无 `DT_NEEDED` 外部库，仅引用目标io-pkt已有的 `swcr_id`、`swcryptoattach`、`crypto_unregister_all`，入口ABI为12字节结构。它不是通用Linux驱动；ARM ELF的布局、导入和QNX实际加载均需符合这里的已验证组合。
+Module không có thư viện ngoài `DT_NEEDED`, chỉ tham chiếu `swcr_id`, `swcryptoattach`, `crypto_unregister_all` vốn đã có trong io-pkt đích, ABI điểm vào là cấu trúc 12 byte. Đây không phải driver Linux dùng chung; bố cục ELF ARM, import và cách QNX tải thực tế đều phải khớp tổ hợp đã kiểm chứng ở đây.
 
-## 发布前
+## Trước khi phát hành
 
-有意修改手机载荷后，使用 `python tools/bb10.py manifest` 更新清单并检查哈希差异。提交前暂存需要公开的文件，再运行 `--check-git`，确认 Git 跟踪集合与发布白名单完全一致。解压 ZIP 使用时省略该参数。
+Sau khi cố ý sửa tải trọng trên điện thoại, dùng `python tools/bb10.py manifest` để cập nhật danh mục và kiểm tra khác biệt hàm băm. Trước khi commit, tạm đưa các file cần công khai vào staging, rồi chạy `--check-git` để xác nhận tập file Git theo dõi khớp hoàn toàn với danh sách trắng phát hành. Khi dùng ZIP đã giải nén thì bỏ qua tham số này.
 
 ```powershell
 python tools/check_release.py --check-git
 python tools/package_release.py
 ```
 
-发布ZIP仅包含白名单源码、文档、清单与本项目辅助模块。下载固件、Root工作集、个人密钥、手机日志与构建中间件保留在本地。
+ZIP phát hành chỉ chứa mã nguồn, tài liệu, danh mục trong danh sách trắng và module phụ trợ của dự án này. Firmware tải xuống, bộ làm việc Root, khóa cá nhân, nhật ký điện thoại và sản phẩm trung gian của quá trình build vẫn ở trên máy.
 
-GitHub Actions 配置了 Windows 与 Linux 回归测试、语法检查、公开文件检查和打包回读；不代替手机端验收。2026-10-27 早前云端任务因账户 Actions 预算限制未启动；v0.2.0 本地已通过 43 项测试，六个设备 Python 文件在 Q10 的 Python 3.2.2 上编译通过，GUI 实机预检通过。各版本的实机验收范围见 [VALIDATION.md](VALIDATION.md)。仓库采用 [PolyForm Noncommercial License 1.0.0](../LICENSE) 公开源码（个人非商业免费，商业用途须联系开发者获取付费授权），发布包继续保留实验版 / prerelease 标记；公开不表示其他机型、运营商或长期稳定性已通过验证。修改支持型号或原生文件哈希，需要重新核对 ABI、字节修改和实机通话，不能仅跳过检查。
+GitHub Actions đã cấu hình kiểm thử hồi quy Windows và Linux, kiểm tra cú pháp, kiểm tra file công khai và đọc lại gói đóng gói; không thay thế nghiệm thu trên điện thoại. Sáng 2026-10-27, task đám mây trước đó không khởi động được do giới hạn ngân sách Actions của tài khoản; v0.2.0 đã đạt 43 kiểm thử trên máy, sáu file Python trên thiết bị biên dịch được trên Python 3.2.2 của Q10, GUI kiểm tra trước trên máy thật đạt. Phạm vi nghiệm thu trên máy thật của từng phiên bản xem [VALIDATION.md](VALIDATION.md). Kho dùng [PolyForm Noncommercial License 1.0.0](../LICENSE) để công khai mã nguồn (cá nhân phi thương mại miễn phí, mục đích thương mại phải liên hệ nhà phát triển để lấy giấy phép trả phí), gói phát hành tiếp tục giữ nhãn experimental / prerelease; công khai không có nghĩa các mẫu máy, nhà mạng khác hay độ ổn định lâu dài đã được kiểm chứng. Khi sửa mẫu máy được hỗ trợ hoặc hàm băm file gốc, cần kiểm tra lại ABI, thay đổi byte và cuộc gọi trên máy thật, không được chỉ bỏ qua bước kiểm tra.
 
-当前 v0.3.0 的验证见 [配置与机型测试记录](../materials/profiles-device-validation-2026-10-27.json)：66 项本地测试、8 个手机端模块的 Python 3.2.2 编译和真实 Q10 GUI 只读预检通过。Q20/Q30 与其他运营商的门禁为模拟测试，尚无对应实机通话结果。
+Việc kiểm chứng v0.3.0 hiện tại xem [Bản ghi cấu hình và kiểm thử mẫu máy](../materials/profiles-device-validation-2026-10-27.json): 66 kiểm thử trên máy, biên dịch Python 3.2.2 cho 8 module trên điện thoại và kiểm tra trước GUI chỉ đọc trên Q10 thật đều đạt. Cổng kiểm tra Q20/Q30 và các nhà mạng khác là kiểm thử mô phỏng, chưa có kết quả cuộc gọi trên máy thật tương ứng.

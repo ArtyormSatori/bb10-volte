@@ -1,8 +1,8 @@
-# Windows r54 与手机版 0.2.0.0
+# Windows r54 và bản điện thoại 0.2.0.0
 
-- **手机版 0.2.0.0 交互与文案精简**：移除首页多余副标题和常驻“通话检查（可选）”次按钮；管理页将低频维护项（设备详情、离线更新包、回滚、设备适配报告、实验适配）折叠进默认收起的「展开高级维护」，并将刷新移入底部操作栏，大幅精简高频中英文提示。
-- **免拷 `result.json` 直接验证连接**：手机版授权完成后直接显示 8 位校验码（`XXXX-XXXX`）与完整 SHA-256 指纹（终端备用模式同步打印）；电脑版新增「直接验证连接（免拷结果）」，通过 USB 读取主机公钥并弹窗核对一致后固定 `known_hosts`（保留 `StrictHostKeyChecking yes`、多 USB 设备阻断和 `result.json` 备用导入）。手机版自动读取 `Downloads` 请求同时兼容重命名后缀与未配对优先去重。
-- **网盘固件导入与分流提效**：首次 Root 与系统升级窗口支持自动扫描常用下载目录（`Downloads`、桌面、`BaiduNetdiskDownload`）、选文件后自动校验导入、显示目标固件大小与缓存提示，并在复制前秒级拦截误选 `.exe`、未下完或错选机型的文件。主界面突出「安装手机应用」入口，连接弹窗新增「只在手机上使用 VoLTE」与「另存内置安装包（.bar）…」。
-- **合并 KT 450-08 实验性 ISIM 试测脚本**：纳入 opt-in 的 `tools/kt_isim_trial.py` 与 `KT-ISIM-TRIAL-README.md`；默认自动适配仍保持原有安全边界不变。
+- **Bản điện thoại 0.2.0.0 tinh gọn tương tác và văn bản**: gỡ phụ đề thừa trên trang chủ và nút phụ thường trú "Kiểm tra cuộc gọi (tùy chọn)"; trang quản lý gom các mục bảo trì ít dùng (chi tiết thiết bị, gói cập nhật ngoại tuyến, khôi phục, báo cáo tương thích thiết bị, tương thích thử nghiệm) vào mục "Mở rộng bảo trì nâng cao" mặc định thu gọn, đồng thời chuyển nút làm mới xuống thanh thao tác phía dưới, tinh gọn mạnh các gợi ý song ngữ Trung–Anh dùng thường xuyên.
+- **Kiểm tra kết nối trực tiếp không cần chép `result.json`**: sau khi bản điện thoại hoàn tất ủy quyền, hiển thị trực tiếp mã kiểm tra 8 ký tự (`XXXX-XXXX`) và dấu vân tay SHA-256 đầy đủ (chế độ dự phòng qua terminal in đồng bộ); bản máy tính bổ sung "Kiểm tra kết nối trực tiếp (không cần chép kết quả)", đọc khóa công khai của máy chủ qua USB rồi hiện cửa sổ đối chiếu khớp mới cố định `known_hosts` (giữ `StrictHostKeyChecking yes`, chặn nhiều thiết bị USB và nhập dự phòng bằng `result.json`). Bản điện thoại tự đọc yêu cầu trong `Downloads`, đồng thời tương thích hậu tố đổi tên và ưu tiên loại trùng các yêu cầu chưa ghép nối.
+- **Nhập firmware từ ổ đĩa mạng và tăng hiệu quả phân luồng**: cửa sổ Root lần đầu và nâng cấp hệ thống hỗ trợ quét tự động các thư mục tải xuống thường dùng (`Downloads`, màn hình desktop, `BaiduNetdiskDownload`), chọn tệp xong tự động kiểm tra rồi nhập, hiển thị kích thước firmware đích và gợi ý bộ nhớ đệm, đồng thời chặn trong vài giây trước khi sao chép các trường hợp chọn nhầm `.exe`, tệp chưa tải xong hoặc sai mẫu máy. Giao diện chính làm nổi bật lối vào "Cài đặt ứng dụng điện thoại", cửa sổ kết nối bổ sung "Chỉ dùng VoLTE trên điện thoại" và "Lưu gói cài đặt tích hợp (.bar)…".
+- **Hợp nhất kịch bản thử nghiệm ISIM KT 450-08**: đưa `tools/kt_isim_trial.py` và `KT-ISIM-TRIAL-README.md` dạng opt-in vào; chế độ tự động tương thích mặc định vẫn giữ nguyên giới hạn an toàn cũ.
 
-macOS 下载继续固定为封板 r43。新版按实验版发行。
+Tải xuống macOS tiếp tục cố định ở bản đóng băng r43. Bản mới phát hành dưới dạng bản thử nghiệm.

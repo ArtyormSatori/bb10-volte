@@ -1,41 +1,41 @@
-# SQC100-4 第二轮统一补充清单 · 2026-11-01
+# SQC100-4 Danh sách bổ sung thống nhất vòng hai · 2026-11-01
 
-谢谢，这次的包已经完整看过。你发来的 3 份 XML 和 5 个 init 文件，都与网页当前的 volte.zip 对应文件一致，这 8 个文件不用重复发送。
+Cảm ơn, gói lần này đã xem đầy đủ. 3 tập tin XML và 5 tập tin init bạn gửi đều khớp với tập tin tương ứng trong volte.zip hiện trên trang web, 8 tập tin này không cần gửi lại.
 
-之前那段长采集命令不适合你当前环境：有命令缺失，且 awk 直接读 PPS 的缓冲区不够。这个问题在采集方案一侧，不表示手机必然没有 Root。下面换成短命令，并把需要澄清的事项一次列齐。
+Đoạn lệnh thu thập dài trước đó không phù hợp với môi trường hiện tại của bạn: có lệnh bị thiếu, và awk đọc trực tiếp PPS thì bộ đệm không đủ. Vấn đề này thuộc về phía phương án thu thập, không có nghĩa là điện thoại chắc chắn không có Root. Dưới đây đổi sang lệnh ngắn, và liệt kê một lần mọi điều cần làm rõ.
 
-## 一、请一次回答这 6 项
+## Một, trả lời một lần 6 mục này
 
-不知道就写“不确定”，未保存就写“未保存”，不需要为回答问题重新刷包或拔卡。
+Không biết thì viết "không chắc", chưa lưu thì viết "chưa lưu", không cần vì trả lời câu hỏi mà flash lại gói hay rút SIM.
 
-1. **文件来自哪里、采集时是什么状态？** 这次 3 份 XML 和 init 是从手机哪个完整路径下载的，还是从电脑里的 volte.zip 解压取得？跑上次命令时，是刚刷包后可用，还是拔卡后失效、卸载后、重刷系统后或其他状态？这两件事分别回答。
-2. **连接和 Root 环境。** 手机系统版本、Root 方案/版本；命令是在电脑 SSH、手机原生终端还是 Android 终端执行的？客户端名称和登录用户是什么？上次贴出的命令/日志是否经过 AI 改写、网页格式转换或手工整理？不要发登录密码。
-3. **“刷 VoLTE 包”具体做了什么？** 当时用的 ZIP 文件名、下载日期，以及实际成功执行的安装/启动命令和顺序。是只安装 addon，还是还重刷系统、重新 Root、执行其他脚本？成功与失败都请贴原始命令和错误；“权限不够”的具体报错也请保留。包里没有自写 446，若它确实未起作用，不必重新制作它。
-4. **当时“可用”的验证范围。** 主动呼出、接听来电是否都接通且双方有声音？是否有通话时仍为 LTE 的记录，还是只看到 4G/VoLTE 图标？当 APN 显示 cmnet 或 internet 时，普通移动数据是否也确实能上网、是否排除了 Wi-Fi/USB 网络？只写当时实际测过的项目。
-5. **失效顺序。** 是同一张电信 SIM 拔出再插回，还是换了另一张卡？开机拔插还是关机换卡？第一次失效前后按时间列出：拔卡、插卡、重启、重新 Root、重新安装/启动等操作。特别说明“不拔卡、仅重启”以前是否测试过，是否也失效。现在不必新增这些测试。
-6. **短信现象。** 普通手机发到本机、本机发到普通手机，分别是收不到、发不出、延迟还是重复？异常是在电话仍可用时就存在，还是只在拔卡失效后发生？业务短信/验证码的重复、延迟是否有大约时间记录？不需要电话号码、验证码或短信正文。
+1. **Tập tin từ đâu, lúc thu thập ở trạng thái nào?** 3 tập tin XML và init lần này tải từ đường dẫn đầy đủ nào trên điện thoại, hay giải nén từ volte.zip trong máy tính? Khi chạy lệnh lần trước, là vừa flash gói xong thì dùng được, hay sau khi rút SIM thì mất hiệu lực, sau khi gỡ cài đặt, sau khi flash lại hệ thống, hay trạng thái khác? Hai việc này trả lời riêng.
+2. **Kết nối và môi trường Root.** Phiên bản hệ thống điện thoại, phương án/phiên bản Root; lệnh chạy trong SSH trên máy tính, terminal gốc trên điện thoại hay terminal Android? Tên client và người dùng đăng nhập là gì? Lệnh/nhật ký đã dán lần trước có bị AI viết lại, chuyển đổi định dạng trang web hay sắp xếp thủ công không? Đừng gửi mật khẩu đăng nhập.
+3. **"Flash gói VoLTE" cụ thể đã làm gì?** Tên tập tin ZIP đã dùng lúc đó, ngày tải, và lệnh cài đặt/khởi động thực tế đã chạy thành công cùng thứ tự. Là chỉ cài addon, hay còn flash lại hệ thống, Root lại, chạy script khác? Thành công hay thất bại đều dán lệnh gốc và lỗi; lỗi cụ thể của "không đủ quyền" cũng giữ lại. Trong gói không có 446 tự viết, nếu nó đúng là không có tác dụng thì không cần làm lại.
+4. **Phạm vi kiểm chứng lúc "dùng được".** Gọi đi chủ động, nghe cuộc gọi đến có nối máy và hai bên đều có tiếng không? Có bản ghi cuộc gọi vẫn ở LTE, hay chỉ thấy biểu tượng 4G/VoLTE? Khi APN hiển thị cmnet hay internet, dữ liệu di động thông thường có thực sự lên mạng không, có loại trừ Wi-Fi/mạng USB không? Chỉ viết hạng mục thực tế đã đo lúc đó.
+5. **Thứ tự mất hiệu lực.** Là cùng một SIM China Telecom rút ra cắm lại, hay đổi sang SIM khác? Rút/cắm khi đang bật máy hay tắt máy đổi SIM? Liệt kê theo thời gian trước và sau lần mất hiệu lực đầu tiên: rút SIM, cắm SIM, khởi động lại, Root lại, cài đặt/khởi động lại, v.v. Nói rõ riêng "không rút SIM, chỉ khởi động lại" trước đây đã thử chưa, có mất hiệu lực không. Bây giờ không cần thêm các thử nghiệm này.
+6. **Hiện tượng SMS.** Điện thoại thông thường gửi đến máy này, máy này gửi đến điện thoại thông thường, lần lượt là không nhận được, không gửi được, trễ hay trùng? Bất thường tồn tại từ khi điện thoại vẫn dùng được, hay chỉ xảy ra sau khi rút SIM mất hiệu lực? SMS nghiệp vụ/mã xác minh trùng, trễ có ghi thời gian khoảng chừng không? Không cần số điện thoại, mã xác minh hay nội dung SMS.
 
-## 二、只读补采：在现有手机 SSH/终端中逐行执行
+## Hai, bổ sung thu thập chỉ đọc: thực thi từng dòng trong SSH/terminal hiện có của điện thoại
 
-先保持当前状态。不要为采集重装、拔卡、重启或改 APN。若目前已经可用，注明“当前可用”；若失效，注明“当前失效”。已有另一状态的旧日志可以一起提供，不要求现在造出另一状态。
+Giữ nguyên trạng thái hiện tại. Đừng vì thu thập mà cài lại, rút SIM, khởi động lại hay đổi APN. Nếu hiện tại đã dùng được, ghi "hiện dùng được"; nếu mất hiệu lực, ghi "hiện mất hiệu lực". Nhật ký cũ của trạng thái còn lại có thể gửi kèm, không yêu cầu tạo ra trạng thái còn lại ngay bây giờ.
 
-请从纯文本附件直接复制完整的一行，保留英文引号。不要通过 AI 重写命令，也不要手工补反斜杠或把终端里的提示符复制进去。输出在电脑端保存；命令没有往手机文件写入的 of=、输出重定向或安装操作。
+Sao chép nguyên vẹn một dòng từ tệp đính kèm văn bản thuần, giữ dấu ngoặc kép tiếng Anh. Đừng để AI viết lại lệnh, cũng đừng tự thêm dấu gạch chéo ngược hay sao chép dấu nhắc terminal vào. Lưu kết quả ở phía máy tính; lệnh không có ghi vào tập tin trên điện thoại như of=, chuyển hướng kết quả hay thao tác cài đặt.
 
-### 先执行这一条，检查读取工具
+### Chạy dòng này trước, kiểm tra công cụ đọc
 
 ```sh
 dd if=/etc/os.version bs=262144 count=1
 ```
 
-看到系统版本号即可继续。后面的 `records in/out` 是 dd 的正常统计信息，保留即可。若 dd 报找不到/无法执行，请试下面这条已知更基础的读取，并保留两条的结果，然后跳过 PPS 补采，继续第三节的文件/进程检查；不要安装 dd 或修改权限。
+Thấy số phiên bản hệ thống là có thể tiếp tục. `records in/out` phía sau là thông tin thống kê bình thường của dd, giữ lại là được. Nếu dd báo không tìm thấy/không thể thực thi, thử dòng đọc cơ bản hơn dưới đây mà đã biết, giữ lại kết quả cả hai dòng, rồi bỏ qua phần bổ sung thu thập PPS, tiếp tục kiểm tra tập tin/tiến trình ở mục ba; đừng cài dd hay sửa quyền.
 
 ```sh
 cat /etc/os.version
 ```
 
-### dd 可用时执行这些 PPS 读取
+### Khi dd dùng được thì chạy các lần đọc PPS này
 
-每一行都是一次读取，未报告的字段是未知。管道里的 awk 只处理 dd 读出的文本，不直接打开 PPS。若出现 Message too long、Permission denied、语法错误或没有预期输出，保留原错误，不把它解释为 OFF/0/不存在，也不要扩大到导出所有私有状态。
+Mỗi dòng là một lần đọc, trường chưa báo cáo là chưa biết. awk trong pipeline chỉ xử lý văn bản dd đọc ra, không mở trực tiếp PPS. Nếu xuất hiện Message too long, Permission denied, lỗi cú pháp hay không có kết quả kỳ vọng, giữ nguyên lỗi gốc, đừng diễn giải thành OFF/0/không tồn tại, cũng đừng mở rộng sang xuất toàn bộ trạng thái riêng tư.
 
 ```sh
 echo BB10_R2_RADIO
@@ -56,11 +56,11 @@ echo BB10_R2_ENGINEERING
 dd if=/pps/services/escreens/config bs=262144 count=1 | awk -F: '$1 ~ /voice_domain_preference_EUTRAN_override/ {print}'
 ```
 
-DATA 输出中的 internet/ims 是服务信息，可能带地址或账号；分享前按第四节脱敏。这里没有读取 UICC/SIM 私有对象，也没有导出运行时 IMS 身份文件。输出的 APN、加载路径和策略值仍须保留，方便定位。
+internet/ims trong kết quả DATA là thông tin dịch vụ, có thể kèm địa chỉ hay tài khoản; trước khi chia sẻ thì làm mờ theo mục bốn. Ở đây không đọc đối tượng UICC/SIM riêng tư, cũng không xuất tập tin danh tính IMS lúc chạy. APN, đường dẫn nạp và giá trị chính sách trong kết quả vẫn phải giữ, để tiện định vị.
 
-## 三、文件、进程和已有日志
+## Ba, tập tin, tiến trình và nhật ký đã có
 
-以下操作仅查看，不运行 ims_manager 的 check/probe/enable，不执行 start.sh。
+Các thao tác dưới đây chỉ xem, không chạy check/probe/enable của ims_manager, không thực thi start.sh.
 
 ```sh
 echo BB10_R2_ENV
@@ -83,29 +83,29 @@ grep BBE /var/log/installer.log | tail -n 160
 echo BB10_R2_END
 ```
 
-如果上述目录不存在，而你的文件在另一位置，只需提供实际原路径。不要创建目录或把包复制进去来匹配这些路径。日志不存在或命令不支持也保留错误。若终端只保存了错误、没保存正常输出，请开启电脑端终端记录并保存整个会话，不要手工整理成一份“结论”。
+Nếu các thư mục trên không tồn tại mà tập tin của bạn ở vị trí khác, chỉ cần cung cấp đường dẫn gốc thực tế. Đừng tạo thư mục hay sao chép gói vào để khớp các đường dẫn này. Nhật ký không tồn tại hay lệnh không hỗ trợ cũng giữ lại lỗi. Nếu terminal chỉ lưu lỗi mà không lưu kết quả bình thường, bật ghi terminal ở phía máy tính và lưu toàn bộ phiên, đừng sắp xếp thủ công thành một bản "kết luận".
 
-若以下**现有文件**可以从手机通过 SFTP 下载，请只下载到电脑，并保留原始目录关系：
+Nếu các **tập tin hiện có** dưới đây có thể tải từ điện thoại qua SFTP, chỉ tải về máy tính, và giữ nguyên quan hệ thư mục gốc:
 
-- `/var/tmp/bb10-volte/provider.log`、`dca-enable.log`：提供器与 DCA 执行结果。
-- `/var/log/installer.log` 中这次 VoLTE 操作及失败前后的相关段落。如果上面已拿到完整相关 BBE 事件，不必重复提供无关安装日志。
-- `/var/dca/sources/ims/services/carrier_config/ims/ims`、`ir92`：实际落盘的 IMS/SMS 配置。
-- `/var/dca/sources/ims/services/carrier_config/radio_common/cellular_protocol_configuration`。
-- `/var/dca/sources/ims_defaults/services/carrier_config/radio_common/cellular_protocol_configuration`。
-- `/var/dca/sources/omadm/services/carrier_config/radio_common/cellular_protocol_configuration`。
-- `/var/dca/sources/test/services/carrier_config/radio_common/cellular_protocol_configuration`。
-- `/etc/carrier/config/446.xml`，以及本次 DATA/DATA_SETTINGS 输出实际指向的运营商 XML。它若与已经发来的包内 XML 是同一个文件，说明手机原路径即可；若修改过，请发当前副本。
+- `/var/tmp/bb10-volte/provider.log`, `dca-enable.log`: kết quả thực thi của provider và DCA.
+- Đoạn liên quan trong `/var/log/installer.log` về thao tác VoLTE lần này và trước/sau khi lỗi. Nếu ở trên đã lấy được sự kiện BBE liên quan đầy đủ, không cần gửi lại nhật ký cài đặt không liên quan.
+- `/var/dca/sources/ims/services/carrier_config/ims/ims`, `ir92`: cấu hình IMS/SMS thực tế đã ghi xuống đĩa.
+- `/var/dca/sources/ims/services/carrier_config/radio_common/cellular_protocol_configuration`.
+- `/var/dca/sources/ims_defaults/services/carrier_config/radio_common/cellular_protocol_configuration`.
+- `/var/dca/sources/omadm/services/carrier_config/radio_common/cellular_protocol_configuration`.
+- `/var/dca/sources/test/services/carrier_config/radio_common/cellular_protocol_configuration`.
+- `/etc/carrier/config/446.xml`, và XML nhà mạng thực tế mà kết quả DATA/DATA_SETTINGS lần này trỏ tới. Nếu nó là cùng một tập tin với XML trong gói đã gửi, chỉ cần nói rõ đường dẫn gốc trên điện thoại; nếu đã sửa, gửi bản sao hiện tại.
 
-不存在或没有保存的项目写明即可。不要发送整个 runtime、整份 ims-start.log、SIP/AKA 认证日志或运行时 imsconfig 身份文件。
+Mục không tồn tại hay không lưu thì ghi rõ. Đừng gửi toàn bộ runtime, toàn bộ ims-start.log, nhật ký SIP/AKA xác thực hay tập tin danh tính imsconfig lúc chạy.
 
-## 四、一次回传的内容
+## Bốn, nội dung gửi về một lần
 
-1. 上面 6 项的文字回答。
-2. 本轮命令的完整输出，标注手机当时“可用/失效”、采集时间和时区，包含错误。
-3. 第三节能取得的现有文件/日志，以及已保存的成功状态、失败状态原始记录（如果有）。
+1. Câu trả lời bằng chữ cho 6 mục trên.
+2. Kết quả đầy đủ của lệnh vòng này, ghi rõ điện thoại lúc đó "dùng được/mất hiệu lực", thời gian thu thập và múi giờ, gồm cả lỗi.
+3. Tập tin/nhật ký hiện có lấy được ở mục ba, cùng hồ sơ gốc đã lưu của trạng thái thành công, trạng thái thất bại (nếu có).
 
-请在电脑分享副本中隐藏手机号、SIM/设备标识、账号密码、私钥、认证内容和个人 IP 地址；字段名、APN、carrier ID、系统路径、策略值、状态和时间要保留。原件自己保存，不修改手机文件。不要发送短信正文和验证码。
+Trong bản sao chia sẻ trên máy tính, ẩn số điện thoại, định danh SIM/thiết bị, tài khoản mật khẩu, khóa riêng, nội dung xác thực và địa chỉ IP cá nhân; tên trường, APN, carrier ID, đường dẫn hệ thống, giá trị chính sách, trạng thái và thời gian phải giữ. Bản gốc tự giữ, không sửa tập tin trên điện thoại. Đừng gửi nội dung SMS và mã xác minh.
 
-这轮主要确认“安装包到底执行了哪些步骤、实际加载了哪个 XML、拔卡后哪一步没有恢复”。无需继续试删 XML、补写 446 或反复刷包。修订命令已按 QNX 文档核对并做离线管道筛选检查，仍未在你的手机实测；错误仍需如实保留。
+Vòng này chủ yếu xác nhận "gói cài đặt rốt cuộc đã thực thi những bước nào, thực tế đã nạp XML nào, sau khi rút SIM thì bước nào không khôi phục". Không cần tiếp tục thử xóa XML, viết bổ sung 446 hay flash gói lặp lại. Lệnh sửa đổi đã đối chiếu theo tài liệu QNX và kiểm tra lọc pipeline offline, vẫn chưa thử thực tế trên điện thoại của bạn; lỗi vẫn cần giữ đúng như thật.
 
-维护者参考：[QNX PPS 读取语义](https://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_pps/subscribe.html)、[dd 参数](https://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_utilities/d/dd.html)。
+Tham khảo cho người duy trì: [ngữ nghĩa đọc PPS của QNX](https://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_pps/subscribe.html), [tham số dd](https://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_utilities/d/dd.html).

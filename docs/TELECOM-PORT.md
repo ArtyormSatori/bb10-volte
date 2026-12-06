@@ -1,57 +1,57 @@
-# 电信适配与 Q10 / Q20 / Q30 范围
+# Tương thích Telecom và phạm vi Q10 / Q20 / Q30
 
-[English](TELECOM-PORT.en.md)
+**Tiếng Việt** | [简体中文](TELECOM-PORT.zh.md) | [English](TELECOM-PORT.en.md)
 
-本地候选版 **0.4.0-r6** 保存 Q20 的实机成果，并将其电信入网步骤移植到 Q10。Q10 已完成正常重启自动注册和重启后拔 USB 双向声音／LTE 验收；r6 名称入口修正后再次正常重启，也已验证“中国电信”与 IMS 自动恢复。尚未发布新的正式版本；Mac 构建和实机验收也未在本轮进行。
+Bản candidate nội bộ **0.4.0-r6** lưu lại thành quả trên máy thật của Q20, và chuyển các bước vào mạng Telecom của nó sang Q10. Q10 đã hoàn thành nghiệm thu tự đăng ký sau khởi động lại bình thường và gọi hai chiều có tiếng / LTE sau khi rút USB khi khởi động lại; sau khi sửa tên cổng trong r6 và khởi động lại bình thường lần nữa, cũng đã kiểm chứng "China Telecom" và IMS tự khôi phục. Chưa phát hành phiên bản chính thức mới; build Mac và nghiệm thu trên máy thật cũng chưa làm trong lần này.
 
-| 组合 | 本轮证据 | App 行为 |
+| Tổ hợp | Bằng chứng lần này | Hành vi của App |
 | --- | --- | --- |
-| Q20 SQC100-2 / CLASSICATT / 10.3.3.3216 / 旧 Root v2 / 电信 460-11 | 正常 LTE 数据、独立 IMS、双向声音和 LTE 短通话、菜单重启自动恢复、重启后拔 USB 再次双向通话 | 核验已装独立适配，查询、手动启动、停用恢复；保留现有开机入口 |
-| 同一 Q20 / 联通 460-01 | 双向短通话、菜单重启自动恢复和拔 USB 通话已通过 | 研究目录保存完整复现；当前 App 管理清单固定为本次电信版本，切换配置前需维护者更新清单 |
-| Q10 SQN100-3 / 10.3.3.3216 / AutoRoot v4 / 电信 460-11 | 同卡 LTE/IMS、双向声音和短通话、正常重启自动注册、拔 USB 通话及“中国电信”名称自动恢复已通过 | r6 已部署并通过正常重启；保留已启用的恢复，重复启用不重启 IMS。其他组合保持手动试验 |
-| Passport / Q30 / 电信 | 本轮未操作、未换卡、未验收 | 保留提供器生命周期限制；只读预检和报告可用，安装/启动/恢复仍暂停 |
-| Q20 SQC100-4 / 电信 460-11 | 用户提供朋友的成功记录，声称数据、双向通话、短信接收正常；缺少最终加载路径及原生策略读数 | 作为独立外部记录保存，不扩大本项目的实机许可范围 |
+| Q20 SQC100-2 / CLASSICATT / 10.3.3.3216 / Root v2 cũ / Telecom 460-11 | Dữ liệu LTE bình thường, IMS độc lập, gọi hai chiều có tiếng và gọi ngắn LTE, tự khôi phục sau khởi động từ menu, gọi hai chiều lại sau khi rút USB khi khởi động lại | Kiểm chứng bản tương thích độc lập đã cài, truy vấn, khởi động thủ công, dừng khôi phục; giữ điểm vào khởi động hiện có |
+| Cùng Q20 / Unicom 460-01 | Gọi ngắn hai chiều, tự khôi phục sau khởi động từ menu và gọi sau khi rút USB đã đạt | Thư mục nghiên cứu lưu bản tái hiện đầy đủ; danh sách quản lý của App hiện tại cố định cho phiên bản Telecom lần này, trước khi chuyển cấu hình cần người bảo trì cập nhật danh sách |
+| Q10 SQN100-3 / 10.3.3.3216 / AutoRoot v4 / Telecom 460-11 | Cùng thẻ LTE/IMS, gọi hai chiều có tiếng và gọi ngắn, tự đăng ký sau khởi động bình thường, gọi sau khi rút USB và tên "China Telecom" tự khôi phục đã đạt | r6 đã triển khai và đạt sau khởi động lại bình thường; giữ bản khôi phục đã bật, bật lặp lại không khởi động lại IMS. Các tổ hợp khác vẫn thử thủ công |
+| Passport / Q30 / Telecom | Lần này không thao tác, không đổi thẻ, không nghiệm thu | Giữ giới hạn vòng đời provider; kiểm tra trước chỉ đọc và báo cáo dùng được, cài đặt/khởi động/khôi phục vẫn tạm dừng |
+| Q20 SQC100-4 / Telecom 460-11 | Người dùng cung cấp bản ghi thành công của bạn mình, nói dữ liệu, gọi hai chiều, nhận SMS bình thường; thiếu đường dẫn tải cuối cùng và số đọc chính sách gốc | Lưu làm bản ghi bên ngoài độc lập, không mở rộng phạm vi cho phép trên máy thật của dự án |
 
-Q20 本轮通话为接听后约 4–10 秒的短通话，未完成 20 秒持续通话或长期稳定性验收。电信重启后管理器启动至注册约 73.333 秒，不是完整系统开机时间。原先第一张电信卡未用成功参数复测；移动卡仍在另一会话使用的 Passport 中，尚未测试。本项目这轮未单独验证电信 SMS/MMS。
+Cuộc gọi Q20 lần này là gọi ngắn khoảng 4–10 giây sau khi nghe máy, chưa hoàn thành nghiệm thu gọi liên tục 20 giây hay ổn định lâu dài. Sau khi khởi động lại, Telecom từ lúc trình quản lý khởi động tới khi đăng ký khoảng 73,333 giây, không phải tổng thời gian bật hệ thống. Thẻ Telecom đầu tiên chưa kiểm tra lại bằng tham số thành công; thẻ Mobile vẫn đang trong Passport của một phiên khác, chưa kiểm thử. Dự án lần này chưa kiểm chứng riêng SMS/MMS của Telecom.
 
-## Q20 的工作参数
+## Thông số làm việc của Q20
 
-电信实际 SIM 为 460-11，原厂 XML 446，散列 `d94f9b7eaa664a9ac496475e706bb837c364635400dd1af9a79608337d57f407`。普通数据保持原厂 `ctnet`，IMS 为 `ims`、IPv4v6、域 `ims.mnc011.mcc460.3gppnetwork.org`。通过原生 DCA 设置 `ue_usage_setting::data_centric`，回读 EFS 为 1，再调用已验证的原生 RadioControl IMS 优先接口，使语音策略 EFS 为 3 并重载 modem。单独改临时 NAS 选项、单独设置语音域或仅写 UE1 而不重载均未在本轮恢复数据。
+SIM Telecom thực tế là 460-11, XML gốc 446, hàm băm `d94f9b7eaa664a9ac496475e706bb837c364635400dd1af9a79608337d57f407`. Dữ liệu thông thường giữ `ctnet` gốc, IMS là `ims`, IPv4v6, miền `ims.mnc011.mcc460.3gppnetwork.org`. Qua DCA gốc đặt `ue_usage_setting::data_centric`, đọc lại EFS bằng 1, rồi gọi giao diện RadioControl IMS ưu tiên gốc đã kiểm chứng, làm chính sách thoại EFS thành 3 và tải lại modem. Việc chỉ sửa tùy chọn NAS tạm thời, chỉ đặt miền thoại hay chỉ ghi UE1 mà không tải lại đều chưa khôi phục được dữ liệu trong lần này.
 
-手机 `/var/q20_volte` 使用独立状态、日志、原生临时副本和开机入口。旧 Root 没有 `/tmp/root.done`；用 `/dev/shmem` 随机标识区分开机周期。开机入口在旧 Term49 安装等待之前。停止时恢复本工具的配置和原始 UE/语音策略，保留软件提供器直到菜单正常重启完成收尾，不在线卸载提供器。
+Điện thoại dùng `/var/q20_volte` với trạng thái, nhật ký, bản sao tạm gốc và điểm vào khởi động độc lập. Root cũ không có `/tmp/root.done`; dùng định danh ngẫu nhiên trong `/dev/shmem` để phân biệt chu kỳ khởi động. Điểm vào khởi động nằm trước lúc chờ cài đặt Term49 cũ. Khi dừng, khôi phục cấu hình của công cụ này và chính sách UE/thoại gốc, giữ software provider cho tới khi khởi động lại bình thường từ menu hoàn tất, không gỡ provider khi đang online.
 
-App 检测到该目录后先校验固定清单和每个文件，再调用旧 Root 适配。它不覆盖这台已经工作的服务，也不把更换 Root 作为维护前提。当前清单限本次电信适配；原生文件、载荷或 profile 有变化时需要重新验明版本。
+App phát hiện thư mục đó rồi kiểm chứng danh sách cố định và từng file trước, rồi mới gọi bản tương thích Root cũ. Nó không ghi đè dịch vụ đang chạy của máy này, cũng không lấy việc thay Root làm điều kiện tiên quyết cho bảo trì. Danh sách hiện tại giới hạn cho bản tương thích Telecom lần này; khi file gốc, tải trọng hay profile thay đổi cần kiểm chứng lại phiên bản.
 
-## Q10 手动移植
+## Chuyển thủ công sang Q10
 
-新增档案 [china-telecom-46011.json](../profiles/china-telecom-46011.json) 明确选择 `lte_attach=telecom_data_centric_v1`。旧电信 03/11 模板和旧档案的规范化字节保持原样；这个新流程不适用于 460-03 或其他 APN。
+Hồ sơ mới [china-telecom-46011.json](../profiles/china-telecom-46011.json) chọn rõ `lte_attach=telecom_data_centric_v1`. Template Telecom 03/11 cũ và byte đã chuẩn hóa của hồ sơ cũ giữ nguyên; quy trình mới này không áp dụng cho 460-03 hay APN khác.
 
-1. 仍检查准确机型、OS/ABI、全部原生散列、当前 USIM、运营商原厂数据配置、无并行 IMS/VPN、原始语音策略和无覆盖配置。
-2. 额外检查 qct_rrm、DCA 固定散列、UE 原值 0，四份 DCA 原文必须为空或只有已知对象头。未知原文保留并拒绝应用。
-3. 安装阶段只保存原始文件、inode/权限/所有者及计划。电脑逐份复制并校验原文和计划，回传严格布尔备份回执后才允许启动。
-4. 手机端手动启动先应用 UE1 和 IMS 优先，观察 modem 重载、同一张 SIM 和正常 LTE 数据。原核心 IMS 配置入口继续要求 LTE/数据就绪；超时或换卡先回退，不能把紧急服务当作成功。
-5. 停止或失败时恢复每份原文，并显式发布 voice_centric 使原生 UE 回到 0，再恢复原来的缺失字段状态。一个发布失败仍继续做源文件和策略的恢复核验。保留手机和电脑备份；未知/并发改动需要人工检查。
+1. Vẫn kiểm tra mẫu máy chính xác, OS/ABI, toàn bộ hàm băm gốc, USIM hiện tại, cấu hình dữ liệu gốc của nhà mạng, không có IMS/VPN song song, chính sách thoại gốc và không có cấu hình ghi đè.
+2. Kiểm tra thêm qct_rrm, hàm băm cố định DCA, giá trị gốc UE là 0, bốn văn bản DCA gốc phải trống hoặc chỉ có object header đã biết. Văn bản chưa biết thì giữ lại và từ chối áp dụng.
+3. Giai đoạn cài đặt chỉ lưu file gốc, inode/quyền/chủ sở hữu và kế hoạch. Máy tính sao chép và kiểm chứng từng văn bản gốc và kế hoạch, chỉ sau khi trả về biên nhận sao lưu boolean nghiêm ngặt mới được phép khởi động.
+4. Khởi động thủ công phía điện thoại áp dụng UE1 và IMS ưu tiên trước, quan sát modem tải lại, cùng SIM và dữ liệu LTE bình thường. Cổng cấu hình IMS lõi gốc tiếp tục yêu cầu LTE/dữ liệu sẵn sàng; quá hạn hay đổi thẻ thì quay lại trước, không được lấy dịch vụ khẩn cấp làm thành công.
+5. Khi dừng hay thất bại, khôi phục từng văn bản gốc, và phát hành tường minh voice_centric để UE gốc trở về 0, rồi khôi phục trạng thái trường thiếu ban đầu. Một lần phát hành thất bại vẫn tiếp tục kiểm chứng khôi phục file nguồn và chính sách. Giữ bản sao lưu trên điện thoại và máy tính; thay đổi chưa biết/đồng thời cần kiểm tra thủ công.
 
-此端口已在 Q10 电信上完成双向短通话，手动轮接听后分别为 5.012/4.217 秒。正常菜单重启后已确认新开机标识、新管理器和原生 IMS 进程，当前连接为 200 OK/LTE，电脑端启动命令为零。管理器启动至注册约 311.549 秒，其中主要等待系统 IMS；这不是完整系统开机耗时。
+Cổng này đã hoàn thành gọi ngắn hai chiều trên Telecom Q10, mỗi lượt nghe thủ công lần lượt 5,012/4,217 giây. Sau khi khởi động lại bình thường từ menu, đã xác nhận định danh khởi động mới, trình quản lý mới và tiến trình IMS gốc, kết nối hiện tại là 200 OK/LTE, lệnh khởi động phía máy tính bằng không. Từ lúc trình quản lý khởi động tới khi đăng ký khoảng 311,549 giây, trong đó chủ yếu chờ IMS hệ thống; đây không phải tổng thời gian bật hệ thống.
 
-重启后拔 USB 互拨已由机主确认双向声音正常、全程 4G；系统电话服务也记录两次 `ims_cellular` / `ir_92` 连接及完整接通／断开状态。系统事件间隔分别为 7.475/6.710 秒，含事件传递延迟，不能等同精确 SIP 通话时长。本轮有界录制窗口在拨号前结束，原生环形日志仅保留来电的部分 SIP，未声称保留完整双向 SIP。20 秒持续通话仍未验收。
+Sau khi khởi động lại và rút USB, việc gọi qua lại đã được chủ máy xác nhận âm thanh hai chiều bình thường, toàn trình 4G; dịch vụ điện thoại hệ thống cũng ghi hai kết nối `ims_cellular` / `ir_92` và trạng thái kết nối/ngắt đầy đủ. Khoảng sự kiện hệ thống lần lượt là 7,475/6,710 giây, gồm độ trễ truyền sự kiện, không tương đương thời lượng cuộc gọi SIP chính xác. Cửa sổ ghi có giới hạn của lần này kết thúc trước khi quay số, nhật ký vòng tròn gốc chỉ giữ một phần SIP của cuộc gọi đến, không tuyên bố giữ đầy đủ SIP hai chiều. Gọi liên tục 20 giây vẫn chưa nghiệm thu.
 
-r5 的开机恢复管理读取维护者写入的实机验收回执，同时核对当前 SIM、profile、原始备份和 12 个关键运行文件。回执明确区分手动轮完整 SIP 与重启后 IMS 通话事件。没有回执、换卡、参数或关键运行文件变化时不开放该功能；已停用的设置也不会被更新重新打开。通用模板仍为 `autostart=false`；r5 的拨号、入网、原生处理和原开机脚本与本轮 r3 验收版本逐字节一致。不能把同散列直接当作 Q30 生命周期通过。
+Quá trình khôi phục khởi động của r5 đọc biên nhận nghiệm thu trên máy thật do người bảo trì ghi, đồng thời đối chiếu SIM hiện tại, profile, bản sao lưu gốc và 12 file vận hành then chốt. Biên nhận phân biệt rõ SIP đầy đủ của lượt thủ công với sự kiện gọi IMS sau khởi động lại. Không có biên nhận, đổi thẻ, thay đổi tham số hay file vận hành then chốt thì không mở tính năng này; cài đặt đã dừng cũng sẽ không bị bản cập nhật bật lại. Template chung vẫn là `autostart=false`; thao tác quay số, vào mạng, xử lý gốc và script khởi động gốc của r5 giống từng byte với phiên bản nghiệm thu r3 của lần này. Không được lấy cùng hàm băm làm bằng chứng vòng đời Q30 đã đạt.
 
-## Q10 的运营商名称
+## Tên nhà mạng trên Q10
 
-这张卡没有可用的 SPN/PNN/OPL 名称，原厂 SE13 表对 460-11 的查询返回空名称，系统因而回退显示 `460-11`。原厂覆盖表只有电信 460-03 项，没有 460-11。本轮保留完整原文，仅在副本追加 `中国电信|中国电信|460|11`，通过 QNX 路径链接让系统读取副本；原厂只读文件没有改写。系统 ONS、RUM 和 navigator 已回读“中国电信”，IMS 进程及 200 OK/LTE 保持正常。
+Thẻ này không có tên SPN/PNN/OPL dùng được, bảng SE13 gốc tra 460-11 trả về tên trống, hệ thống do đó hiển thị dự phòng `460-11`. Bảng ghi đè gốc chỉ có mục Telecom 460-03, không có 460-11. Lần này giữ nguyên văn bản gốc đầy đủ, chỉ thêm `中国电信|中国电信|460|11` vào bản sao, rồi qua đường dẫn liên kết QNX để hệ thống đọc bản sao; file gốc chỉ đọc không bị ghi đè. ONS, RUM và navigator của hệ thống đã đọc lại "中国电信", tiến trình IMS và 200 OK/LTE vẫn bình thường.
 
-补全仅在本机、已验收 SIM、460-11 归属 LTE 正常服务且未漫游时通知名称字段，不改 MCC/MNC、网络状态、APN、IMS、SIM 文件或呼叫身份。换卡、停用或条件不符时移除自有映射；未知表或未知链接保留并拒绝接管。QNX 的路径链接[重启后失效](https://qnx.com/developers/docs/6.6.0_anm11_wf10/com.qnx.doc.neutrino.lib_ref/topic/p/pathmgr_symlink.html)，因此独立 Root addon 等待系统与 SIM 就绪后恢复名称。
+Việc bổ sung chỉ thông báo trường tên trên máy này, SIM đã nghiệm thu, 460-11 đang có dịch vụ LTE tại nhà và không chuyển vùng, không sửa MCC/MNC, trạng thái mạng, APN, IMS, file SIM hay danh tính cuộc gọi. Khi đổi thẻ, dừng hay điều kiện không khớp thì gỡ ánh xạ riêng; bảng chưa biết hay liên kết chưa biết thì giữ lại và từ chối tiếp quản. Đường dẫn liên kết của QNX [mất hiệu lực sau khi khởi động lại](https://qnx.com/developers/docs/6.6.0_anm11_wf10/com.qnx.doc.neutrino.lib_ref/topic/p/pathmgr_symlink.html), vì vậy addon Root độc lập chờ hệ thống và SIM sẵn sàng rồi mới khôi phục tên.
 
-r5 实际重启中，IMS 再次自动注册成功（管理器至注册 299.582 秒、电脑端零启动），但名称入口在 `/tmp/root.done` 创建前启动并提前退出。r6 只为独立名称启动脚本增加与原 IMS 入口相同的有限等待，其他 16 个载荷文件及 12 个核心运行文件保持原字节。隔离真实 shell 测试已验证等待及有限退出；随后正常菜单重启，已核验新开机、新名称进程、新管理器和原生 IMS，ONS／RUM／navigator 均为“中国电信”，IMS 200 OK／LTE，机主也确认顶部名称。电脑端核心启动、名称启动、enable 均为零。管理器至注册 305.564 秒，不是完整开机时间。本轮未再互拨；通话验收沿用同卡且 12 个核心运行文件字节一致的前轮证据。
+Trong lần khởi động lại thực tế của r5, IMS lại tự đăng ký thành công (từ lúc trình quản lý tới khi đăng ký 299,582 giây, phía máy tính không cần khởi động), nhưng cổng tên khởi động trước khi `/tmp/root.done` tạo ra và thoát sớm. r6 chỉ thêm thời gian chờ có giới hạn giống cổng IMS gốc cho script khởi động tên độc lập, 16 file tải trọng khác và 12 file vận hành lõi giữ nguyên từng byte. Kiểm thử shell thật tách riêng đã kiểm chứng việc chờ và thoát có giới hạn; sau đó khởi động lại bình thường từ menu, đã kiểm chứng định danh khởi động mới, tiến trình tên mới, trình quản lý mới và IMS gốc, ONS/RUM/navigator đều là "中国电信", IMS 200 OK/LTE, chủ máy cũng xác nhận tên ở phía trên. Khởi động lõi, khởi động tên, enable phía máy tính đều bằng không. Từ lúc trình quản lý tới khi đăng ký 305,564 giây, không phải tổng thời gian bật máy. Lần này không gọi qua lại nữa; nghiệm thu cuộc gọi dùng bằng chứng của lượt trước trên cùng thẻ và 12 file vận hành lõi có byte giống hệt.
 
-## 朋友记录带来的改进
+## Cải tiến từ bản ghi của bạn bè
 
-朋友记录的关键线索是：Carrier ID 为 446 时，`cdsc_xml` 曾指向旧的 `carrier-339-volte.xml`。改名停用旧 339/36 文件并重启后，他报告业务恢复；记录也明确没有取得最终加载路径，具体因果仍待补证。
+Manh mối then chốt trong bản ghi của bạn là: khi Carrier ID là 446, `cdsc_xml` từng trỏ tới `carrier-339-volte.xml` cũ. Sau khi đổi tên để tắt file 339/36 cũ và khởi động lại, người đó báo nghiệp vụ khôi phục; bản ghi cũng nói rõ chưa lấy được đường dẫn tải cuối cùng, quan hệ nhân quả cụ thể vẫn chờ bổ sung chứng cứ.
 
-本机只读复查确认，选中的 `/var/q20_volte/runtime/carrier/36-ims.xml` 内部 CarrierID 为 446，普通数据 APN 为 ctnet；文件名中的 36 是历史名称。App 同时核对选择路径、由当前原厂模板生成的预期内容和 journal 的拥有散列，不能仅看 Carrier ID 或文件名。既有安装前检查也继续拦截其他工具遗留的数据配置覆盖，不替用户批量改名或删除。
+Việc rà soát chỉ đọc trên máy này xác nhận, `/var/q20_volte/runtime/carrier/36-ims.xml` được chọn có CarrierID bên trong là 446, APN dữ liệu thông thường là ctnet; số 36 trong tên file là tên lịch sử. App đồng thời đối chiếu đường dẫn đã chọn, nội dung dự kiến tạo từ template gốc hiện tại và hàm băm sở hữu của journal, không được chỉ nhìn Carrier ID hay tên file. Bước kiểm tra trước khi cài đặt hiện có cũng tiếp tục chặn cấu hình dữ liệu ghi đè do công cụ khác để lại, không thay người dùng đổi tên hay xóa hàng loạt.
 
-朋友的 IMS 配置为 AlwaysOn=false、DisableDAD=true、RequestSignallingBearerViaPCO=true；当前成功配置为 AlwaysOn=true，后两项未设置。两者都有成功报告，尚无逐项对照证据支持替换当前值。朋友的短信结果独立保存，不计入本机验收。
+Cấu hình IMS của bạn là AlwaysOn=false, DisableDAD=true, RequestSignallingBearerViaPCO=true; cấu hình thành công hiện tại là AlwaysOn=true, hai mục sau chưa đặt. Cả hai đều có báo cáo thành công, chưa có bằng chứng đối chiếu từng mục để ủng hộ việc thay giá trị hiện tại. Kết quả SMS của bạn được lưu độc lập, không tính vào nghiệm thu trên máy này.
 
-公开证据见 [Q20 验收](../materials/q20-device-validation-2026-10-30.json)、[电信研究](../materials/q20-telecom-research-2026-10-30.json)、[朋友记录对照](../materials/q20-peer-telecom-comparison-2026-10-31.json)和 [Root-v2 复现工具](../experiments/q20_autoroot_v2/README.md)。原始 SIP、SIM 派生身份、SSH 材料和完整手机备份只留在私有目录。
+Bằng chứng công khai xem [Nghiệm thu Q20](../materials/q20-device-validation-2026-10-30.json), [Nghiên cứu Telecom](../materials/q20-telecom-research-2026-10-30.json), [Đối chiếu bản ghi bạn bè](../materials/q20-peer-telecom-comparison-2026-10-31.json) và [Công cụ tái hiện Root-v2](../experiments/q20_autoroot_v2/README.md). SIP gốc, định danh suy ra từ SIM, tài liệu SSH và bản sao lưu đầy đủ của điện thoại chỉ ở trong thư mục riêng.

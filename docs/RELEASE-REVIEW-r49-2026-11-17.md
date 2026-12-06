@@ -1,31 +1,31 @@
-# r49 integration review — 2026-11-17
+# Đánh giá tích hợp r49 — 2026-11-17
 
-The reviewed candidate integrates the post-r48 network-resilience implementation and call-rejection investigation, followed by the r49 / mobile 0.1.0.49 packaging changes. This is the integrating maintainer's review and verification, not an independent second review. macOS remains frozen at r43.
+Ứng cử được đánh giá tích hợp triển khai khả năng chống chịu mạng sau r48 và quá trình điều tra từ chối cuộc gọi, tiếp theo là các thay đổi đóng gói r49 / mobile 0.1.0.49. Đây là đánh giá và kiểm chứng của người duy trì tích hợp, không phải đánh giá độc lập lần hai. macOS vẫn đóng băng ở r43.
 
-## Scope and findings
+## Phạm vi và phát hiện
 
-- Reviewed all incoming changes against the r48 release, including network waiting, native-attempt stages, SIM transitions, radio/selection ownership and restoration, USB transport and host-key pinning, desktop/mobile state mapping, diagnostic privacy, release inputs and bilingual guidance.
-- Reproduced and fixed a disable race before the first IMS journal: a live manager interrupted during handoff or SIM waiting previously left an owned manual selection untouched. `unified_service.locked_prepare()` now verifies the installation and restores owned selection and radio mode under the management lock when explicitly disabled. Normal shutdown and journal-backed restoration retain their existing paths. Failure-injection tests failed before the fix and pass afterward, including cleanup failure propagation.
-- Verified the exact published r48 payload's canonical hash is accepted for upgrade and every changed file is in the permitted update set. Existing original-backup, native ABI, same-SIM and provider/reboot boundaries remain in place.
-- The call-rejection tests disprove two proposed native patch locations; they do not reproduce or fix the reported repeated incoming-call UI. The production IMS transformation remains unchanged from r48. The offline analyzer exports only bounded counts/status codes and refuses to overwrite existing files.
-- All eight pre-existing remote branch tips are already ancestors of main. The old pre-r13 stash describes changes integrated at the recorded r13 commit; it is not reapplied over later work. Local recovery snapshots preserve its original objects and the initial working-tree changes.
+- Đã đánh giá mọi thay đổi mới so với bản phát hành r48, bao gồm chờ mạng, các giai đoạn thử native, chuyển đổi SIM, quyền sở hữu và khôi phục radio/lựa chọn, truyền tải USB và ghim khóa máy chủ, ánh xạ trạng thái desktop/mobile, riêng tư chẩn đoán, đầu vào phát hành và hướng dẫn song ngữ.
+- Đã tái hiện và sửa một race khi tắt trước nhật ký IMS đầu tiên: trình quản lý đang chạy bị ngắt trong lúc bàn giao hoặc chờ SIM trước đây để nguyên lựa chọn thủ công thuộc sở hữu. `unified_service.locked_prepare()` giờ kiểm chứng bản cài đặt và khôi phục lựa chọn thuộc sở hữu cùng chế độ radio dưới khóa quản lý khi bị tắt tường minh. Tắt máy bình thường và khôi phục dựa trên nhật ký giữ nguyên đường hiện có. Kiểm thử chèn lỗi thất bại trước bản sửa và qua sau bản sửa, bao gồm cả lan truyền lỗi dọn dẹp.
+- Đã kiểm chứng băm canonical chính xác của tải trọng r48 đã xuất bản được chấp nhận để nâng cấp và mọi file đã thay đổi đều nằm trong tập cập nhật được phép. Các ranh giới sao lưu gốc, ABI native, cùng SIM và nhà mạng/khởi động lại hiện có vẫn giữ nguyên.
+- Các kiểm thử từ chối cuộc gọi bác bỏ hai vị trí vá native được đề xuất; chúng không tái hiện hay sửa giao diện cuộc gọi đến lặp lại được báo cáo. Phép biến đổi IMS trong sản phẩm giữ nguyên so với r48. Trình phân tích ngoại tuyến chỉ xuất số lượng/mã trạng thái có giới hạn và từ chối ghi đè file hiện có.
+- Cả tám đầu nhánh remote có sẵn đều đã là tổ tiên của main. Stash cũ trước r13 mô tả các thay đổi đã tích hợp tại commit r13 đã ghi; nó không được áp lại lên công việc sau đó. Ảnh chụp khôi phục local giữ nguyên các object gốc của nó và các thay đổi working-tree ban đầu.
 
-## Completed candidate checks
+## Các kiểm tra ứng cử đã hoàn thành
 
-| Check | Observed result |
+| Kiểm tra | Kết quả quan sát được |
 | --- | --- |
-| Full Windows Python 3.14.9 suite | 1,198 tests; 1,133 passed, 65 skipped; no failures/errors |
-| Network resilience and cancellation suite | 34 passed, including the three new cancellation-boundary tests |
-| ARM/Thumb SMS matrix | 192 model/PLMN combinations across three ASLR bases: 576 executions; ELF structure checks passed |
-| Call-rejection coverage | Native-path and privacy regressions executed in the full local suite |
-| Public inputs | Git allowlist, payload hashes, privacy scan, Markdown links, generated translations and compile checks passed |
-| Native mobile package | Pinned toolchain build passed; publisher signature, 65 installed files and 64 BAR SHA-512 asset digests verified |
-| Website | JavaScript checks, 23 static tests and 32 browser tests passed |
+| Toàn bộ bộ kiểm thử Windows Python 3.14.9 | 1.198 kiểm thử; 1.133 qua, 65 bỏ qua; không lỗi/thất bại |
+| Bộ kiểm thử chống chịu mạng và hủy | 34 qua, gồm ba kiểm thử ranh giới hủy mới |
+| Ma trận SMS ARM/Thumb | 192 tổ hợp model/PLMN trên ba nền ASLR: 576 lần thực thi; kiểm tra cấu trúc ELF qua |
+| Bao phủ từ chối cuộc gọi | Hồi quy đường native và riêng tư đã chạy trong toàn bộ bộ local |
+| Đầu vào công khai | Danh sách cho phép Git, băm tải trọng, quét riêng tư, liên kết Markdown, bản dịch đã tạo và kiểm tra biên dịch đã qua |
+| Gói mobile native | Build bằng toolchain đã ghim đã qua; chữ ký nhà phát hành, 65 file đã cài và 64 digest SHA-512 asset BAR đã kiểm chứng |
+| Website | Kiểm tra JavaScript, 23 kiểm thử tĩnh và 32 kiểm thử trình duyệt đã qua |
 
-Release-specific Windows executable self-test, source-archive round trip, final Ubuntu/Windows CI and anonymous GitHub/R2/website checks are recorded with the published release. A test skip is not a pass; platform-specific POSIX and private-native-fixture coverage differs between local Windows and public CI.
+Quá trình tự kiểm tra tệp thực thi Windows riêng cho bản phát hành, kiểm chứng qua lại kho lưu trữ mã nguồn, CI Ubuntu/Windows cuối cùng và kiểm tra ẩn danh GitHub/R2/website được ghi cùng bản phát hành đã xuất bản. Bỏ qua kiểm thử không phải là qua; phạm vi bao phủ POSIX theo nền tảng và fixture native riêng khác nhau giữa Windows local và CI công khai.
 
-## Remaining limits
+## Giới hạn còn lại
 
-No handset was contacted or changed. Network waiting, radio reconciliation, safe retry, explicit selection and dynamic USB need version-specific device testing. Existing model/carrier/call/SMS/data evidence stays tied to its original device and version. Battery usage has not been measured. No new Windows 10, Intel Mac or macOS release acceptance is claimed.
+Không liên hệ hay thay đổi điện thoại nào. Chờ mạng, đối chiếu radio, thử lại an toàn, lựa chọn tường minh và USB động cần kiểm thử trên thiết bị theo từng phiên bản. Bằng chứng mẫu máy/nhà mạng/cuộc gọi/SMS/dữ liệu hiện có vẫn gắn với thiết bị và phiên bản gốc của nó. Mức dùng pin chưa được đo. Không tuyên bố nghiệm thu phát hành mới nào cho Windows 10, Intel Mac hay macOS.
 
-The repeated incoming-call UI report remains unresolved. See [the investigation](CALL-REJECTION-INVESTIGATION-2026-11-17.md), [the network guide](NETWORK-RESILIENCE.en.md) and [release notes](RELEASE-r49.en.md).
+Báo cáo giao diện cuộc gọi đến lặp lại vẫn chưa được giải quyết. Xem [bản điều tra](CALL-REJECTION-INVESTIGATION-2026-11-17.md), [hướng dẫn mạng](NETWORK-RESILIENCE.en.md) và [ghi chú phát hành](RELEASE-r49.en.md).

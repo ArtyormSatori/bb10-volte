@@ -1,28 +1,22 @@
-# Contributing / 参与贡献
+# Đóng góp
 
-English and Chinese reports and pull requests are welcome.
+Chào đón báo cáo và pull request bằng tiếng Anh và tiếng Trung. Hướng dẫn báo cáo vấn đề bằng tiếng Trung xem [ISSUES.md](docs/ISSUES.md).
 
-欢迎使用中文或英文提交问题和改进。中文问题说明见 [ISSUES.md](docs/ISSUES.md)。
+Chào đón báo cáo kết quả kiểm tra — dùng được hay không đều được — cho các tổ hợp thiết bị BB10, phiên bản OS, khu vực và nhà mạng, bao gồm Q10, Classic (Q20) và Passport (Q30). Hãy ghi đầy đủ phiên bản OS, mẫu máy, nhà mạng và khu vực để có thể đánh giá tính tương thích. Cho tới nay mới chỉ có Q10 SQN100-3 / BB10 OS 10.3.3.3216 / China Unicom 460-01 tại Bắc Kinh được kiểm chứng trên máy thật.
 
-Reports of both working and non-working combinations of BB10 devices, OS versions, regions and carriers are welcome, including Q10, Classic (Q20) and Passport (Q30). State the full OS version, device variant, carrier and region so that compatibility can be evaluated. Only Q10 SQN100-3 / BB10 OS 10.3.3.3216 / Beijing China Unicom 460-01 has been hardware-tested so far.
+## Báo cáo sự cố
 
-欢迎 Q10、Classic（Q20）、Passport（Q30）和其他 BB10 机型、系统版本、地区与运营商的测试结果，可用和不可用都欢迎提交 issue；欢迎通过 PR 提供适配与修复。请写明完整系统版本、具体机型、运营商和地区，便于判断差异。当前仅有 Q10 SQN100-3 / BB10 OS 10.3.3.3216 / 北京中国联通 460-01 的实机验证记录。
+Ghi rõ dùng được hay lỗi, mẫu máy và biến thể, phiên bản BB10, nhà mạng/khu vực/MCC/MNC, phiên bản dự án hoặc commit, cách chạy (mã nguồn/EXE/DMG), hệ điều hành máy chủ, lệnh/giai đoạn và lỗi đã ẩn thông tin nhạy cảm. Với cuộc gọi, ghi rõ thời gian và múi giờ, chiều gọi đi/gọi đến, đổ chuông/bắt máy, âm thanh từng chiều, LTE có duy trì không, hoạt động khi rút USB và khôi phục sau khi khởi động lại. Khi chạy từ mã nguồn, ghi thêm phiên bản Python.
 
-## Report a problem
+Đừng đính kèm `private/`, image Root, khóa SSH, trace SIP gốc, số điện thoại, IMSI/ICCID/IMEI/PIN hay tài liệu xác thực. Hãy chia sẻ các trường trạng thái không định danh và hàm băm firmware. Đọc lại nội dung trước khi đăng công khai.
 
-Include whether it works or fails, the model and variant, BB10 version, carrier/region/MCC/MNC, project version or commit, source/EXE/DMG method, host OS, command/stage and the redacted error. For calls, state the time and timezone, incoming/outgoing direction, ringing/answering, audio in each direction, whether LTE remained active, USB-disconnected operation and reboot recovery. For source execution, also include the Python version.
+## Thay đổi dự án
 
-Do not attach `private/`, Root images, SSH keys, raw SIP traces, phone numbers, IMSI/ICCID/IMEI/PIN or authentication material. Share non-identifying status fields and firmware hashes. Review text before posting it publicly.
+1. Giữ cho mã trên thiết bị tương thích với **Python 3.2**. Công cụ trên desktop dùng Python 3.14.
+2. Giữ nguyên kiểm tra hàm băm file gốc, kiểm tra quyền sở hữu tiến trình/cấu hình và khả năng khôi phục. Hỗ trợ thêm một thiết bị khác cần ABI gốc, bản vá và kiểm chứng phần cứng riêng; gỡ bỏ chốt hàm băm không phải là bằng chứng tương thích.
+3. Cập nhật cả [README.md](README.md) và [README.en.md](README.en.md) khi yêu cầu, lệnh hay tuyên bố kiểm chứng thay đổi.
+4. Chạy các bài kiểm tra và [kiểm tra build/phát hành](docs/BUILD.en.md). Nếu payload của thiết bị thay đổi, tạo lại manifest bằng `python tools/bb10.py manifest` và xem lại diff.
+5. Giữ các bổ sung công khai trong allowlist tường minh ở `tools/check_release.py`. Stage chúng, rồi chạy `python tools/check_release.py --check-git` trước khi commit.
+6. Mô tả trong pull request những gì đã thay đổi, vì sao, đã kiểm chứng ra sao và những giới hạn phần cứng còn lại.
 
-## Change the project
-
-1. Keep device code compatible with **Python 3.2**. Desktop tools use Python 3.14.
-2. Preserve original-file hash checks, process/configuration ownership checks and recoverability. Support for another device requires separate native ABI, patch and hardware validation; removing a hash guard is not evidence of compatibility.
-3. Update both [README.md](README.md) and [README.en.md](README.en.md) when requirements, commands or validation claims change.
-4. Run the tests and [build/release checks](docs/BUILD.en.md). If a device payload changes, regenerate its manifest using `python tools/bb10.py manifest` and review the diff.
-5. Keep public additions in the explicit allowlist in `tools/check_release.py`. Stage them, then run `python tools/check_release.py --check-git` before committing.
-6. Describe what changed, why, the validation performed and the remaining hardware limitations in the pull request.
-
-Contributions to original project code and documentation are distributed to the public under the [PolyForm Noncommercial License 1.0.0](LICENSE). By submitting a pull request or contribution, you represent that you have the right to grant — and hereby grant to OctoLab — a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright and patent license (with the right to sublicense under both noncommercial and paid commercial terms) to use, modify, reproduce, and distribute your contribution as part of this project. Retain third-party attribution; do not add proprietary firmware or device-specific credentials to the repository.
-
-向本项目提交 PR 或代码/文档贡献，即表示你有权并同意授予项目维护者（OctoLab）永久、全球、非排他、免费、不可撤销的著作权与专利许可（含在非商业公开协议及独立付费商业授权下再许可的权利），以便项目统一维护与授权。请保留第三方署名，勿在仓库中加入专有原厂固件或设备专属凭据。
+Đóng góp cho mã và tài liệu gốc của dự án được phân phối công khai theo [Giấy phép phi thương mại PolyForm 1.0.0](LICENSE). Khi gửi pull request hoặc đóng góp, bạn cam đoan mình có quyền cấp — và theo đây cấp cho OctoLab — giấy phép bản quyền và bằng sáng chế vĩnh viễn, toàn cầu, không độc quyền, miễn phí, miễn phí bản quyền, không thể thu hồi (kèm quyền cấp phép lại theo cả điều khoản phi thương mại lẫn thương mại trả phí) để sử dụng, sửa đổi, tái tạo và phân phối đóng góp của bạn như một phần của dự án này. Giữ nguyên ghi công bên thứ ba; đừng thêm firmware độc quyền hay thông tin xác thực riêng của thiết bị vào kho.

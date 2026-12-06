@@ -1,77 +1,77 @@
-# 手机 0.1.0.19 / 桌面 r21：人工验收清单
+# Điện thoại 0.1.0.19 / desktop r21: danh sách kiểm tra nghiệm thu thủ công
 
-本轮整合候选是手机 0.1.0.19、桌面及后台服务 r21。旧版实测和本候选分别记录；已有 v18/r18 的 Q10 通话短信、r21 的 Passport 电信上网结果不能自动代替其他组合或本候选整包验收。机主已接受 Passport 曾发生的一次孤立唤醒重启，保留历史事实，不声称根因已修复。
+Candidate tích hợp vòng này là điện thoại 0.1.0.19, desktop và service nền r21. Kết quả kiểm tra thực tế của phiên bản cũ và candidate này ghi riêng; cuộc gọi SMS trên Q10 đã có của v18/r18, kết quả lên mạng Telecom trên Passport của r21 không tự thay thế nghiệm thu toàn bộ gói của candidate này hay tổ hợp khác. Chủ máy đã chấp nhận một lần khởi động lại do đánh thức đơn lẻ từng xảy ra trên Passport, giữ sự thật lịch sử, không tuyên bố nguyên nhân gốc đã sửa.
 
-使用本次最终 BAR、桌面和服务哈希记录各项结果；不能由构建或 IMS 注册替代实机验收。机主已批准本轮不追加实机复验，未测项仍按未测记录。机主已接受 Passport 此前孤立的唤醒重启，保留历史事实而不声称根因已修复。Q20 的 Android APK 引导内核重启是另一事件，该引导路线已退役，不再复测。
+Dùng BAR, desktop và hash dịch vụ cuối của lần này ghi từng kết quả; không thay nghiệm thu trên máy thật bằng build hay đăng ký IMS. Chủ máy đã phê duyệt vòng này không thêm kiểm tra lại trên máy thật, mục chưa kiểm tra vẫn ghi là chưa kiểm tra. Chủ máy đã chấp nhận lần khởi động lại do đánh thức đơn lẻ trước đây trên Passport, giữ sự thật lịch sử mà không tuyên bố nguyên nhân gốc đã sửa. Lần khởi động lại kernel do dẫn Android APK trên Q20 là sự kiện khác, tuyến dẫn đó đã ngừng dùng, không kiểm tra lại nữa.
 
-Root 成功前系统可能拒绝启动应用；不要反复点图标制造失败。仅在应用已能启动后验证 helper 延迟时的等待提示。手机系统权限和正常菜单重启仍由机主操作。
+Trước khi Root thành công hệ thống có thể từ chối khởi động ứng dụng; đừng bấm lặp biểu tượng để tạo ra lỗi. Chỉ kiểm chứng lời nhắc chờ khi helper trễ sau khi ứng dụng đã khởi động được. Quyền hệ thống trên điện thoại và khởi động lại bình thường qua menu vẫn do chủ máy thao tác.
 
-本清单不用重跑坏签名、ZIP 上限、QNX 锁释放等自动探针。重点是实际安装版本、系统权限、现有任务续接和用户能看到的完整操作。各项写“通过 / 未通过 / 未测”，不要用旧版本记录填新版本结果。
+Danh sách này không chạy lại thăm dò tự động như chữ ký hỏng, giới hạn ZIP, giải phóng khóa QNX. Trọng tâm là phiên bản cài thực tế, quyền hệ thống, nối tiếp nhiệm vụ hiện có và thao tác đầy đủ mà người dùng thấy được. Mỗi mục ghi "pass / fail / chưa kiểm tra", đừng dùng bản ghi phiên bản cũ điền kết quả phiên bản mới.
 
-第一、二轮针对三个基线机型的**自动协议 2**流程。旧实验路线的 23 选项与恢复范围见下方独立段落，不把自动原件导出回执或完整卸载承诺套到 trial。
+Vòng một, hai nhắm vào quy trình **giao thức 2 tự động** của ba máy cơ sở. 23 tùy chọn của tuyến thử nghiệm cũ và phạm vi khôi phục xem đoạn độc lập bên dưới, không áp biên nhận xuất bản gốc tự động hay cam kết gỡ cài đặt đầy đủ cho trial.
 
-## 先确认本轮起点
+## Xác nhận điểm bắt đầu của vòng này trước
 
-- 目标包：手机 **0.1.0.19**、桌面 **0.5.0-r21**、后台服务 **r21**，管理协议 **2**；核对同一次候选交付的 SHA256SUMS 与产物回读报告。
-- 逐台填写准确型号、OS、Root、SIM 运营商、已有服务版本和起始状态；不把一台的结果复制给另一台。原件备份保留且不公开。
-- 已有任务先检查原记录，只有界面允许且安全时才继续；没有任务则从实际状态开始，不重发历史操作。v12 修复的运行目录权限已在两台全新安装验证，新机仍须核对。
-- 历史掉话与启动超时保留在验收记录，新的通过只覆盖本轮设备、SIM 和操作窗口，不等于所有历史根因已解决。
-- 先正常解锁，按原 Root 方案等待本机入口恢复。若还不能检查原状态，停在此步排查；不要反复重启、重新 Root 或刷机。SSH 未返回不能单独证明本机 Root 失效。
+- Gói mục tiêu: điện thoại **0.1.0.19**, desktop **0.5.0-r21**, service nền **r21**, giao thức quản lý **2**; đối chiếu SHA256SUMS và báo cáo đọc lại sản phẩm của cùng lần giao candidate.
+- Điền từng máy mẫu chính xác, OS, Root, nhà mạng SIM, phiên bản dịch vụ hiện có và trạng thái bắt đầu; không sao chép kết quả máy này sang máy khác. Bản sao lưu gốc giữ lại và không công khai.
+- Nhiệm vụ hiện có kiểm tra bản ghi gốc trước, chỉ tiếp tục khi giao diện cho phép và an toàn; không có nhiệm vụ thì bắt đầu từ trạng thái thực tế, không gửi lại thao tác lịch sử. Quyền thư mục chạy của v12 đã sửa đã kiểm chứng trên hai lần cài mới hoàn toàn, máy mới vẫn phải đối chiếu.
+- Lịch sử rớt cuộc gọi và timeout khởi động giữ trong bản ghi nghiệm thu, lần pass mới chỉ bao phủ thiết bị, SIM và cửa sổ thao tác của vòng này, không bằng mọi nguyên nhân gốc lịch sử đã giải quyết.
+- Mở khóa bình thường trước, chờ lối vào trên máy khôi phục theo phương án Root gốc. Nếu vẫn không kiểm tra được trạng thái gốc, dừng ở bước này để xử lý; đừng khởi động lại lặp, Root lại hay flash lại. SSH chưa trả về không tự chứng minh Root trên máy đã hỏng.
 
-## 第一轮：安装、继续原任务、开启与通话
+## Vòng một: cài đặt, tiếp tục nhiệm vụ gốc, bật và gọi điện
 
-| 顺序 | 人工操作 | 通过标准 / 何时停止 | 结果 |
+| Thứ tự | Thao tác thủ công | Tiêu chí pass / khi nào dừng | Kết quả |
 | --- | --- | --- | --- |
-| 1 | 使用 r21“更多 → 安装手机应用”，或已有本机 BAR 安装器。首次手机系统确认由本人完成 | **同一安装任务 SUD 最终 success + 实际注册版本 0.1.0.19 + 完整安装文件匹配**。completed、图标或旧版可运行都不够；不明确时只查询原任务 | 待填 |
-| 2 | 正常解锁并接受首次应用权限，打开 BB10 VoLTE | 真正出现设备与状态页面；应用界面版本为 0.1.0.19，无启动/QML 错误。无缓存时提示手动检查，权限界面本身不能算 UI 通过 | 待填 |
-| 3 | 切换中英，打开管理页，试触控、键盘/返回、长内容滚动及文件选择取消 | 页面可读，操作可达；不把 Passport 结果外推到 Q10/Classic 小方屏 | 待填 |
-| 4 | 有现存恢复任务时检查同一任务；安全且界面允许时继续，旧多阶段任务缺保护时保留现场并导出诊断；没有则记录实际起点 | 后端确认已跨要求的真实重启、旧管理器不再运行、恢复已完成。不得重复提交来覆盖原任务 | 待填 |
-| 5 | 确认备份位置，打开既有导出副本；有 SD 卡则另测 SD 导出 | 内部副本明确标为同机；所选导出可由普通用户读取并核验。不拔卡制造无准备故障；无 SD 卡记“未测”，不能代填 | 待填 |
-| 6 | 在主按钮“更新手机服务”或管理页内置更新入口执行旧引擎迁移 | 使用最终 BAR 内置的已验签载荷，无需再选同版本 ZIP。原件与回执保留，当前任务和版本显示正确；按实际起点记录到 r21 的更新验收 | 待填 |
-| 7 | 提交任务后离开应用，再重新打开并手动检查 | 后台任务仍在进行或已完成；查询同一记录，无重复安装。已有 SPAWN_NEWAPP 探针通过不替代此项 UI 操作 | 待填 |
-| 8 | 按提示正常重启，解锁、先等系统 Root 成功提示后只打开一次并手动检查（网络可能约 3–5 分钟）；需要时先启用服务 | 当前 boot、当前 SIM、载荷一致，管理器及原生服务存活、IMS 200 OK、正常 LTE；仅“已安装”或“已注册”的旧状态不够 | 待填 |
-| 9 | 用系统拨号器呼出，再由另一部手机呼入，各接通至少 2 分钟，随后再做一次呼出 | 首次接通、双方声音、全过程 LTE / 4G 四项逐一通过，再在应用记录。应用不代拨；失败保留现场，不靠连续重拨改写结果 | 待填 |
-| 9a | 保存四项验收，等待反馈后关闭重开；核验中尝试一次返回 | 保存与结果核验期间不能重复操作；重开显示有“上次检查”标记的记录，且不自动检查。未知回包只核对原记录，不重复保存或修改无线设置；换卡或重启后手动检查当前状态 | 待填 |
-| 10 | 分别验证短信收发、短/长、中/英文、通知；再发两条相同内容的独立消息 | 内容完整、不丢分段、不误去重、不重复通知；至少观察 3 分钟。只登记本机本卡本版本，不继承 r14 短信结果 | 待填 |
-| 11 | 核对自己的号码、运营商显示；正常重启后复测语音与短信 | 新 boot 的人工通话记录应失效并要求重验。需要电信策略第二次重启时按界面正常重启，不能用飞行模式代替 | 待填 |
+| 1 | Dùng r21 "thêm → cài ứng dụng điện thoại", hoặc installer BAR trên máy hiện có. Lần xác nhận hệ thống đầu tiên trên điện thoại do chính mình hoàn tất | **SUD success cuối của cùng nhiệm vụ cài + phiên bản đăng ký thực tế 0.1.0.19 + file cài đầy đủ khớp**. completed, biểu tượng hay phiên bản cũ chạy được đều chưa đủ; khi không rõ chỉ tra cứu nhiệm vụ gốc | Chưa điền |
+| 2 | Mở khóa bình thường và chấp nhận quyền ứng dụng lần đầu, mở BB10 VoLTE | Thực sự xuất hiện trang thiết bị và trạng thái; phiên bản giao diện ứng dụng là 0.1.0.19, không có lỗi khởi động/QML. Khi không có bộ nhớ đệm thì nhắc kiểm tra thủ công, bản thân màn hình quyền không tính là UI pass | Chưa điền |
+| 3 | Chuyển Trung–Anh, mở trang quản lý, thử cảm ứng, bàn phím/quay lại, cuộn nội dung dài và hủy chọn file | Trang đọc được, thao tác tới được; không ngoại suy kết quả Passport sang màn hình vuông nhỏ Q10/Classic | Chưa điền |
+| 4 | Khi có nhiệm vụ khôi phục hiện có thì kiểm tra cùng nhiệm vụ; an toàn và giao diện cho phép thì tiếp tục, nhiệm vụ nhiều giai đoạn cũ thiếu bảo vệ thì giữ hiện trường và xuất chẩn đoán; không có thì ghi điểm bắt đầu thực tế | Nền xác nhận đã qua lần khởi động lại thật theo yêu cầu, trình quản lý cũ không còn chạy, khôi phục đã hoàn tất. Không được gửi lặp để ghi đè nhiệm vụ gốc | Chưa điền |
+| 5 | Xác nhận vị trí sao lưu, mở bản xuất đã có; có thẻ SD thì kiểm tra thêm xuất SD | Bản trong rõ ràng ghi là cùng máy; bản xuất đã chọn người dùng thông thường đọc và kiểm chứng được. Không rút thẻ để tạo lỗi không chuẩn bị; không có thẻ SD ghi "chưa kiểm tra", không điền thay | Chưa điền |
+| 6 | Trên nút chính "cập nhật dịch vụ điện thoại" hay lối vào cập nhật tích hợp ở trang quản lý, thực hiện di chuyển engine cũ | Dùng tải trọng đã ký có sẵn trong BAR cuối, không cần chọn lại ZIP cùng phiên bản. Bản gốc và biên nhận giữ lại, nhiệm vụ và phiên bản hiện tại hiển thị đúng; ghi nghiệm thu cập nhật lên r21 theo điểm bắt đầu thực tế | Chưa điền |
+| 7 | Sau khi gửi nhiệm vụ thì rời ứng dụng, rồi mở lại và kiểm tra thủ công | Nhiệm vụ nền vẫn đang chạy hay đã xong; tra cứu cùng bản ghi, không cài lặp. Thăm dò SPAWN_NEWAPP đã pass không thay thế thao tác UI này | Chưa điền |
+| 8 | Khởi động lại bình thường theo lời nhắc, mở khóa, chờ thông báo Root thành công của hệ thống rồi chỉ mở một lần và kiểm tra thủ công (mạng có thể mất khoảng 3–5 phút); khi cần thì bật dịch vụ trước | Lần boot hiện tại, SIM hiện tại, tải trọng nhất quán, trình quản lý và service gốc còn sống, IMS 200 OK, LTE bình thường; chỉ trạng thái cũ "đã cài" hay "đã đăng ký" thì chưa đủ | Chưa điền |
+| 9 | Dùng trình quay số hệ thống gọi đi, rồi dùng điện thoại khác gọi đến, mỗi cuộc nối ít nhất 2 phút, sau đó gọi đi thêm một lần nữa | Lần nối đầu, âm thanh hai chiều, LTE / 4G suốt quá trình, bốn mục từng mục pass, rồi mới ghi trong ứng dụng. Ứng dụng không quay số thay; lỗi giữ hiện trường, không dựa vào gọi lại liên tục để viết lại kết quả | Chưa điền |
+| 9a | Lưu bốn mục nghiệm thu, chờ phản hồi rồi đóng mở lại; trong lúc kiểm chứng thử quay lại một lần | Trong lúc lưu và kiểm chứng kết quả không được thao tác lặp; mở lại hiển thị bản ghi có dấu "lần kiểm tra trước", và không tự kiểm tra. Gói trả về chưa biết chỉ đối chiếu bản ghi gốc, không lưu lặp hay sửa cài đặt vô tuyến; sau khi đổi thẻ hay khởi động lại thì kiểm tra thủ công trạng thái hiện tại | Chưa điền |
+| 10 | Kiểm chứng riêng SMS gửi và nhận, ngắn/dài, Trung/Anh, thông báo; rồi gửi hai tin độc lập cùng nội dung | Nội dung đầy đủ, không mất đoạn, không khử trùng lặp sai, không thông báo lặp; quan sát ít nhất 3 phút. Chỉ đăng ký máy này thẻ này phiên bản này, không kế thừa kết quả SMS r14 | Chưa điền |
+| 11 | Đối chiếu số của mình, hiển thị nhà mạng; khởi động lại bình thường rồi kiểm tra lại giọng nói và SMS | Bản ghi cuộc gọi thủ công của boot mới nên hết hiệu lực và yêu cầu kiểm chứng lại. Khi cần chính sách Telecom khởi động lại lần hai thì khởi động lại bình thường theo giao diện, không dùng chế độ máy bay thay thế | Chưa điền |
 
-尚未安装服务的其他测试机，在第 4 步确认“未安装”后使用“激活 VoLTE”，仍须先导出并校验原件。已有安装的手机必须走已有安装更新路线。
+Máy kiểm tra khác chưa cài dịch vụ, ở bước 4 xác nhận "chưa cài" rồi dùng "kích hoạt VoLTE", vẫn phải xuất và kiểm chứng bản gốc trước. Điện thoại đã cài phải đi theo tuyến cập nhật bản cài hiện có.
 
-## 第二轮：升级、恢复和两端共存
+## Vòng hai: nâng cấp, khôi phục và cùng tồn tại hai đầu
 
-先保存第一轮的原件、公开诊断和结果，再做下面的状态变化。没有合适的后续签名版本或第二台设备时，写“未测”，不要制造假版本、跳过签名或强行降级。
+Lưu trước bản gốc, chẩn đoán công khai và kết quả của vòng một, rồi mới làm các thay đổi trạng thái dưới đây. Khi không có phiên bản chữ ký tiếp theo phù hợp hay thiết bị thứ hai thì ghi "chưa kiểm tra", đừng tạo phiên bản giả, bỏ qua chữ ký hay ép hạ cấp.
 
-| 项目 | 人工操作与通过标准 | 结果 |
+| Mục | Thao tác thủ công và tiêu chí pass | Kết quả |
 | --- | --- | --- |
-| 应用内置更新入口 | 旧服务恢复后能直接用内置版本更新；同版本 ZIP 不用作这一步，普通 ZIP 更新要求更高组件版本 | 待填 |
-| 离线/在线更新 | 文件选择取消无副作用；可信更高版本 ZIP 验签后可按任务更新。尚未发布在线版本时显示未发布/离线入口；TLS 失败不绕过证书验证 | 待填 |
-| 检查与验收反馈 | 普通重开先显示带“上次检查”的缓存、不自行转圈；手动检查记时。仅在本轮本卡确需通话验收时记录保存耗时，成功提示清楚且不可重复保存；不为测速清除既有验收 | 待填 |
-| 更新反馈与取消 | 更新区就地显示选包和网络错误；取消检查或下载后按钮恢复，已有手机任务和错误保留。Root 更新已提交后不能用网络取消按钮中止 | 待填 |
-| BAR 同身份替换 | 用真正的新 BAR 替换应用，核对 SUD 最终结果和注册版本；应用设置、原任务、备份仍可访问。载荷 ZIP 完成不代表 BAR 升级 | 待填 |
-| 停用与再启用 | 停止、恢复、正常重启、继续同一任务，确认原状态；重新启用后再注册和通话，不把停用完成写成可通话 | 待填 |
-| 载荷更新与回滚 | 仅使用已验证归档回滚服务或管理组件，按要求恢复与重启；旧组件缺任务保护时保留新版或拒绝组件降级；来源回执不符时明确拒绝，不能伪造桌面备份来源 | 待填 |
-| 完整卸载与重装 | 按真实重启阶段继续；移除自有文件后需要最终重启核验。原件保留，未知文件不删；完成后能重新激活。删除应用图标不能代替此流程 | 待填 |
-| r21 桌面 ↔ 手机 | 两端均能识别同一 r21 服务、当前状态与回执；一端写入时另一端不能写；不在正常用户手机上强杀进程来重复自动故障测试 | 待填 |
-| r15 → r18 接管 | 另有 r15 安装样本时，先停用恢复、正常重启，再用 r18/手机更新。其他起点的结果不能代替它 | 待填 |
-| 旧管理器边界 | 新载荷应让 r14/r15 旧端在写前拒绝并引导升级。不能承诺能打断已经越过旧校验的进程；不同时启动旧版写任务 | 待填 |
-| 换卡与其他设备 | 关机换卡，当前 SIM 与旧验收记录重新匹配；逐机型/运营商记录。其他后缀及受控实验组合不因菜单出现而成为已验收支持 | 待填 |
+| Lối vào cập nhật tích hợp trong ứng dụng | Sau khi service cũ khôi phục thì dùng trực tiếp phiên bản tích hợp để cập nhật; ZIP cùng phiên bản không dùng cho bước này, cập nhật ZIP thông thường yêu cầu phiên bản thành phần cao hơn | Chưa điền |
+| Cập nhật offline/online | Hủy chọn file không có tác dụng phụ; ZIP phiên bản cao hơn đáng tin sau khi ký kiểm chứng thì có thể cập nhật theo nhiệm vụ. Khi chưa phát hành phiên bản online thì hiển thị chưa phát hành / lối vào offline; lỗi TLS không vòng qua kiểm chứng chứng chỉ | Chưa điền |
+| Kiểm tra và phản hồi nghiệm thu | Mở lại bình thường hiển thị trước bộ nhớ đệm có "lần kiểm tra trước", không tự quay vòng; kiểm tra thủ công ghi thời gian. Chỉ ghi thời gian lưu khi vòng này thẻ này thực sự cần nghiệm thu cuộc gọi, nhắc thành công rõ ràng và không thể lưu lặp; không xóa nghiệm thu hiện có để đo tốc độ | Chưa điền |
+| Phản hồi cập nhật và hủy | Khu vực cập nhật hiển thị tại chỗ gói đã chọn và lỗi mạng; sau khi hủy kiểm tra hay tải xuống thì nút khôi phục, nhiệm vụ điện thoại hiện có và lỗi giữ nguyên. Sau khi cập nhật Root đã gửi thì không thể dùng nút hủy mạng để dừng | Chưa điền |
+| Thay BAR cùng danh tính | Dùng BAR mới thật thay ứng dụng, đối chiếu kết quả SUD cuối và phiên bản đăng ký; cài đặt ứng dụng, nhiệm vụ gốc, bản sao lưu vẫn truy cập được. ZIP tải trọng xong không đại diện cho nâng cấp BAR | Chưa điền |
+| Dừng và bật lại | Dừng, khôi phục, khởi động lại bình thường, tiếp tục cùng nhiệm vụ, xác nhận trạng thái gốc; bật lại rồi đăng ký và gọi lại, không viết hoàn tất dừng thành có thể gọi | Chưa điền |
+| Cập nhật và rollback tải trọng | Chỉ dùng bản lưu trữ đã kiểm chứng để rollback dịch vụ hay thành phần quản lý, khôi phục và khởi động lại theo yêu cầu; khi thành phần cũ thiếu bảo vệ nhiệm vụ thì giữ phiên bản mới hoặc từ chối hạ cấp thành phần; khi biên nhận nguồn không khớp thì từ chối rõ ràng, không thể giả mạo nguồn sao lưu desktop | Chưa điền |
+| Gỡ cài đặt đầy đủ và cài lại | Tiếp tục theo giai đoạn khởi động lại thật; sau khi gỡ file tự có cần lần khởi động lại cuối để kiểm chứng. Bản gốc giữ lại, file chưa biết không xóa; sau khi xong có thể kích hoạt lại. Xóa biểu tượng ứng dụng không thay thế quy trình này | Chưa điền |
+| Desktop r21 ↔ điện thoại | Hai đầu đều nhận biết cùng service r21, trạng thái hiện tại và biên nhận; khi một đầu đang ghi thì đầu kia không được ghi; không ép kill tiến trình trên điện thoại người dùng bình thường để lặp kiểm thử lỗi tự động | Chưa điền |
+| r15 → r18 tiếp quản | Khi có thêm mẫu cài r15, dừng khôi phục trước, khởi động lại bình thường, rồi dùng r18/cập nhật điện thoại. Kết quả của điểm bắt đầu khác không thay thế nó | Chưa điền |
+| Ranh giới trình quản lý cũ | Tải trọng mới nên khiến đầu cũ r14/r15 từ chối trước khi ghi và hướng dẫn nâng cấp. Không thể cam kết ngắt được tiến trình đã qua kiểm chứng cũ; không khởi động đồng thời nhiệm vụ ghi phiên bản cũ | Chưa điền |
+| Đổi thẻ và thiết bị khác | Tắt máy đổi thẻ, SIM hiện tại khớp lại với bản ghi nghiệm thu cũ; ghi theo từng máy/nhà mạng. Hậu tố khác và tổ hợp thử nghiệm có kiểm soát không vì xuất hiện trong menu mà thành hỗ trợ đã nghiệm thu | Chưa điền |
 
-## 另行验收：受控实验路线
+## Nghiệm thu riêng: tuyến thử nghiệm có kiểm soát
 
-实验页应有旧 4 配置与 19 个精确后缀配置，共 23 项；其中 13 组可进入受控手动试测，6 组 Passport 只读。逐项核对名称与准确硬件，不用通用配置替代其他后缀。没有对应实机时只能记为选项/准入检查，不能填写通话通过。
+Trang thử nghiệm nên có 4 cấu hình cũ và 19 cấu hình hậu tố chính xác, tổng 23 mục; trong đó 13 nhóm có thể vào thử nghiệm thủ công có kiểm soát, 6 nhóm Passport chỉ đọc. Đối chiếu từng mục tên và phần cứng chính xác, không dùng cấu hình chung thay hậu tố khác. Khi không có máy thật tương ứng chỉ được ghi là kiểm tra tùy chọn/quyền truy cập, không được điền pass cuộc gọi.
 
-- [ ] 切换 profile 清除旧准入，每次开始都重新检查已装 profile 与当前兼容条件；只读项不出现写操作。
-- [ ] 普通 13 试测的说明明确：无电信附着修改，恢复以启动时 PPS journal 为准，不宣称自动协议 2 原件导出回执。
-- [ ] 停止实验适配会关闭旧自启动并等待恢复。更新前必须先停用恢复且无悬挂 install-transaction；中断记录保留，拒绝盲重试。
-- [ ] “卸载实验启动项”保留私有载荷与备份，不能显示为自动协议 2 的完整移除；没有新增 legacy rollback。
-- [ ] 导出的试测记录带 last_checked_not_live，用户可分辨上次检查与实时状态。语音/SMS仍须在每个真实组合上独立验收。
+- [ ] Chuyển profile xóa quyền truy cập cũ, mỗi lần bắt đầu kiểm tra lại profile đã cài và điều kiện tương thích hiện tại; mục chỉ đọc không xuất hiện thao tác ghi.
+- [ ] Giải thích của 13 thử nghiệm thông thường nêu rõ: không sửa đổi attach Telecom, khôi phục lấy journal PPS lúc khởi động làm chuẩn, không tuyên bố biên nhận xuất bản gốc tự động của giao thức 2.
+- [ ] Dừng thử nghiệm sẽ tắt tự khởi động cũ và chờ khôi phục. Trước khi cập nhật phải dừng khôi phục trước và không có install-transaction treo; bản ghi bị gián đoạn giữ lại, từ chối thử lại mù.
+- [ ] "Gỡ mục khởi động thử nghiệm" giữ tải trọng riêng và bản sao lưu, không thể hiển thị thành gỡ bỏ đầy đủ của giao thức 2 tự động; không có legacy rollback mới.
+- [ ] Bản ghi thử nghiệm đã xuất mang last_checked_not_live, người dùng phân biệt được lần kiểm tra trước và trạng thái thời gian thực. Giọng nói/SMS vẫn phải nghiệm thu độc lập trên từng tổ hợp thật.
 
-## 记录与发布判断
+## Ghi chép và phán quyết phát hành
 
-每组结果只公开日期、候选版本、准确型号/OS/Root 方案、运营商名称、操作阶段、通过/未通过/未测和必要的脱敏错误码。不要附个人操作 ID、私有路径、密钥、SIM 身份、电话号码、原始回执或通信日志。
+Mỗi nhóm kết quả chỉ công khai ngày, phiên bản candidate, mẫu/OS/phương án Root chính xác, tên nhà mạng, giai đoạn thao tác, pass/fail/chưa kiểm tra và mã lỗi đã khử nhạy cảm cần thiết. Không đính kèm ID thao tác cá nhân, đường dẫn riêng, khóa, danh tính SIM, số điện thoại, biên nhận gốc hay nhật ký liên lạc.
 
-未测项目保留“未测”，不能写“手机版全部通过”。最终 v19 / r21 的自动检查和包回读对应同一组字节；机主已免除本轮额外实机复验，未测项继续标明，不能继承旧包结果。后续人工结果可作为绑定同一哈希的独立验收附件，避免为补录结果改变已验证字节；源码内的已知结果见[MOBILE-VALIDATION](MOBILE-VALIDATION.md)及[公开设备证据](../materials/mobile-device-validation-2026-11-02.json)。
+Mục chưa kiểm tra giữ "chưa kiểm tra", không được viết "bản điện thoại toàn bộ pass". Kiểm tra tự động và đọc lại gói của v19 / r21 cuối tương ứng cùng một bộ byte; chủ máy đã miễn trừ kiểm tra lại trên máy thật thêm trong vòng này, mục chưa kiểm tra tiếp tục ghi rõ, không kế thừa kết quả gói cũ. Kết quả thủ công tiếp theo có thể làm phụ lục nghiệm thu độc lập gắn với cùng hash, tránh thay đổi byte đã kiểm chứng để bổ sung kết quả; kết quả đã biết trong mã nguồn xem [MOBILE-VALIDATION](MOBILE-VALIDATION.md) và [bằng chứng thiết bị công khai](../materials/mobile-device-validation-2026-11-02.json).
 
-原厂未 Root 手机仍走电脑首次 Root；本清单不提供纯手机从零 Root，也不要求修改安全设置、代替用户接受系统权限或绕过锁屏。
+Điện thoại gốc chưa Root vẫn đi theo Root lần đầu bằng máy tính; danh sách này không cung cấp Root thuần điện thoại từ con số không, cũng không yêu cầu sửa cài đặt bảo mật, thay người dùng chấp nhận quyền hệ thống hay vòng qua khóa màn hình.
 
-启动前边界：Root 生效前反复点图标已在本机触发 Launcher 权限拒绝与 Navigator 循环等待，随后黑屏；不要用这种方式测试应用内 Root 等待。仅在系统已允许应用进程启动后验证 helper 延迟，不得改系统门禁或强行制造 Root 失败。
+Ranh giới trước khi khởi động: trước khi Root có hiệu lực, bấm lặp biểu tượng đã kích hoạt trên máy thật việc Launcher từ chối quyền và Navigator chờ vòng, sau đó màn hình đen; đừng dùng cách này để kiểm tra việc chờ Root trong ứng dụng. Chỉ kiểm chứng trễ helper sau khi hệ thống đã cho phép tiến trình ứng dụng khởi động, không được sửa cổng hệ thống hay ép tạo lỗi Root.

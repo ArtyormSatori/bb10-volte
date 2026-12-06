@@ -1,33 +1,33 @@
-# 测试反馈与问题报告 / Test results and issues
+# Phản hồi kiểm thử và báo cáo vấn đề / Test results and issues
 
-欢迎提交 Q10、Classic（Q20）、Passport（Q30）和其他 BB10 设备、地区与运营商的测试反馈，**可用和不可用都欢迎**。目前唯一的实机通话组合是 Q10 SQN100-3 / BB10 OS 10.3.3.3216 / 北京中国联通 460-01。通过公开的 [Issues](https://github.com/Octo-o-o-o/bb10-volte/issues) 提交，中文或英文均可。
+Chào mừng phản hồi kiểm thử của Q10, Classic (Q20), Passport (Q30) và các thiết bị BB10 khác, theo khu vực và nhà mạng, **dùng được hay không dùng được đều chào mừng**. Hiện tổ hợp gọi trên máy thật duy nhất là Q10 SQN100-3 / BB10 OS 10.3.3.3216 / China Unicom Bắc Kinh 460-01. Gửi qua [Issues](https://github.com/Octo-o-o-o/bb10-volte/issues) công khai, tiếng Trung hay tiếng Anh đều được.
 
-另外：如果手机在正常重启后丢失应用或数据、开机亮蓝灯，这通常是手机系统/数据分区的历史问题，不是 VoLTE 功能本身。修复工具、校验值和两台 Q10 的实测记录见 [bb10-blue-led-recovery](https://github.com/Octo-o-o-o/bb10-blue-led-recovery)；提交反馈时请注明是否已按该说明做过跨重启验证。
+Ngoài ra: nếu điện thoại mất ứng dụng hay dữ liệu sau khi khởi động lại bình thường, sáng đèn LED xanh, thường là vấn đề lịch sử của phân vùng hệ thống/dữ liệu trên điện thoại, không phải bản thân tính năng VoLTE. Công cụ sửa, giá trị kiểm chứng và bản ghi thực nghiệm trên hai chiếc Q10 xem [bb10-blue-led-recovery](https://github.com/Octo-o-o-o/bb10-blue-led-recovery); khi gửi phản hồi hãy ghi rõ đã kiểm chứng giữ được qua các lần khởi động lại theo hướng dẫn đó hay chưa.
 
-请复制填写以下项目；无法取得的信息写“未知”，不必为了反馈另装诊断工具。
+Hãy sao chép và điền các mục dưới đây; thông tin không lấy được thì ghi "không biết", không cần cài thêm công cụ chẩn đoán chỉ để gửi phản hồi.
 
 ```text
-结果：可用 / 不可用 / 部分可用
-机型与硬件变体：
-BB10 完整版本：
-运营商与 MCC/MNC（如有）：
-号码归属地区 / 实际使用地区（无需手机号）：
-漫游 / 携号转网：
-项目版本或提交号：
-使用方式：源码 / Windows EXE / macOS DMG
-电脑系统（源码用户另附 Python 版本）：
-已完成步骤 / 失败阶段 / 错误提示：
-呼入与呼出：
-双方声音与通话是否保持 4G：
-断开 USB 后的通话结果：
-手机菜单正常重启后的结果：
+Kết quả: dùng được / không dùng được / dùng được một phần
+Mẫu máy và biến thể phần cứng:
+Phiên bản BB10 đầy đủ:
+Nhà mạng và MCC/MNC (nếu có):
+Vùng của số thuê bao / vùng sử dụng thực tế (không cần số điện thoại):
+Chuyển vùng / chuyển mạng giữ số:
+Phiên bản dự án hoặc số commit:
+Cách dùng: mã nguồn / Windows EXE / macOS DMG
+Hệ điều hành máy tính (người dùng mã nguồn ghi thêm phiên bản Python):
+Bước đã xong / giai đoạn lỗi / thông báo lỗi:
+Gọi đến và gọi đi:
+Âm thanh hai chiều và cuộc gọi có giữ 4G không:
+Kết quả gọi sau khi rút USB:
+Kết quả sau khi khởi động lại bình thường từ menu điện thoại:
 ```
 
-可附 GUI 导出的脱敏预检 JSON、所选配置 JSON 和是否开启实验试用。报告包含自动识别的型号、硬件变体、OS 和原生文件指纹。自定义名称不要填写个人信息。单纯注册成功不等于实际通话可用，请区分“未测试”和“失败”。
+Có thể đính kèm JSON kiểm tra trước đã khử nhạy cảm do GUI xuất, JSON cấu hình đã chọn và có bật thử nghiệm hay không. Báo cáo gồm mẫu máy, biến thể phần cứng, OS và vân tay file gốc được nhận diện tự động. Tên tùy chỉnh đừng điền thông tin cá nhân. Chỉ đăng ký thành công không có nghĩa gọi thực tế dùng được, hãy phân biệt "chưa kiểm thử" và "thất bại".
 
-请先审阅内容，再提交公开issue。不要上传 `private/`、Root镜像、SSH密钥、原始SIP日志、IMSI/ICCID/IMEI/PIN、号码或认证字段。固件哈希、阶段、SIP状态码、匿名化事务时序通常足够初步判断。
+Hãy xem lại nội dung rồi mới gửi issue công khai. Đừng tải lên `private/`, image Root, khóa SSH, nhật ký SIP gốc, IMSI/ICCID/IMEI/PIN, số điện thoại hay trường xác thực. Hàm băm firmware, giai đoạn, mã trạng thái SIP, trình tự giao dịch đã ẩn danh thường đủ để đánh giá ban đầu.
 
-新增型号支持需要独立原生文件和ABI验证，不能只删除哈希检查。提出支持请求时，先说明固件版本和哪些文件散列不同。
+Hỗ trợ mẫu máy mới cần kiểm chứng riêng file gốc và ABI, không được chỉ xóa bước kiểm tra hàm băm. Khi đề xuất hỗ trợ, hãy nêu trước phiên bản firmware và file nào có hàm băm khác.
 
 ## English
 

@@ -1,22 +1,22 @@
-# 开机等网、LTE 模式与手动选网
+# Chờ mạng khi khởi động, chế độ LTE và chọn mạng thủ công
 
-[English](NETWORK-RESILIENCE.en.md) · [三网适配](AUTO-CARRIERS.md)
+**Tiếng Việt** | [简体中文](NETWORK-RESILIENCE.zh.md) | [English](NETWORK-RESILIENCE.en.md) · [Ba nhà mạng thích ứng](AUTO-CARRIERS.md)
 
-本文描述 **r49／手机版 0.1.0.49** 的行为；旧 r48／手机版 0.1.0.48 不包含这些改进。既有发行文件和 macOS r43 封板包保持不变。单台 Classic 的排障反馈是设计输入，不是所有型号、地区或运营商的新版验收。
+Bài này mô tả hành vi của **r49/bản điện thoại 0.1.0.49**; r48 cũ/bản điện thoại 0.1.0.48 không có các cải tiến này. File phát hành hiện có và gói đóng bản macOS r43 giữ nguyên. Phản hồi khắc phục sự cố của một chiếc Classic là đầu vào thiết kế, không phải nghiệm thu phiên bản mới cho mọi mẫu máy, khu vực hay nhà mạng.
 
-## 默认行为
+## Hành vi mặc định
 
-- 保持系统自动选网，兼容用户在系统设置选择的 MANUAL 模式。后台不会因为等网超时而擅自锁定某个 PLMN。
-- 先给系统已有 LTE 搜网过程一个短暂窗口，再使用既有 LTE-only 激活策略。系统将射频值从 16 改成 19 等合法值后，启动准备流程可以协调状态，原始恢复记录仍保留。
-- 前置等网超过原有窗口后，后台继续只读监听 PPS 网络变化，以最多 30 秒的周期兜底观察停止请求。未启动原生 IMS 时也可使用监听；事件能力不可用时采用有界等待，不声明零耗电。
-- 网络等待期间释放管理锁，允许检查状态或停用。显式停用恢复工具管理的配置和选网状态；正常关机时不强行重载无线策略。
-- 真正进入原生配置前才提交本次开机的原生启动令牌。前置失败且配置恢复完整、同卡、无原生 IMS／活动 VPN／加密提供器时，界面显示“重试连接”。已进入原生配置、换卡或 Passport 入网策略要求重启时，仍须正常重启；不能手工删除令牌绕过。
+- Giữ chế độ tự chọn mạng của hệ thống, tương thích với chế độ MANUAL mà người dùng đã chọn trong cài đặt hệ thống. Nền sẽ không tự ý khóa một PLMN nào chỉ vì chờ mạng quá thời gian.
+- Trước hết cho quá trình tìm LTE sẵn có của hệ thống một cửa sổ ngắn, rồi mới dùng chiến lược kích hoạt LTE-only sẵn có. Sau khi hệ thống đổi giá trị tần số vô tuyến từ 16 thành 19 và các giá trị hợp lệ khác, quy trình chuẩn bị khởi động có thể phối hợp trạng thái, bản ghi khôi phục gốc vẫn được giữ.
+- Sau khi chờ mạng ở giai đoạn đầu vượt quá cửa sổ cũ, nền tiếp tục chỉ lắng nghe thay đổi mạng PPS ở chế độ chỉ đọc, với chu kỳ tối đa 30 giây làm phương án dự phòng để quan sát yêu cầu dừng. Khi chưa khởi động IMS gốc cũng có thể dùng việc lắng nghe; khi khả năng sự kiện không khả dụng thì dùng chờ có giới hạn, không tuyên bố là không tốn pin.
+- Trong thời gian chờ mạng, giải phóng khóa quản lý, cho phép kiểm tra trạng thái hoặc dừng dùng. Việc dừng dùng một cách tường minh sẽ khôi phục cấu hình và trạng thái chọn mạng do công cụ quản lý; khi tắt máy bình thường thì không ép tải lại chính sách vô tuyến.
+- Chỉ khi thực sự bước vào cấu hình gốc mới nộp token khởi động gốc của lần khởi động này. Khi giai đoạn đầu thất bại mà cấu hình khôi phục đầy đủ, cùng SIM, không có IMS gốc/VPN đang hoạt động/provider mã hóa thì giao diện hiển thị "Thử lại kết nối". Khi đã bước vào cấu hình gốc, đổi SIM, hoặc chiến lược vào mạng của Passport yêu cầu khởi động lại thì vẫn phải khởi động lại bình thường; không thể xóa token thủ công để vượt qua.
 
-LTE-only 不提供 2G/3G 回落。持续无 LTE 覆盖时应查看网络设置，必要时停用并恢复，不能把“后台正在等待”当作通话已可用。
+LTE-only không có fallback 2G/3G. Khi liên tục không có phủ sóng LTE thì nên xem cài đặt mạng, khi cần thì dừng dùng và khôi phục, không được coi "nền đang chờ" là cuộc gọi đã dùng được.
 
-## 可选的归属运营商 LTE 选网辅助
+## Hỗ trợ chọn mạng LTE của nhà mạng gốc (tùy chọn)
 
-高级入口在桌面 JSON CLI 中；手机上也可以使用系统原有手动选网。工具辅助必须显式执行，不会由开机等待自动触发：
+Lối vào nâng cao nằm trong JSON CLI trên desktop; trên điện thoại cũng có thể dùng tính năng chọn mạng thủ công sẵn có của hệ thống. Hỗ trợ của công cụ phải được thực thi một cách tường minh, sẽ không tự kích hoạt bởi việc chờ mạng khi khởi động:
 
 ```bash
 python tools/ai_skill.py volte probe
@@ -25,26 +25,26 @@ python tools/ai_skill.py volte status
 python tools/ai_skill.py volte unlock-network
 ```
 
-需要安装与当前源码匹配的后台，并通过完整型号、OS、Root、原生文件、SIM 与恢复备份检查。必须移动网络开启、通话空闲、无原生 IMS／VPN，且加密提供器未使用；资源在用时拒绝操作，不结束现有 IMS。
+Cần có nền đã cài đặt khớp với mã nguồn hiện tại, và qua kiểm tra đầy đủ về mẫu máy, OS, Root, file gốc, SIM và bản sao lưu khôi phục. Mạng di động phải bật, cuộc gọi đang rảnh, không có IMS/VPN gốc, và provider mã hóa chưa được dùng; khi tài nguyên đang dùng thì từ chối thao tác, không kết thúc IMS hiện có.
 
-目标优先采用现场已驻留的同运营商 PLMN，否则使用辅助候选：移动 `460-00`、联通 `460-01`、电信 `460-11`。不会直接把新号段 USIM 的 HPLMN 当成必定广播的基站网络。这些目标不保证适合每个共享网络或地区；无效果时恢复 AUTO，或使用系统手动选择实际可用网络。
+Mục tiêu ưu tiên dùng PLMN cùng nhà mạng đã bám sóng tại chỗ, nếu không thì dùng ứng cử viên hỗ trợ: di động `460-00`, Unicom `460-01`, Telecom `460-11`. Không được lấy thẳng HPLMN của USIM dải số mới làm mạng trạm gốc chắc chắn đang phát. Các mục tiêu này không đảm bảo phù hợp với mọi mạng chia sẻ hay khu vực; khi không có hiệu quả thì khôi phục AUTO, hoặc dùng lựa chọn thủ công của hệ thống để chọn mạng thực tế khả dụng.
 
-工具只接管原为 AUTO 的选网状态。用户已设置 MANUAL 时返回 `system_manual_selection_preserved`，保留原设置；驻留网络不能可靠证明原先选择的目标，所以不猜测恢复值。
+Công cụ chỉ tiếp quản trạng thái chọn mạng vốn là AUTO. Khi người dùng đã đặt MANUAL thì trả về `system_manual_selection_preserved`, giữ nguyên cài đặt gốc; mạng đang bám sóng không chứng minh đáng tin cậy mục tiêu đã chọn ban đầu, nên không đoán giá trị khôi phục.
 
-先保存恢复记录，发送 `scan_mode` 后读回实际状态，再以字符串 MCC/MNC 和整数 RAT 发送 `network_select`。回执不等于驻网、注册或通话。失败时尝试恢复 AUTO；恢复不确定或无线关闭时保留记录并返回错误。显式解除、停用及下一次识别换卡时清理本工具的锁定记录。
+Lưu bản ghi khôi phục trước, gửi `scan_mode` rồi đọc lại trạng thái thực tế, sau đó gửi `network_select` với MCC/MNC dạng chuỗi và RAT dạng số nguyên. Biên nhận không tương đương với bám sóng, đăng ký hay cuộc gọi. Khi thất bại thì thử khôi phục AUTO; khi việc khôi phục không chắc chắn hoặc vô tuyến đã tắt thì giữ lại bản ghi và trả về lỗi. Việc hủy bỏ tường minh, dừng dùng và lần nhận diện đổi SIM tiếp theo sẽ dọn bản ghi khóa của công cụ này.
 
-## USB 与诊断
+## USB và chẩn đoán
 
-单个 BlackBerry USB 设备的 `/30` 对端变化时，桌面连接可复用现有 SSH 身份和严格主机密钥校验。必须是同一条 link-local `/30` 的手机与电脑地址；多设备、其他远程主机或代理配置不会被猜测改写。
+Khi đối tác `/30` của một thiết bị BlackBerry USB thay đổi, kết nối desktop có thể tái sử dụng danh tính SSH hiện có và việc kiểm tra khóa host nghiêm ngặt. Phải là cùng một cặp địa chỉ link-local `/30` của điện thoại và máy tính; nhiều thiết bị, host từ xa khác hay cấu hình proxy sẽ không bị đoán rồi ghi đè.
 
-不会改写旧 Root 密钥的 `from=` 来源限制、扩展 SSH 监听地址或关闭主机密钥校验。旧授权若仅接受固定来源，发现动态对端后仍可能认证失败；应核对原授权或使用既有配对流程，而不是重新刷机或忽略密钥冲突。
+Không viết lại giới hạn nguồn `from=` của khóa Root cũ, mở rộng địa chỉ lắng nghe SSH hay tắt kiểm tra khóa host. Nếu ủy quyền cũ chỉ chấp nhận nguồn cố định, sau khi phát hiện đối tác động vẫn có thể xác thực thất bại; nên đối chiếu ủy quyền gốc hoặc dùng quy trình ghép đôi sẵn có, chứ không flash lại hay bỏ qua xung đột khóa.
 
-HTTP 发现可用但 SSH 拒绝时，先解锁并等待 Root 服务；这不证明未 Root，也不证明锁屏是唯一原因。
+Khi phát hiện HTTP khả dụng nhưng SSH bị từ chối, trước hết mở khóa và chờ dịch vụ Root; điều này không chứng minh chưa Root, cũng không chứng minh màn hình khóa là nguyên nhân duy nhất.
 
-诊断显示 AUTO/MANUAL、漫游设置、LTE 频段位图及解码列表，不导出小区标识或 SIM 身份。漫游标志、频段能力及 IMS 200 OK 不能代替数据、双向通话、声音和短信验收。新卡首次注册可能需数分钟，不要因短暂 `connecting` 重复启用或连续重启。
+Chẩn đoán hiển thị AUTO/MANUAL, cài đặt roaming, bitmap băng tần LTE và danh sách đã giải mã, không xuất định danh cell hay danh tính SIM. Cờ roaming, khả năng băng tần và IMS 200 OK không thay thế được nghiệm thu dữ liệu, cuộc gọi hai chiều, âm thanh và SMS. Lần đăng ký đầu tiên của SIM mới có thể cần vài phút, đừng vì `connecting` thoáng qua mà bật lại liên tục hay khởi động lại liên tiếp.
 
-## 本地验证与待验收
+## Kiểm tra cục bộ và mục chờ nghiệm thu
 
-离线回归覆盖射频 19 的协调、独立设置恢复、前置等待与停止、原生启动令牌边界、换卡／资源保护、选网回执与失败回滚、USB 地址与密钥固定，以及手机版升级提示与原协议兼容。
+Kiểm tra hồi quy ngoại tuyến bao phủ việc phối hợp tần số vô tuyến 19, khôi phục cài đặt độc lập, chờ ở giai đoạn đầu và dừng, ranh giới token khởi động gốc, đổi SIM/bảo vệ tài nguyên, biên nhận chọn mạng và quay lui khi thất bại, địa chỉ USB và cố định khóa, cùng nhắc nâng cấp bản điện thoại và tương thích giao thức cũ.
 
-本轮没有连接或修改手机。弱覆盖开机等待、不同后缀的 PPS 选网效果、同卡重试、选网恢复／换卡、动态 USB 与旧 SSH 授权组合、实际耗电仍需在匹配候选上实测；既有版本的验收记录不外推为本次通过。
+Vòng này không kết nối hay sửa đổi điện thoại. Việc chờ mạng khi khởi động ở vùng phủ sóng yếu, hiệu quả chọn mạng PPS với các hậu tố khác nhau, thử lại cùng SIM, khôi phục chọn mạng/đổi SIM, USB động và tổ hợp ủy quyền SSH cũ, mức tiêu thụ điện thực tế vẫn cần thực đo trên ứng cử viên phù hợp; bản ghi nghiệm thu của phiên bản hiện có không được suy rộng thành lần này đã qua.

@@ -1,18 +1,18 @@
-# r14 评审与实机验收
+# Đánh giá r14 và nghiệm thu trên máy thật
 
-基线为 r13／983fea1。本轮复核 11 个来源工作区；新增 675fbe3 的 SQC100-4 回传核对说明已合入，其余来源与集成历史或先前审阅快照一致。保留其他工作区的未提交内容。本记录为当前会话的代码评审与实际验证，不冒称独立评审。
+Baseline là r13/983fea1. Vòng này đối chiếu lại 11 worktree nguồn; giải thích đối chiếu trả về SQC100-4 mới của 675fbe3 đã được hợp nhất, các nguồn còn lại khớp với lịch sử tích hợp hoặc ảnh chụp thẩm định trước. Giữ nguyên nội dung chưa commit của các worktree khác. Bản ghi này là đánh giá mã và kiểm chứng thực tế của phiên hiện tại, không mạo nhận là đánh giá độc lập.
 
-修复重点与证据：
+Trọng tâm sửa chữa và bằng chứng:
 
-- Windows 首刷结果判定原先过宽、末尾提示缓冲、重复阶段可能先启动再检查。现要求真实完整写入与后续完成证据，先独占阶段日志；AutoRoot v4 的已知退出 73 仅限 OS 阶段。Passport 原版恢复、Root OS／radio 和新密钥 UID 0 已实测。
-- 首次启动的 USB DHCP 地址不能固定为 169.254.0.1。发现仅访问唯一 BlackBerry USB /30 对端；Mac 使用限时、限大小且绑定接口的系统 HTTP 客户端。Q20 原版系统实际机型和版本已读回。
-- Mac 上游 loader 资源损坏及写完后多余重连分别导致 CRC 错误和失败退出。修复固定输入哈希、完整签名 loader 提取和精确原生分支；不放宽完成判定。16 组 ARM64／Intel 函数仿真、Q20 ARM64 实际 radio 与两阶段 Root 通过；Intel Rosetta 只做原生启动，不宣称 Intel USB 刷写。
-- 新刷 AutoRoot v4 可以没有 addons 目录；预检保持只读，激活时创建，拒绝文件或符号链接占位。Mac 共享用户刷写锁，密码在原生终端输入且不记录；Root-v2 诊断使用专用临时目录并限定清理文件。
-- 首个短信候选新增 LOAD 头导致 QNX 加载器崩溃，已恢复为原有两个 LOAD。保留原 RX／RW 关系及原通话指令路径。最终运行镜像与两台实机读取文件逐字节一致；语音比较构造结果仍与旧版一致，正式服务显式启用短信 ACK 关联。
-- 升级清单按真实 canonical JSON（包括末尾换行）计算，识别 r13、过程候选与实际已安装的短信候选；未知载荷仍拒绝。未引入自动重发或按短信正文去重。
+- Việc xác định kết quả flash lần đầu trên Windows trước đây quá rộng, bộ đệm nhắc cuối, giai đoạn lặp có thể khởi động trước rồi mới kiểm tra. Giờ yêu cầu bằng chứng ghi đầy đủ thật và hoàn tất sau đó, chiếm độc quyền nhật ký giai đoạn trước; mã thoát 73 đã biết của AutoRoot v4 chỉ giới hạn ở giai đoạn OS. Khôi phục gốc Passport, Root OS/radio và UID 0 của khóa mới đã được thực nghiệm.
+- Địa chỉ DHCP USB lúc khởi động lần đầu không được cố định là 169.254.0.1. Phát hiện chỉ truy cập đối tác /30 duy nhất của BlackBerry USB; Mac dùng HTTP client hệ thống có giới hạn thời gian, giới hạn kích thước và gắn với giao diện. Mẫu máy và phiên bản thực của hệ thống gốc Q20 đã được đọc lại.
+- Tài nguyên loader thượng nguồn trên Mac bị hỏng và lần kết nối lại thừa sau khi ghi xong lần lượt gây lỗi CRC và thoát thất bại. Bản sửa cố định băm đầu vào, trích xuất loader có chữ ký đầy đủ và nhánh native chính xác; không nới lỏng tiêu chí hoàn tất. 16 nhóm mô phỏng hàm ARM64/Intel, radio ARM64 thực trên Q20 và Root hai giai đoạn đã qua; Intel Rosetta chỉ làm khởi động native, không tuyên bố flash USB trên Intel.
+- Bản flash AutoRoot v4 mới có thể không có thư mục addons; bước kiểm tra trước giữ chỉ đọc, tạo lúc kích hoạt, từ chối file hoặc symlink chiếm chỗ. Mac chia sẻ khóa flash theo người dùng, mật khẩu nhập trong terminal native và không ghi lại; chẩn đoán Root-v2 dùng thư mục tạm chuyên dụng và giới hạn file dọn dẹp.
+- Ứng cử SMS đầu tiên thêm header LOAD khiến loader QNX sập, đã khôi phục về hai LOAD gốc. Giữ nguyên quan hệ RX/RW gốc và đường lệnh gọi gốc. Image chạy cuối cùng khớp từng byte với file đọc từ hai máy thật; kết quả so sánh thoại được dựng vẫn nhất quán với bản cũ, dịch vụ chính thức bật tường minh liên kết ACK SMS.
+- Danh sách nâng cấp tính theo canonical JSON thật (kể cả ký tự xuống dòng cuối), nhận diện r13, ứng cử trong quá trình và ứng cử SMS đã cài thực tế; tải trọng chưa biết vẫn bị từ chối. Không đưa vào gửi lại tự động hay khử trùng theo nội dung SMS.
 
-Q20 SQC100-2／联通 460-01 与 Passport SQW100-4／移动 460-00 在 OS 10.3.3.3216 上通过原生短短信、两段长短信、两条同内容独立消息、至少 180 秒无额外投递观察和正常菜单重启自动启动。两端原生计数均为 captured 5／correlated 5，失败计数为零，日志开关恢复无冲突。两次短通话具备完整 SIP 接通／挂断，机主确认双向声音和 LTE 正常。详见[实机进度与失败记录](SMS-ROOT-ACCEPTANCE-2026-11-01.md)和[脱敏证据散列](../materials/sms-device-validation-2026-11-01.json)。
+Q20 SQC100-2/Unicom 460-01 và Passport SQW100-4/Mobile 460-00 trên OS 10.3.3.3216 đã qua SMS ngắn native, SMS dài hai đoạn, hai tin độc lập cùng nội dung, quan sát ít nhất 180 giây không có lần gửi thêm và tự khởi động sau khởi động lại bằng menu bình thường. Số đếm native ở cả hai đầu đều là captured 5/correlated 5, số lỗi bằng 0, công tắc nhật ký khôi phục không xung đột. Hai cuộc gọi ngắn có bắt máy/cúp máy SIP đầy đủ, chủ máy xác nhận âm thanh hai chiều và LTE bình thường. Xem chi tiết tại [Tiến độ thực nghiệm và ghi chép lỗi](SMS-ROOT-ACCEPTANCE-2026-11-01.md) và [Băm bằng chứng đã khử nhạy cảm](../materials/sms-device-validation-2026-11-01.json).
 
-Windows 本轮 624 项回归中 622 通过、2 项按平台／权限跳过；未改动的符号链接测试已有管理员补测通过。官网静态 16 项、浏览器 21 项通过，覆盖中英文、窄屏、离线下载和无 JavaScript。原生短信验证覆盖九种策略、三个装载基址的 27 组调用点检查。最终 Mac 全套回归、包自检、签名公证、源码冻结和远端下载校验由随包 release-validation.json 记录。
+Trong 624 mục hồi quy Windows vòng này, 622 qua, 2 mục bỏ qua theo nền tảng/quyền; kiểm thử symlink chưa sửa đã được quản trị viên kiểm thử bổ sung và qua. Website tĩnh 16 mục, trình duyệt 21 mục qua, bao phủ tiếng Trung/tiếng Anh, màn hình hẹp, tải ngoại tuyến và không JavaScript. Kiểm chứng SMS native bao phủ 27 nhóm kiểm tra điểm gọi trên chín chiến lược, ba địa chỉ nền tải. Hồi quy Mac đầy đủ cuối cùng, tự kiểm tra gói, ký/công chứng, đóng băng mã nguồn và kiểm tra tải từ xa được ghi bởi release-validation.json đi kèm gói.
 
-此次没有重新验收九种组合全部短信，未覆盖 Q10 首次 Root、Intel USB 刷写、完整 GUI 首次使用、旧系统经 GUI 升级到 Root、最低桌面系统版本或长期稳定性。Windows EXE 尚无 Authenticode 发布者签名；Mac 使用 Developer ID 和 Apple 公证。公开材料不含私钥、号码、通信正文或原始日志。
+Lần này không nghiệm thu lại toàn bộ SMS của chín tổ hợp, chưa bao phủ first Root Q10, flash USB Intel, lần dùng GUI đầy đủ đầu tiên, hệ thống cũ nâng cấp lên Root qua GUI, phiên bản OS desktop tối thiểu hay tính ổn định dài hạn. EXE Windows vẫn chưa có chữ ký nhà phát hành Authenticode; Mac dùng Developer ID và công chứng Apple. Vật liệu công khai không chứa khóa riêng, số điện thoại, nội dung liên lạc hay nhật ký gốc.

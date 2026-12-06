@@ -1,99 +1,98 @@
-# bb10-volte 使用指南
+# Hướng dẫn sử dụng bb10-volte
 
-[English](GUI.en.md)
+**Tiếng Việt** | [简体中文](GUI.zh.md) | [English](GUI.en.md)
 
 <!-- unified-current:start -->
-**当前推荐入口（三网自动适配 / 手机版应用）：** 已开放 Q10、Q20 Classic、Passport、P’9983 全部 **16 个目录型号**（OS 10.3.3.3216，普通无 ISIM 4G USIM），支持中国移动、中国联通、中国电信自动识别（含原厂回落 `0.xml` 号段及重启保留提供器方案）。已 Root 手机请优先点击顶部 **三网自动适配** 或 **安装手机应用**；首次安装后正常重启生效，后续关机换卡无需电脑。范围、操作步骤与各型号实机验收状态见 [三网自动适配](AUTO-CARRIERS.md) 与 [兼容性矩阵](../materials/compatibility-matrix.json)。
+**Cổng khuyên dùng hiện tại (tự động tương thích ba mạng / ứng dụng trên điện thoại):** Đã mở cho toàn bộ **16 mẫu máy trong danh mục** gồm Q10, Q20 Classic, Passport, P'9983 (OS 10.3.3.3216, USIM 4G thông thường không ISIM), hỗ trợ tự nhận diện China Mobile, China Unicom, China Telecom (gồm dự phòng `0.xml` gốc theo dải số và phương án giữ provider sau khi khởi động lại). Điện thoại đã Root hãy nhấn trước vào **Tự động tương thích ba mạng** hay **Cài đặt ứng dụng điện thoại** ở phía trên; sau lần cài đầu, khởi động lại bình thường là có hiệu lực, sau đó tắt máy đổi thẻ không cần máy tính. Phạm vi, bước thao tác và trạng thái nghiệm thu trên máy thật của từng mẫu xem [Tự động tương thích ba mạng](AUTO-CARRIERS.md) và [ma trận tương thích](../materials/compatibility-matrix.json).
 
-- **Windows 刷机驱动**：即使开机状态下 USB 网络已就绪，首次 Root 或原版系统升级进入 Bootrom 阶段仍需要 BlackBerry 原厂 USB（`RimUsb`）驱动与 `BlackBerry Device Manager`。请在“首次使用 → Windows 驱动”页自动准备并安装；如上次刷写中断暂停，点击顶部 **查看刷写日志并解除暂停…** 核对日志后解除。
-- **问题反馈**：各主要步骤（含手机应用安装、升级、驱动和三网自动适配）均提供 **遇到问题 / 反馈**，可预览并保存脱敏 ZIP（包含近期错误代码、状态摘要与脱敏刷写日志摘录）。详见 [反馈说明](FEEDBACK.md)。
-- **海外非 `460` 运营商试测（r59/r60+）**：插入非 `460` SIM 卡或已有海外试验配置时，“三网自动适配”窗口和手机版管理页会显示海外运营商设置入口（中国大陆 `460-*` 卡默认隐藏，保持一键零配置）。支持搜索 297 项离线 AOSP（Apache-2.0 Schema 2）参考参数、自定义数据/IMS APN、可选 `allow_isim`（真实 ISIM 卡保留 SIM 原生凭据）、原厂 `0.xml` 安全回落、`IR.92`（`UsePreconditions` 布尔值）与白名单 `ims` PPS 参数（`SilentRedial`、`SIP_Timer_CSFB` 秒级、`IPsec`、`SIP_transport`、`RegExpiration`），并可在停用服务后保存或一键清除。
-- **macOS 说明**：macOS 版已封板停留在 `v0.5.0-r43`，不再更新；Windows 桌面版与 BB10 手机版持续维护。
+- **Driver flash trên Windows**: Ngay cả khi mạng USB đã sẵn sàng lúc bật máy, Root lần đầu hay nâng cấp hệ thống gốc vào giai đoạn Bootrom vẫn cần driver USB gốc của BlackBerry (`RimUsb`) và `BlackBerry Device Manager`. Hãy tự chuẩn bị và cài ở trang "Lần đầu sử dụng → Driver Windows"; nếu lần flash trước bị gián đoạn và tạm dừng, nhấn **Xem nhật ký flash và gỡ tạm dừng…** ở phía trên, đối chiếu nhật ký rồi gỡ tạm dừng.
+- **Phản hồi vấn đề**: Mỗi bước chính (gồm cài ứng dụng điện thoại, nâng cấp, driver và tự động tương thích ba mạng) đều có **Gặp vấn đề / Phản hồi**, có thể xem trước và lưu ZIP đã khử nhạy cảm (gồm mã lỗi gần đây, tóm tắt trạng thái và trích đoạn nhật ký flash đã khử nhạy cảm). Chi tiết xem [Giải thích phản hồi](FEEDBACK.md).
+- **Thử nghiệm nhà mạng ngoài `460` ở nước ngoài (r59/r60+)**: Khi cắm SIM ngoài `460` hoặc đã có cấu hình thử nghiệm ở nước ngoài, cửa sổ "Tự động tương thích ba mạng" và trang quản lý trên điện thoại sẽ hiện cổng cài đặt nhà mạng nước ngoài (thẻ `460-*` ở Trung Quốc đại lục mặc định ẩn, giữ một chạm không cần cấu hình). Hỗ trợ tìm kiếm 297 tham số tham khảo AOSP offline (Apache-2.0 Schema 2), APN dữ liệu/IMS tùy chỉnh, `allow_isim` tùy chọn (thẻ ISIM thật giữ thông tin xác thực SIM gốc), dự phòng `0.xml` an toàn của gốc, `IR.92` (giá trị boolean `UsePreconditions`) và tham số PPS `ims` trong danh sách trắng (`SilentRedial`, `SIP_Timer_CSFB` theo giây, `IPsec`, `SIP_transport`, `RegExpiration`), đồng thời có thể lưu sau khi dừng dịch vụ hoặc xóa bằng một chạm.
+- **Lưu ý về macOS**: Bản macOS đã đóng băng ở `v0.5.0-r43`, không cập nhật nữa; bản desktop Windows và bản điện thoại BB10 tiếp tục được bảo trì.
 
-以下 0.3/0.4 版本说明保留为旧单运营商入口、连接和首次 Root 功能的历史说明；其中旧单卡引擎的 Passport 限制不再适用于上述统一三网自动适配入口。
+Các giải thích phiên bản 0.3/0.4 dưới đây giữ lại làm giải thích lịch sử cho cổng từng nhà mạng cũ, kết nối và chức năng Root lần đầu; trong đó giới hạn Passport của engine thẻ đơn cũ không còn áp dụng cho cổng tự động tương thích ba mạng thống nhất ở trên.
 <!-- unified-current:end -->
 
-`0.3.3-r8` 的“首次 Root”页新增“下载对应机型固件”。识别单台设备后自动选择其准确硬件型号，同时更新文件名、浏览器链接和导入校验；开始下载或 Root 准备前再次核对 USB 型号。未识别、多台设备或型号冲突时停止，不回退到 Q10。切换机型会清除旧镜像选择与导入路径。未连接手机时可明确选择型号离线准备。当前源码与 `0.5.0-r11` 构建已接入 Q10、Classic（Q20）、Passport（Q30）的自动 Root 准备和分阶段刷写。请按准确硬件型号选择对应固件；首次刷写会清空数据。Windows 三款固件的离线构建与校验已通过，新的向导首刷尚未在未 Root 手机上验收；Mac 原生流程仍需实机验收。
+Trang "Root lần đầu" của `0.3.3-r8` thêm mục "Tải firmware mẫu máy tương ứng". Sau khi nhận diện một thiết bị sẽ tự chọn đúng mẫu phần cứng của nó, đồng thời cập nhật tên file, liên kết trình duyệt và kiểm chứng nhập; trước khi bắt đầu tải hay chuẩn bị Root hãy đối chiếu lại mẫu máy USB. Khi chưa nhận diện, nhiều thiết bị hay mẫu máy xung đột thì dừng, không quay về Q10. Đổi mẫu máy sẽ xóa lựa chọn image cũ và đường dẫn nhập. Khi chưa kết nối điện thoại có thể chọn rõ mẫu máy để chuẩn bị offline. Mã nguồn hiện tại và build `0.5.0-r11` đã nối phần chuẩn bị Root tự động và flash theo giai đoạn cho Q10, Classic (Q20), Passport (Q30). Hãy chọn firmware tương ứng theo đúng mẫu phần cứng; lần flash đầu sẽ xóa dữ liệu. Việc build và kiểm chứng offline firmware Windows của ba mẫu đã đạt, lần flash đầu của hướng dẫn mới chưa nghiệm thu trên điện thoại chưa Root; quy trình gốc trên Mac vẫn cần nghiệm thu trên máy thật.
 
-`0.3.3-r9` 的固件下载还提供“备用下载（百度网盘）”和“复制备用链接”。有提取码时会显示在按钮旁，并随备用链接一起复制。按目标机型显示的文件名下载完整原文件，再选择“校验并导入固件”；分享网页不参与自动下载测速或断点续传节点选择。
+Lần tải firmware của `0.3.3-r9` còn cung cấp "Tải dự phòng (Baidu Netdisk)" và "Sao chép liên kết dự phòng". Khi có mã trích xuất sẽ hiển thị bên cạnh nút, và sao chép cùng liên kết dự phòng. Tải file gốc đầy đủ theo tên file hiển thị của mẫu máy đích, rồi chọn "Kiểm chứng và nhập firmware"; trang chia sẻ không tham gia đo tốc độ tải tự động hay chọn nút tiếp tục ngắt quãng.
 
+Khi khởi động, giao diện desktop theo ngôn ngữ giao diện ưu tiên của hệ thống: môi trường tiếng Trung hoặc không đọc được ngôn ngữ thì hiển thị tiếng Trung, môi trường ngôn ngữ khác hiển thị tiếng Anh. Đổi ngôn ngữ hệ thống rồi khởi động lại ứng dụng là có hiệu lực.
 
-桌面界面启动时跟随系统首选界面语言：中文环境或无法读取语言时显示中文，其他语言环境显示英文。更改系统语言后重新启动应用即可生效。
+Từ 0.3.3 thêm "Thêm → Nghiên cứu cộng đồng & tiến độ tương thích". Kiểm tra trước và báo cáo xuất gồm bằng chứng cộng đồng khớp chính xác và ảnh chụp cấu hình gọi đến chỉ đọc, không thay thế nghiệm thu cuộc gọi. Engine thẻ đơn cũ đã tạm dừng thao tác tự động trên Passport, nhưng mọi hậu tố Passport đều đã mở qua **Tự động tương thích ba mạng** và **Cài đặt ứng dụng điện thoại** ở phía trên, chi tiết xem [Tự động tương thích ba mạng](AUTO-CARRIERS.md) và [Nghiên cứu cộng đồng](COMMUNITY-RESEARCH.md).
 
-0.3.3 起新增“更多 → 社区研究与适配进展”。预检与导出报告包含精确匹配的社区证据和只读来电配置快照，不能替代通话验收。旧单卡引擎暂停了 Passport 自动操作，但 Passport 全后缀均已通过顶部 **三网自动适配** 与 **安装手机应用** 开放，详见 [三网自动适配](AUTO-CARRIERS.md) 与 [社区研究](COMMUNITY-RESEARCH.md)。
+`0.3.3-r3` dùng quy trình mới "Kết nối điện thoại / Trợ giúp kết nối"; tên cổng của ứng dụng r6 đã phát hành trở về trước có thể vẫn là "Kiểm tra thiết bị / Lần đầu sử dụng". Bản Windows EXE, Mac DMG và mã nguồn của bản này dùng chung quy trình mới.
 
-`0.3.3-r3` 使用“连接手机 / 连接帮助”新流程；已发布 r6 及更早应用的入口名称可能仍为“检查设备 / 首次使用”。本版 Windows EXE、Mac DMG 与源码共用新流程。
+Đây là giao diện desktop cho thiết bị BlackBerry 10, dùng chung quy trình cố định với dòng lệnh. Windows có thể dùng [EXE](WINDOWS-EXE.md) độc lập, macOS có thể dùng `.app` theo [Hướng dẫn DMG](MACOS.md); người dùng không cần cài riêng Python. Cách dùng mã nguồn cần Python 3.14 (kèm Tk) và OpenSSH. Lần chuẩn bị đầu có thể vào từ "Lần đầu sử dụng"; Windows Q10 hỗ trợ chuẩn bị tài liệu, image cá nhân và flash sau khi xác nhận rõ ràng, nhánh này còn có cổng thử nghiệm chuẩn bị gốc và thực thi theo giai đoạn trên macOS 14+ (chưa flash đầu trên máy thật, DMG r5 cũ không có), xem [Hướng dẫn Mac](MACOS.md#mac-có-thể-root-lần-đầu-không). Kết nối cần cấu hình cá nhân của thiết bị tương ứng và mạng dùng được, không cần Codex, công cụ AI khác hay tài khoản đám mây. Q10 hiện tại đã hoàn thành nghiệm thu mạng USB trên Mac, kiểm tra hằng ngày và gọi trên máy thật, phạm vi xem [Hướng dẫn kết nối Mac](MACOS.md).
 
-这是面向 BlackBerry 10 设备的桌面界面，与命令行共用固定流程。Windows 可使用独立 [EXE](WINDOWS-EXE.md)，macOS 可按 [DMG 指南](MACOS.md) 使用 `.app`；用户无需单独安装 Python。源码方式需要 Python 3.14（含 Tk）和 OpenSSH。首次准备可从“首次使用”进入；Windows Q10 支持材料、个人镜像与明确确认后的刷写，本分支另有 macOS 14+ 原生首次准备与分阶段执行的实验入口（未实机首刷，旧 r5 DMG 不含），见[Mac 指南](MACOS.md#mac-能否首次-root)。连接需要对应设备的个人配置及可用网络，不需要 Codex、其他 AI 工具或云端账号。当前 Q10 已完成 Mac USB 网络、日常检查和通话实测，范围见[Mac 连接指南](MACOS.md)。
+Khi dùng mã nguồn, từ thư mục phát hành đã giải nén đầy đủ, nhấn đúp `Start-GUI.cmd`, hoặc chạy `python tools/gui.py`. Hãy giữ nguyên cả thư mục; không được chỉ sao chép script giao diện. Khi kiểm chứng gói cài không khớp, hãy quay về gói phát hành đầy đủ, khách hàng không thể bỏ qua bước kiểm tra bằng cách tạo lại danh sách.
 
-使用源码时，从完整解压后的发布目录双击 `Start-GUI.cmd`，或运行 `python tools/gui.py`。请保留整个目录；不能只复制界面脚本。安装包校验不符时应换回完整发布包，客户不能通过重新生成清单跳过检查。
+"Thêm → Vị trí lưu trữ & dọn dẹp đĩa" có thể chọn thư mục dùng cho lần tải và chuẩn bị sau này, và chọn dọn cache theo mục đích, kích thước. Không chọn cũng không ảnh hưởng kết nối, cài đặt hay flash. Giải thích xem [Dọn dẹp đĩa](DISK-CLEANUP.md).
 
-「更多 → 存储位置与磁盘清理」可以选择以后下载和准备使用的文件夹，并按用途、大小勾选清理缓存。不选择不影响连接、安装或刷写。说明见 [磁盘清理](DISK-CLEANUP.md)。
+## Gợi ý kết nối trên Mac
 
-## Mac 连接提示
+Thẻ kết nối trên màn hình chính của Mac cung cấp các bước ngắn về cắm dây, mở khóa, cấu hình cá nhân/khôi phục và cổng "Hướng dẫn kết nối Mac"; hướng dẫn đi kèm ứng dụng, không cần mạng. Thao tác cụ thể cho ba trường hợp chưa Root, đã Root nhưng không có file, đã Root và có tài liệu cá nhân xem [Hướng dẫn Mac](MACOS.md). Khi không có file Windows cũ, có thể ủy quyền độc lập cho Mac trong terminal Root hợp lệ đã có, `PAIR` sẽ thêm bền vững khóa công khai của điện thoại; không có tài liệu và không có terminal Root hợp lệ thì không kết nối trực tiếp được. Ứng dụng không tự đổi IP, cài Link cũ hay hạ kiểm chứng host.
 
-Mac 主界面的连接卡提供接线、解锁、个人配置/恢复的简短步骤及“Mac 连接说明”入口；指南随应用提供，无需联网。未 Root、有 Root 但无文件、有 Root 且有个人材料三种情况的具体操作见[Mac 指南](MACOS.md)。没有旧 Windows 文件时可在已有有效 Root 终端为 Mac 独立授权，`PAIR` 会持久追加手机公钥；没有材料也没有有效 Root 终端则不能直接连接。应用不自动改 IP、装旧 Link 或降低主机校验。
+Các gợi ý giao diện và bản sửa hướng dẫn lần đầu này thuộc mã nguồn kho hiện tại; DMG `0.3.2-r5` đã phát hành chưa gồm các thay đổi này. Màn hình chính của r5 đã kiểm thử trên máy thật và dùng được, nhưng bước phát hiện Root bằng Python `-c` của hướng dẫn lần đầu sẽ bị chính sách của một số điện thoại từ chối và báo sai vấn đề kết nối, thông tin USB cũng có thể chưa hiển thị. Đừng coi kiểm thử mã nguồn tương đương nghiệm thu DMG mới.
 
-这些界面提示与首次向导修复属于当前仓库源码；已发布 `0.3.2-r5` DMG 尚不包含这些改动。r5 主界面已实测可用，但首次向导的 Python `-c` Root 检测会被部分手机策略拒绝并误报连接问题，USB 事实也可能未显示。不要把源码测试等同于新 DMG 验收。
+## 1. Kết nối và kiểm tra trước
 
-## 1. 连接与预检
+"Kiểm tra chi tiết" sẽ xếp mục chờ xử lý lên trước, có thể tích "Chỉ xem mục chờ xử lý". Trước khi cài, trạng thái từng mục hiển thị **giá trị hiện tại, giá trị yêu cầu, lý do và đề xuất bước tiếp theo** của chính sách thoại, crypto provider, tiến trình IMS, VPN đang hoạt động và mục cấu hình ghi đè; chọn một dòng có thể đọc giải thích đầy đủ bên dưới. Đọc thất bại và chưa thực hiện hiển thị riêng, không coi chưa biết thành 0 hay bình thường; một mục đọc thất bại vẫn giữ các số đọc thành công khác.
 
-“检查详情”会把待处理项排在前面，可勾选“仅看待处理”。安装前状态逐项显示语音策略、加密提供器、IMS 进程、活动 VPN 和配置覆盖项的**当前值、要求值、原因与下一步建议**；选择一行可在下方阅读完整说明。读取失败与未执行分别显示，不会把未知当作 0 或正常；一项读取失败也会保留其他成功取得的读数。
+Khi gặp vấn đề có thể nhấn "Sao chép tóm tắt gỡ lỗi" gửi cho người bảo trì, hoặc "Xuất báo cáo kiểm tra" để giữ JSON. Tóm tắt gồm bản sửa phần mềm, biến thể thiết bị, thời gian kiểm tra, quyền thao tác và chi tiết số B/C, không gồm khóa, định danh điện thoại hay văn bản gốc của cấu hình. Cửa sổ chi tiết luôn hiển thị ảnh chụp lúc mở, sau khi kiểm tra lại cần mở lại. Khi chưa cài công cụ này sẽ không diễn giải trạng thái không mặc định thành công cụ này đang chạy, cũng không đề xuất gọi dừng khôi phục của công cụ này; nguồn vẫn cần kiểm chứng. Bước kiểm tra khởi động đã đạt hiển thị giải thích đạt.
 
-遇到问题可点击“复制排查摘要”发给维护者，或“导出检查报告”保留 JSON。摘要包含软件修订、设备变体、检查时间、操作许可和 B/C 编号明细，不包含密钥、手机身份标识或配置原文。详情窗口固定展示打开时的快照，重新检查后需重新打开。未安装本工具时不会将非默认状态解释成本工具正在运行，也不会建议调用本工具的停用恢复；来源仍需核实。已通过的开机启动检查显示通过说明。
+Mã nguồn hiện tại còn hiển thị thống nhất quan sát cấu hình gọi đến I01–I06 trong chi tiết và tóm tắt gỡ lỗi: trạng thái IMS, mạng truy nhập, VoLTE provisioning, miền thoại kỹ thuật, miền thoại DCA và IR92 preconditions. Giá trị thiếu hay không hợp lệ hiển thị "không biết", các dòng này chỉ giải thích số đọc, không đặt giá trị yêu cầu, không tính là mục chờ xử lý. Miền thoại kỹ thuật và miền thoại DCA thuộc giao diện khác nhau, giá trị không đổi cho nhau được; một giá trị của provisioning hay preconditions cũng không chứng minh gọi đến thành công. Toàn bộ giải thích dùng lại ảnh chụp đã có, không tăng lần đọc, ghi hay tự sửa trên điện thoại. Căn cứ kỹ thuật và phương án chưa dùng xem [Đối chiếu plugin upstream](UPSTREAM-ADDON-COMPARISON.md).
 
-当前源码还在详情和排查摘要中统一展示 I01–I06 来电配置观察：IMS 状态、接入网络、VoLTE provisioning、工程语音域、DCA 语音域及 IR92 preconditions。缺失或无效值显示“未知”，这些行只解释读数，不设要求值、不计为待处理项。工程语音域与 DCA 语音域属于不同接口，数值不可互换；provisioning 或 preconditions 的某个值也不证明来电成功。全部说明复用已有快照，不增加手机读取、写入或自动修复。技术依据和未采用方案见[上游插件对照](UPSTREAM-ADDON-COMPARISON.md)。
+Màn hình chính hiển thị trạng thái kết nối gần nhất, nhà mạng và kết luận kiểm tra; chỉ mục chờ xử lý mới xuất hiện trong danh sách kiểm tra. Nhấn "Kiểm tra chi tiết" để xem toàn bộ kiểm tra. "Thêm" giữ trạng thái dịch vụ, dừng khôi phục, xuất báo cáo, cài đặt kết nối nâng cao và hướng dẫn.
 
-主界面显示最近连接状态、运营商和检查结论；只有待处理项会出现在检查列表。点击“检查详情”查看全部检查。“更多”中保留服务状态、停用恢复、报告导出、高级连接设置与指南。
+Màn hình chính và hướng dẫn dùng chung component bo góc nhẹ: nút, hộp thả xuống, ô nhập, tab và thanh tiến độ giữ cùng tầng thị giác, đồng thời giữ thao tác bàn phím chuẩn và gợi ý tiêu điểm. Thanh cuộn chỉ hiển thị khi nội dung vượt phạm vi nhìn thấy, tự cập nhật khi co giãn cửa sổ hay nội dung giải thích thay đổi. Theme tích hợp offline, không có phụ thuộc chạy thêm.
 
-主界面与向导共用轻量圆角组件：按钮、下拉框、输入框、页签和进度条保持一致的视觉层级，并保留标准键盘操作与焦点提示。滚动条仅在内容超出可见范围时显示，窗口缩放或说明内容变化时自动更新。主题离线内置，无额外运行依赖。
+Trên trang chính nhấn "Kết nối điện thoại", chương trình tìm kết nối đã có và kiểm tra trạng thái thực tế; khi cần xử lý sẽ mở "Trợ giúp kết nối". Không cần tìm file cấu hình SSH trước. Alias `q10-root` cũ vẫn khớp; cấu hình thủ công nâng cao và alias nằm ở "Thêm → Cài đặt kết nối nâng cao". Máy tính từng kết nối thành công khi mở lại ứng dụng sẽ kiểm tra lại điện thoại hiện tại một lần, không tự cài đặt hay flash.
 
-首页点击“连接手机”，程序查找已有连接并检查实际状态；需要处理时打开“连接帮助”。无需先找到 SSH 配置文件。旧 `q10-root` 别名仍会匹配；高级手动配置与别名位于“更多 → 高级连接设置”。曾成功连接的电脑重新打开应用时，会复查一次当前手机，不会自动安装或刷写。
+"Trợ giúp kết nối" có thể chọn trực tiếp cả thư mục flash trước đây, nhận diện đúng một bộ tài liệu đăng nhập và sau khi xác nhận nguồn sẽ tạo cấu hình trên máy; cũng có thể ủy quyền lại qua terminal Root hợp lệ đã có trên điện thoại. Số hiệu, khóa và bước ủy quyền trên điện thoại được giữ sau khi đóng. Khi xác nhận điện thoại chưa Root thì mới vào phần chuẩn bị lần đầu độc lập; kết nối thất bại không có nghĩa chưa Root. Kịch bản đầy đủ xem [Quy trình kết nối](CONNECTION-FLOW.md), điều kiện tiên quyết về quyền xem [Khôi phục kết nối](RECOVER-CONNECTION.md).
 
-“连接帮助”可直接选择以前刷机的整个文件夹，识别唯一一组登录材料并在确认来源后建立本机配置；也可通过手机已有有效 Root 终端重新授权。手机授权的编号、密钥和步骤在关闭后保留。确认手机尚未 Root 时，再进入独立的首次准备；连接失败不代表未 Root。完整场景见[连接流程](CONNECTION-FLOW.md)，权限前提见[恢复连接](RECOVER-CONNECTION.md)。
+Chọn cấu hình nhà mạng hay nhấn "Tùy chỉnh" có thể sửa MCC/MNC, APN dữ liệu và IMS, loại IP, miền, thời gian chờ và tự khởi động, hỗ trợ nhập/xuất JSON. ID hồ sơ và vân tay cấu hình gốc đặt ở trang "Nâng cao". Sau khi nhận diện Q20 / Q30 hay chọn cấu hình chưa thực nghiệm sẽ hiển thị tùy chọn thử nghiệm; thay đổi cấu hình làm kiểm tra trước cũ mất hiệu lực. Chi tiết xem [Hướng dẫn cấu hình](PROFILES.md).
 
-选择运营商配置或点击“自定义”，可编辑 MCC/MNC、数据及 IMS APN、IP 类型、域名、等待时长和自动启动，支持 JSON 导入导出。档案 ID 和原厂配置指纹放在“高级”页。识别到 Q20 / Q30 或选择未实测配置后显示实验试用选项；配置变化使旧预检失效。详见 [配置指南](PROFILES.md)。
+Sau khi kiểm chứng kết nối sẽ tiếp tục kiểm tra, tự nhận diện Q10 / Classic (Q20) / Passport (Q30), kiểm tra OS, Root, hàm băm 4 file gốc, SIM/MCC/MNC, LTE, APN đã chọn, cấu hình gốc, dịch vụ hiện có và trạng thái trước khi cài. Thu gọn chi tiết đã đạt không làm giảm mục kiểm tra hay nới điều kiện.
 
-连接验证后继续检查，自动识别 Q10 / Classic（Q20）/ Passport（Q30），检查 OS、Root、4 个原生文件哈希、SIM/MCC/MNC、LTE、所选 APN、原厂配置、现有服务与安装前状态。收起已通过的明细不会减少检查项目或放宽条件。
+Kiểm tra trước tải bốn module kiểm tra và yêu cầu cấu hình lên thư mục tạm ngẫu nhiên, chỉ ủy quyền script cần thực thi, xong sẽ dọn các file này; không cài dịch vụ hay ghi đè modem, PPS, APN, VPN. Mất kết nối có thể để lại thư mục tạm. Kiểm tra trước đầy đủ cần điện thoại đã Root.
 
-预检将四个检查模块和配置请求上传到随机临时目录，仅授权需要执行的脚本，完成后清理这些文件；不安装服务或改写调制解调器、PPS、APN、VPN。断线可能留下临时目录。完整预检需要已 Root 的手机。
+Giải thích kết quả:
 
-结果解释：
+- Khớp điều kiện tương thích hiện tại: chỉ nói điều kiện kỹ thuật khớp, vẫn cần nhà mạng mở và nghiệm thu cuộc gọi.
+- Có điều kiện chưa sẵn sàng: SIM, Root, LTE hay mạng dữ liệu chưa sẵn sàng, xử lý xong thử lại.
+- Chưa thực nghiệm tương thích · có thể thử nghiệm: đã bật thử nghiệm và điều kiện kỹ thuật đạt; vẫn phải nghiệm thu gọi từng máy.
+- Cần tương thích: SIM không khớp cấu hình, ISIM, cấu hình gốc không khớp hay định dạng danh tính chưa biết, cấm cài đặt.
+- Điều kiện kỹ thuật then chốt chưa đạt: xung đột danh tính, phiên bản hay hàm băm gốc không khớp, cấm cài đặt. Công tắc thử nghiệm không thể lách qua.
 
-- 符合当前适配条件：只说明技术条件匹配，仍需运营商开通及通话验收。
-- 有条件尚未就绪：SIM、Root、LTE 或数据网络未就绪，处理后重试。
-- 未实测适配 · 可实验试用：试用已开启且技术条件通过；仍须逐台通话验收。
-- 需要适配：SIM 与配置不符、ISIM、原厂配置不符或未知身份格式，禁止安装。
-- 关键技术条件未通过：身份冲突、版本或原生哈希不符，禁止安装。试用开关不能绕过。
+Khi dịch vụ cũ đang chạy, tính tương thích có thể đạt, nhưng trạng thái trước khi cài sẽ không đạt. Trước khi cập nhật, hãy cúp máy, thực hiện "Dừng và khôi phục", rồi kiểm tra trước lại.
 
-旧服务正在运行时，兼容性可以通过，但安装前状态不会通过。更新前先挂断电话，执行“停用并恢复”，再重新预检。
+## 2. Quy trình cài đặt cố định
 
-## 2. 固定安装流程
+Sau khi kiểm tra đạt sẽ hiện hộp xác nhận và thao tác phù hợp trạng thái hiện tại. Xác nhận đã sao lưu, thẻ này đã mở VoLTE, hiện không có cuộc gọi, rồi nhấn "Cài đặt và kiểm chứng". Dịch vụ có thể khởi động đã có hiển thị "Khởi động và kiểm chứng"; khi cần cập nhật dùng "Thêm → Cài đặt / Cập nhật và kiểm chứng".
 
-检查通过后会显示确认框与适合当前状态的操作。确认已备份、此卡已经开通 VoLTE、当前没有通话，再点击“安装并验证”。已有可启动服务显示“启动并验证”；需要更新时使用“更多 → 安装 / 更新并验证”。
+Quy trình là: kiểm chứng danh sách cố định → kết nối và tải lên → kiểm tra trước mới nhất → kiểm tra trước lại trên điện thoại → ghi phiên bản cố định → đọc lại toàn bộ file → khởi động → chờ đăng ký theo cấu hình (mặc định 180 giây). Toàn bộ quá trình dùng cùng một bộ mã và quy tắc, giao diện không tạo lệnh vá tạm.
 
-流程为：校验固定清单 → 连接与上传 → 最新预检 → 手机上再次预检 → 写入固定版本 → 回读全部文件 → 启动 → 按配置等待注册（默认 180 秒）。整个过程使用同一套代码和规则，界面不会生成临时修补命令。
+Việc cài đặt đặt tự khởi động theo cấu hình đã chọn; tắt rồi vẫn khởi động thủ công được. Quan sát đăng ký mặc định 180 giây, có thể sửa trong trình soạn thảo. Lần khởi động đầu có thể tải lại mạng vô tuyến trong chốc lát. Giữ kết nối, đừng đổi thẻ, quay số hay chạy đồng thời công cụ cài khác; trong lúc thao tác sẽ khóa kết nối, cấu hình và nút.
 
-安装按所选配置设置自动启动；关闭后仍能手动启动。注册观察默认 180 秒，可在编辑器修改。首次启动可能短暂重载无线网络。保持连接，不要换卡、拨号或同时运行另一安装工具；操作期间锁定连接、配置和按钮。
+"Đăng ký IMS đạt" chưa phải nghiệm thu cuộc gọi xong. Phải dùng trình quay số hệ thống kiểm chứng gọi đến, gọi đi, âm thanh hai chiều, toàn trình 4G, rời máy tính và kiểm tra lại sau khi khởi động lại bình thường. Công cụ không tự quay số. Quan sát quá hạn chỉ đánh dấu "đăng ký chờ xác nhận", không cài lại hay tự kết luận thành công.
 
-“IMS 注册通过”还不是通话验收完成。必须用系统拨号器验证呼入、呼出、双向声音、全程 4G、脱离电脑及正常重启后的复测。工具不自动拨号。观察超时仅标记“注册待确认”，不重复安装或自动判为成功。
+**Giải thích thời gian chờ khởi động lại sau khi cài đặt xong:** Thực nghiệm khởi động lại bình thường trên Q10 v0.3.2 ngày 2026-10-28, từ lúc hệ thống khởi động tới khi đăng ký IMS tổng cộng khoảng **3 phút 48 giây**; trong đó BB10 và Root khởi động khoảng **3 phút**, từ lúc Root sẵn sàng tới khi đăng ký IMS khoảng **45 giây** (thực đo 44,7 giây). **45 giây không phải tổng thời gian bật máy.** Đây là bản ghi trên một máy ở Bắc Kinh dùng Unicom, thời gian thực tế tùy theo máy và trạng thái mạng. Khi thấy thông báo desktop, 4G hay Root thành công, hãy tiếp tục chờ đăng ký IMS đạt rồi mới thử gọi. Hãy ưu tiên khởi động lại bình thường từ menu nguồn trên điện thoại; nguyên nhân một lần màn hình đen trước đây do lệnh máy tính kích hoạt vẫn chưa xác định. Màn hình chính chỉ hiển thị nhắc nghiệm thu cuộc gọi ngắn, thời gian chi tiết giữ trong hướng dẫn này.
 
-**安装完成后的重启等待说明：** 2026-10-28 的 v0.3.2 Q10 正常重启实测，从系统启动到 IMS 注册共约 **3 分 48 秒**；其中 BB10 和 Root 启动约 **3 分钟**，Root 就绪后到 IMS 注册约 **45 秒**（实测 44.7 秒）。**45 秒不是整机开机时长。** 这是北京联通单机记录，实际耗时以本机和网络状态为准。看到桌面、4G 或 Root 成功提示时，请继续等 IMS 注册通过再测试通话。请优先从手机电源菜单正常重启；此前电脑命令触发的一次黑屏原因未确定。主界面只显示简短的通话验收提示，详细计时保留在本指南中。
+## 3. Khôi phục và gián đoạn
 
-## 3. 恢复与中断
+"Thêm → Dừng và khôi phục" tắt tự khởi động, dừng dịch vụ của dự án này, đồng thời đọc lại chính sách gốc và dọn trạng thái. Chỉ khôi phục cấu hình thuộc về dự án này; sửa đổi bên ngoài hay xung đột quyền sở hữu sẽ chặn xử lý tiếp.
 
-“更多 → 停用并恢复”关闭自动启动，停止本项目服务，并回读原策略和清理状态。只恢复本项目拥有的配置；外部修改或所有权冲突会阻止继续处理。
+Sau khi mất kết nối, hãy kiểm tra trước lại và xem trạng thái. Việc cài đặt bị gián đoạn sẽ giữ `install-transaction.json` hoặc thể hiện thành thư mục chưa đầy đủ; cấm ghi đè mù, xóa bản ghi khôi phục hay flash lại. Phiên bản hiện tại sẽ nhận diện và chặn ghi lặp, nhưng chưa cung cấp tự sửa ở điểm gián đoạn bất kỳ. Cần người bảo trì xử lý thủ công theo bản ghi cài đặt riêng.
 
-断线后先重新预检、查看状态。安装中断会保留 `install-transaction.json` 或表现为不完整目录；禁止盲目覆盖、删除恢复记录或重新刷机。当前版本会识别并阻止重复写入，但尚未提供任意中断点的自动修复。需要维护者根据私有安装记录人工处理。
+Qua "Trợ giúp kết nối → Điện thoại chưa Root, hoặc chưa chắc chắn" có thể mở phần chuẩn bị Root lần đầu sau khi xác nhận rõ trạng thái. Lần chuẩn bị đầu tích hợp chuẩn bị Root Q10 trên Windows và flash sau khi xác nhận, cùng chuẩn bị gốc thử nghiệm và thực thi theo giai đoạn trên macOS 14+ (chưa flash đầu trên máy thật); việc flash sẽ xóa dữ liệu điện thoại, không dùng nó để sửa vấn đề khóa của máy đã Root. Ranh giới thực tế của mẫu máy khác và lần flash đầu trên Mac xem [Lần đầu sử dụng](FIRST-RUN.md).
 
-通过“连接帮助 → 手机尚未 Root，或不确定”可在明确确认状态后打开首次 Root 准备。首次准备集成 Windows Q10 Root 准备与确认后刷写，以及 macOS 14+ 实验原生准备与分阶段执行（未实机首刷）；刷写会清空手机数据，不能用它修复已有 Root 的密钥问题。其他机型和 Mac 首次刷写的实际边界见[首次使用](FIRST-RUN.md)。
+## 4. Báo cáo và phạm vi tương thích
 
-## 4. 报告和兼容性范围
+"Thêm → Xuất báo cáo kiểm tra" chỉ lưu mục kiểm tra được phép, kết quả và mẫu máy/hệ thống/MCC/MNC, không gồm IMSI đầy đủ, IMEI, ICCID, PIN, số điện thoại, khóa SSH, địa chỉ host hay nhật ký SIP gốc. Công cụ không tự tải báo cáo lên. Mã lỗi nội bộ giữ trong báo cáo, màn hình chính hiển thị đề xuất xử lý.
 
-“更多 → 导出检查报告”只保存允许的检查项、结果和机型/系统/MCC/MNC，不包括完整 IMSI、IMEI、ICCID、PIN、手机号、SSH 密钥、主机地址或原始 SIP 日志。工具不自动上传报告。内部错误代码保留在报告中，主界面显示处理建议。
+Bản chẩn đoán nội bộ `0.3.3-r4` bổ sung nhận diện `ctlte`, và trong "Kiểm tra chi tiết" và báo cáo hiển thị riêng APN và template có khớp không, dữ liệu có thực sự kết nối không, trước khi cài những cấu hình nào không khớp điều kiện mặc định. Tên APN chỉ cho phép tên cố định công khai, giá trị khác hiển thị "khác", không xuất văn bản gốc. Hồ sơ tùy chỉnh đã có không tự thêm APN mới; có thể chọn lại template Telecom hoặc đối chiếu danh sách tùy chỉnh. Cấu hình không mặc định có thể đến từ cài đặt điện thoại hay công cụ khác, không được kết luận thẳng là hỏng; kiểm tra trước không xóa cấu hình hay sửa APN. Khi kiểm thử, hãy kiểm tra và xuất báo cáo trước, khi điện thoại không lên mạng di động được thì đừng bỏ qua điều kiện cài đặt. Báo cáo cũ không có các mục chi tiết này, không thể từ một giá trị `false` riêng lẻ mà suy ra nguyên nhân.
 
-`0.3.3-r4` 本地诊断测试版补充 `ctlte` 识别，并在“检查详情”和报告中分别显示 APN 与模板是否匹配、数据是否实际连接、安装前哪些配置不符合默认条件。APN 名称只允许公开的固定名称，其他值显示“其他”，不导出原文。已有自定义档案不会自动加入新的 APN；可重新选择电信模板或核对自定义列表。非默认配置可能来自手机设置或其他工具，不能直接认定损坏；预检不删除配置或修改 APN。测试时先检查并导出报告，手机无法移动上网时不要跳过安装条件。旧报告不含这些细项，不能从单个 `false` 推断原因。
+(Dưới đây là hành vi lịch sử của engine kiểm tra trước thẻ đơn cũ) Trong engine thẻ đơn cũ, Q20 hiển thị "Chưa thực nghiệm tương thích · có thể thử nghiệm", Passport hiển thị "Chính sách khôi phục chờ kiểm chứng" và được màn hình chính dẫn thẳng tới "Tự động tương thích ba mạng". Khi điều kiện kỹ thuật không khớp vẫn cấm cài đặt. Báo cáo gồm cấu hình đã chọn và vân tay file, tiện cho phản hồi; đừng điền thông tin cá nhân vào tên tùy chỉnh. Trạng thái thực nghiệm mới nhất của từng mẫu xem [ma trận tương thích](../materials/compatibility-matrix.json) và [Giải thích tương thích](COMPATIBILITY.md). Q20 / Q30 không được flash image Root của Q10.
 
-（以下为旧单卡预检引擎历史行为）旧单卡引擎中 Q20 显示“未实测适配 · 可实验试用”，Passport 显示“恢复策略待验证”并由主界面直接引导至“三网自动适配”。技术条件不符时仍禁止安装。报告包含所选配置和文件指纹，便于反馈；不要在自定义名称填写个人信息。各型号最新实测状态见 [兼容性矩阵](../materials/compatibility-matrix.json) 与 [兼容说明](COMPATIBILITY.md)。Q20 / Q30 不得刷写 Q10 Root 镜像。
-
-社区作者补充了自启动卡开机动画的反馈：未验收机型／运营商组合须在“自定义 → 运行选项”关闭自动启动后重新检查。桌面、CLI 和手机端均限制为手动启动；已验收 Q10 基线保留原行为。
+Tác giả cộng đồng bổ sung phản hồi về animation khởi động của thẻ tự khởi động: tổ hợp mẫu máy/nhà mạng chưa nghiệm thu phải tắt tự khởi động ở "Tùy chỉnh → Tùy chọn vận hành" rồi kiểm tra lại. Desktop, CLI và phía điện thoại đều giới hạn ở khởi động thủ công; baseline Q10 đã nghiệm thu giữ nguyên hành vi cũ.

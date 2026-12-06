@@ -1,55 +1,55 @@
-# 完成页与自愿支持
+# Trang hoàn tất và hỗ trợ tự nguyện
 
-## 手机端：右上角 OctoLab
+## Phía điện thoại: OctoLab ở góc trên phải
 
-首页标题栏右上角固定提供 **OctoLab** 入口；不需要完成安装，也不藏在长页面末尾。点击后打开独立原生页面，原来的服务状态页保留在下层；返回或右上角“关闭”即可离开。
+Góc trên phải thanh tiêu đề trang chính cố định cung cấp lối vào **OctoLab**; không cần hoàn tất cài đặt, cũng không giấu ở cuối trang dài. Bấm vào mở trang gốc độc lập, trang trạng thái dịch vụ gốc giữ ở lớp dưới; quay lại hay bấm "đóng" ở góc trên phải là rời đi.
 
-页面采用暖白底、深绿标题与留白，先展示「让老黑莓再多用一阵」和出品说明，再并列提供 **GitHub · 加星**、**OctoLab 出品**。它们仅在主动点击后交给系统浏览器；加星仍由用户自行完成。旧浏览器无法打开时，显示固定链接并支持复制，不自动重试或嵌入网页。
+Trang dùng nền trắng ấm, tiêu đề xanh đậm và khoảng trắng, hiển thị trước "để chiếc BlackBerry cũ dùng thêm một thời gian" và giải thích xuất phẩm, rồi cung cấp song song **GitHub · Star** và **Sản phẩm OctoLab**. Chúng chỉ sau khi bấm chủ động mới giao cho trình duyệt hệ thống; Star vẫn do người dùng tự hoàn tất. Khi trình duyệt cũ không mở được, hiển thị link cố định và hỗ trợ sao chép, không tự thử lại hay nhúng trang web.
 
-**请作者喝杯咖啡**默认收起；展开后默认选择**自选金额**，同时保留桌面端 ¥9.90 / ¥19.90 / ¥29.90、支付宝与微信。用另一台手机扫码，在支付应用中核对收款人与金额。八张二维码直接复用桌面端已核验的公开 PNG，保留原始像素与白边，居中显示、不缩放；构建会逐字回读 BAR，拒绝混入其他图片。
+**Mời tác giả ly cà phê** mặc định thu gọn; mở ra mặc định chọn **tự chọn số tiền**, đồng thời giữ ¥9,90 / ¥19,90 / ¥29,90 của desktop, Alipay và WeChat. Dùng điện thoại khác quét mã, trong ứng dụng thanh toán đối chiếu người nhận và số tiền. Tám mã QR dùng trực tiếp PNG công khai đã kiểm chứng của desktop, giữ pixel gốc và viền trắng, hiển thị căn giữa, không co giãn; build sẽ đọc lại từng chữ BAR, từ chối trộn ảnh khác.
 
-没有自动弹出、倒计时、预先选中的付费金额、支付状态追踪或功能门槛。支持控制器只打开三个固定 HTTPS 目标或复制用户所选链接，不调用 Root、不发起服务任务；操作处理中不打开新页面。中英文跟随现有界面语言。
+Không có tự bật, đếm ngược, số tiền trả đã chọn trước, theo dõi trạng thái thanh toán hay ngưỡng tính năng. Controller hỗ trợ chỉ mở ba mục tiêu HTTPS cố định hay sao chép link người dùng đã chọn, không gọi Root, không khởi động nhiệm vụ dịch vụ; trong lúc xử lý thao tác không mở trang mới. Trung–Anh theo ngôn ngữ giao diện hiện có.
 
-SDK 构建与包回读通过不等于真机视觉验收。首次复核需在 Q10/Q20 的 720×720 与 Passport 的 1440×1440 上检查标题栏、滚动、返回、两种语言、八张码、离线展示、外部链接失败与复制；保持正在验收的设备版本不被提前替换。
+Build SDK và đọc lại gói pass không bằng nghiệm thu thị giác trên máy thật. Lần kiểm tra lại đầu cần kiểm tra thanh tiêu đề, cuộn, quay lại, hai ngôn ngữ, tám mã, hiển thị offline, lỗi link ngoài và sao chép trên 720×720 của Q10/Q20 và 1440×1440 của Passport; giữ phiên bản thiết bị đang nghiệm thu không bị thay trước.
 
-## 桌面端：完成与支持
+## Phía desktop: hoàn tất và hỗ trợ
 
-Windows 与 macOS 共用完成页。安装 / 更新或启动服务并通过当前服务的 IMS / LTE 注册验证后，显示“恭喜，你的老黑莓重获新生”。注册待确认时不显示；同次操作随后通过“查看服务状态”或重新检查确认注册，也会显示一次。普通启动应用、发现已有服务和重复查看状态不会反复弹出。统一适配必须确认本次开机、当前 SIM、原生 IMS 与 LTE；Passport 额外重启阶段不会提前显示完成。已注册设备也可主动点击“三网自动适配 → 完成与支持”。
+Windows và macOS dùng chung trang hoàn tất. Sau khi cài / cập nhật hay khởi động dịch vụ và pass kiểm chứng đăng ký IMS / LTE của dịch vụ hiện tại, hiển thị "Chúc mừng, chiếc BlackBerry cũ của bạn đã hồi sinh". Khi đăng ký đang chờ xác nhận thì không hiển thị; sau đó trong cùng thao tác qua "xem trạng thái dịch vụ" hay kiểm tra lại xác nhận đăng ký, cũng sẽ hiển thị một lần. Mở ứng dụng bình thường, phát hiện service hiện có và xem lại trạng thái lặp sẽ không bật lặp. Thích ứng thống nhất phải xác nhận lần khởi động này, SIM hiện tại, IMS gốc và LTE; giai đoạn khởi động lại thêm của Passport không hiển thị hoàn tất sớm. Thiết bị đã đăng ký cũng có thể chủ động bấm "thích ứng tự động ba mạng → hoàn tất và hỗ trợ".
 
-页面保留实际通话验收提示。注册成功不等于呼入、呼出、双向声音、全程 4G、拔线与重启复测已通过。
+Trang giữ nhắc nghiệm thu gọi thực tế. Đăng ký thành công không bằng gọi đến, gọi đi, âm thanh hai chiều, 4G suốt quá trình, rút dây và kiểm tra lại sau khởi động lại đã pass.
 
-主操作是“完成，去用我的黑莓”，支持区是次要内容：
+Thao tác chính là "xong, dùng BlackBerry của tôi", khu hỗ trợ là nội dung phụ:
 
-- 主动展开“我想请你喝杯咖啡”后选择 ¥9.90 / ¥19.90 / ¥29.90 / 自定义金额，再查看支付宝或微信收款码。
-- 打开 [GitHub 项目](https://github.com/Octo-o-o-o/bb10-volte)，由用户自行点击 Star。
-- 点击“分享给好友”，按当前界面语言复制中文或英文文案，两种语言都附上官网 `https://bb10-volte.octoooo.com/`；由用户粘贴发送。
-- 通过 `octoooo@octoooo.com` 联系开发者；可打开邮件客户端或复制地址。
+- Chủ động mở "tôi muốn mời bạn ly cà phê" rồi chọn ¥9,90 / ¥19,90 / ¥29,90 / tự nhập số tiền, rồi xem mã nhận Alipay hay WeChat.
+- Mở [dự án GitHub](https://github.com/Octo-o-o-o/bb10-volte), do người dùng tự bấm Star.
+- Bấm "chia sẻ cho bạn", sao chép văn bản tiếng Trung hay tiếng Anh theo ngôn ngữ giao diện hiện tại, cả hai ngôn ngữ đều kèm website `https://bb10-volte.octoooo.com/`; do người dùng dán gửi.
+- Liên hệ nhà phát triển qua `octoooo@octoooo.com`; có thể mở mail client hay sao chép địa chỉ.
 
-固定页脚显示“OctoLab 出品”（英文为 “Made by OctoLab”），点击打开 [OctoLab 官网](https://octoooo.com/)。
+Footer cố định hiển thị "Sản phẩm OctoLab" (tiếng Anh là "Made by OctoLab"), bấm mở [website OctoLab](https://octoooo.com/).
 
-不强制打赏、不检查是否付款、不收集支付信息；没有自动扣款或自动加星。个人非商业使用无需付费；自愿咖啡打赏仅限个人心意支持，不构成商业使用授权（商业用途须联系 `octoooo@octoooo.com` 另获付费授权）。关闭、Esc 和完成按钮都可直接离开。在本次完成后可通过“更多 → 完成与支持”重开页面。
+Không ép donate, không kiểm tra đã trả hay chưa, không thu thập thông tin thanh toán; không có tự trừ tiền hay tự Star. Dùng cá nhân phi thương mại không cần trả phí; donate cà phê tự nguyện chỉ là hỗ trợ theo tấm lòng cá nhân, không cấu thành ủy quyền dùng thương mại (dùng thương mại phải liên hệ `octoooo@octoooo.com` để lấy ủy quyền trả phí riêng). Đóng, Esc và nút hoàn tất đều rời trực tiếp. Sau khi hoàn tất lần này có thể mở lại trang qua "thêm → hoàn tất và hỗ trợ".
 
-## 接入收款二维码
+## Nối mã QR nhận tiền
 
-公开包只收录八张已经核验的二维码展示图，带有白边和 OctoLab 图标。原始收款截图中的个人头像、收款名和其他界面内容不进入 Git、源码 ZIP 或桌面包。
+Gói công khai chỉ gồm tám ảnh trưng bày mã QR đã kiểm chứng, có viền trắng và biểu tượng OctoLab. Avatar cá nhân, tên người nhận và nội dung giao diện khác trong ảnh chụp màn hình nhận tiền gốc không vào Git, ZIP mã nguồn hay gói desktop.
 
-这些展示图来自已完成的界面渲染，沿用 [octoooo.com 的 favicon](https://octoooo.com/site-assets/favicon-64.png)，并逐张离线验证与开发者提供的原收款码内容一致。应用直接加载已核验的像素，不重复缩小或修改二维码。
+Các ảnh trưng bày này đến từ render giao diện đã hoàn tất, dùng lại [favicon của octoooo.com](https://octoooo.com/site-assets/favicon-64.png), và kiểm chứng offline từng ảnh khớp nội dung mã nhận gốc do nhà phát triển cung cấp. Ứng dụng tải trực tiếp pixel đã kiểm chứng, không thu nhỏ hay sửa mã QR lặp.
 
-建议一个支付平台提供四张**收款码**：三个固定金额和一个不固定金额。只接入支付宝或微信即可，同时接入两种则共八张。不要提供付款码、个人加好友码、密钥或商户 API 凭据。
+Đề xuất một nền tảng thanh toán cung cấp bốn **mã nhận tiền**: ba số tiền cố định và một số tiền không cố định. Chỉ nối Alipay hay WeChat là đủ, nối cả hai thì tổng tám ảnh. Không cung cấp mã trả tiền, mã kết bạn cá nhân, khóa hay thông tin xác thực API merchant.
 
-在手机的收款页面，分别设置 **9.90、19.90、29.90** 后保存收款码；再清除金额，保存一张不固定金额的码。应用的“自定义金额”会显示不固定金额的码，由付款人在支付 App 中填写。
+Trên trang nhận tiền của điện thoại, đặt lần lượt **9,90, 19,90, 29,90** rồi lưu mã nhận; rồi xóa số tiền, lưu một mã không cố định số tiền. "Tự nhập số tiền" của ứng dụng sẽ hiển thị mã không cố định số tiền, do người trả điền trong App thanh toán.
 
-文件放在 `assets/support/`：
+File đặt trong `assets/support/`:
 
-| 金额 | 支付宝 | 微信 |
+| Số tiền | Alipay | WeChat |
 | --- | --- | --- |
-| ¥9.90 | `alipay-9_90.png` | `wechat-9_90.png` |
-| ¥19.90 | `alipay-19_90.png` | `wechat-19_90.png` |
-| ¥29.90 | `alipay-29_90.png` | `wechat-29_90.png` |
-| 自定义 | `alipay-custom.png` | `wechat-custom.png` |
+| ¥9,90 | `alipay-9_90.png` | `wechat-9_90.png` |
+| ¥19,90 | `alipay-19_90.png` | `wechat-19_90.png` |
+| ¥29,90 | `alipay-29_90.png` | `wechat-29_90.png` |
+| Tự nhập | `alipay-custom.png` | `wechat-custom.png` |
 
-只提供一张不固定金额的码也能使用。选择预设金额时会明确提示“扫码后手动填写 ¥…”，不会声称二维码已锁定该金额。缺少该平台的码或图片损坏时会显示暂不可用，其他功能照常。
+Chỉ cung cấp một mã không cố định số tiền cũng dùng được. Khi chọn số tiền đặt trước sẽ nhắc rõ "sau khi quét mã thì điền tay ¥…", không tuyên bố mã QR đã khóa số tiền đó. Khi thiếu mã của nền tảng đó hay ảnh hỏng sẽ hiển thị tạm không dùng được, chức năng khác vẫn bình thường.
 
-替换收款码时，原始截图仅留在本机。公开资源应为去除收款名和个人头像后的二维码展示图，保留白边、使用 OctoLab 图标，尺寸不超过 264 × 264，并验证原码、公开资源和界面实际显示三者的解码内容一致。不得重绘二维码模块。离线解码不能代替支付 App 中对收款人和金额的确认；测试无需实际转账。
+Khi thay mã nhận, ảnh chụp gốc chỉ ở lại máy local. Tài nguyên công khai nên là ảnh trưng bày mã QR đã gỡ tên người nhận và avatar cá nhân, giữ viền trắng, dùng biểu tượng OctoLab, kích thước không quá 264 × 264, và kiểm chứng nội dung giải mã của mã gốc, tài nguyên công khai và hiển thị thực tế trong giao diện cả ba khớp nhau. Không được vẽ lại module mã QR. Giải mã offline không thay việc xác nhận người nhận và số tiền trong App thanh toán; kiểm thử không cần chuyển tiền thật.
 
-八个明确命名的图片会自动进入源码 ZIP、Windows EXE 和 macOS DMG 的资源清单；目录中其他图片不会进入发布包。缺少收款码时不放示例或伪造支付码。替换图片后须重新构建并核验发布包。
+Tám ảnh đặt tên rõ ràng sẽ tự vào danh sách tài nguyên của ZIP mã nguồn, Windows EXE và macOS DMG; ảnh khác trong thư mục không vào gói phát hành. Khi thiếu mã nhận thì không đặt ảnh mẫu hay giả mạo mã thanh toán. Sau khi thay ảnh phải build lại và kiểm chứng gói phát hành.

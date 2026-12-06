@@ -1,118 +1,118 @@
-# 完整安装步骤
+# Các bước cài đặt đầy đủ
 
-**简体中文** | [English](INSTALL.en.md)
+**Tiếng Việt** | [简体中文](INSTALL.zh.md) | [English](INSTALL.en.md)
 
-**0.3.3 范围：** 本文安装/恢复流程适用于通过当前所有检查的设备。Passport 自动操作暂缓，不能用实验试用绕过；已有服务保留现场并导出报告，见[社区研究](COMMUNITY-RESEARCH.md)。当前源码尚未实机复测。
+**Phạm vi 0.3.3:** Quy trình cài đặt/khôi phục trong tài liệu này áp dụng cho thiết bị đã qua toàn bộ bước kiểm tra hiện tại. Thao tác tự động trên Passport tạm hoãn, không được dùng bản thử nghiệm để lách qua; dịch vụ hiện có giữ nguyên hiện trường và xuất báo cáo, xem [Nghiên cứu cộng đồng](COMMUNITY-RESEARCH.md). Mã nguồn hiện tại chưa được kiểm tra lại trên máy thật.
 
-本文面向 Windows。常驻版已完成单机正常重启、脱离电脑和双向短通话验证，仍属于实验版本；具体证据和限制以 [VALIDATION.md](VALIDATION.md) 为准。
+Tài liệu này dành cho Windows. Bản thường trú đã hoàn thành kiểm chứng khởi động lại bình thường khi dùng độc lập, rời máy tính và gọi ngắn hai chiều, nhưng vẫn là bản thử nghiệm; bằng chứng và giới hạn cụ thể lấy [VALIDATION.md](VALIDATION.md) làm chuẩn.
 
-Windows 用户可直接从源码 GUI 或 EXE 的“首次使用”完成按机型自动准备与确认后的 Q10 / Q20 / Q30 刷写，详见[首次使用](FIRST-RUN.md)。以下保留手动脚本步骤，便于维护和核对。
+Người dùng Windows có thể hoàn thành việc chuẩn bị tự động theo mẫu máy và flash Q10 / Q20 / Q30 sau khi xác nhận trực tiếp từ "Lần đầu sử dụng" trong GUI mã nguồn hoặc EXE, xem chi tiết tại [Lần đầu sử dụng](FIRST-RUN.md). Dưới đây giữ lại các bước script thủ công để tiện bảo trì và đối chiếu.
 
-## 1. 核对设备与基线
+## 1. Đối chiếu thiết bị và baseline
 
-测试组合是 Q10 **SQN100-3 / BB10 10.3.3.3216 / 中国联通 460-01 USIM**。先确认这张卡在支持 VoLTE 的设备上能够高清通话，并确认 Q10 原本能正常连接联通 4G。保留当前可用的原版恢复镜像。
+Tổ hợp kiểm thử là Q10 **SQN100-3 / BB10 10.3.3.3216 / China Unicom 460-01 USIM**. Trước tiên xác nhận thẻ này gọi HD được trên thiết bị hỗ trợ VoLTE, và xác nhận Q10 vốn kết nối được 4G Unicom bình thường. Giữ lại image khôi phục gốc đang dùng được.
 
-初次 Root 刷写会清空手机用户数据，先备份。手机保持充足电量，使用稳定 USB 数据线。已有 Root、且本项目原生文件哈希全部匹配时，直接跳到第 3 节。
+Lần flash Root đầu tiên sẽ xóa dữ liệu người dùng trên điện thoại, hãy sao lưu trước. Giữ điện thoại đủ pin, dùng cáp dữ liệu USB ổn định. Khi đã Root và toàn bộ hàm băm file gốc của dự án đều khớp, bỏ qua tới mục 3.
 
-新电脑还需按 [Windows USB 驱动步骤](WINDOWS-USB.md) 准备并验证连接，再执行初次 Root。
+Máy tính mới còn cần chuẩn bị và xác minh kết nối theo [Các bước driver USB Windows](WINDOWS-USB.md), rồi mới thực hiện Root lần đầu.
 
-## 2. 初次 Root 与自有 SSH 身份（以下以 Q10 为例）
+## 2. Root lần đầu và danh tính SSH riêng (dưới đây lấy Q10 làm ví dụ)
 
-1. 进入本项目目录；按 [材料清单](../materials/README.md) 下载文件到 `downloads/`。
-2. 运行材料检查：
+1. Vào thư mục dự án; tải file về `downloads/` theo [danh sách tài liệu](../materials/README.md).
+2. Chạy kiểm tra tài liệu:
 
    ```powershell
    python tools/fetch_materials.py --variant SQN100-3 --verify-only
    ```
 
-   缺失材料可运行 `python tools/fetch_materials.py --variant SQN100-3` 下载，或使用浏览器下载到清单指定文件名后重新校验。
+   Tài liệu thiếu có thể tải bằng `python tools/fetch_materials.py --variant SQN100-3`, hoặc dùng trình duyệt tải về đúng tên file trong danh sách rồi kiểm chứng lại.
 
-3. 准备独立 Root 工作目录及个人密钥。此操作只处理电脑文件，不连接或刷写手机：
+3. Chuẩn bị thư mục làm việc Root độc lập và khóa riêng. Thao tác này chỉ xử lý file trên máy tính, không kết nối hay flash điện thoại:
 
    ```powershell
-   python tools/prepare_root.py --variant SQN100-3 --seven-zip "C:\Program Files\7-Zip\7z.exe"
+   python tools/prepare_root.py --variant SQN100-3 --seven-zip "C:\\Program Files\\7-Zip\\7z.exe"
    ```
 
-   生成目录为 `private/root-kit/`。脚本会保留 AppWorld，关闭 BerryCore 全目录授权，使用新生成的个人 SSH/主机密钥，替换包内默认授权。输入文件和依赖哈希不符时停止。
+   Thư mục tạo ra là `private/root-kit/`. Script sẽ giữ AppWorld, tắt ủy quyền toàn thư mục BerryCore, dùng khóa SSH/host cá nhân mới tạo, thay thế ủy quyền mặc định trong gói. Nếu file đầu vào và hàm băm phụ thuộc không khớp thì dừng lại.
 
-4. 在项目根目录构建镜像并检查原始分区：
+4. Xây dựng image tại thư mục gốc dự án và kiểm tra phân vùng gốc:
 
    ```powershell
    python tools/build_root.py
    ```
 
-   底层调用是 `bb10mt.exe batch -i 原版EXE -s patch-owner.txt -o 输出目录`，不调用刷写命令。完整日志与验证结果在 `private/root-kit/`；镜像位于其 `images/`。原始 IFS/RCFS/SIG2/MBR 和 radio 必须与 [基线清单](../materials/stock-partitions.json) 一致。
+   Lệnh tầng dưới là `bb10mt.exe batch -i EXE-gốc -s patch-owner.txt -o thư-mục-đầu-ra`, không gọi lệnh flash. Nhật ký đầy đủ và kết quả xác minh nằm trong `private/root-kit/`; image nằm trong `images/` của nó. IFS/RCFS/SIG2/MBR gốc và radio phải khớp [danh sách baseline](../materials/stock-partitions.json).
 
-5. 按 Root 作者说明先运行 `private/root-kit/images/Q10_10.3.03.3216_SQN100-1-2-3-4-5_os.exe`，再运行同目录的 `Q10_10.3.03.3216_SQN100-1-2-3-4-5_radio.exe`。两者必须来自同一次构建。本文实测 radio 阶段返回 `Done` 并正常开机。OS 阶段出现过错误提示；任何错误都需要结合完整日志、后续 radio 结果及开机状态判断，不要一概忽略。
-6. 手机正常开机后打开一次 **BlackBerry World**，等待 Root 完成。商店持续 loading 不影响这个触发步骤；Term49 出现只是提示，最终以 SSH 中的有效 UID 0 验证。
-7. 电脑 USB 地址应为 `169.254.0.2`，Q10 为 `169.254.0.1`。准备脚本的授权仅允许这一 USB 电脑地址。测试：
+5. Theo hướng dẫn của tác giả Root, chạy trước `private/root-kit/images/Q10_10.3.03.3216_SQN100-1-2-3-4-5_os.exe`, rồi chạy `Q10_10.3.03.3216_SQN100-1-2-3-4-5_radio.exe` trong cùng thư mục. Cả hai phải từ cùng một lần build. Trong thực nghiệm của tài liệu này, giai đoạn radio trả về `Done` và khởi động bình thường. Giai đoạn OS từng xuất hiện thông báo lỗi; mọi lỗi đều cần đối chiếu nhật ký đầy đủ, kết quả radio sau đó và trạng thái khởi động để đánh giá, đừng bỏ qua tất cả.
+6. Sau khi điện thoại khởi động bình thường, mở **BlackBerry World** một lần và chờ Root hoàn tất. Cửa hàng cứ loading mãi không ảnh hưởng bước kích hoạt này; Term49 xuất hiện chỉ là gợi ý, cuối cùng lấy việc xác minh UID 0 hợp lệ trong SSH làm chuẩn.
+7. Địa chỉ USB phía máy tính phải là `169.254.0.2`, phía Q10 là `169.254.0.1`. Ủy quyền của script chuẩn bị chỉ cho phép đúng địa chỉ USB này. Kiểm thử:
 
    ```powershell
    ssh -F private/root-kit/ssh_config bb10-root "echo connected"
    ```
 
-   主机密钥使用自己准备镜像时生成的已知公钥固定校验。若手机已由另一套密钥 Root，使用那套经过验证的配置，勿替换本机信任记录来掩盖不匹配。
+   Khóa host được kiểm chứng cố định bằng khóa công khai đã biết tạo ra khi tự chuẩn bị image. Nếu điện thoại đã được Root bằng một bộ khóa khác, dùng cấu hình đã kiểm chứng của bộ đó, đừng thay bản ghi tin cậy trên máy để che giấu sự không khớp.
 
-## 3. 安装 VoLTE 服务
+## 3. Cài đặt dịch vụ VoLTE
 
-回到项目根目录，保持手机开机、USB 连接及原卡。使用自己的 SSH 配置路径：
+Quay lại thư mục gốc dự án, giữ điện thoại bật, USB kết nối và thẻ gốc. Dùng đường dẫn cấu hình SSH của mình:
 
-也可以双击 [Start-GUI.cmd](../Start-GUI.cmd)，按 [GUI 指南](GUI.md) 使用相同流程。Windows Q10 初次 Root 可在“首次使用”中准备并明确确认后刷写。
+Cũng có thể nhấn đúp [Start-GUI.cmd](../Start-GUI.cmd), dùng cùng quy trình theo [Hướng dẫn GUI](GUI.md). Root lần đầu trên Windows Q10 có thể chuẩn bị trong "Lần đầu sử dụng" rồi flash sau khi xác nhận rõ ràng.
 
 ```powershell
 python tools/bb10.py preflight --ssh-config private/root-kit/ssh_config
 python tools/bb10.py setup --ssh-config private/root-kit/ssh_config
 ```
 
-安装器在修改网络配置前校验原生文件、原始策略 `00`、既有 IMS/VPN 与软件算法提供器。若提示已有实验进程或配置，先收尾原实验，不能删除未知对象来强行通过。
+Trình cài đặt kiểm chứng file gốc, chính sách gốc `00`, IMS/VPN hiện có và software algorithm provider trước khi sửa cấu hình mạng. Nếu báo đã có tiến trình hoặc cấu hình thử nghiệm, hãy kết thúc thí nghiệm cũ trước, không được xóa đối tượng chưa biết để ép qua.
 
-v0.3.0 支持机型自动识别、运营商配置和明确实验试用，见 [配置指南](PROFILES.md)。桌面只校验固定清单；手机写入前再次预检。`setup` 安装、回读、启动并观察注册；`install` 只安装，`update` 只更新，`check` 等同 `preflight`。不符合条件的预检退出码 2，执行错误为 1。Root 镜像准备支持按准确型号选择 Q10 / Q20 / Q30 对应固件，示例中的 `SQN100-3` 必须替换为实际机型。
+v0.3.0 hỗ trợ tự nhận diện mẫu máy, cấu hình nhà mạng và thử nghiệm rõ ràng, xem [Hướng dẫn cấu hình](PROFILES.md). Desktop chỉ kiểm chứng danh sách cố định; điện thoại kiểm tra trước lại trước khi ghi. `setup` cài đặt, đọc lại, khởi động và quan sát đăng ký; `install` chỉ cài đặt, `update` chỉ cập nhật, `check` tương đương `preflight`. Kiểm tra trước không đạt thì mã thoát 2, lỗi thực thi là 1. Việc chuẩn bị image Root hỗ trợ chọn firmware Q10 / Q20 / Q30 theo đúng mẫu máy, `SQN100-3` trong ví dụ phải thay bằng mẫu máy thực tế.
 
-手机上安装到 `/var/rootdata/q10_volte`。启动入口为 `/var/addons/q10-unicom-volte/init/start.sh`，使用已安装 AutoRoot v4 的 addon 机制。原厂 `/radio/bin/ims_rrm` 不被覆盖。服务自己管理进程，电脑命令返回后继续运行。
+Trên điện thoại cài vào `/var/rootdata/q10_volte`. Điểm vào khởi động là `/var/addons/q10-unicom-volte/init/start.sh`, dùng cơ chế addon của AutoRoot v4 đã cài. File gốc `/radio/bin/ims_rrm` không bị ghi đè. Dịch vụ tự quản lý tiến trình, lệnh trên máy tính trả về xong vẫn tiếp tục chạy.
 
-首次启动会通过原生 RadioControl API 将语音策略改为 IMS 优先，可能出现一次短暂无线重载。服务启动时按配置等待 SIM/LTE/数据 APN 就绪（默认 300 秒）；已明确不匹配的运营商或 SIM 路线立即报错。满足条件后建立独立 IMS APN 并启动原生 IMS。
+Lần khởi động đầu sẽ đổi chính sách thoại sang ưu tiên IMS qua RadioControl API gốc, có thể gây một lần tải lại sóng ngắn. Khi khởi động, dịch vụ chờ SIM/LTE/APN dữ liệu sẵn sàng theo cấu hình (mặc định 300 giây); nhà mạng hoặc tuyến SIM rõ ràng không khớp thì báo lỗi ngay. Khi đủ điều kiện sẽ thiết lập APN IMS độc lập và khởi động IMS gốc.
 
-## 4. 查看状态并实际验收
+## 4. Xem trạng thái và nghiệm thu thực tế
 
-`setup` / `start` 按配置观察 IMS 注册（默认 180 秒）。若返回 `registration=pending`，稍后检查：
+`setup` / `start` quan sát đăng ký IMS theo cấu hình (mặc định 180 giây). Nếu trả về `registration=pending`, kiểm tra lại sau:
 
 ```powershell
 python tools/bb10.py status --ssh-config private/root-kit/ssh_config
 ```
 
-应看到顶层 `registered=true`、`status.phase=running`、管理器与原生进程存活，`status.current` 中 IMS connected / 200 OK / LTE。注册成功后仍要完成 [通话验收](VALIDATION.md)：呼入接听、呼出、每次两个方向的声音、全程 4G，以及重启后复测。
+Phải thấy `registered=true` ở tầng cao nhất, `status.phase=running`, trình quản lý và tiến trình gốc còn sống, trong `status.current` có IMS connected / 200 OK / LTE. Sau khi đăng ký thành công vẫn phải hoàn thành [nghiệm thu cuộc gọi](VALIDATION.md): nghe gọi đến, gọi đi, âm thanh cả hai chiều mỗi lần, toàn trình 4G, và kiểm tra lại sau khởi động.
 
-**安装成功后的重启等待：** 启动入口在 Root 就绪后运行。2026-10-28 的 v0.3.2 Q10 正常重启实测，无需打开 BlackBerry World 或电脑手动启动服务，从系统启动到 IMS 注册共约 **3 分 48 秒**；其中 BB10 和 Root 启动约 **3 分钟**，Root 就绪后到 IMS 注册约 **45 秒**（实测 44.7 秒）。**45 秒不是整机开机时长。** 这是北京联通单机记录，实际耗时以本机和网络状态为准。
+**Thời gian chờ khởi động lại sau khi cài đặt thành công:** Điểm vào khởi động chạy sau khi Root sẵn sàng. Thực nghiệm khởi động lại bình thường trên Q10 v0.3.2 ngày 2026-10-28, không cần mở BlackBerry World hay khởi động dịch vụ thủ công trên máy tính, từ lúc hệ thống khởi động tới khi đăng ký IMS tổng cộng khoảng **3 phút 48 giây**; trong đó BB10 và Root khởi động khoảng **3 phút**, từ lúc Root sẵn sàng tới khi đăng ký IMS khoảng **45 giây** (thực đo 44,7 giây). **45 giây không phải tổng thời gian bật máy.** Đây là bản ghi trên một máy ở Bắc Kinh dùng Unicom, thời gian thực tế tùy theo máy và trạng thái mạng.
 
-USB、桌面、4G、Root 和 IMS 可能先后就绪；看到桌面、4G 或 Root 成功提示时，请继续等 IMS 注册通过再测试通话。若另一台设备 Root/SSH 始终没有出现，核实启动阶段后可打开一次 BlackBerry World 等待；仍需按该机实际结果完成验收。
+USB, desktop, 4G, Root và IMS có thể sẵn sàng lần lượt; khi thấy thông báo desktop, 4G hoặc Root thành công, hãy tiếp tục chờ đăng ký IMS đạt rồi mới thử gọi. Nếu Root/SSH trên một thiết bị khác mãi không xuất hiện, sau khi xác minh giai đoạn khởi động có thể mở BlackBerry World một lần để chờ; vẫn phải hoàn thành nghiệm thu theo kết quả thực tế của máy đó.
 
-## 5. 停用、恢复与采集
+## 5. Dừng, khôi phục và thu thập
 
-先挂断通话。以下命令仅用于本项目自己的配置和进程：
+Cúp máy trước. Các lệnh dưới đây chỉ dùng cho cấu hình và tiến trình của riêng dự án này:
 
 ```powershell
-# 正常停止并恢复原语音策略、APN 和自有 VPN/软件提供器
+# Dừng bình thường và khôi phục chính sách thoại gốc, APN và VPN/software provider riêng
 python tools/bb10.py stop --ssh-config private/root-kit/ssh_config
 python tools/bb10.py status --ssh-config private/root-kit/ssh_config
 
-# 停止并禁止下次 Root 启动时自动运行
+# Dừng và cấm tự chạy ở lần khởi động Root sau
 python tools/bb10.py disable --ssh-config private/root-kit/ssh_config
 
-# 保存私有日志，便于自己排障
+# Lưu nhật ký riêng để tự gỡ lỗi
 python tools/bb10.py collect --ssh-config private/root-kit/ssh_config
 
-# 移除自动启动入口；保留恢复记录与程序，方便核对
+# Gỡ điểm vào tự khởi động; giữ bản ghi khôi phục và chương trình để tiện đối chiếu
 python tools/bb10.py uninstall --ssh-config private/root-kit/ssh_config
 ```
 
-停止不是瞬间完成；命令等待恢复并返回 `restored=true`。`check` 的 `baseline` 检查应通过，其诊断数据应显示原语音策略 `0`、软件提供器 `-1`，且没有 IMS/VPN 和覆盖配置冲突。`cleanup_required` 表示恢复遇到冲突，需要保留现场排查；不要重复安装覆盖日志。
+Việc dừng không xong ngay lập tức; lệnh chờ khôi phục xong rồi trả về `restored=true`. Kiểm tra `baseline` của `check` phải đạt, dữ liệu chẩn đoán phải hiện chính sách thoại gốc `0`, software provider `-1`, và không có IMS/VPN hay xung đột cấu hình ghi đè. `cleanup_required` nghĩa là khôi phục gặp xung đột, cần giữ hiện trường để điều tra; đừng cài đặt lại đè lên nhật ký.
 
-若原生 IMS 自己退出，`native_exited` 会保留恢复记录，不在可能的系统关机过程中重载基带。设备稳定开机后先采集，再用显式 `stop` 恢复并核对。正常重启则由 addon 接续。
+Nếu IMS gốc tự thoát, `native_exited` sẽ giữ bản ghi khôi phục, không tải lại baseband trong quá trình có thể là tắt hệ thống. Sau khi thiết bị khởi động ổn định, thu thập trước, rồi dùng `stop` tường minh để khôi phục và đối chiếu. Khởi động lại bình thường thì addon sẽ tiếp nối.
 
-更新本项目脚本前，先 `stop`，等待上述恢复检查通过，再运行 `python tools/bb10.py update --ssh-config private/root-kit/ssh_config`，然后 `start`。更新会校验旧文件仍与安装清单一致，并保留原恢复记录。若只安装、还没有启动，直接停用或卸载也可以。
+Trước khi cập nhật script của dự án, hãy `stop` trước, chờ kiểm tra khôi phục trên đạt, rồi chạy `python tools/bb10.py update --ssh-config private/root-kit/ssh_config`, rồi `start`. Bản cập nhật kiểm chứng file cũ vẫn khớp danh sách cài đặt, và giữ bản ghi khôi phục cũ. Nếu chỉ mới cài mà chưa khởi động, trực tiếp dừng hoặc gỡ cài đặt cũng được.
 
-更新期间关闭自动启动，完成后按所选配置设置开关。改参数需先停用恢复，再预检、更新、通话验收；不能直接启动配置不一致的旧安装。中断保留事务记录并阻止覆盖，尚无任意中断点自动修复。保持 USB 连接，不并行安装。v0.3.0 全流程实机安装验收仍待补充；原有通话证据独立保留。
+Trong lúc cập nhật sẽ tắt tự khởi động, xong rồi đặt lại công tắc theo cấu hình đã chọn. Đổi tham số phải dừng khôi phục trước, rồi kiểm tra trước, cập nhật, nghiệm thu cuộc gọi; không được khởi động thẳng bản cài cũ có cấu hình không nhất quán. Thao tác bị gián đoạn sẽ giữ bản ghi giao dịch và chặn ghi đè, chưa có tự sửa ở điểm gián đoạn bất kỳ. Giữ kết nối USB, không cài đặt song song. Nghiệm thu cài đặt toàn trình trên máy thật của v0.3.0 vẫn chờ bổ sung; bằng chứng cuộc gọi cũ được giữ độc lập.
 
-`stop` 后 PPS 可能暂留上一次的 `register_status="200 OK"`。只有管理器存活、原生进程存在、当前 IMS 为 `connected` 且处于 LTE，才能判为正在注册在线。
+Sau `stop`, PPS có thể tạm giữ `register_status="200 OK"` của lần trước. Chỉ khi trình quản lý còn sống, tiến trình gốc tồn tại, IMS hiện tại là `connected` và đang ở LTE thì mới kết luận đang đăng ký trực tuyến.
 
-`collect` 的内容可能包含手机号、SIM 标识和认证相关日志，保存在被 Git 忽略的 `private/`，不直接附到公开 issue。公开问题模板见 [提交问题](ISSUES.md)。
+Nội dung `collect` có thể chứa số điện thoại, định danh SIM và nhật ký liên quan xác thực, lưu trong `private/` mà Git bỏ qua, không đính trực tiếp vào issue công khai. Mẫu vấn đề công khai xem [Gửi vấn đề](ISSUES.md).

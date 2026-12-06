@@ -1,55 +1,55 @@
 ---
 name: bb10-volte
 description: >-
-  Identifies BlackBerry 10 (QNX OS 10.3.3.3216) hardware variants and operates
-  unified 3-carrier VoLTE (China Mobile, Unicom, Telecom), native BB10 phone app
-  installation, SSH pairing, stock 10.3.3.3216 firmware upgrade, AutoRoot v4
-  preparation/flashing, and configuration rollback across all 16 supported models
-  (Q10 SQN100-1..5, Classic/Q20 SQC100-1..5, Passport/Q30 SQW100-1..4, Porsche
-  Design P'9983 SQK100-1..2). Use whenever the user asks to detect, root, pair,
-  install, update, troubleshoot, or restore VoLTE on a BlackBerry 10 device in
-  this repository.
+  Nhận diện các biến thể phần cứng BlackBerry 10 (QNX OS 10.3.3.3216) và vận
+  hành VoLTE thống nhất cho 3 nhà mạng Trung Quốc (China Mobile, Unicom,
+  Telecom), cài đặt ứng dụng điện thoại BB10 gốc, ghép nối SSH, nâng cấp
+  firmware gốc 10.3.3.3216, chuẩn bị/flash AutoRoot v4 và khôi phục cấu hình
+  trên cả 16 mẫu máy được hỗ trợ (Q10 SQN100-1..5, Classic/Q20 SQC100-1..5,
+  Passport/Q30 SQW100-1..4, Porsche Design P'9983 SQK100-1..2). Dùng mỗi khi
+  người dùng yêu cầu phát hiện, root, ghép nối, cài đặt, cập nhật, xử lý sự
+  cố hoặc khôi phục VoLTE trên thiết bị BlackBerry 10 trong kho này.
 ---
 
-# BB10 VoLTE Agent Skill (`bb10-volte`)
+# Skill Agent VoLTE cho BB10 (`bb10-volte`)
 
-Operate `bb10-volte` safely and deterministically across all **16 supported BlackBerry 10 hardware variants** (`SQN100-1..5`, `SQC100-1..5`, `SQW100-1..4`, `SQK100-1..2`), **3 Mainland China carriers** (`460-00/02/04/07/08` China Mobile, `460-01/06/09` China Unicom, `460-03/05/11/12` China Telecom), and **explicit opt-in overseas / custom experimental carriers** (offline Apache-2.0 AOSP reference catalog + root-owned Schema 2 configuration + automatic P-CSCF host route sync) using the headless JSON CLI [ai_skill.py](../../../tools/ai_skill.py) (also callable via [bb10_skill.py](./scripts/bb10_skill.py)).
+Vận hành `bb10-volte` một cách an toàn và xác định trên cả **16 biến thể phần cứng BlackBerry 10 được hỗ trợ** (`SQN100-1..5`, `SQC100-1..5`, `SQW100-1..4`, `SQK100-1..2`), **3 nhà mạng Trung Quốc đại lục** (`460-00/02/04/07/08` China Mobile, `460-01/06/09` China Unicom, `460-03/05/11/12` China Telecom) và **các nhà mạng thử nghiệm nước ngoài/tùy chỉnh theo yêu cầu rõ ràng** (danh mục tham khảo ngoại tuyến Apache-2.0 của AOSP + cấu hình Schema 2 thuộc quyền root + tự động đồng bộ route host P-CSCF) bằng CLI JSON không giao diện [ai_skill.py](../../../tools/ai_skill.py) (cũng có thể gọi qua [bb10_skill.py](./scripts/bb10_skill.py)).
 
-## 0. Scope & Non-Negotiable Safety Rules
+## 0. Phạm vi và quy tắc an toàn không thể thỏa hiệp
 
-1. **Stock BB10 (QNX `10.3.3.3216`) Only**:
-   - This project targets **BlackBerry 10 OS `10.3.3.3216` (32-bit ARM QNX)** using verified `/radio/bin/ims_rrm` runtime copies and SSH/BAR provisioning.
-   - If the user's BlackBerry Passport has been flashed to **Android 11 (LineageOS 18.1)**, stop immediately and direct them to the sister project: `https://github.com/Octo-o-o-o/qcom32-volte` (`https://qcom32-volte.octoooo.com/`).
-2. **Use `tools/ai_skill.py`, Never Legacy `tools/bb10.py`**:
-   - [ai_skill.py](../../../tools/ai_skill.py) drives the current 16-model unified 3-carrier engine (`AutoClient`), native mobile app installer (`MobileAppInstaller`), pairing helper, and firmware/Root workflows.
-   - Do **not** run legacy single-carrier `tools/bb10.py` for normal user setups.
-3. **Zero Credential & PII Persistence**:
-   - **Never** ask for or pass the phone lock/device password in CLI flags, scripts, logs, commits, or reports. Native flashing tools prompt interactively in their own console window when needed.
-   - **Never** print or commit SSH private keys, `private/` contents, IMSI, ICCID, PIN, or phone numbers.
-4. **SSH Failure Never Proves "Unrooted"**:
-   - `connection_refused`, `authentication_failed`, or `connection_setup_required` only means SSH is not currently connected—the phone may already be rooted (e.g. AutoRoot SSH not yet triggered after boot, or this computer not paired yet). Always ask the owner or pair before suggesting a destructive reflash.
-5. **Destructive Operations Require Explicit Human Confirmation**:
-   - Stock `10.3.3.3216` upgrade (`firmware flash-upgrade`) and initial AutoRoot flashing (`firmware flash-root`) **erase all user data on the phone**. Never pass `--confirm-erase-device` without explicit confirmation from the user in the current conversation.
-6. **Never Force-Kill Radio Daemons & Never Fake Call Acceptance**:
-   - Never run `kill`/`slay` on `ims_rrm`, `qct_rrm`, or `io-pkt`. Follow normal power-menu restart prompts.
-   - IMS `200 OK` registration is necessary but **not** final acceptance: always ask the human user to verify outbound + inbound native dialer calls (`>= 00:35` connected audio), LTE retention, and SMS.
-7. **License Boundary**:
-   - Licensed under [PolyForm Noncommercial License 1.0.0](../../../LICENSE): free for personal/noncommercial use; paid flashing/installation services, pre-installed phone sales, or commercial redistribution require prior paid commercial licensing via `octoooo@octoooo.com`.
-   - macOS desktop builds are frozen at `v0.5.0-r43`; Windows desktop (`r65`) and the native BB10 mobile app (`0.2.7.0`) continue to receive updates. The r64 / `0.2.6.0` release preserves stock multi-RAT cellular mode by default for overseas (`operator == 'other'`) trials (releasing any stale `LTE-only` override from `r60`–`r63`), adds an opt-in Schema 2 `lte_only` toggle across Desktop/CLI/Mobile (off by default), keeps Mainland China `460-*` behavior unchanged, and registers `0.2.5.0` in `PREVIOUS_PAYLOADS` for smooth in-place upgrades.
-   - Offline overseas carrier reference metadata (`materials/overseas-carriers.json`) is derived from AOSP (Apache-2.0); `licenses/APACHE-2.0.txt` and `NOTICE.md` ship in source and Windows EXE bundles, and `materials/APACHE-2.0.txt` and `materials/NOTICE.md` ship inside mobile BAR/update bundles. All overseas catalog entries are `untested` on BB10 hardware and never claim hardware validation.
+1. **Chỉ dùng BB10 gốc (QNX `10.3.3.3216`)**:
+   - Dự án này nhắm tới **BlackBerry 10 OS `10.3.3.3216` (QNX ARM 32-bit)** dùng bản sao runtime `/radio/bin/ims_rrm` đã xác minh và provisioning qua SSH/BAR.
+   - Nếu BlackBerry Passport của người dùng đã được flash sang **Android 11 (LineageOS 18.1)**, dừng ngay và chỉ họ sang dự án chị em: `https://github.com/Octo-o-o-o/qcom32-volte` (`https://qcom32-volte.octoooo.com/`).
+2. **Dùng `tools/ai_skill.py`, không dùng `tools/bb10.py` cũ**:
+   - [ai_skill.py](../../../tools/ai_skill.py) điều khiển engine thống nhất 3 nhà mạng cho 16 mẫu máy hiện tại (`AutoClient`), trình cài đặt ứng dụng di động gốc (`MobileAppInstaller`), trợ giúp ghép nối và quy trình firmware/Root.
+   - **Không** chạy `tools/bb10.py` cũ chỉ hỗ trợ một nhà mạng cho các thiết lập thông thường của người dùng.
+3. **Không lưu trữ thông tin xác thực và PII**:
+   - **Không bao giờ** hỏi hay truyền mật khẩu khóa máy/thiết bị qua cờ CLI, script, log, commit hay báo cáo. Công cụ flash gốc sẽ hỏi trực tiếp trong cửa sổ console riêng của nó khi cần.
+   - **Không bao giờ** in hay commit khóa riêng SSH, nội dung `private/`, IMSI, ICCID, PIN hay số điện thoại.
+4. **Lỗi SSH không chứng minh được máy “chưa Root”**:
+   - `connection_refused`, `authentication_failed` hay `connection_setup_required` chỉ có nghĩa là SSH hiện chưa kết nối — điện thoại có thể đã Root rồi (ví dụ SSH AutoRoot chưa kịp kích hoạt sau khi bật máy, hoặc máy tính này chưa được ghép nối). Luôn hỏi chủ máy hoặc ghép nối trước khi gợi ý flash lại có tính phá hủy.
+5. **Thao tác phá hủy cần xác nhận rõ ràng của người dùng**:
+   - Nâng cấp lên `10.3.3.3216` gốc (`firmware flash-upgrade`) và flash AutoRoot lần đầu (`firmware flash-root`) **xóa toàn bộ dữ liệu người dùng trên điện thoại**. Không bao giờ truyền `--confirm-erase-device` nếu chưa có xác nhận rõ ràng của người dùng trong cuộc trò chuyện hiện tại.
+6. **Không bao giờ ép dừng daemon radio và không bao giờ giả mạo việc bắt máy**:
+   - Không bao giờ chạy `kill`/`slay` lên `ims_rrm`, `qct_rrm` hay `io-pkt`. Hãy làm theo hướng dẫn khởi động lại bình thường bằng menu nguồn.
+   - Đăng ký IMS `200 OK` là cần thiết nhưng **không** phải là chấp nhận cuối cùng: luôn nhờ người dùng tự xác minh cuộc gọi đi + gọi đến bằng trình quay số gốc (`>= 00:35` âm thanh đã kết nối), LTE được giữ và SMS.
+7. **Ranh giới giấy phép**:
+   - Được cấp phép theo [Giấy phép phi thương mại PolyForm 1.0.0](../../../LICENSE): miễn phí cho cá nhân/phi thương mại; dịch vụ flash/cài đặt thu phí, bán điện thoại cài sẵn hay phân phối lại thương mại cần xin phép thương mại trả phí trước qua `octoooo@octoooo.com`.
+   - Bản desktop macOS bị đóng băng ở `v0.5.0-r43`; bản desktop Windows (`r65`) và ứng dụng di động BB10 gốc (`0.2.7.0`) vẫn tiếp tục nhận cập nhật. Bản phát hành r64 / `0.2.6.0` mặc định giữ chế độ di động đa RAT gốc cho các thử nghiệm nước ngoài (`operator == 'other'`) (giải phóng mọi ghi đè `LTE-only` cũ từ `r60`–`r63`), bổ sung nút bật Schema 2 `lte_only` theo yêu cầu trên Desktop/CLI/Mobile (mặc định tắt), giữ nguyên hành vi với `460-*` ở Trung Quốc đại lục, và đăng ký `0.2.5.0` trong `PREVIOUS_PAYLOADS` để nâng cấp tại chỗ trơn tru.
+   - Metadata tham khảo nhà mạng nước ngoài ngoại tuyến (`materials/overseas-carriers.json`) phái sinh từ AOSP (Apache-2.0); `licenses/APACHE-2.0.txt` và `NOTICE.md` đi kèm trong gói mã nguồn và EXE Windows, còn `materials/APACHE-2.0.txt` và `materials/NOTICE.md` đi kèm trong gói cập nhật/BAR trên điện thoại. Mọi mục trong danh mục nước ngoài đều là `untested` trên phần cứng BB10 và không bao giờ tuyên bố đã kiểm chứng phần cứng.
 
 ---
 
-## 1. Always Start Here: Identify Device & Model
+## 1. Luôn bắt đầu tại đây: nhận diện thiết bị và mẫu máy
 
-Run the read-only detector first (performs zero writes to the phone):
+Chạy trình phát hiện chỉ đọc trước (không ghi gì lên điện thoại):
 
 ```bash
 python tools/ai_skill.py detect
 ```
 
-- Prefer the workspace Python 3.14 environment when available (e.g. `.venv/Scripts/python.exe` on Windows); `detect`, `models`, `pair`, `mobile-app`, and `volte` also run on Python 3.10+, while Windows offline Root archive `.tar.zst` extraction requires **Python 3.14**.
-- To inspect model support, LTE bands, required stock firmware SHA-256, and carrier notes for any variant (or family alias `q10`, `q20`, `classic`, `passport`, `q30`, `p9983`, `9983`) even without a phone attached:
+- Ưu tiên môi trường Python 3.14 của workspace khi có sẵn (ví dụ `.venv/Scripts/python.exe` trên Windows); `detect`, `models`, `pair`, `mobile-app` và `volte` cũng chạy được trên Python 3.10+, còn giải nén archive Root ngoại tuyến `.tar.zst` trên Windows cần **Python 3.14**.
+- Để xem hỗ trợ mẫu máy, băng tần LTE, SHA-256 firmware gốc yêu cầu và ghi chú nhà mạng cho bất kỳ biến thể nào (hoặc bí danh họ máy `q10`, `q20`, `classic`, `passport`, `q30`, `p9983`, `9983`) ngay cả khi chưa cắm điện thoại:
 
 ```bash
 python tools/ai_skill.py models
@@ -57,123 +57,123 @@ python tools/ai_skill.py models --variant SQC100-1
 python tools/ai_skill.py models --variant passport
 ```
 
-Read `recommended_next_step.code` from `detect` JSON output and follow the matching workflow below. For the full 16-model hardware/board/band/firmware matrix, read [models-and-carriers.md](./references/models-and-carriers.md).
+Đọc `recommended_next_step.code` từ output JSON của `detect` và làm theo quy trình tương ứng bên dưới. Để xem ma trận phần cứng/bảng mạch/băng tần/firmware đầy đủ của 16 mẫu máy, đọc [models-and-carriers.md](./references/models-and-carriers.md).
 
 ---
 
-## 2. Operate Any Supported Model by State
+## 2. Vận hành mọi mẫu máy được hỗ trợ theo trạng thái
 
-### Branch A — Phone Already Rooted (`ssh_root.verified_uid0 == true`)
+### Nhánh A — Điện thoại đã Root (`ssh_root.verified_uid0 == true`)
 
-Once Root SSH (`EUID == 0`), OS `10.3.3.3216`, and the 6 stock QNX native binary hashes are verified:
+Khi Root SSH (`EUID == 0`), OS `10.3.3.3216` và 6 hàm băm file nhị phân QNX gốc đã được xác minh:
 
-1. **Install or Update the Standalone Native BB10 Phone App (`0.2.7.0`)** *(Recommended for all rooted users so they can manage, back up, activate, configure overseas carriers, and switch SIMs directly on the phone without a computer)*:
+1. **Cài đặt hoặc cập nhật ứng dụng điện thoại BB10 gốc độc lập (`0.2.7.0`)** *(Khuyên dùng cho mọi người dùng đã Root để họ có thể quản lý, sao lưu, kích hoạt, cấu hình nhà mạng nước ngoài và đổi SIM trực tiếp trên điện thoại mà không cần máy tính)*:
    ```bash
    python tools/ai_skill.py mobile-app inspect
    python tools/ai_skill.py mobile-app install
    ```
-2. **Install & Activate Unified 3-Carrier VoLTE Directly from Computer** *(Mainland China `460-00/02/04/07/08`, `460-01/06/09`, `460-03/05/11/12` work zero-config; for non-460 overseas SIMs, configure opt-in parameters first via `overseas`)*:
+2. **Cài đặt và kích hoạt VoLTE thống nhất 3 nhà mạng trực tiếp từ máy tính** *(Các nhà mạng Trung Quốc đại lục `460-00/02/04/07/08`, `460-01/06/09`, `460-03/05/11/12` chạy không cần cấu hình; với SIM nước ngoài không thuộc 460, cấu hình tham số theo yêu cầu trước qua `overseas`)*:
    ```bash
    python tools/ai_skill.py volte probe
    python tools/ai_skill.py volte install
    ```
-   - `volte install` automatically backs up and verifies the original configuration files on both phone and computer before activating.
-   - **Overseas / Non-460 Experimental Opt-In**:
+   - `volte install` tự động sao lưu và xác minh các file cấu hình gốc trên cả điện thoại và máy tính trước khi kích hoạt.
+   - **Thử nghiệm nước ngoài / ngoài 460 theo yêu cầu**:
      ```bash
      python tools/ai_skill.py overseas catalog --plmn 450-08
-     python tools/ai_skill.py overseas set --plmn 450-08 --allow-isim   # add --lte-only only if required; default preserves stock multi-RAT
+     python tools/ai_skill.py overseas set --plmn 450-08 --allow-isim   # chỉ thêm --lte-only khi cần; mặc định giữ đa RAT gốc
      python tools/ai_skill.py overseas get
      python tools/ai_skill.py overseas clear
      ```
-     - Always stop an active VoLTE manager (`volte disable`) before modifying overseas trial config (`service_active` is enforced under `management_lock`).
-     - If `probe.lte_bands_disabled == true`, cellular radio is ON, not on LTE, and the baseband reports LTE band capability mask `0` (read-only diagnostic; never rewrite baseband NV).
-     - `volte status` reports `pcscf_route_status` / `pcscf_route_family` / `pcscf_route_count` when the manager executes P-CSCF host routes denied to non-root `ims_rrm` on verified active `msm*` cellular gateways (cleaned on stop/exit).
-3. **Normal Reboot & Post-Boot Verification**:
-   - Ask the user to **restart normally via the phone power menu**, unlock the phone, and wait **3–5 minutes**, then check:
+     - Luôn dừng trình quản lý VoLTE đang hoạt động (`volte disable`) trước khi sửa cấu hình thử nghiệm nước ngoài (`service_active` bị bắt buộc theo `management_lock`).
+     - Nếu `probe.lte_bands_disabled == true`, radio di động đang BẬT nhưng không ở LTE, và baseband báo mặt nạ khả năng băng tần LTE bằng `0` (chẩn đoán chỉ đọc; không bao giờ ghi lại NV của baseband).
+     - `volte status` báo cáo `pcscf_route_status` / `pcscf_route_family` / `pcscf_route_count` khi trình quản lý thực thi các route host P-CSCF mà `ims_rrm` không có quyền root bị từ chối trên các gateway di động `msm*` đang hoạt động đã xác minh (được dọn khi dừng/thoát).
+3. **Khởi động lại bình thường và xác minh sau khi bật máy**:
+   - Nhờ người dùng **khởi động lại bình thường bằng menu nguồn của điện thoại**, mở khóa điện thoại và chờ **3–5 phút**, rồi kiểm tra:
    ```bash
    python tools/ai_skill.py volte status
    ```
-   - **Passport (`SQW100-1..4`) Attach Policy Transition Rule**: When `status_view.check_code` is `unified_carrier_reboot_required` (`phase == "carrier_reboot_required"`), switching between China Unicom (`ue_usage=0`) and China Mobile or Telecom (`ue_usage=1`) has saved the new attach policy and the Passport baseband needs **one additional normal power-menu restart** (Airplane Mode does not substitute).
-   - When `registration_ready == true` (`ims == "connected"`, `register_status == "200 OK"`, `ran == "LTE"`), instruct the user to unplug USB and test outbound + inbound calls (`>= 00:35` each) and SMS.
+   - **Quy tắc chuyển đổi chính sách gắn mạng trên Passport (`SQW100-1..4`)**: Khi `status_view.check_code` là `unified_carrier_reboot_required` (`phase == "carrier_reboot_required"`), việc chuyển đổi giữa China Unicom (`ue_usage=0`) và China Mobile hoặc Telecom (`ue_usage=1`) đã lưu chính sách gắn mạng mới và baseband của Passport cần **khởi động lại bình thường thêm một lần bằng menu nguồn** (chế độ máy bay không thay thế được).
+   - Khi `registration_ready == true` (`ims == "connected"`, `register_status == "200 OK"`, `ran == "LTE"`), hướng dẫn người dùng rút cáp USB và kiểm tra cuộc gọi đi + gọi đến (mỗi chiều `>= 00:35`) và SMS.
 
-### Branch B — Phone Already Rooted, Computer Not Yet Paired (`ssh_root.verified_uid0 == false`)
+### Nhánh B — Điện thoại đã Root, máy tính chưa được ghép nối (`ssh_root.verified_uid0 == false`)
 
-Do **not** reflash an already-rooted phone! Establish SSH trust instead:
+**Không** flash lại điện thoại đã Root! Hãy thiết lập tin cậy SSH thay vào đó:
 
-- **Case B1 (`ssh_error == "connection_refused"` on AutoRoot v4)**:
-  First ask the user to unlock and wait for Root services, especially when HTTP discovery works. If needed, open **BlackBerry World** once and wait ~30 seconds, then re-run `python tools/ai_skill.py detect`. Refusal alone proves neither missing Root nor a lock-screen cause. A unique dynamic USB `/30` link can reuse existing host-key trust; old source-address restrictions may still reject authentication.
-- **Case B2 (User has the previous Root kit folder on this PC)**:
+- **Trường hợp B1 (`ssh_error == "connection_refused"` trên AutoRoot v4)**:
+  Trước tiên hãy nhờ người dùng mở khóa và chờ dịch vụ Root, đặc biệt khi khám phá qua HTTP vẫn hoạt động. Nếu cần, mở **BlackBerry World** một lần và chờ khoảng 30 giây, rồi chạy lại `python tools/ai_skill.py detect`. Chỉ riêng việc bị từ chối không chứng minh được máy thiếu Root hay do màn hình khóa. Một link USB `/30` động duy nhất có thể dùng lại tin cậy host-key hiện có; các giới hạn địa chỉ nguồn cũ vẫn có thể từ chối xác thực.
+- **Trường hợp B2 (Người dùng còn thư mục bộ Root trước đó trên máy tính này)**:
   ```bash
   python tools/ai_skill.py pair import-ssh --folder <PATH_TO_KIT>
-  # Verify phone_host_key_fingerprint with the user, then confirm:
+  # Xác minh phone_host_key_fingerprint với người dùng, rồi xác nhận:
   python tools/ai_skill.py pair import-ssh --folder <PATH_TO_KIT> --confirm-host-key
   ```
-- **Case B3 (Authorize this computer from the phone)**:
+- **Trường hợp B3 (Ủy quyền máy tính này từ điện thoại)**:
   ```bash
   python tools/ai_skill.py pair prepare --export-dir ./private/pair-export
   ```
-  1. Have the user copy `bb10-pair-<id>-request.json` (or `.py` if the BB10 VoLTE app is not installed yet) to phone `Downloads` (`/accounts/1000/shared/downloads`).
-  2. Authorize via **BB10 VoLTE app → Management & Recovery → Connect Computer**, or run the guarded snippet from `-instructions.txt` in an existing `__root` / `u_root` terminal.
-  3. Copy `bb10-pair-<id>-result.json` back to the computer and finish:
+  1. Nhờ người dùng sao chép `bb10-pair-<id>-request.json` (hoặc `.py` nếu ứng dụng BB10 VoLTE chưa được cài) vào thư mục Downloads trên điện thoại (`/accounts/1000/shared/downloads`).
+  2. Ủy quyền qua **ứng dụng BB10 VoLTE → Quản lý & Khôi phục → Kết nối máy tính**, hoặc chạy đoạn mã có bảo vệ trong `-instructions.txt` ở terminal `__root` / `u_root` hiện có.
+  3. Sao chép `bb10-pair-<id>-result.json` về máy tính và hoàn tất:
      ```bash
      python tools/ai_skill.py pair finish --result <PATH_TO_RESULT_JSON>
      python tools/ai_skill.py pair finish --result <PATH_TO_RESULT_JSON> --confirm-host-key
      ```
 
-### Branch C — Unrooted Phone Already on OS `10.3.3.3216`
+### Nhánh C — Điện thoại chưa Root nhưng đã ở OS `10.3.3.3216`
 
-Supported for the **15 AutoRoot recipe variants** (`SQN100-1..5`, `SQC100-1..5`, `SQW100-1..4`, `SQK100-1`). Note: `SQK100-2` has no verified local first-flash recipe. Require at least **15 GB** free disk space and **Python 3.14** on Windows (or macOS 14+ if using a Mac source setup):
+Được hỗ trợ cho **15 biến thể công thức AutoRoot** (`SQN100-1..5`, `SQC100-1..5`, `SQW100-1..4`, `SQK100-1`). Lưu ý: `SQK100-2` chưa có công thức flash lần đầu đã xác minh tại chỗ. Cần ít nhất **15 GB** dung lượng đĩa trống và **Python 3.14** trên Windows (hoặc macOS 14+ nếu dùng thiết lập mã nguồn trên Mac):
 
-1. Check firmware cache & import user-downloaded stock archive if needed:
+1. Kiểm tra bộ nhớ đệm firmware và nhập archive gốc do người dùng tải về nếu cần:
    ```bash
    python tools/ai_skill.py firmware status --variant <SQX100-Y>
-   # Optional if downloaded via browser (ZSpace / Baidu / Archive.org):
+   # Tùy chọn nếu đã tải qua trình duyệt (ZSpace / Baidu / Archive.org):
    python tools/ai_skill.py firmware import-stock --variant <SQX100-Y> --file <ARCHIVE_PATH>
    ```
-2. Prepare and hash-verify the model-bound Root kit offline (does **not** touch the phone):
+2. Chuẩn bị và xác minh hàm băm cho bộ Root gắn với mẫu máy ngoại tuyến (không chạm vào điện thoại):
    ```bash
    python tools/ai_skill.py firmware prepare-root --variant <SQX100-Y>
    ```
-3. **Ask the human user for explicit data-erasure confirmation**, ensure only **1** matching phone is attached on USB, then launch native staged flashing:
+3. **Hỏi người dùng xác nhận rõ ràng việc xóa dữ liệu**, đảm bảo chỉ có **1** điện thoại khớp đang cắm qua USB, rồi khởi chạy flash gốc theo từng giai đoạn:
    ```bash
    python tools/ai_skill.py firmware flash-root --kit <KIT_NAME> --confirm-erase-device
    ```
-   - During `os` stage on AutoRoot v4, `writing 100%` followed by exit code `73` (`Failed to load images` / `Security error`) is **expected**; `flash-root` automatically verifies this and proceeds to the matching `radio` stage (exit `0`).
-4. After boot: ask the user to complete initial BB10 setup (`OobeCompleted=1`), enable Development Mode, wait for the Root notification, then run `python tools/ai_skill.py detect` and proceed to **Branch A**.
+   - Trong giai đoạn `os` trên AutoRoot v4, `writing 100%` rồi mã thoát `73` (`Failed to load images` / `Security error`) là **bình thường như dự kiến**; `flash-root` tự xác minh điều này và chuyển sang giai đoạn `radio` khớp (mã thoát `0`).
+4. Sau khi bật máy: nhờ người dùng hoàn tất thiết lập BB10 ban đầu (`OobeCompleted=1`), bật chế độ nhà phát triển, chờ thông báo Root, rồi chạy `python tools/ai_skill.py detect` và chuyển sang **Nhánh A**.
 
-### Branch D — Phone on Older OS (`< 10.3.3.3216`, e.g. `10.3.1` / `10.3.2` / `10.3.3.2xxx`)
+### Nhánh D — Điện thoại đang ở OS cũ hơn (`< 10.3.3.3216`, ví dụ `10.3.1` / `10.3.2` / `10.3.3.2xxx`)
 
-Never flash `3216` Root partitions directly onto an older OS. Upgrade to stock `10.3.3.3216` first (requires **24 GB** free space and explicit human wipe confirmation):
+Không bao giờ flash trực tiếp phân vùng Root `3216` lên OS cũ hơn. Hãy nâng cấp lên `10.3.3.3216` gốc trước (cần **24 GB** dung lượng trống và xác nhận xóa dữ liệu rõ ràng của người dùng):
 
 ```bash
 python tools/ai_skill.py firmware prepare-upgrade --variant <SQX100-Y>
-# After explicit human data-wipe confirmation:
+# Sau khi người dùng xác nhận rõ ràng việc xóa dữ liệu:
 python tools/ai_skill.py firmware flash-upgrade --kit <KIT_NAME> --current-os <OBSERVED_OS> --confirm-erase-device
-# Wait for phone to boot, then verify discovery reads back 10.3.3.3216:
+# Chờ điện thoại bật máy, rồi xác minh discovery đọc lại được 10.3.3.3216:
 python tools/ai_skill.py firmware verify-upgrade-boot --kit <KIT_NAME>
 ```
 
-Then have the user complete initial setup / enable Development Mode and run `firmware flash-root --kit <KIT_NAME> --confirm-erase-device`.
+Sau đó nhờ người dùng hoàn tất thiết lập ban đầu / bật chế độ nhà phát triển và chạy `firmware flash-root --kit <KIT_NAME> --confirm-erase-device`.
 
 ---
 
-## 3. Lifecycle: Upgrade, SIM Swap, Disable, Rollback & Uninstall
+## 3. Vòng đời: nâng cấp, đổi SIM, tắt, khôi phục và gỡ cài đặt
 
-For the r49 network-resilience changes, read [the network guide](../../../docs/NETWORK-RESILIENCE.en.md). While an enabled manager is waiting for LTE, let it continue; do not delete native-attempt receipts. `pre_native_retry_available=true` permits an explicit same-SIM `volte start` or the UI's Retry action after verified restoration. `volte lock-network` / `volte unlock-network` are optional owner-requested assistance, not automatic recovery steps; they require unused native resources and preserve an existing system MANUAL selection. Reboot requirements after native configuration or a Passport policy change still apply.
+Đối với các thay đổi về khả năng chịu lỗi mạng ở r49, đọc [hướng dẫn mạng](../../../docs/NETWORK-RESILIENCE.en.md). Khi trình quản lý đã bật đang chờ LTE, hãy để nó tiếp tục; đừng xóa biên nhận lần thử gốc. `pre_native_retry_available=true` cho phép `volte start` rõ ràng trên cùng SIM hoặc thao tác Retry trên giao diện sau khi đã xác minh khôi phục. `volte lock-network` / `volte unlock-network` là hỗ trợ tùy chọn theo yêu cầu của chủ máy, không phải bước khôi phục tự động; chúng cần tài nguyên gốc chưa dùng và giữ nguyên lựa chọn MANUAL hiện có của hệ thống. Yêu cầu khởi động lại sau khi đổi cấu hình gốc hoặc đổi chính sách trên Passport vẫn áp dụng.
 
-- **In-Place Payload Update (`r42`–`r64` → `r65`)**:
-  - If `probe.update_available == true` and `probe.can_update == false`, stop VoLTE first (`python tools/ai_skill.py volte disable`), have the user **restart normally via power menu**, then run `python tools/ai_skill.py volte install` and restart normally once more.
-- **Swapping SIM Cards**:
-  - Power off before swapping SIMs (hot-swapping is not supported). Boot normally; the unified service automatically selects China Mobile / Unicom / Telecom by home PLMN (`460-00/02/04/07/08`, `460-01/06/09`, `460-03/05/11/12`). Passport switching between Unicom (`ue_usage=0`) and Mobile/Telecom (`ue_usage=1`) requires waiting ~5 minutes after boot and performing one extra normal restart.
-- **Temporarily Disable / Re-enable**:
+- **Cập nhật payload tại chỗ (`r42`–`r64` → `r65`)**:
+  - Nếu `probe.update_available == true` và `probe.can_update == false`, dừng VoLTE trước (`python tools/ai_skill.py volte disable`), nhờ người dùng **khởi động lại bình thường bằng menu nguồn**, rồi chạy `python tools/ai_skill.py volte install` và khởi động lại bình thường thêm một lần.
+- **Đổi SIM**:
+  - Tắt nguồn trước khi đổi SIM (không hỗ trợ cắm nóng SIM). Bật máy bình thường; dịch vụ thống nhất tự chọn China Mobile / Unicom / Telecom theo PLMN gốc (`460-00/02/04/07/08`, `460-01/06/09`, `460-03/05/11/12`). Passport chuyển đổi giữa Unicom (`ue_usage=0`) và Mobile/Telecom (`ue_usage=1`) cần chờ khoảng 5 phút sau khi bật máy và khởi động lại bình thường thêm một lần.
+- **Tạm tắt / bật lại**:
   ```bash
   python tools/ai_skill.py volte disable
   python tools/ai_skill.py volte enable
   ```
-- **Full Configuration Rollback or Clean Uninstall**:
+- **Khôi phục toàn bộ cấu hình hoặc gỡ cài đặt sạch**:
   ```bash
   python tools/ai_skill.py volte rollback
   python tools/ai_skill.py volte uninstall
   ```
 
-For edge cases (multi-USB conflicts, `OobeCompleted=0` setup hangs, Blue-LED post-reboot data loss `KB36747` / `bb10-blue-led-recovery`, Windows USB drivers, and maintainer release checks), read [workflows-and-troubleshooting.md](./references/workflows-and-troubleshooting.md).
+Với các trường hợp biên (xung đột nhiều USB, kẹt thiết lập `OobeCompleted=0`, mất dữ liệu sau khởi động lại kèm đèn LED xanh `KB36747` / `bb10-blue-led-recovery`, driver USB trên Windows và kiểm tra phát hành của maintainer), đọc [workflows-and-troubleshooting.md](./references/workflows-and-troubleshooting.md).

@@ -1,86 +1,84 @@
-# 有效方案与原生接口
+# Phương án hiệu quả và giao diện gốc
 
-## 为什么已有 4G 数据仍无法打电话
+## Vì sao đã có dữ liệu 4G vẫn không gọi được
 
-原联通配置中 `ims` 服务只是 `internet/3gnet` 的别名。即使补齐 IMS 注册，原生普通语音选择器仍读取 VoPS：本机 NAS 的 `IMS Voice Support=false` 使 VoPS=0。实际来电到达后，Q10 因 domain selection 返回 488；呼出则选择 CS，回落旧网络后报 `NO_SRV`。
+Trong cấu hình Unicom gốc, service `ims` chỉ là bí danh của `internet/3gnet`. Dù bổ sung đăng ký IMS, bộ chọn giọng thường gốc vẫn đọc VoPS: `IMS Voice Support=false` của NAS trên máy khiến VoPS=0. Cuộc gọi đến thực tế tới nơi, Q10 do domain selection trả 488; gọi đi thì chọn CS, rơi về mạng cũ rồi báo `NO_SRV`.
 
-`LTE Voice Support=true` 与 `IMS Voice Support=true` 是不同字段。本机 NAS 查询 0x4d 的 IMS Voice TLV 为 0x29，通知 0x4e 的对应 TLV 为 0x2a。已通过本机原生解码器的合成输入验证布局。查询、通知的编号不能混用。
+`LTE Voice Support=true` và `IMS Voice Support=true` là hai trường khác nhau. TLV IMS Voice của truy vấn 0x4d trên NAS máy là 0x29, TLV tương ứng của thông báo 0x4e là 0x2a. Đã kiểm chứng bố cục bằng đầu vào tổng hợp của bộ giải mã gốc trên máy. Số hiệu truy vấn, thông báo không được dùng lẫn.
 
-## 六个必要部分
+## Sáu phần cần thiết
 
-| 部分 | 实现 | 证据与边界 |
+| Phần | Triển khai | Bằng chứng và ranh giới |
 | --- | --- | --- |
-| IMS 数据连接 | 原厂 CID36 XML 的 IMS alias 替换为独立 APN `ims`，IPv4v6、LTE、请求 P-CSCF via PCO | 本机获得 IPv6/P-CSCF/QCI5；不抄安卓地址 |
-| 身份与认证 | 从当前 USIM IMSI/HPLMN 推导 IMPI/初始 IMPU；AKA 仍由本机 SIM 完成 | 依据 3GPP TS23.003/23.228；网络返回关联身份由原生 IMS 使用 |
-| IMS 平台入口 | IMS 副本只读取独立 `/pps/volte_probe/ims`，其平台为 `common` | qct_rrm 原 carrier PPS 保持原状 |
-| IPsec 算法 | 激活 io-pkt 自带软件提供器，支持协商的 NULL 密码套件 | 修复 PF_KEY SA add errno22；不改会话密钥和算法实现 |
-| 语音偏好 | 原生 20 字节 by-value RadioControl 设置，mask2，仅设置语音偏好；PPS 同步为3 | API值1→NV03，API值4→NV00；PPS枚举不能直接传给API |
-| 普通语音选路 | 已注册、IR92、支持RAT、非受限服务等检查之后，跳过 VoPS 的普通蜂窝语音否决 | 实测改选PS2，出现真正INVITE200/ACK；网络VoPS报告仍为0 |
+| Kết nối dữ liệu IMS | Bí danh IMS của XML CID36 gốc thay bằng APN `ims` độc lập, IPv4v6, LTE, yêu cầu P-CSCF qua PCO | Máy lấy được IPv6/P-CSCF/QCI5; không chép địa chỉ Android |
+| Danh tính và xác thực | Suy IMPI/IMPU ban đầu từ IMSI/HPLMN của USIM hiện tại; AKA vẫn do SIM trên máy hoàn tất | Theo 3GPP TS23.003/23.228; danh tính liên quan do mạng trả về được IMS gốc dùng |
+| Lối vào nền tảng IMS | Bản sao IMS chỉ đọc PPS `/pps/volte_probe/ims` độc lập, nền tảng của nó là `common` | PPS carrier gốc của qct_rrm giữ nguyên |
+| Thuật toán IPsec | Kích hoạt software provider kèm theo của io-pkt, hỗ trợ bộ mật mã NULL đã thương lượng | Sửa PF_KEY SA add errno22; không sửa khóa phiên và triển khai thuật toán |
+| Ưu tiên giọng | Cài đặt RadioControl gốc 20 byte by-value, mask2, chỉ đặt ưu tiên giọng; PPS đồng bộ thành 3 | Giá trị API 1→NV03, giá trị API 4→NV00; enum PPS không thể truyền trực tiếp cho API |
+| Định tuyến giọng thường | Sau các kiểm tra đã đăng ký, IR92, RAT hỗ trợ, dịch vụ không bị hạn chế, bỏ qua phủ quyết giọng di động thường của VoPS | Kiểm tra thực tế đổi chọn PS2, xuất hiện INVITE 200/ACK thật; báo cáo VoPS của mạng vẫn là 0 |
 
-## 精确修改范围
+## Phạm vi sửa chính xác
 
-原 IMS SHA-256：`043d38b0f08cf6a9696ef405f3976679e32ff9ad943ec35294c3d3da69a12b67`。
+SHA-256 của IMS gốc: `043d38b0f08cf6a9696ef405f3976679e32ff9ad943ec35294c3d3da69a12b67`.
 
-1. 文件偏移 `0x366bed`：43 字节 PPS 路径保留区中，将 `/pps/services/carrier_config/radio_qct/ims` 改为 `/pps/volte_probe/ims` 并补零。
-2. 文件偏移 / Thumb VA `0x62c54`：`c7 b9`（`cbnz r7,0x62c88`）改为 `18 e0`（`b 0x62c88`）。位于 `selectDomainVoice`。
+1. Offset file `0x366bed`: trong vùng giữ chỗ đường PPS 43 byte, đổi `/pps/services/carrier_config/radio_qct/ims` thành `/pps/volte_probe/ims` và đệm 0.
+2. Offset file / Thumb VA `0x62c54`: `c7 b9` (`cbnz r7,0x62c88`) đổi thành `18 e0` (`b 0x62c88`). Nằm trong `selectDomainVoice`.
 
-上述语音基础副本 SHA-256：`f388a23900d13d92c0390c662fc53e2de6d628bba2174973c0320416022a4438`。构建函数校验原件、范围、长度和此阶段散列。`0x62e2c` 开始的独立紧急呼叫选择代码不变；这不等于紧急通话功能已实测。
+SHA-256 của bản sao cơ sở giọng trên: `f388a23900d13d92c0390c662fc53e2de6d628bba2174973c0320416022a4438`. Hàm build kiểm chứng bản gốc, phạm vi, độ dài và hash giai đoạn này. Code chọn cuộc gọi khẩn cấp độc lập bắt đầu từ `0x62e2c` không đổi; điều này không bằng chức năng gọi khẩn cấp đã kiểm tra thực tế.
 
-当前短信源码候选会在基础副本（移动另含 EarlySdp 修复）上加入有边界的 MT 关联代码及两个调用点，因而文件长度与最终哈希改变。具体 ELF、ABI、镜像哈希及尚未完成的 QNX／短信验收见 [MT ACK 原生修复候选](SMS-ACK-NATIVE.md)。旧语音镜像的实机验收不延伸到该候选。
+IMS gốc vẫn chạy với `453:31,80,387,427,521,1001`, giữ trình quay số hệ thống và đường âm thanh. Chương trình chính chỉ làm khởi tạo, ghi trạng thái, quản lý tiến trình và khôi phục; không tự quay số, cũng không ghi SIM.
 
-原生 IMS 仍以 `453:31,80,387,427,521,1001` 运行，保留系统拨号器和音频路径。主程序只做初始化、状态记录、进程管理及恢复；不自动拨号，也不写 SIM。
+## Thường trú và khôi phục
 
-## 常驻与恢复
+Nhật ký chạy và sổ khôi phục chỉ lưu trong thư mục trạng thái riêng của root trên điện thoại. Dịch vụ xử lý Root sẵn sàng, SIM/LTE sẵn sàng, loại trừ lẫn nhau giữa các tiến trình, sao lưu chính sách gốc và hash file tự có. Kết nối USB không gánh vòng đời dịch vụ. LTE rớt tạm giao cho máy trạng thái IMS gốc xử lý.
 
-运行日志和恢复账本只保存在手机 root 私有状态目录。服务处理 Root 就绪、SIM/LTE 就绪、进程互斥、原始策略备份和自有文件哈希。USB 连接不承担服务生命周期。LTE 临时掉线交由原生 IMS 状态机处理。
+Để tránh chạy lâu tích lũy nhật ký vô hạn, bản ghi sự kiện và đầu ra gốc giữ nội dung gần đây có giới hạn theo kích thước. Quyền sở hữu UID của VPN ghi vào sổ khôi phục trước rồi mới xoay nhật ký. Sau kiểm thử quan trọng dùng `collect` kịp thời để lưu lại; bản ghi thu thập vẫn xử lý như dữ liệu liên lạc riêng.
 
-为避免长期运行积累无限日志，事件记录和原生输出按大小保留有限的近期内容。VPN UID 所有权先写入恢复账本再轮换日志。重要测试后及时使用 `collect` 留存；采集记录仍按私有通信数据处理。
+`stop` bình thường dừng IMS tự có, dọn VPN theo bằng chứng UID của tiến trình tự có, rồi khôi phục APN, trường carrier, software provider thuật toán và NV00. VPN do ứng dụng khác tạo không bị xóa. Khi phát hiện thay đổi cấu hình khác thì giữ hiện trường và báo xung đột.
 
-正常 `stop` 停止自有 IMS，按自有进程的 UID 证据清理 VPN，再恢复 APN、carrier 字段、软件算法提供器和 NV00。其他应用创建的 VPN 不被删除。检测到其他配置改动时保留现场并报告冲突。
+Khi hệ thống tắt không kích lặp tải lại chính sách giọng; sổ khôi phục gốc giữ lại để lần khởi động sau đối chiếu. Triển khai thường trú sửa đổi đã hoàn tất một lần tự khôi phục sau khởi động lại bình thường và nghiệm thu gọi ngắn hai chiều; mất điện đột ngột và ổn định lâu dài vẫn cần kiểm chứng, xem [bản ghi nghiệm thu](VALIDATION.md).
 
-系统关闭时不反复触发语音策略重载；原始恢复账本保留供下一次启动核对。修订后的常驻实现已完成一次正常重启自动恢复与双向短通话验收；突然断电和长期稳定性仍需验证，见 [验收记录](VALIDATION.md)。
+## Kiểm tra trước trên desktop và quy trình cài
 
-## 桌面预检与安装流程
+`tools/gui.py` và `tools/bb10.py` đều gọi `tools/workflow.py`. Hồ sơ tương thích, tập file và phán đoán nằm trong `device/compatibility.py` có thể chạy trên điện thoại, tránh CLI, GUI và installer mỗi bên duy trì phán đoán nhà mạng khác nhau.
 
-`tools/gui.py` 与 `tools/bb10.py` 都调用 `tools/workflow.py`。兼容性档案、文件集合与判断位于手机可执行的 `device/compatibility.py`，避免 CLI、GUI 和安装器各自维护不同的运营商判断。
+Desktop chỉ kiểm chứng danh sách tải trọng phát hành theo phiên bản. Sửa danh sách là thao tác tường minh của maintainer, bản cài thông thường không tự phê duyệt file đã sửa. Probe đọc thuộc tính điện thoại, SIM, LTE/APN và bản cài hiện có; danh tính SIM đầy đủ không rời điện thoại. File tạm ủy quyền từng file, sau khi thành công chỉ xóa đúng danh sách file của lần này; khi bất thường thì giữ lại, tránh sau timeout SSH lại gỡ đầu vào điện thoại đang dùng.
 
-桌面只核验随版本发布的载荷清单。修改清单是维护者显式操作，普通安装不自行批准修改过的文件。探针读取手机属性、SIM、LTE/APN 及既有安装；完整 SIM 身份不离开手机。临时文件逐一授权，成功后仅删除本次精确文件列表；异常时保留，避免 SSH 超时后移除仍在被手机使用的输入。
+Installer trước khi ghi kiểm tra lại thiết bị thực tế, không tin kết quả pass vài phút trước của desktop. Trước khi cập nhật yêu cầu file cũ đầy đủ, trình quản lý đã dừng, khôi phục hoàn tất. Khi ghi giữ bản ghi giao dịch cài, và tắt tự khởi động cũ; chỉ sau khi file và lối vào ghi hết mới khôi phục công tắc và gỡ bản ghi. Gián đoạn chưa biết không tự thử lại hay ghi đè.
 
-安装器在写入前重新检查实际设备，不信任桌面几分钟前的通过结果。更新前要求旧文件完整、管理器已停止、恢复完成。写入时保留安装事务记录，并关闭旧自动启动；仅在文件和入口全部写入后恢复开关并移除记录。未知中断不自动重试或覆盖。
+Lúc khởi động giới hạn chờ SIM/LTE/3gnet sẵn sàng trong 300 giây, SIM/nhà mạng chưa thích ứng đã biết thoát ngay. Quan sát đăng ký trên desktop giới hạn 180 giây, chỉ khi trình quản lý và tiến trình gốc hiện tại còn sống, phase là running, IMS connected / 200 OK / LTE mới báo đăng ký pass. Gọi thực tế và mở nhà mạng vẫn cần nghiệm thu thủ công; GUI không quay số, flash máy hay đưa dependency xác thực trả phí.
 
-启动时将 SIM/LTE/3gnet 就绪等待限制为 300 秒，已知未适配 SIM/运营商立即退出。桌面注册观察限制为 180 秒，只在当前管理器和原生进程存活、phase 为 running、IMS connected / 200 OK / LTE 时报告注册通过。实际通话和运营商开通仍需人工验收；GUI 不拨号、刷机或引入付费认证依赖。
+## Gia cố khôi phục khởi động (0.3.1)
 
-## 启动恢复加固（0.3.1）
+Hiện trường 2026-10-27 từng xảy ra APN IMS độc lập không kết nối trong 45 giây chờ ban đầu, dịch vụ khôi phục cấu hình gốc rồi thoát. Trước khi dọn ứng dụng đã chọn đã có một REGISTER 500; hash file lõi nhất quán, không thể chỉ dựa vào thứ tự trước sau mà quy cho việc gỡ. Sau khi xóa trạng thái lỗi và khởi động lại bình thường, bản cài gốc đã đăng ký lại và pass kiểm tra lại gọi đến, gọi đi, âm thanh hai chiều và 4G suốt quá trình của chủ máy.
 
-2026-10-27 的现场出现过独立 IMS APN 在原先 45 秒等待内未连接、服务恢复原配置后退出的情况。所选应用清理前已存在一次 REGISTER 500；核心文件散列一致，不能仅凭先后顺序归因于卸载。清除失败状态并正常重启后，原安装已重新注册并通过机主呼入、呼出、双向声音和全程 4G 复测。
+Lần này gia cố đường khởi động đã lộ thực tế:
 
-本次针对实际暴露的启动路径加固：
+- Sau khi chờ IMS gốc thoát thì kiểm tra lại SIM/LTE, tránh dùng trạng thái sẵn sàng vài phút trước.
+- APN IMS độc lập chờ tối đa ba vòng, mỗi vòng dùng `ims_apn_wait_seconds` trong cấu hình, mặc định tổng khoảng 135 giây. Kết nối AlwaysOn gốc phụ trách kết nối lại, trình quản lý không ghi lại cấu hình hay chuyển radio; ba vòng vẫn lỗi mới vào quy trình khôi phục gốc.
+- Trong lúc chờ tiếp tục đối chiếu SIM hiện tại, nhà mạng, file APN tự có và ghi đè PPS. Danh tính hay cấu hình thay đổi lập tức xử lý như xung đột, không che bằng thử lại.
+- Báo cáo riêng `waiting_for_native_ims`, `configuring`, `waiting_for_ims_apn`, `registering`, `running`, kèm số vòng thử lại hiện tại. Root thành công và IMS gọi được là hai giai đoạn khác nhau.
+- Trạng thái gắn với dấu lần khởi động hiện tại, lỗi của lần khởi động trước và PID dùng lại không làm bằng chứng dịch vụ hiện tại. Trường đăng ký hệ thống đọc được trước khi IMS tự có khởi động ghi là `system_status_only`.
 
-- 等待原厂 IMS 退出后重新检查 SIM/LTE，避免使用几分钟前的就绪状态。
-- 独立 IMS APN 最多等待三轮，每轮使用配置中的 `ims_apn_wait_seconds`，默认总计约 135 秒。原生 AlwaysOn 连接负责重连，管理器不重复写入配置或切换无线电；三轮仍失败才进入原有恢复流程。
-- 等待期间继续核对当前 SIM、运营商、自有 APN 文件和 PPS 覆盖。身份或配置变化立即作为冲突处理，不以重试掩盖。
-- 分别报告 `waiting_for_native_ims`、`configuring`、`waiting_for_ims_apn`、`registering`、`running`，附当前重试轮数。Root 成功与 IMS 可通话是两个不同阶段。
-- 状态绑定当前启动标记，上一轮启动的报错和复用的 PID 不作为当前服务证据。自有 IMS 启动前读到的系统注册字段标为 `system_status_only`。
+Đây không phải cơ chế khôi phục vô hạn hay tự khởi động lại điện thoại. Gián đoạn chạy của IMS đã khởi động vẫn giữ sổ khôi phục; không chỉ dựa vào 500 cũ hay một trường trạng thái mà ngắt cuộc gọi.
 
-这不是无限恢复或自动重启手机机制。已启动 IMS 的运行中断仍保留恢复账本；不会仅凭旧的 500 或单个状态字段中断通话。
+Hiện trường còn phát hiện Q10 không có lệnh shell `rmdir`. Kiểm tra trước/cài đã hoàn tất đổi sang dùng trình dọn Python 3.2 tải lên kèm thư mục tạm lần này: trước khi xóa đối chiếu thư mục gốc, toàn bộ tên file và loại file, rồi unlink từng mục và os.rmdir; phát hiện file thêm, thư mục cache hay symlink thì giữ hiện trường. Kết quả thực thi từ xa chưa biết vẫn không tự dọn.
 
-现场还发现 Q10 没有 shell `rmdir` 命令。已完成的预检/安装改由随本次暂存目录上传的 Python 3.2 清理器处理：删除前核对根目录、全部文件名及文件类型，再逐项 unlink 和 os.rmdir；发现额外文件、缓存目录或符号链接就保留现场。未知远端执行结果仍不自动清理。
+## Bàn giao khởi động của IMS gốc rảnh (0.3.2)
 
-## 空闲原厂 IMS 的启动交接（0.3.2）
+Trong kiểm tra thực tế 0.3.1, từ Root sẵn sàng tới đăng ký tổng 282,291 giây, trong đó khoảng 250 giây chờ IMS gốc tự thoát. Nhật ký lần này của instance đó ghi rõ không có IMS profile: chờ trước khoảng 300 giây, rồi chờ ACL thoát khoảng 60 giây. Cấu hình tiếp theo và đăng ký thật chỉ dùng khoảng 32 giây.
 
-0.3.1 的实测中，Root 就绪到注册共 282.291 秒，其中约 250 秒在等待原厂 IMS 自行退出。该实例的本次日志明确记录没有 IMS profile：先等待约 300 秒，再等待 ACL 退出约 60 秒。后续配置和真正注册只用了约 32 秒。
+Tối ưu chỉ dùng cho baseline Q10 SQN100-3 / firmware đã kiểm chứng / Unicom 460-01 của bản cài hiện có sau khi khởi động lại. Hai lần quan sát độc lập phải xác nhận image thực tế và tham số đầy đủ của tiến trình duy nhất là IMS gốc, nhật ký PID lần này vẫn không có profile và không có REGISTER/INVITE, nhà mạng chưa cung cấp profile, LTE/SIM sẵn sàng, IMS disconnected, hai bộ thư mục gọi trống và không có VPN hoạt động. REGISTER 200 toàn cục cũ có thể còn sót qua khởi động lại, không thể thay bằng chứng của PID hiện tại.
 
-优化仅用于已有安装在重启后的 Q10 SQN100-3 / 已核验固件 / 联通 460-01 基线。两次独立观测必须确认唯一进程的实际映像及完整参数为原厂 IMS、本次 PID 日志仍无 profile 且没有 REGISTER/INVITE、运营商未提供 profile、LTE/SIM 就绪、IMS disconnected、两套通话目录为空且无活动 VPN。旧的全局 REGISTER 200 可能跨重启残留，不能代替当前 PID 的证据。
+Khi đủ điều kiện, ghi trước bản ghi thử của lần khởi động này, rồi chỉ gửi một SIGTERM tới PID đó. Đường dừng của script khởi động gốc cũng dùng tín hiệu này; triển khai này không gọi bước ép dừng mà nó có thể chạy sau đó, cũng không dừng hàng loạt theo tên tiến trình. Khi tiến trình vẫn còn, bằng chứng không đủ hay xuất hiện tiến trình mới, tiếp tục chờ bị động tối đa 330 giây như trước, không gửi thêm tín hiệu. Sau khi mọi tiến trình IMS biến mất và giữ liên tục 3 giây, kiểm chứng lại mạng, rồi chạy bước cấu hình và đăng ký hiện có. Dịch vụ đã đăng ký đang chạy không đi đường này.
 
-符合条件时先写入本次启动的尝试记录，再只向该 PID 发送一次 SIGTERM。原厂启动脚本的停止路径也使用该信号；本实现不会调用它随后可能执行的强制终止，也不按进程名批量停止。进程仍在、证据不足或出现新进程时，继续原先最多 330 秒的被动等待，不再发送信号。所有 IMS 进程消失并连续保持 3 秒后，重新核验网络，再运行既有配置和注册步骤。运行中的已注册服务不走此路径。
+Đặt file `conservative-start` trong thư mục gốc dịch vụ là tắt bàn giao sớm, giữ chiến lược chờ gốc; không cần rút ngắn timeout APN hay đăng ký. `state/stock-handoff.json` và `startup_timing` trong trạng thái ghi lựa chọn và thời gian thực tế. 107 mục kiểm thử local, biên dịch Python 3.2 trên điện thoại và đọc lại cập nhật pass. Khởi động lại bình thường qua menu điện thoại từ Root sẵn sàng tới đăng ký là 44,698 giây, gọi ngắn hai chiều khi ngắt USB và âm thanh hai chiều pass; khởi động lại bất thường bằng máy tính và ranh giới thời lượng ghi cùng trong [nghiệm thu trên máy thật](../materials/startup-latency-2026-10-28.json).
 
-在服务根目录放置 `conservative-start` 文件即可关闭提前交接，保留原来的等待策略；不需要缩短 APN 或注册超时。`state/stock-handoff.json` 与状态中的 `startup_timing` 记录实际选择和时间。107 项本地测试、手机 Python 3.2 编译和更新回读通过。正常手机菜单重启的 Root 就绪到注册为 44.698 秒，断 USB 双向短通话和双方声音通过；异常电脑重启和时长边界一并记录在 [实机验收](../materials/startup-latency-2026-10-28.json)。
+## Nguồn tài liệu
 
-## 资料来源
-
-- [AutoRoot v4 作者说明](https://bb10.root.sx/blog/autoroot-v4)：Root 环境和 addon 机制；实际入口另由本机 btool 字符串核对。
-- [3GPP TS23.003](https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/13.10.00_60/ts_123003v131000p.pdf)：身份和域名格式。
-- [3GPP TS23.228](https://www.etsi.org/deliver/etsi_TS/123200_123299/123228/16.06.00_60/ts_123228v160600p.pdf)：无 ISIM 的 USIM 注册身份。
-- [Qualcomm QMI decoder API](https://github.com/qualcomm/qmi-framework/blob/main/include/qmi_idl_lib.h)：原生布局验证所用解码 ABI。
-- [libqmi 1.34 NAS 定义](https://github.com/linux-mobile-broadband/libqmi/blob/1.34.0/data/qmi-service-nas.json)：与本机原生定义交叉核对；本项目运行时不依赖 libqmi。
-- [QNX 6.5 slay](https://qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_utilities/s/slay.html) 与 [pidin](https://qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_utilities/p/pidin.html)：信号和进程识别接口；BB10 的具体停止行为仍以本机脚本及实测为准。
+- [Giải thích của tác giả AutoRoot v4](https://bb10.root.sx/blog/autoroot-v4): môi trường Root và cơ chế addon; lối vào thực tế kiểm đối riêng bằng chuỗi btool trên máy.
+- [3GPP TS23.003](https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/13.10.00_60/ts_123003v131000p.pdf): định dạng danh tính và tên miền.
+- [3GPP TS23.228](https://www.etsi.org/deliver/etsi_TS/123200_123299/123228/16.06.00_60/ts_123228v160600p.pdf): danh tính đăng ký USIM không ISIM.
+- [Qualcomm QMI decoder API](https://github.com/qualcomm/qmi-framework/blob/main/include/qmi_idl_lib.h): ABI giải mã dùng để kiểm chứng bố cục gốc.
+- [Định nghĩa libqmi 1.34 NAS](https://github.com/linux-mobile-broadband/libqmi/blob/1.34.0/data/qmi-service-nas.json): đối chiếu chéo với định nghĩa gốc trên máy; lúc chạy dự án này không phụ thuộc libqmi.
+- [QNX 6.5 slay](https://qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_utilities/s/slay.html) và [pidin](https://qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_utilities/p/pidin.html): giao diện tín hiệu và nhận diện tiến trình; hành vi dừng cụ thể của BB10 vẫn lấy script trên máy và kiểm tra thực tế làm chuẩn.

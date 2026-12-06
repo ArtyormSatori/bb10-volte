@@ -1,346 +1,346 @@
-# r65 / 手机版 0.2.7.0
+# r65 / bản điện thoại 0.2.7.0
 
-- 统一 OctoLab（`octoooo.com`）官方「Brand01 · 墨赭」应用图标（透明圆角墨石底板 `#1C211D` + 宣纸白七点几何徽章 + 右上角品牌赤铜 `4G`）与新版 OctoLab 官方支持徽标。
-- Windows 桌面客户端（`ui_theme.py`、`gui.py` 及对话框）与 `bb10-volte.octoooo.com` 官网浅色/深色/BB10 手机页全面切换为 `octoooo.com` 官方「墨赭」配色，并同步配套「BB10 通话录音」入口至 `v0.1.0-r2`（BAR `0.1.0.2`）。
-- 设备侧 `device/` 核心脚本与 `r64` 逐字节一致，完整保留 `r64` 海外多模默认配置、可选 `lte_only`、大陆三网逻辑及 4 份原厂备份。
+- Thống nhất biểu tượng ứng dụng chính thức của OctoLab (`octoooo.com`) "Brand01 · Mặc Chử" (nền đá mực trong suốt bo tròn `#1C211D` + huy hiệu hình học bảy điểm trắng giấy tuyên + `4G` đồng đỏ thương hiệu ở góc trên phải) và logo hỗ trợ chính thức mới của OctoLab.
+- Client desktop Windows (`ui_theme.py`, `gui.py` và hộp thoại) và trang web `bb10-volte.octoooo.com` sáng/tối/trang điện thoại BB10 chuyển toàn diện sang phối màu chính thức "Mặc Chử" của `octoooo.com`, đồng thời đồng bộ lối vào "Ghi âm cuộc gọi BB10" lên `v0.1.0-r2` (BAR `0.1.0.2`).
+- Script lõi phía thiết bị `device/` khớp từng byte với `r64`, giữ đầy đủ cấu hình đa mode mặc định hải ngoại của `r64`, `lte_only` tùy chọn, logic ba mạng đại lục và 4 bản sao lưu gốc.
 
 [Release notes](RELEASE-r65.md)
 
-# r64 / 手机版 0.2.6.0
+# r64 / bản điện thoại 0.2.6.0
 
-- 海外（非 `460`）试测配置默认保留原厂多模网络配置（跳过 `ensure_lte_mode` 强锁 `LTE-only=16`，修复美版 Verizon Classic `SQC100-5` 在韩国 KT `450-08` 上因强锁 `LTE-only` 导致的蜂窝掉网回归，并在升级/切换时自动释放先前遗留的锁定）；中国大陆 `460-*` 行为零改动。
-- 桌面海外高级页、手机原生 `OverseasCarrier.qml` 及 `tools/overseas_carrier.py init --lte-only` 新增海外可选 `lte_only` 开关（Schema 2，默认关闭）。
-- 将 `r60`–`r63` / 手机版 `0.2.5.0` 载荷指纹纳入 `PREVIOUS_PAYLOADS`，支持平滑原地升级并保留原始 4 份原厂备份。
+- Cấu hình thử nghiệm hải ngoại (không phải `460`) mặc định giữ cấu hình mạng đa mode gốc (bỏ qua `ensure_lte_mode` khóa cứng `LTE-only=16`, sửa regression mất mạng di động do khóa cứng `LTE-only` của Classic bản Mỹ `SQC100-5` trên KT Hàn Quốc `450-08`, và khi nâng cấp/chuyển đổi tự giải phóng khóa còn sót trước đó); hành vi `460-*` đại lục Trung Quốc không thay đổi.
+- Trang nâng cao hải ngoại trên desktop, `OverseasCarrier.qml` gốc trên điện thoại và `tools/overseas_carrier.py init --lte-only` thêm công tắc `lte_only` hải ngoại tùy chọn (Schema 2, mặc định tắt).
+- Đưa vân tay tải trọng `r60`–`r63` / bản điện thoại `0.2.5.0` vào `PREVIOUS_PAYLOADS`, hỗ trợ nâng cấp tại chỗ mượt và giữ 4 bản sao lưu gốc nguyên bản.
 
 [Release notes](RELEASE-r64.md)
 
-# r63 / 手机版 0.2.5.0
+# r63 / bản điện thoại 0.2.5.0
 
-- 反馈包收集器仅读取可见状态标签，修复未锁定时误将隐藏“刷写暂停”横幅写入反馈包的问题；`SetupWizard` 与 `FirmwareDialog` 未锁定时清空该标签文本。
-- Windows 驱动安装因冲突进程（如 `nginx`、`RimDeviceManager`）停止时直接显示具体进程名，并在“Windows 驱动”页补充安装前关闭冲突程序提示。
-- USB 网卡已就绪但未读到机型时记录脱敏 `discovery_reason`（如 `no_link_local_30`、`http_401`、`http_403`、`timeout`、`connection_refused`），在界面与反馈包中明确提示排查方向。
+- Bộ thu thập gói phản hồi chỉ đọc nhãn trạng thái hiển thị, sửa lỗi ghi nhầm banner ẩn "tạm dừng flash" vào gói phản hồi khi chưa khóa; `SetupWizard` và `FirmwareDialog` khi chưa khóa thì xóa text của nhãn đó.
+- Khi cài driver Windows dừng do tiến trình xung đột (như `nginx`, `RimDeviceManager`) thì hiển thị trực tiếp tên tiến trình cụ thể, và bổ sung nhắc đóng chương trình xung đột trước khi cài ở trang "Driver Windows".
+- Khi card mạng USB đã sẵn sàng mà chưa đọc được máy, ghi `discovery_reason` đã khử nhạy cảm (như `no_link_local_30`, `http_401`, `http_403`, `timeout`, `connection_refused`), nêu rõ hướng xử lý trong giao diện và gói phản hồi.
 
 [Release notes](RELEASE-r63.md)
 
-# r62 / 手机版 0.2.5.0
+# r62 / bản điện thoại 0.2.5.0
 
-- Windows 可选大文件目录：之后的下载和新的 Root、原版升级准备可以改到其他磁盘。不选、目录失效或不能写时仍用原来的位置，不打断已经开始的操作。
-- 清理按用途和大小勾选，默认不删。密钥、连接、日志和刷写记录不列出；正在进行的项不能勾选。刷写完成后询问是否清理这一次，默认不清理。
+- Thư mục file lớn tùy chọn trên Windows: các lần tải xuống sau và chuẩn bị Root, nâng cấp bản gốc mới có thể chuyển sang đĩa khác. Không chọn, thư mục hỏng hay không ghi được thì vẫn dùng vị trí cũ, không ngắt thao tác đã bắt đầu.
+- Dọn dẹp tick chọn theo mục đích và kích thước, mặc định không xóa. Khóa, kết nối, nhật ký và bản ghi flash không liệt kê; mục đang chạy không thể tick. Sau khi flash xong hỏi có dọn lần này không, mặc định không dọn.
 
 [Release notes](RELEASE-r62.md)
 
-# r60 / 手机版 0.2.5.0
+# r60 / bản điện thoại 0.2.5.0
 
-- 修复桌面 `OverseasCarrierDialog` / `AutoCarrierWindow` 按钮与滚屏布局（纳入 Windows EXE 离线双语几何自检）及手机 `OverseasCarrier.qml` `loadingForm` 初始卡死与主页错误隔离。
-- 设备端将 `IR.92` `UsePreconditions` 规范为布尔 `b:false`/`b:true`、`SIP_Timer_CSFB` 改为秒级（`0..120`）并扩展 `IPsec`/`SIP_transport`/`RegExpiration`；勾选 `allow_isim` 且检测到真实 ISIM 时保留原生 ISIM 凭据；修正 `lte_bands_disabled` 避免 3G/2G/搜网期误报；增强 P-CSCF 主机路由重试队列、退出清理与跨端 IPv6/海外号码脱敏；统一 `unified_dca` 无线 PPS 回滚路径。
-- `materials/overseas-carriers.json` 升级至 Schema 2（297 项干净条目，体积 -33%，保留 Apache-2.0 声明），手机包移除 4 份未读取的历史收机记录（瘦身 214 KB）；`tools/ai_skill.py` 新增 `overseas` 子命令，`r59` 纳入 `PREVIOUS_PAYLOADS`。
+- Sửa bố cục nút và cuộn của `OverseasCarrierDialog` / `AutoCarrierWindow` trên desktop (đưa vào tự kiểm tra hình học song ngữ offline của Windows EXE) và `loadingForm` kẹt ban đầu cùng cô lập lỗi trang chính của `OverseasCarrier.qml` trên điện thoại.
+- Phía thiết bị chuẩn hóa `IR.92` `UsePreconditions` thành boolean `b:false`/`b:true`, `SIP_Timer_CSFB` đổi sang giây (`0..120`) và mở rộng `IPsec`/`SIP_transport`/`RegExpiration`; khi tick `allow_isim` và phát hiện ISIM thật thì giữ thông tin xác thực ISIM gốc; sửa `lte_bands_disabled` tránh báo sai trong lúc 3G/2G/tìm mạng; tăng cường hàng đợi thử lại định tuyến host P-CSCF, dọn dẹp khi thoát và khử nhạy cảm IPv6/số hải ngoại liên đầu; thống nhất đường rollback PPS vô tuyến của `unified_dca`.
+- `materials/overseas-carriers.json` nâng lên Schema 2 (297 mục sạch, dung lượng -33%, giữ tuyên bố Apache-2.0), gói điện thoại gỡ 4 bản ghi nhận máy lịch sử chưa đọc (gọn 214 KB); `tools/ai_skill.py` thêm subcommand `overseas`, `r59` đưa vào `PREVIOUS_PAYLOADS`.
 
 [Release notes](RELEASE-r60.md)
 
-# r59 / 手机版 0.2.4.0
+# r59 / bản điện thoại 0.2.4.0
 
-- 新增基于公开 AOSP（Apache-2.0）的离线全球海外运营商参考库与桌面/手机/CLI 试测入口，中国大陆 `460-*` 保持零回归、零干扰。
-- 引入纯净自研 P-CSCF 主机路由同步、只读 `lte_bands_disabled` 诊断与 `inet_pton(AF_INET6)` 脱敏。
+- Thêm thư viện tham khảo nhà mạng hải ngoại toàn cầu offline dựa trên AOSP công khai (Apache-2.0) cùng lối vào thử nghiệm desktop/điện thoại/CLI, `460-*` đại lục Trung Quốc giữ không regression, không can thiệp.
+- Đưa đồng bộ định tuyến host P-CSCF tự nghiên cứu thuần túy, chẩn đoán chỉ đọc `lte_bands_disabled` và khử nhạy cảm `inet_pton(AF_INET6)`.
 
 [Release notes](RELEASE-r59.md)
 
-# r50 / 手机版 0.1.0.50
+# r50 / bản điện thoại 0.1.0.50
 
-- 开机交接遇到暂时的原生探测超时会重新取证。后台本次开机未启动时，通过检查后可重试连接。
-- 手机上的安装任务中断后可检查回执并继续。新版可归档已核验且未改系统配置的旧准备事务；已开始写入的事务继续核对原载荷和原始备份。
-- 在 DCA 运营商配置写入前保存逐文件事务记录。可恢复有记录的部分写入，并保留无法确认归属的冲突现场。
+- Khi bàn giao lúc khởi động gặp timeout thăm dò gốc tạm thời sẽ lấy chứng cứ lại. Khi nền chưa khởi động trong lần khởi động này, sau khi kiểm tra có thể thử lại kết nối.
+- Nhiệm vụ cài trên điện thoại bị gián đoạn có thể kiểm tra biên nhận và tiếp tục. Phiên bản mới có thể lưu trữ giao dịch chuẩn bị cũ đã kiểm chứng và chưa sửa cấu hình hệ thống; giao dịch đã bắt đầu ghi tiếp tục đối chiếu tải trọng gốc và bản sao lưu gốc.
+- Trước khi ghi cấu hình nhà mạng DCA, lưu bản ghi giao dịch từng file. Có thể khôi phục phần ghi có bản ghi, và giữ hiện trường xung đột không xác định được quyền sở hữu.
 
 [Release notes](RELEASE-r50.md)
 
-# r49 / 手机版 0.1.0.49
+# r49 / bản điện thoại 0.1.0.49
 
-- 开机先等待系统搜网，超时后继续监听网络状态；同卡且完整恢复、尚未使用原生 IMS 资源的前置失败可安全重试。
-- 保留原始射频恢复记录，提供显式、可撤销的手动选网辅助；补齐启动交接尚无 IMS 日志时的停用恢复。
-- 动态 USB 地址继续校验原主机密钥；手机端区分组件升级与激活，增加脱敏频段、选网和漫游诊断。
-- 新增来电拒接的离线分析与原生回归测试。反复来电界面的反馈尚未复现，不能宣称已修复；本轮没有新增真机验收。
+- Lúc khởi động chờ hệ thống tìm mạng trước, sau timeout tiếp tục lắng nghe trạng thái mạng; lỗi tiền đề cùng thẻ, đã khôi phục đầy đủ, chưa dùng tài nguyên IMS gốc thì có thể thử lại an toàn.
+- Giữ bản ghi khôi phục radio gốc, cung cấp hỗ trợ chọn mạng thủ công rõ ràng, có thể thu hồi; bổ sung khôi phục dừng khi bàn giao khởi động chưa có nhật ký IMS.
+- Địa chỉ USB động tiếp tục kiểm chứng khóa host gốc; phía điện thoại phân biệt nâng cấp thành phần và kích hoạt, thêm chẩn đoán băng tần, chọn mạng và roaming đã khử nhạy cảm.
+- Thêm phân tích offline và kiểm thử regression gốc cho từ chối cuộc gọi đến. Phản hồi giao diện cuộc gọi đến lặp lại chưa tái hiện được, không thể tuyên bố đã sửa; vòng này không có nghiệm thu trên máy thật mới.
 
 [Release notes](RELEASE-r49.md)
 
-# r48 / 手机版 0.1.0.48
+# r48 / bản điện thoại 0.1.0.48
 
-加固 3GPP `.mncXX.mcc460.gprs` 后缀剥离与 `0.xml` 兜底前基站默认承载 APN（如 `cmiot`）引导并保留原厂模板兜底审计元数据；将内存态 SE.13 运营商覆盖表与纯数字 `current_ons` 中文兜底扩展至移动、联通、电信全部 12 个商用号段（兼容 `r42`–`r47` 升级与恢复）；补齐手机端 QNX Python 3.2 `IOError` 全链路捕获、`slog2info` 8 秒超时上限、`SQW100-3`／P’9983 映射及离线更新包异常拦截；手机原生应用在首次点击激活与冷启动重开时直接显示广电 `460-15`、ISIM 5G 卡、OTA 覆盖等具体拒因，并强校验 BAR 四类签名资产目录无历史残留；同步修复桌面配对指纹核对、中英文文案及内置 AI Skill。完整保留 r46 电信发信完成与黑莓图标、r47 全号段准入与 Passport 电信呼入语音修复，r42–r47 后台停用后可直接原地升级。手机版同步为 0.1.0.48。macOS 保持 r43。见[完整说明](RELEASE-r48.md)。
+Gia cố bóc hậu tố 3GPP `.mncXX.mcc460.gprs` và dẫn APN bearer mặc định của trạm gốc (như `cmiot`) trước khi fallback `0.xml`, giữ metadata kiểm toán fallback của template gốc; mở rộng bảng ghi đè nhà mạng SE.13 ở trạng thái bộ nhớ và fallback tiếng Trung của `current_ons` thuần số ra toàn bộ 12 dải số thương mại của Mobile, Unicom, Telecom (tương thích nâng cấp và khôi phục `r42`–`r47`); bổ sung bắt `IOError` toàn chuỗi QNX Python 3.2 phía điện thoại, giới hạn timeout `slog2info` 8 giây, ánh xạ `SQW100-3`/P'9983 và chặn ngoại lệ gói cập nhật offline; ứng dụng gốc trên điện thoại khi bấm kích hoạt lần đầu và mở lại sau khởi động lạnh hiển thị trực tiếp lý do từ chối cụ thể như Quảng điện `460-15`, thẻ ISIM 5G, phủ sóng OTA, và kiểm chứng mạnh bốn loại thư mục tài sản chữ ký BAR không còn tàn dư lịch sử; đồng thời sửa đối chiếu vân tay ghép nối desktop, văn bản Trung–Anh và AI Skill tích hợp. Giữ đầy đủ Telecom gửi tin hoàn tất của r46 và biểu tượng BlackBerry, việc chấp nhận toàn dải số của r47 và sửa giọng gọi đến Telecom trên Passport, sau khi dừng nền r42–r47 có thể nâng cấp tại chỗ trực tiếp. Bản điện thoại đồng bộ 0.1.0.48. macOS giữ r43. Xem [mô tả đầy đủ](RELEASE-r48.md).
 
-# r47 / 手机版 0.1.0.47
+# r47 / bản điện thoại 0.1.0.47
 
-补齐中国移动（`460-00`／`02`／`04`／`07`／`08`）、中国联通（`460-01`／`06`／`09`）、中国电信（`460-03`／`05`／`11`／`12`）全量商用 HPLMN 准入与原厂只读 XML（`404.xml`／`36.xml`／`446.xml`）SHA-256 固定兜底及两阶段空 APN 引导，解决 `460-08` 等新号段 USIM 落入 `0.xml` 提示“没有对应的模板”的问题；恢复 `MediaDialog.Omit200OkSdp=1` 并保留 `MediaDialog.EarlySdp=0`，修复 r45／r46 在 Passport（Q30）电信呼入接通后重复下发 `200 OK` SDP 导致的无声回归，同时保持联通等无前置条件呼入的 `180` 去重与 `200 OK` 正常带 SDP；桌面与手机端细化广电 `460-15`、ISIM 5G 卡、OTA 覆盖等拒因提示并补充脱敏媒体诊断。r42–r46 后台停用后可直接原地升级。手机版同步为 0.1.0.47。macOS 保持 r43。见[完整说明](RELEASE-r47.md)。
+Bổ sung việc chấp nhận HPLMN thương mại đầy đủ của China Mobile (`460-00`/`02`/`04`/`07`/`08`), China Unicom (`460-01`/`06`/`09`), China Telecom (`460-03`/`05`/`11`/`12`) cùng fallback cố định SHA-256 của XML gốc chỉ đọc (`404.xml`/`36.xml`/`446.xml`) và dẫn APN trống hai giai đoạn, giải quyết vấn đề USIM dải số mới như `460-08` rơi vào `0.xml` báo "không có template tương ứng"; khôi phục `MediaDialog.Omit200OkSdp=1` và giữ `MediaDialog.EarlySdp=0`, sửa regression không tiếng do r45/r46 trên Passport (Q30) gửi lặp `200 OK` SDP sau khi cuộc gọi đến Telecom nối, đồng thời giữ khử trùng `180` của cuộc gọi đến không có tiền đề như Unicom và `200 OK` mang SDP bình thường; desktop và điện thoại tinh chỉnh nhắc lý do từ chối như Quảng điện `460-15`, thẻ ISIM 5G, phủ sóng OTA và bổ sung chẩn đoán media đã khử nhạy cảm. Sau khi dừng nền r42–r46 có thể nâng cấp tại chỗ trực tiếp. Bản điện thoại đồng bộ 0.1.0.47. macOS giữ r43. Xem [mô tả đầy đủ](RELEASE-r47.md).
 
-# r46 / 手机版 0.1.0.46
+# r46 / bản điện thoại 0.1.0.46
 
-修复中国电信（`460-03`／`460-11`）发出短信已送达但本地卡在“发送中”的问题（在收到网关 SIP `202 Accepted` 并送出 `0x1014` 状态后，向 `qct_rrm` 补发匹配 `RP-MR` 的本地 3GPP `RP-ACK` `0x1015`，移动、联通保持原路径不变）；同时在 VoLTE 注册成功后自动点亮右上角状态栏黑莓图标，断网、回落非 LTE、停用或进程退出时通过 QNX `?critical` 自动熄灭恢复。已在 SQC100-2（电信 460-11）实机验证。完整保留 r45 三网呼入 SIP/SDP 信令兼容修复，r42–r45 后台停用后可直接升级。手机版同步为 0.1.0.46。macOS 保持 r43。见[完整说明](RELEASE-r46.md)。
+Sửa vấn đề SMS gửi đi của China Telecom (`460-03`/`460-11`) đã đến nơi nhưng máy local kẹt ở "đang gửi" (sau khi nhận SIP `202 Accepted` của gateway và gửi trạng thái `0x1014`, gửi bù tới `qct_rrm` 3GPP `RP-ACK` `0x1015` local khớp `RP-MR`, Mobile và Unicom giữ đường gốc không đổi); đồng thời sau khi đăng ký VoLTE thành công tự bật biểu tượng BlackBerry ở góc trên phải thanh trạng thái, khi mất mạng, rơi khỏi LTE, dừng hay tiến trình thoát thì tự tắt khôi phục qua QNX `?critical`. Đã kiểm chứng trên máy thật SQC100-2 (Telecom 460-11). Giữ đầy đủ sửa tương thích tín hiệu SIP/SDP gọi đến ba mạng của r45, sau khi dừng nền r42–r45 có thể nâng cấp trực tiếp. Bản điện thoại đồng bộ 0.1.0.46. macOS giữ r43. Xem [mô tả đầy đủ](RELEASE-r46.md).
 
-# r45 / 手机版 0.1.0.45
+# r45 / bản điện thoại 0.1.0.45
 
-统一电信、联通、移动三网呼入 SIP/SDP 信令（`MediaDialog.EarlySdp=0`、`MediaDialog.Omit200OkSdp=0`），针对外省 SBC/TAS 与彩铃平台下呼入振铃即断、主叫听不到回铃音或非可靠 18x／早期 `UPDATE` 接听缺 SDP 的兼容问题；r42–r44 后台停用后可直接升级，外省实机回执待测。手机版同步为 0.1.0.45。macOS 保持 r43。见[完整说明](RELEASE-r45.md)。
+Thống nhất tín hiệu SIP/SDP gọi đến ba mạng Telecom, Unicom, Mobile (`MediaDialog.EarlySdp=0`, `MediaDialog.Omit200OkSdp=0`), nhắm vào vấn đề tương thích cuộc gọi đến rung là ngắt, chủ gọi không nghe thấy nhạc chờ hay thiếu SDP khi nghe máy qua `UPDATE` sớm/không đáng tin 18x với SBC/TAS ngoại tỉnh và nền tảng nhạc chờ; sau khi dừng nền r42–r44 có thể nâng cấp trực tiếp, biên nhận trên máy thật ngoại tỉnh đang chờ kiểm tra. Bản điện thoại đồng bộ 0.1.0.45. macOS giữ r43. Xem [mô tả đầy đủ](RELEASE-r45.md).
 
-# r44 / 手机版 0.1.0.44
+# r44 / bản điện thoại 0.1.0.44
 
-已开放型号在没有旧服务残留时可以开始新安装；未知型号和旧服务残留仍会拦截，也不会借用其他型号的恢复目录。手机版同步为 0.1.0.44。macOS 保持 r43。见[完整说明](RELEASE-r44.md)。
+Máy đã mở khi không còn tàn dư service cũ có thể bắt đầu cài mới; máy chưa biết và tàn dư service cũ vẫn chặn, cũng không mượn thư mục khôi phục của máy khác. Bản điện thoại đồng bộ 0.1.0.44. macOS giữ r43. Xem [mô tả đầy đủ](RELEASE-r44.md).
 
-# r42 / 手机版 0.1.0.43
+# r42 / bản điện thoại 0.1.0.43
 
-全部目录型号三网开放，实测状态单独展示，纳入 P’9983 三网反馈；整合电脑配对、状态通知、生命周期与网络改进。见[完整说明](RELEASE-r42.md)。
+Toàn bộ máy trong thư mục mở ba mạng, trạng thái kiểm tra thực tế hiển thị riêng, đưa phản hồi ba mạng của P'9983 vào; tích hợp ghép nối máy tính, thông báo trạng thái, vòng đời và cải tiến mạng. Xem [mô tả đầy đủ](RELEASE-r42.md).
 
-# 更新日志
+# Nhật ký cập nhật
 
-本地 r41／手机 0.1.0.42：安装或启用 VoLTE 时，检测到移动网络关闭会尝试自动开启；确认 ON 后重新检查 SIM 和适配条件。状态检查及开机后台不自动改动开关。请求失败保留原任务与备份。本候选未安装实机，硬件验收待测。
+r41 local / điện thoại 0.1.0.42: khi cài hay bật VoLTE, phát hiện mạng di động tắt sẽ thử tự bật; sau khi xác nhận ON thì kiểm tra lại SIM và điều kiện thích ứng. Kiểm tra trạng thái và nền lúc khởi động không tự thay đổi công tắc. Yêu cầu lỗi giữ nhiệm vụ gốc và bản sao lưu. Candidate này chưa cài trên máy thật, nghiệm thu phần cứng đang chờ kiểm tra.
 
-本地 r40／手机 0.1.0.41：新增 SQC100-1／CLASSICROW／OS3216 三网试测范围，保留原生文件和恢复检查；机主手动结果逐项登记，其他型号不扩大范围。
+r40 local / điện thoại 0.1.0.41: thêm phạm vi thử nghiệm ba mạng SQC100-1/CLASSICROW/OS3216, giữ file gốc và kiểm tra khôi phục; kết quả thủ công của chủ máy đăng ký từng mục, máy khác không mở rộng phạm vi.
 
-本地 r39／手机 0.1.0.40：新增 P’9983 SQK100-1／KHANE 的三网试测范围、精确身份与恢复检查；手动结果待机主测试，其他型号范围不变。
+r39 local / điện thoại 0.1.0.40: thêm phạm vi thử nghiệm ba mạng, danh tính chính xác và kiểm tra khôi phục của P'9983 SQK100-1/KHANE; kết quả thủ công đang chờ chủ máy kiểm tra, phạm vi máy khác không đổi.
 
-## 本地候选 r36 / 手机版 0.1.0.37 · 保持通话服务与事件等待
+## Candidate local r36 / bản điện thoại 0.1.0.37 · Giữ dịch vụ gọi và chờ sự kiện
 
-SIM 暂时读不到、监控/日志/状态文件失败不再作为停止已运行 IMS 的依据；只有身份多次一致的真实换卡且通话空闲才处理。稳定后用只读 PPS 事件等待，保留 30 秒轻量停止/换卡保护和 5 分钟完整检查；事件能力不可用时低频回退，长期等待也会结束高频轮询。相同状态不再写盘。手机和桌面统一提供换卡后的手动重启、检查、按状态继续流程。
+SIM tạm không đọc được, giám sát/nhật ký/file trạng thái lỗi không còn là căn cứ dừng IMS đang chạy; chỉ xử lý khi đổi thẻ thật có danh tính nhất quán nhiều lần và cuộc gọi rảnh. Sau khi ổn định dùng chờ sự kiện PPS chỉ đọc, giữ bảo vệ dừng/đổi thẻ nhẹ 30 giây và kiểm tra đầy đủ 5 phút; khi năng lực sự kiện không dùng được thì quay về tần suất thấp, chờ lâu cũng kết thúc thăm dò tần suất cao. Trạng thái giống nhau không ghi đĩa nữa. Điện thoại và desktop thống nhất cung cấp quy trình thủ công sau khi đổi thẻ: khởi động lại, kiểm tra, tiếp tục theo trạng thái.
 
-原生 IMS 与同卡重启所需初始化保留，界面可以关闭。本候选未安装到手机或发布，实际通话连续性、事件等待、待机功耗和系统删除界面后的重启仍待实测。[行为与验证边界](MOBILE-LIFECYCLE-2026-11-08.md)。
+IMS gốc và khởi tạo cần thiết khi khởi động lại cùng thẻ giữ nguyên, giao diện có thể đóng. Candidate này chưa cài lên điện thoại hay phát hành, tính liên tục cuộc gọi thực tế, chờ sự kiện, tiêu thụ điện chờ và khởi động lại sau khi hệ thống xóa giao diện vẫn chờ kiểm tra thực tế. [Hành vi và ranh giới kiểm chứng](MOBILE-LIFECYCLE-2026-11-08.md).
 
-## 本地候选 r35 / 手机版 0.1.0.36 · 后台开销与克制通知
+## Candidate local r35 / bản điện thoại 0.1.0.36 · Chi phí nền và thông báo kiềm chế
 
-前台最多保持亮屏 10 分钟，切到后台即停止界面轮询；激活初期仍每 3 秒检查，连续连接 60 秒后改为每 30 秒观察，重复状态写入和日志扫描降频。新版后台默认仅 LTE；管理页提供停用并恢复原网络模式入口。确认需要重启、已知配置失败或恢复未完成时可提醒查看应用，无法确认的等待和中断保持静默。
+Foreground giữ sáng màn hình tối đa 10 phút, chuyển sang nền là dừng thăm dò giao diện; giai đoạn đầu kích hoạt vẫn kiểm tra mỗi 3 giây, sau khi kết nối liên tục 60 giây đổi sang quan sát mỗi 30 giây, ghi trạng thái lặp và quét nhật ký giảm tần suất. Nền phiên bản mới mặc định chỉ LTE; trang quản lý cung cấp lối vào dừng và khôi phục chế độ mạng gốc. Khi xác nhận cần khởi động lại, lỗi cấu hình đã biết hay khôi phục chưa hoàn tất thì có thể nhắc xem ứng dụng, chờ đợi và gián đoạn không xác định được giữ im lặng.
 
-这是独立本地候选，未安装到当前验收手机，未公开发布；实测功耗、仅 LTE 通话/短信和真实自动通知不继承上一版结论。[完整行为与验收边界](MOBILE-IDLE-NOTICES-2026-11-07.md)。
+Đây là candidate local độc lập, chưa cài lên điện thoại nghiệm thu hiện tại, chưa phát hành công khai; tiêu thụ điện kiểm tra thực tế, gọi/SMS chỉ LTE và thông báo tự động thật không kế thừa kết luận của phiên bản trước. [Hành vi đầy đủ và ranh giới nghiệm thu](MOBILE-IDLE-NOTICES-2026-11-07.md).
 
-另补充换卡提醒：确认同次开机更换 SIM 时引导正常重启；换卡重启后确认新卡时引导打开应用查看状态。身份不明不弹，沿用现有检查而不增加后台观察器。
+Bổ sung thêm nhắc đổi thẻ: khi xác nhận đổi SIM trong cùng lần khởi động thì hướng dẫn khởi động lại bình thường; sau khi khởi động lại do đổi thẻ, khi xác nhận thẻ mới thì hướng dẫn mở ứng dụng xem trạng thái. Danh tính không rõ không hiện, dùng kiểm tra hiện có mà không thêm watcher nền.
 
-## 本地候选 r34 / 手机版 0.1.0.35 · 短信残留忙状态
+## Candidate local r34 / bản điện thoại 0.1.0.35 · Trạng thái bận còn sót của SMS
 
-SQW100-4 在电信短信发送状态卡住后换移动卡，LTE正常但IMS未发出注册请求。现场核验两层原生短信服务空闲，清理残留PPS忙标志并正常重启后，移动通话、声音、LTE/数据及短、长、相同内容短信通过。新后台在已核验SQW100-1／SQW100-4的正常启动、Mobile/Unicom路线上，仅于IMS启动前核对原生文件哈希、实时代码窗口、同SIM及两层空闲状态，先保存证据再校正一个PPS字段；未知版本、真实忙、活动通话或IMS均不处理。桌面和手机版增加明确的短信忙等待提示。不会重发短信或改消息结果，电信发送完成回执问题仍未修复。当前为本地候选，升级、开机和客户端验收分别记录。
+SQW100-4 sau khi trạng thái gửi SMS Telecom kẹt thì đổi sang thẻ Mobile, LTE bình thường nhưng IMS chưa gửi yêu cầu đăng ký. Kiểm chứng tại chỗ hai lớp dịch vụ SMS gốc đều rảnh, dọn cờ bận PPS còn sót và khởi động lại bình thường, gọi Mobile, âm thanh, LTE/dữ liệu và SMS ngắn, dài, cùng nội dung đều pass. Nền mới trên tuyến khởi động bình thường đã kiểm chứng SQW100-1/SQW100-4, Mobile/Unicom, chỉ trước khi IMS khởi động đối chiếu hash file gốc, cửa sổ code thời gian thực, cùng SIM và trạng thái rảnh hai lớp, lưu chứng cứ trước rồi hiệu chỉnh một trường PPS; phiên bản chưa biết, bận thật, cuộc gọi đang hoạt động hay IMS đều không xử lý. Desktop và bản điện thoại thêm nhắc chờ SMS bận rõ ràng. Không gửi lại SMS hay sửa kết quả tin nhắn, vấn đề biên nhận gửi hoàn tất của Telecom vẫn chưa sửa. Hiện là candidate local, nâng cấp, khởi động và nghiệm thu client ghi riêng.
 
-实际升级及最终核验已完成：本台SQW100-4／移动460-00正常开机自动注册，手机0.1.0.35页面与网页、Windows r34实机预检通过。18个后台文件、57个签名管理组件及两端备份已核验。完整通话/短信与恢复结果按118记录明确复用本台上一后台实测，17项清单已登记通过。最终干净启动未刻意重现自动清除分支；联通本台新结果仍待反馈。详见 [复测记录](SQW100-4-RETEST-2026-11-07.md)。
+Nâng cấp thực tế và kiểm chứng cuối đã hoàn tất: SQW100-4/Mobile 460-00 này khởi động bình thường tự đăng ký, trang điện thoại 0.1.0.35 và trang web, Windows r34 kiểm tra trước trên máy thật pass. 18 file nền, 57 thành phần quản lý có chữ ký và bản sao lưu hai đầu đã kiểm chứng. Kết quả gọi/SMS và khôi phục đầy đủ theo bản ghi 118 nêu rõ dùng lại kiểm tra thực tế nền trước của máy này, 17 mục danh sách đã đăng ký pass. Lần khởi động sạch cuối không cố tái hiện nhánh tự dọn; kết quả mới trên máy này của Unicom vẫn chờ phản hồi. Xem chi tiết [bản ghi kiểm tra lại](SQW100-4-RETEST-2026-11-07.md).
 
-## 本地 r33 / mobile 0.1.0.34 · 2026-11-07
+## Local r33 / mobile 0.1.0.34 · 2026-11-07
 
-SQW100-4 新实机已完成电信通话、双向声音、LTE/数据、HTTP/HTTPS、正常启动和手机页面验证；机主接受“短信已送达但本机仍显示发送中”的已知问题。两端新增对应说明，保留移动 460-00、联通 460-01、电信 460-11 自动换卡激活。此次仅更新客户端说明与验收资料，后台文件不变；本台移动、联通由机主随后自行换卡测试，结果单独登记。见 [本台复测记录](SQW100-4-RETEST-2026-11-07.md)。
+SQW100-4 trên máy thật mới đã hoàn tất kiểm chứng gọi Telecom, âm thanh hai chiều, LTE/dữ liệu, HTTP/HTTPS, khởi động bình thường và trang điện thoại; chủ máy chấp nhận vấn đề đã biết "SMS đã đến nhưng máy vẫn hiển thị đang gửi". Hai đầu thêm giải thích tương ứng, giữ kích hoạt tự đổi thẻ Mobile 460-00, Unicom 460-01, Telecom 460-11. Lần này chỉ cập nhật giải thích client và tài liệu nghiệm thu, file nền không đổi; Mobile, Unicom trên máy này do chủ máy sau đó tự đổi thẻ kiểm tra, kết quả đăng ký riêng. Xem [bản ghi kiểm tra lại trên máy này](SQW100-4-RETEST-2026-11-07.md).
 
-## 本地 r32 / mobile 0.1.0.33 · 2026-11-07
+## Local r32 / mobile 0.1.0.33 · 2026-11-07
 
-修正电脑配对页 JSON 文件筛选，并增加“读取 Downloads 请求”按钮；只有一份匹配请求时直接载入，多份时仍需手动选择。0.1.0.32 实测中，机主在文件选择器看不到已传入且读回正确的请求，故原版本不记为配对验收通过。授权校验和后台载荷不变，实测进度见 [SQW100-4 复测](SQW100-4-RETEST-2026-11-07.md)。
+Sửa lọc file JSON ở trang ghép nối máy tính, và thêm nút "đọc yêu cầu Downloads"; chỉ có một yêu cầu khớp thì nạp trực tiếp, nhiều yêu cầu thì vẫn cần chọn tay. Trong kiểm tra thực tế 0.1.0.32, chủ máy trong file selector không thấy yêu cầu đã truyền vào và đọc lại đúng, nên phiên bản gốc không ghi là pass nghiệm thu ghép nối. Kiểm chứng ủy quyền và tải trọng nền không đổi, tiến độ kiểm tra thực tế xem [kiểm tra lại SQW100-4](SQW100-4-RETEST-2026-11-07.md).
 
-## 本地 r31 / mobile 0.1.0.32 · 2026-11-07
+## Local r31 / mobile 0.1.0.32 · 2026-11-07
 
-主应用新增可选“管理 → 连接电脑”：选择桌面导出的公钥请求、核对指纹并点击授权，无需输入终端命令。桌面保留终端备用步骤，继续核对返回材料和实际 Root 连接。修正已验证 r21 载荷清单的规范哈希，允许旧后台按原停用、恢复和升级流程更新；运行中或文件被独立修改时仍不允许升级。构建及本台验收见 [SQW100-4 复测](SQW100-4-RETEST-2026-11-07.md)，未公开发布。
+Ứng dụng chính thêm tùy chọn "quản lý → kết nối máy tính": chọn yêu cầu khóa công khai do desktop xuất, đối chiếu vân tay và bấm ủy quyền, không cần nhập lệnh terminal. Desktop giữ bước dự phòng bằng terminal, tiếp tục đối chiếu tài liệu trả về và kết nối Root thực tế. Sửa hash chuẩn của danh sách tải trọng r21 đã kiểm chứng, cho phép nền cũ cập nhật theo quy trình dừng, khôi phục và nâng cấp gốc; khi đang chạy hay file bị sửa độc lập thì vẫn không cho nâng cấp. Build và nghiệm thu trên máy này xem [kiểm tra lại SQW100-4](SQW100-4-RETEST-2026-11-07.md), chưa phát hành công khai.
 
-## 本地 r30 / mobile 0.1.0.31 · 2026-11-07
+## Local r30 / mobile 0.1.0.31 · 2026-11-07
 
-更新 SQC100-4 移动实测说明：460-00 SIM 已识别，LTE 在系统与基带均开启，但未扫描到移动 LTE，保持未适配和关闭入口。没有修改运营商准入或原生语音／短信代码；保留电信已通过范围、联通关闭结论和其他型号现有结果。构建与设备安装记录见 [SQC100-4 检查记录](SQC100-4-INTAKE-2026-11-06.md)。
+Cập nhật giải thích kiểm tra thực tế Mobile của SQC100-4: SIM 460-00 đã nhận diện, LTE bật ở cả hệ thống và baseband, nhưng chưa quét được LTE Mobile, giữ chưa thích ứng và đóng lối vào. Không sửa quyền truy cập nhà mạng hay code giọng/SMS gốc; giữ phạm vi Telecom đã pass, kết luận đóng của Unicom và kết quả hiện có của máy khác. Build và bản ghi cài thiết bị xem [bản ghi kiểm tra SQC100-4](SQC100-4-INTAKE-2026-11-06.md).
 
-## 本地 r28 / mobile 0.1.0.29 · 2026-11-07
+## Local r28 / mobile 0.1.0.29 · 2026-11-07
 
-按机主要求将 SQC100-4 联通设为不支持适配，移除两端试装入口；共享自动与手动预检同时拒绝该组合，导入旧配置也不能安装或启动，历史恢复仍可用。保留电信已通过范围与短信提示，移动等待本机测试。两端候选已独立构建并通过签名与 Windows 离线自检，未安装到手机或公开发布。见 [SQC100-4 记录](SQC100-4-INTAKE-2026-11-06.md)。
+Theo yêu cầu của chủ máy, đặt Unicom của SQC100-4 thành không hỗ trợ thích ứng, gỡ lối vào thử cài hai đầu; kiểm tra trước tự động và thủ công dùng chung đồng thời từ chối tổ hợp này, import cấu hình cũ cũng không thể cài hay khởi động, khôi phục lịch sử vẫn dùng được. Giữ phạm vi Telecom đã pass và nhắc SMS, Mobile chờ kiểm tra trên máy này. Candidate hai đầu đã build độc lập và pass kiểm chứng chữ ký cùng tự kiểm tra offline Windows, chưa cài lên điện thoại hay phát hành công khai. Xem [bản ghi SQC100-4](SQC100-4-INTAKE-2026-11-06.md).
 
-## 本地 r27 preview / mobile 0.1.0.28 · 2026-11-07
+## Local r27 preview / mobile 0.1.0.28 · 2026-11-07
 
-新增 SQC100-4／CLASSICNA／10.3.3.3216／电信 460-11／USIM 无 ISIM 的精确自动激活范围。机主以已知缺陷接受电信短信发送后仍显示“发送中”、后续短信可能阻塞；两端明确提示，短信不记作通过。未验证的运营商仍受限制。Windows r27 实机预检、手机 v28 安装与连接页面、停止恢复和正常重启自动注册均已核验；未公开发布。见 [SQC100-4 收机记录](SQC100-4-INTAKE-2026-11-06.md)。
+Thêm phạm vi kích hoạt tự động chính xác của SQC100-4/CLASSICNA/10.3.3.3216/Telecom 460-11/USIM không ISIM. Chủ máy chấp nhận với lỗi đã biết SMS Telecom sau khi gửi vẫn hiển thị "đang gửi", SMS tiếp theo có thể bị chặn; hai đầu nhắc rõ ràng, SMS không ghi là pass. Nhà mạng chưa kiểm chứng vẫn bị giới hạn. Kiểm tra trước trên máy thật Windows r27, cài mobile v28 và trang kết nối, dừng khôi phục và tự đăng ký sau khởi động lại bình thường đều đã kiểm chứng; chưa phát hành công khai. Xem [bản ghi nhận máy SQC100-4](SQC100-4-INTAKE-2026-11-06.md).
 
-## 本地 r22 preview / mobile 0.1.0.22 · 2026-11-06
+## Local r22 preview / mobile 0.1.0.22 · 2026-11-06
 
-新增 SQW100-1／WINDERMEREEMEA／移动 460-07 的精确组合限制，按当前 SIM 识别携转号码；桌面提示、手机首页、候选目录与共享设备门槛同步。私有实机试验通过通话、声音、短信、数据及停止/完整卸载恢复。最终手机版通过安装回读、正常重启自动注册、呼入呼出与当前开机的四项通话确认；Windows 冻结包实机预检通过。两端 GUI 未执行的操作仍单独列为未知。未公开发布。详见 [SQW100-1 收机记录](SQW100-1-INTAKE-2026-11-06.md)。
+Thêm giới hạn tổ hợp chính xác SQW100-1/WINDERMEREEMEA/Mobile 460-07, nhận diện số chuyển mạng theo SIM hiện tại; nhắc desktop, trang chính điện thoại, thư mục candidate và ngưỡng thiết bị dùng chung đồng bộ. Thử nghiệm trên máy thật riêng pass gọi, âm thanh, SMS, dữ liệu và dừng/gỡ cài đặt đầy đủ khôi phục. Bản điện thoại cuối pass đọc lại cài, tự đăng ký sau khởi động lại bình thường, gọi đến gọi đi và bốn mục gọi của lần khởi động hiện tại; gói đóng băng Windows kiểm tra trước trên máy thật pass. Thao tác GUI hai đầu chưa thực hiện vẫn liệt kê riêng là chưa biết. Chưa phát hành công khai. Xem chi tiết [bản ghi nhận máy SQW100-1](SQW100-1-INTAKE-2026-11-06.md).
 
 ## v0.5.0-r20 / mobile 0.1.0.15
 
-手机原生版 Q20／Passport 实验发行；桌面内置校验后的 BAR；QNX 安装 ZIP 与子进程兼容修复；手机右上角 OctoLab 支持页；官网区分桌面与手机指南，手机分安装器／手动 BAR 两入口；R2 同版直链与分支整合。详见 [发行范围](RELEASE-r20.md)。
+Bản phát hành thử nghiệm điện thoại gốc Q20/Passport; desktop tích hợp BAR đã kiểm chứng; sửa tương thích ZIP cài QNX và tiến trình con; trang hỗ trợ OctoLab ở góc trên phải điện thoại; website phân biệt hướng dẫn desktop và điện thoại, điện thoại chia hai lối vào installer/BAR thủ công; R2 cùng phiên bản direct link và tích hợp nhánh. Xem chi tiết [phạm vi phát hành](RELEASE-r20.md).
 
-## 0.5.0-r15 — 型号前置检查、候选试测与完整教程
+## 0.5.0-r15 — Kiểm tra tiền đề theo máy, thử nghiệm candidate và hướng dẫn đầy đủ
 
-修复 Root 页无法重新检测及短暂断连丢失准备状态；按完整后缀和运营商提前说明支持边界。提供 13 组手动候选和 6 组 Passport 只读诊断，要求六个原生文件及实际手机条件通过，安装与启动分开，自启动关闭。自动适配白名单保持三款已验收后缀，新候选没有新增实机验收。
+Sửa trang Root không thể phát hiện lại và mất trạng thái chuẩn bị khi ngắt kết nối ngắn; nêu ranh giới hỗ trợ trước theo hậu tố đầy đủ và nhà mạng. Cung cấp 13 nhóm candidate thủ công và 6 nhóm chẩn đoán chỉ đọc Passport, yêu cầu sáu file gốc và điều kiện điện thoại thực tế pass, cài và khởi động tách riêng, tự khởi động tắt. Whitelist thích ứng tự động giữ ba hậu tố đã nghiệm thu, candidate mới không có nghiệm thu trên máy thật mới.
 
-整合 9 步中英文图文教程、3 分 39 秒 Edge 中文女声与字幕视频，以及本地脱敏反馈 ZIP。反馈保留重试前的错误、候选绑定及原生校验摘要，不自动上传。Windows 与签名公证 Mac 包、官网和 README 使用同一发布源码；手机版分支保持独立。见 [发布评审](RELEASE-REVIEW-R15-2026-11-02.md)。
+Tích hợp hướng dẫn hình ảnh và chữ Trung–Anh 9 bước, video giọng nữ tiếng Trung Edge 3 phút 39 giây kèm phụ đề, và ZIP phản hồi khử nhạy cảm local. Phản hồi giữ lỗi trước khi thử lại, ràng buộc candidate và tóm tắt kiểm chứng gốc, không tự tải lên. Gói Windows và Mac đã ký công chứng, website và README dùng cùng mã nguồn phát hành; nhánh bản điện thoại giữ độc lập. Xem [đánh giá phát hành](RELEASE-REVIEW-R15-2026-11-02.md).
 
-## 0.5.0-r14 — 短信实机修复与 Mac／Windows 首次 Root
+## 0.5.0-r14 — Sửa SMS trên máy thật và Root lần đầu Mac/Windows
 
-服务启用原生短信 ACK 关联。Q20／联通与 Passport／移动通过短短信、两段长短信、同内容独立两条消息及无重复观察，短时双向声音与 LTE 正常。完成 Mac／Q20、Windows／Passport 首次 Root 和菜单重启自动启动。修复新系统缺失 addons 目录、USB 发现地址、原生提示缓冲、Windows 完成判定及 Mac loader／末尾重连；保留失败证据与严格停止规则。实机范围及限制见 [验收记录](SMS-ROOT-ACCEPTANCE-2026-11-01.md)。
+Dịch vụ bật liên kết ACK SMS gốc. Q20/Unicom và Passport/Mobile pass SMS ngắn, SMS dài hai đoạn, hai tin độc lập cùng nội dung và quan sát không trùng, âm thanh hai chiều ngắn và LTE bình thường. Hoàn tất Root lần đầu Mac/Q20, Windows/Passport và tự khởi động sau khởi động lại qua menu. Sửa thiếu thư mục addons trên hệ thống mới, địa chỉ phát hiện USB, bộ đệm nhắc gốc, phán định hoàn tất Windows và Mac loader/kết nối lại ở cuối; giữ bằng chứng lỗi và quy tắc dừng nghiêm ngặt. Phạm vi và giới hạn trên máy thật xem [bản ghi nghiệm thu](SMS-ROOT-ACCEPTANCE-2026-11-01.md).
 
-[English](UPDATELOG.en.md)
+**Tiếng Việt** | [简体中文](UPDATELOG.zh.md) | [English](UPDATELOG.en.md)
 
-## 0.5.0-r13 · 会话整合、固件流程与短信诊断 · 2026-11-01
+## 0.5.0-r13 · Tích hợp phiên, quy trình firmware và chẩn đoán SMS · 2026-11-01
 
-整合 r11/r12 的三机型 Root 准备、旧系统升级和手机配对修复，加入 SQC100-4 的准确入网说明，保留现有型号准入保护。Mac 自带运行环境使用系统可信 CA，继续强制验证 TLS。固件导入错误提示兼容 Q20 原版 EXE，避免误导用户寻找 .7z。
+Tích hợp chuẩn bị Root ba máy, nâng cấp hệ thống cũ và sửa ghép nối điện thoại của r11/r12, thêm giải thích vào mạng chính xác của SQC100-4, giữ bảo vệ chấp nhận máy hiện có. Môi trường chạy kèm trên Mac dùng CA đáng tin của hệ thống, tiếp tục bắt buộc kiểm chứng TLS. Nhắc lỗi import firmware tương thích EXE gốc của Q20, tránh đánh lạc người dùng đi tìm .7z.
 
-补齐此前遗漏的 Q20 移动开机适配载荷 `a517c79c…` 识别，保留原版本及逐文件校验。新增回归验证真实历史清单能进入检查，篡改清单在上传前被拒绝。
+Bổ sung nhận diện tải trọng thích ứng khởi động Mobile Q20 bị sót trước đây `a517c79c…`, giữ phiên bản gốc và kiểm chứng từng file. Thêm kiểm thử regression danh sách lịch sử thật có thể vào kiểm tra, danh sách bị sửa sẽ bị từ chối trước khi tải lên.
 
-合并短信发送域配置、原值恢复、旧载荷备份升级与脱敏离线取证。原生 MT ACK 候选完成可复现编译、ARM 仿真及九组合三基址验证，但尚无 QNX／网关实机验收，因此默认关闭；日常启动继续生成已知语音 IMS 镜像。不能宣称重复短信已消除。旧 OS 真机升级、首次 Root、Intel Mac 执行及长期稳定性仍未验收。
+Hợp nhất cấu hình miền gửi SMS, khôi phục giá trị gốc, nâng cấp bản sao lưu tải trọng cũ và lấy chứng cứ offline đã khử nhạy cảm. Candidate MT ACK gốc hoàn tất biên dịch có thể tái hiện, mô phỏng ARM và kiểm chứng chín tổ hợp ba địa chỉ cơ sở, nhưng chưa có nghiệm thu trên máy thật QNX/gateway, nên mặc định tắt; khởi động hàng ngày tiếp tục tạo image IMS giọng đã biết. Không thể tuyên bố SMS lặp đã loại bỏ. Nâng cấp OS cũ trên máy thật, Root lần đầu, chạy Intel Mac và ổn định lâu dài vẫn chưa nghiệm thu.
 
-完整内容见[发布评审记录](RELEASE-REVIEW-2026-11-01.md)。Windows EXE、签名公证 Mac 通用 DMG、完整源码和校验码使用同一冻结源码；官网中英文下载同步 r13。
+Nội dung đầy đủ xem [bản ghi đánh giá phát hành](RELEASE-REVIEW-2026-11-01.md). Windows EXE, DMG Mac universal đã ký công chứng, mã nguồn đầy đủ và mã kiểm chứng dùng cùng mã nguồn đóng băng; tải xuống Trung–Anh trên website đồng bộ r13.
 
-## 0.5.0-r12 · 版本检查、原版升级与手机授权 · 本地候选
+## 0.5.0-r12 · Kiểm tra phiên bản, nâng cấp bản gốc và ủy quyền điện thoại · Candidate local
 
-整合 r11 的 Q10/Q20/Passport Root 准备，新增按精确 OS 分流、原版升级的明确清空确认、原版写入与开机回读、单独 Root 确认及可继续的准备记录。未知版本、更高版本、多设备、材料不符与不确定刷写结果均停止；原版升级不接受 Root 的退出 73 例外。Mac 签名 OS/radio 使用独立固定哈希，三款真实原版已重新拆分核验。
+Tích hợp chuẩn bị Root Q10/Q20/Passport của r11, thêm phân luồng theo OS chính xác, xác nhận xóa rõ ràng khi nâng cấp bản gốc, ghi bản gốc và đọc lại lúc khởi động, xác nhận Root riêng và bản ghi chuẩn bị có thể tiếp tục. Phiên bản chưa biết, cao hơn, nhiều thiết bị, tài liệu không khớp và kết quả flash không chắc chắn đều dừng; nâng cấp bản gốc không chấp nhận ngoại lệ thoát 73 của Root. OS/radio đã ký trên Mac dùng hash cố định độc lập, ba bản gốc thật đã tách lại kiểm chứng.
 
-手机授权导出同编号操作说明；执行前检查 UID 0、文件路径及 pathtrust 结果，解释双下划线 Root helper 与大写 PAIR，修复恢复记录步骤显示不同步。公开 r10 下载保持原发布；本地候选的旧 OS 真机升级闭环仍待验收，见[系统升级](FIRMWARE-UPGRADE.md)。
+Ủy quyền điện thoại xuất hướng dẫn thao tác cùng số hiệu; trước khi chạy kiểm tra UID 0, đường file và kết quả pathtrust, giải thích Root helper gạch dưới kép và PAIR viết hoa, sửa hiển thị bước bản ghi khôi phục không đồng bộ. Tải xuống r10 công khai giữ bản phát hành gốc; vòng kín nâng cấp OS cũ trên máy thật của candidate local vẫn chờ nghiệm thu, xem [nâng cấp hệ thống](FIRMWARE-UPGRADE.md).
 
-## 0.5.0-r11 · 三机型首次 Root 与极空间下载 · 本地候选
+## 0.5.0-r11 · Root lần đầu ba máy và tải xuống từ không gian cực · Candidate local
 
-新增 Q20、Passport 对应固件的自动 Root 准备、分区校验与分阶段刷写；保持机型、镜像、确认和未知状态保护。导入后就近显示准备按钮与置灰原因，补齐极空间链接复制及下载指引。三款 Windows 固件真实离线构建通过；未进行手机首刷。
+Thêm chuẩn bị Root tự động, kiểm chứng phân vùng và flash theo giai đoạn cho firmware tương ứng của Q20, Passport; giữ bảo vệ máy, image, xác nhận và trạng thái chưa biết. Sau khi import hiển thị gần nút chuẩn bị và lý do mờ, bổ sung sao chép link không gian cực và hướng dẫn tải. Ba firmware Windows build offline thật pass; chưa flash lần đầu trên điện thoại.
 
-本地验证范围见[三机型 Root 流程记录](../materials/root-workflow-validation-2026-11-01.json)：Windows 源码三机型离线构建、EXE 的 Q20/Q30 离线构建及自检通过；未进行真机首刷。极空间分享页与小文件下载通过，大固件本轮未完整下载验签。
+Phạm vi kiểm chứng local xem [bản ghi quy trình Root ba máy](../materials/root-workflow-validation-2026-11-01.json): build offline ba máy từ mã nguồn Windows, build offline Q20/Q30 của EXE và tự kiểm tra pass; chưa flash lần đầu trên máy thật. Trang chia sẻ không gian cực và tải file nhỏ pass, firmware lớn vòng này chưa tải đầy đủ kiểm chứng chữ ký.
 
-## 源码候选 · MT ACK 关联 · 2026-11-01
+## Candidate mã nguồn · Liên kết MT ACK · 2026-11-01
 
-原生 raw 3GPP SMS 路径没有将下行 Call-ID 带入报告 MESSAGE 的 In-Reply-To。候选按 SMS manager 与 RP 参考号保存上下文，补齐 ACK／ERROR 的关联头及该次网关目标；保持 RPDU、自身 Call-ID 和发送次数不变。参考号冲突、过期或捕获失败时不猜测关联。已知载荷升级覆盖 `ims_image.py` 的备份与替换。
+Đường SMS 3GPP raw gốc không đưa Call-ID xuống vào In-Reply-To của MESSAGE báo cáo. Candidate lưu ngữ cảnh theo SMS manager và số tham chiếu RP, bổ sung header liên kết ACK/ERROR và mục tiêu gateway của lần đó; giữ RPDU, Call-ID của mình và số lần gửi không đổi. Khi số tham chiếu xung đột, hết hạn hay bắt thất bại thì không đoán liên kết. Nâng cấp tải trọng đã biết bao phủ sao lưu và thay thế của `ims_image.py`.
 
-新增可复现 C／ARM shim、生成清单、机器码仿真回归和九种组合的 ELF／调用点验证记录。移动与联通／电信临时镜像均共用这条路径；QNX 加载、SIP 网关接受和 Hub 不再重复尚未实机验证。候选未部署或发布，详见[原生定位与验证边界](SMS-ACK-NATIVE.md)。
+Thêm shim C/ARM có thể tái hiện, danh sách tạo, kiểm thử regression mô phỏng mã máy và bản ghi kiểm chứng ELF/điểm gọi của chín tổ hợp. Image tạm Mobile và Unicom/Telecom đều dùng chung đường này; tải QNX, gateway SIP chấp nhận và Hub không lặp lại chưa kiểm chứng trên máy thật. Candidate chưa triển khai hay phát hành, xem chi tiết [định vị gốc và ranh giới kiểm chứng](SMS-ACK-NATIVE.md).
 
-## 源码候选 · 短信域配置与取证 · 2026-11-01
+## Candidate mã nguồn · Cấu hình miền SMS và lấy chứng cứ · 2026-11-01
 
-显式应用原生 `SMS_Over_IP_Network_Indication`，补齐 SMS 能力声明之外的域选择配置；保存原值、恢复和旧载荷备份升级均覆盖新增字段。未修改原生重试次数。新增离线 SIP／RP 关联分析工具，公开报告不包含号码、Call-ID 或短信正文。
+Áp dụng tường minh `SMS_Over_IP_Network_Indication` gốc, bổ sung cấu hình chọn miền ngoài tuyên bố khả năng SMS; lưu giá trị gốc, khôi phục và nâng cấp bản sao lưu tải trọng cũ đều bao phủ trường mới. Không sửa số lần thử lại gốc. Thêm công cụ phân tích liên kết SIP/RP offline, báo cáo công khai không chứa số, Call-ID hay nội dung SMS.
 
-检查 19 份历史日志，发现 Q20 移动 ACK 的 SIP 400，以及 Passport 电信明确的 `400 Cannot find In-Reply-To`。其他组合缺少短信事务，不能计作通过。候选尚未部署或发布，发送成功与 MT 重复接收均待实机验证；此前九项验收仍限于记录的语音、换卡和显示范围。详见[短信排查](SMS-DIAGNOSTICS.md)。
+Kiểm tra 19 nhật ký lịch sử, phát hiện SIP 400 của ACK Mobile Q20, và `400 Cannot find In-Reply-To` rõ ràng của Telecom Passport. Tổ hợp khác thiếu giao dịch SMS, không thể tính là pass. Candidate chưa triển khai hay phát hành, gửi thành công và nhận lặp MT đều chờ kiểm chứng trên máy thật; chín mục nghiệm thu trước đây vẫn giới hạn trong phạm vi giọng, đổi thẻ và hiển thị đã ghi. Xem chi tiết [xử lý SMS](SMS-DIAGNOSTICS.md).
 
-## 未发布 · SQC100-4 电信反馈诊断 · 2026-11-01
+## Chưa phát hành · Chẩn đoán phản hồi Telecom SQC100-4 · 2026-11-01
 
-主界面优先显示实际入网阻断，避免只强调 IMS 数量；数据服务设置 ON 与实际状态 OFF 分开解释。未安装时不再用 IMS 数量暗示安装残留。选中待处理项目可在列表下方查看完整换行提示，复制摘要同步说明准确硬件型号的三网适配范围。
+Giao diện chính ưu tiên hiển thị chặn vào mạng thực tế, tránh chỉ nhấn mạnh số lượng IMS; cài đặt dịch vụ dữ liệu ON và trạng thái thực tế OFF giải thích riêng. Khi chưa cài không dùng số lượng IMS để ám chỉ tàn dư cài. Mục đang chờ được chọn có thể xem nhắc xuống dòng đầy đủ dưới danh sách, sao chép tóm tắt đồng thời nêu phạm vi thích ứng ba mạng của máy phần cứng chính xác.
 
-只修复桌面诊断与呈现；SQC100-4 尚未纳入三网自动适配，手机端载荷与准入条件不变。本轮无反馈者原机，不能据此宣称修复真实入网。见[网络诊断记录](NETWORK-DIAGNOSTICS.md)。
+Chỉ sửa chẩn đoán và trình bày trên desktop; SQC100-4 chưa đưa vào thích ứng tự động ba mạng, tải trọng phía điện thoại và điều kiện chấp nhận không đổi. Vòng này không có máy gốc của người phản hồi, không thể dựa vào đó tuyên bố đã sửa vào mạng thật. Xem [bản ghi chẩn đoán mạng](NETWORK-DIAGNOSTICS.md).
 
-## 桌面更新 · 完成页、分享与公开资料 · 2026-11-01
+## Cập nhật desktop · Trang hoàn tất, chia sẻ và tài liệu công khai · 2026-11-01
 
-补入中英文分享、OctoLab 入口、GitHub Star、联系邮箱和自愿打赏。统一适配通过本次开机注册后再显示完成，兼容 Passport 额外重启与 USB 重连。只公开已替换个人头像的二维码展示图，原始收款截图不进入发布包。README 增加三机三网验收图和 Windows 界面示意，官网面向用户统一显示“最新版已支持”。手机载荷保持已验收版本不变；发布与验收回执保留精确版本、文件散列和未测范围。
+Bổ sung chia sẻ Trung–Anh, lối vào OctoLab, GitHub Star, email liên hệ và donate tự nguyện. Thống nhất thích ứng hiển thị hoàn tất sau khi đăng ký trong lần khởi động này, tương thích Passport khởi động lại thêm và kết nối lại USB. Chỉ công khai ảnh trưng bày QR đã thay avatar cá nhân, ảnh chụp màn hình nhận tiền gốc không vào gói phát hành. README thêm ảnh nghiệm thu ba máy ba mạng và minh họa giao diện Windows, website thống nhất hiển thị với người dùng "phiên bản mới nhất đã hỗ trợ". Tải trọng điện thoại giữ phiên bản đã nghiệm thu không đổi; biên nhận phát hành và nghiệm thu giữ phiên bản chính xác, hash file và phạm vi chưa kiểm tra.
 
-## 0.5.0-r8 · Q10、Passport 本机号码显示 · 2026-11-01
+## 0.5.0-r8 · Hiển thị số máy Q10, Passport · 2026-11-01
 
-Q10 换联通后通话正常，但拨号器号码为空；原统一服务只在 Q20 调用认证号码补全。r8 将这一流程扩展到三款已支持机型，仍要求当前开机、当前 SIM 和原生进程的 REGISTER 200 认证结果。显示缓存的更新与恢复不会写 SIM 记录或无线设置。
+Q10 sau khi đổi sang Unicom gọi bình thường, nhưng số trong trình quay số trống; service thống nhất gốc chỉ gọi bổ sung số xác thực trên Q20. r8 mở rộng quy trình này sang ba máy đã hỗ trợ, vẫn yêu cầu kết quả xác thực REGISTER 200 của lần khởi động hiện tại, SIM hiện tại và tiến trình gốc. Cập nhật bộ nhớ đệm hiển thị và khôi phục không ghi bản ghi SIM hay cài đặt vô tuyến.
 
-同时修正旧 SIM 号码被误作新卡恢复值的问题，并保留中断写入的原始回滚记录；已正确显示的号码也保存当前认证缓存，避免日志轮转后丢失依据。支持从已识别的 r7 载荷备份升级。入网策略与 IMS 引擎沿用 r7。
+Đồng thời sửa vấn đề số SIM cũ bị nhầm thành giá trị khôi phục của thẻ mới, và giữ bản ghi rollback gốc của ghi bị gián đoạn; số đã hiển thị đúng cũng lưu bộ nhớ đệm xác thực hiện tại, tránh mất căn cứ sau khi nhật ký xoay vòng. Hỗ trợ nâng cấp từ bản sao lưu tải trọng r7 đã nhận diện. Chính sách vào mạng và engine IMS dùng lại r7.
 
-Windows／Mac 共用流程增加明确的额外重启阶段、原因和“已重启，重新检查”按钮。主窗口与管理窗口都依据本次开机的状态显示结果；旧注册缓存、仅有 LTE 或刚启用均不会显示注册成功。USB 重连后重新检查，已停用的更新先提示启用，避免反复重启或重复安装。
+Quy trình chung Windows/Mac thêm giai đoạn khởi động lại thêm rõ ràng, lý do và nút "đã khởi động lại, kiểm tra lại". Cửa sổ chính và cửa sổ quản lý đều hiển thị kết quả theo trạng thái của lần khởi động này; bộ nhớ đệm đăng ký cũ, chỉ có LTE hay vừa bật đều không hiển thị đăng ký thành công. Sau khi kết nối lại USB thì kiểm tra lại, bản cập nhật đã dừng nhắc bật trước, tránh khởi động lại lặp hay cài lặp.
 
-完整回归运行 474 项，473 项通过、1 项跳过。Q10 联通号码显示已由机主确认正确，r8 断开 USB 呼出接通 48.268 秒，采样均为 LTE；Passport r8 第二次正常启动后已自动完成电信注册。实机通话、换卡与号码显示按实际载荷版本分别记录，最新结果见[验收矩阵](../materials/unified-carrier-acceptance.json)及[统一流程](AUTO-CARRIERS.md)。
+Regression đầy đủ chạy 474 mục, 473 mục pass, 1 mục bỏ qua. Hiển thị số Unicom trên Q10 đã được chủ máy xác nhận đúng, r8 ngắt USB gọi đi nối 48,268 giây, mẫu đều là LTE; Passport r8 sau lần khởi động bình thường thứ hai đã tự hoàn tất đăng ký Telecom. Gọi trên máy thật, đổi thẻ và hiển thị số ghi riêng theo phiên bản tải trọng thực tế, kết quả mới nhất xem [ma trận nghiệm thu](../materials/unified-carrier-acceptance.json) và [quy trình thống nhất](AUTO-CARRIERS.md).
 
-2026-11-01 最终验收：九个准确机型／运营商组合在记录的 r7／r8 载荷上通过功能验收，三台现均安装 r8。最后一轮不连电脑换卡后，Q10 电信、Q20 联通、Passport 移动的双向通话均超过接通 35 秒，机主确认声音、LTE 与自己的号码正确，Passport 同时正确显示“中国移动”。Q10 电信只以最后一组为本轮验收；此前对端号码问题另记，不判定本轮首次拨号通过。六项不连电脑换卡与三项初始卡基线分别记录，保留 SIP 计时与机主确认时长的证据区别。本轮 Mac 真实 USB 验收暂缓，打包、自检、签名及公证不替代该项。
+Nghiệm thu cuối 2026-11-01: chín tổ hợp máy/nhà mạng chính xác pass nghiệm thu chức năng trên tải trọng r7/r8 đã ghi, cả ba máy hiện đều cài r8. Vòng cuối đổi thẻ không cắm máy tính, gọi hai chiều của Q10 Telecom, Q20 Unicom, Passport Mobile đều nối trên 35 giây, chủ máy xác nhận âm thanh, LTE và số của mình đúng, Passport đồng thời hiển thị đúng "中国移动". Q10 Telecom chỉ lấy nhóm cuối làm nghiệm thu vòng này; vấn đề số đối phương trước đây ghi riêng, không phán pass lần quay số đầu của vòng này. Sáu mục đổi thẻ không cắm máy tính và ba mục baseline thẻ ban đầu ghi riêng, giữ phân biệt bằng chứng giữa thời gian SIP và thời gian chủ máy xác nhận. Nghiệm thu USB thật trên Mac vòng này tạm hoãn, đóng gói, tự kiểm tra, ký và công chứng không thay thế mục đó.
 
-中英文官网同步说明一次安装、关机换卡后自动适配、Passport 额外重启、逐项验收范围，并提供同版本 R2 与 GitHub 下载。官网源码纳入本仓库及源码发布包。
+Website Trung–Anh đồng bộ giải thích cài một lần, tắt máy đổi thẻ rồi tự thích ứng, Passport khởi động lại thêm, phạm vi nghiệm thu từng mục, và cung cấp tải xuống R2 cùng phiên bản và GitHub. Mã nguồn website đưa vào kho này và gói phát hành mã nguồn.
 
-## 0.5.0-r7 · Q10 移动持续 LTE 入网策略 · 2026-10-31
+## 0.5.0-r7 · Chính sách vào mạng LTE liên tục Mobile trên Q10 · 2026-10-31
 
-r7 验收进展：r6 已通过 Q20 电信和 Passport 联通的正常开机自动注册及拔 USB 双向通话，接通时长分别为 58.3/54.1 秒与 36.9/37.7 秒；各 450 次采样均为 LTE。Q20 更早一次未接通呼出由机主主动取消。Q10 移动 r6 起初注册正常，但随后收到网络拒绝原因 18，基带自动将制式从含 LTE 的 19 改为 3，掉网且无法通话；本轮不计通过。r7 仅为 Q10 移动增加经原始配置备份的 data-centric 入网策略，保持电信既有策略，换回联通时恢复原策略。修正仍待实机复测，九种组合尚未全部通过。Passport 联通的本机号码栏仍为空，单独列为显示限制；不能用号码或 4G 图标代替通话验收。
+Tiến độ nghiệm thu r7: r6 đã pass tự đăng ký sau khởi động bình thường và gọi hai chiều khi rút USB của Q20 Telecom và Passport Unicom, thời gian nối lần lượt 58,3/54,1 giây và 36,9/37,7 giây; mỗi bên 450 mẫu đều là LTE. Q20 có một cuộc gọi đi không nối trước đó do chủ máy chủ động hủy. Q10 Mobile r6 ban đầu đăng ký bình thường, nhưng sau đó nhận mạng từ chối lý do 18, baseband tự đổi chế độ từ 19 có LTE sang 3, mất mạng và không gọi được; vòng này không tính pass. r7 chỉ thêm cho Q10 Mobile chính sách vào mạng data-centric có sao lưu cấu hình gốc, giữ chính sách Telecom hiện có, khi đổi lại Unicom thì khôi phục chính sách gốc. Bản sửa vẫn chờ kiểm tra lại trên máy thật, chín tổ hợp chưa pass hết. Cột số máy của Passport Unicom vẫn trống, liệt kê riêng thành giới hạn hiển thị; không thể dùng số hay biểu tượng 4G thay cho nghiệm thu cuộc gọi.
 
-## 0.5.0-r6 · 开机空闲状态等待 · 2026-10-31
+## 0.5.0-r6 · Chờ trạng thái rảnh lúc khởi động · 2026-10-31
 
-r6 验收进展：Q10 电信 r5 已通过拔 USB 双向 35 秒以上通话；第一轮关机换卡后，机主确认 Q10 移动双向通话正常，日志尚待读取。Q20 换电信和 Passport 换联通均选择了正确运营商，但在 IMS 启动前的空闲检查退出。r6 增加有时限的稳定空闲等待：连续两次确认通话服务、IMS 与 VPN 空闲后才继续，最多等待 180 秒；超时或停止请求不进入新的网络策略写入。修正仍待实机复测，九种组合尚未验收通过。4G 图标和本机号码显示不单独作为语音注册成功证据。
+Tiến độ nghiệm thu r6: Q10 Telecom r5 đã pass gọi hai chiều trên 35 giây khi rút USB; vòng đầu sau khi tắt máy đổi thẻ, chủ máy xác nhận gọi hai chiều Mobile trên Q10 bình thường, nhật ký đang chờ đọc. Q20 đổi sang Telecom và Passport đổi sang Unicom đều chọn đúng nhà mạng, nhưng thoát ở kiểm tra rảnh trước khi IMS khởi động. r6 thêm chờ rảnh ổn định có giới hạn: sau khi xác nhận liên tục hai lần dịch vụ gọi, IMS và VPN đều rảnh mới tiếp tục, chờ tối đa 180 giây; timeout hay yêu cầu dừng không vào ghi chính sách mạng mới. Bản sửa vẫn chờ kiểm tra lại trên máy thật, chín tổ hợp chưa nghiệm thu pass. Biểu tượng 4G và hiển thị số máy không riêng làm bằng chứng đăng ký giọng thành công.
 
-## 0.5.0-r5 · 恢复已关闭的 LTE 网络选择 · 2026-10-31
+## 0.5.0-r5 · Khôi phục lựa chọn mạng LTE đã đóng · 2026-10-31
 
-- Q10 实机发现保存的网络模式只包含 2G/3G，基带参数正确仍无法进入 LTE。通过固定版本系统 `configure_rats` 接口补回 LTE，核对接口回复及双重回读，保留其他制式。
-- 原设置在写入前记录；停用时恢复原制式和优先级。原始“未设置优先级”值 -1 保存在备份中，请求按系统协议编码为无优先级的 0。独立修改不会被覆盖。
-- Passport 电信 r4 已通过正常重启自动注册及拔 USB 双向短通话；r5 与跨运营商换卡仍待实机验收。
+- Q10 trên máy thật phát hiện chế độ mạng đã lưu chỉ gồm 2G/3G, tham số baseband đúng vẫn không vào được LTE. Bổ sung LTE qua giao diện `configure_rats` của hệ thống phiên bản cố định, đối chiếu phản hồi giao diện và đọc lại kép, giữ chế độ khác.
+- Cài đặt gốc ghi lại trước khi ghi; khi dừng thì khôi phục chế độ và mức ưu tiên gốc. Giá trị gốc "chưa đặt mức ưu tiên" -1 lưu trong bản sao lưu, yêu cầu mã hóa theo giao thức hệ thống thành 0 không có mức ưu tiên. Sửa độc lập không bị ghi đè.
+- Passport Telecom r4 đã pass tự đăng ký sau khởi động lại bình thường và gọi ngắn hai chiều khi rút USB; r5 và đổi thẻ liên nhà mạng vẫn chờ nghiệm thu trên máy thật.
 
-## 0.5.0-r4 · 开机配置恢复与重启判断 · 2026-10-31
+## 0.5.0-r4 · Khôi phục cấu hình lúc khởi động và phán đoán khởi động lại · 2026-10-31
 
-- 分开记录基带策略改变和 DCA 源文件恢复；源文件在开机时重建，不再单独触发 Passport 的再次重启要求。真正改变策略后仍需正常重启。
-- 恢复旧配置时仅发布实际仍需恢复的字段，避免重复删除已不存在的语音配置。
-- 支持已知 r1/r2/r3 载荷的备份更新；增加连续开机、同次开机不得绕过重启要求的回归测试。实机换卡验收仍在进行。
+- Ghi riêng thay đổi chính sách baseband và khôi phục file nguồn DCA; file nguồn tái tạo lúc khởi động, không còn kích riêng yêu cầu khởi động lại lần nữa của Passport. Khi thực sự thay đổi chính sách vẫn cần khởi động lại bình thường.
+- Khi khôi phục cấu hình cũ chỉ phát hành trường thực tế vẫn cần khôi phục, tránh xóa lặp cấu hình giọng đã không còn.
+- Hỗ trợ cập nhật sao lưu của tải trọng r1/r2/r3 đã biết; thêm kiểm thử regression khởi động liên tục, cùng lần khởi động không được vòng qua yêu cầu khởi động lại. Nghiệm thu đổi thẻ trên máy thật vẫn đang tiến hành.
 
-## 0.5.0-r3 · 电信入网发布修正 · 2026-10-31
+## 0.5.0-r3 · Sửa phát hành vào mạng Telecom · 2026-10-31
 
-- 修复 PPS 已为数据优先、基带回读仍为原值时的重复发布无效问题；Passport 实机已验证原策略→数据优先发布可恢复基带值 1。开机与通话仍待复测。
-- 增加 r1/r2 已知载荷的停止后更新、旧版本备份及中断恢复；不修改原厂二进制或开机入口。
-- 界面不再把缓存的 REGISTER 200 当作当前已注册。
+- Sửa vấn đề phát hành lặp vô hiệu khi PPS đã là data-centric, baseband đọc lại vẫn là giá trị gốc; Passport trên máy thật đã kiểm chứng phát hành chính sách gốc → data-centric có thể khôi phục giá trị baseband 1. Khởi động và gọi vẫn chờ kiểm tra lại.
+- Thêm cập nhật sau khi dừng, sao lưu phiên bản cũ và khôi phục gián đoạn của tải trọng r1/r2 đã biết; không sửa binary gốc hay lối vào khởi động.
+- Giao diện không còn coi REGISTER 200 trong bộ nhớ đệm là đã đăng ký hiện tại.
 
-## 0.5.0-r2 · 三网自动适配候选 · 2026-10-31
+## 0.5.0-r2 · Candidate thích ứng tự động ba mạng · 2026-10-31
 
-- Windows / Mac 共用安装、原始备份、旧服务迁移和手机开机按 SIM 选择配置。首次安装后换卡正常重启，无需重新刷机；范围见[三网说明](AUTO-CARRIERS.md)。
-- 主界面优先识别统一服务，防止旧服务被再次安装或启动；增加重新启用入口。
-- r2 只补齐桌面管理，手机载荷与 r1 字节一致。Q20 移动已通过新载荷重启、USB 断开和双向短通话；其他组合和换卡仍在验收。
+- Windows / Mac dùng chung cài đặt, sao lưu gốc, di chuyển service cũ và chọn cấu hình theo SIM lúc điện thoại khởi động. Sau khi cài lần đầu, đổi thẻ rồi khởi động lại bình thường, không cần flash lại; phạm vi xem [giải thích ba mạng](AUTO-CARRIERS.md).
+- Giao diện chính ưu tiên nhận diện service thống nhất, tránh service cũ bị cài hay khởi động lại; thêm lối vào bật lại.
+- r2 chỉ bổ sung quản lý desktop, tải trọng điện thoại khớp từng byte với r1. Q20 Mobile đã pass khởi động lại tải trọng mới, ngắt USB và gọi ngắn hai chiều; tổ hợp khác và đổi thẻ vẫn đang nghiệm thu.
 
-## 0.4.0-r1 · 本地电信适配候选 · 2026-10-31
+## 0.4.0-r1 · Candidate thích ứng Telecom local · 2026-10-31
 
-Q20 SQC100-2 电信完成双向短通话、正常重启自动恢复和拔 USB 复测；App 新增固定清单校验的旧 Root 适配管理。Q10 SQN100-3 新增 460-11 数据优先手动移植，配置写入前要求电脑核验原始备份；LTE 数据未就绪时仍禁止 IMS 配置。Q30 生命周期限制保留。加入朋友 SQC100-4 成功记录对照和运营商加载路径/内容核验。详见[范围与验收限制](TELECOM-PORT.md)。
+Q20 SQC100-2 Telecom hoàn tất gọi ngắn hai chiều, tự khôi phục sau khởi động lại bình thường và kiểm tra lại khi rút USB; App thêm quản lý thích ứng Root cũ có kiểm chứng danh sách cố định. Q10 SQN100-3 thêm chuyển thủ công data-centric 460-11, trước khi ghi cấu hình yêu cầu máy tính kiểm chứng bản sao lưu gốc; khi dữ liệu LTE chưa sẵn sàng vẫn cấm cấu hình IMS. Giới hạn vòng đời Q30 giữ nguyên. Thêm bản ghi thành công của bạn SQC100-4 để đối chiếu và kiểm chứng đường tải nhà mạng/nội dung. Xem chi tiết [phạm vi và giới hạn nghiệm thu](TELECOM-PORT.md).
 
-## 0.3.3-r9 · 百度网盘备用下载 · 2026-10-31
+## 0.3.3-r9 · Tải xuống dự phòng qua Baidu Netdisk · 2026-10-31
 
-- Q10、Classic / Q20、Passport / Q30 增加百度网盘浏览器备用入口；可显示提取码并复制完整分享信息。
-- 保留极空间入口与按机型校验导入。百度分享网页不参与自动测速、固件直链下载或断点续传。
+- Q10, Classic / Q20, Passport / Q30 thêm lối vào trình duyệt dự phòng Baidu Netdisk; có thể hiển thị mã trích xuất và sao chép đầy đủ thông tin chia sẻ.
+- Giữ lối vào không gian cực và kiểm chứng import theo máy. Trang chia sẻ Baidu không tham gia đo tốc độ tự động, tải direct link firmware hay tiếp tục ngắt quãng.
 
-## 0.3.3-r8 · 按硬件型号下载固件 · 2026-10-30
+## 0.3.3-r8 · Tải firmware theo mẫu phần cứng · 2026-10-30
 
-- 新增“国内下载（极空间）”浏览器入口，三份原版固件已上传并提供校验文件；网页分享与自动下载直链分开，保留按机型导入校验。
-- Q10、Classic / Q20、Passport / Q30 共用一套准确硬件型号映射，自动下载、浏览器链接和本地导入校验同步切换；不再默认 Q10。
-- 型号未知、冲突或连接多台黑莓时停止；离线可明确选择型号。下载和 Root 准备前再次检测，切换机型清除旧镜像选择。
-- 固定新增 Q20 / Passport 原版包大小、SHA-256 和已核对的下载节点。自动 Root 构建与刷写仍限 Q10，保留原有手机兼容性限制。
+- Thêm lối vào trình duyệt "tải trong nước (không gian cực)", ba firmware bản gốc đã tải lên và cung cấp file kiểm chứng; chia sẻ trang web và direct link tải tự động tách riêng, giữ kiểm chứng import theo máy.
+- Q10, Classic / Q20, Passport / Q30 dùng chung một bộ ánh xạ mẫu phần cứng chính xác, tải tự động, link trình duyệt và kiểm chứng import local chuyển đồng bộ; không mặc định Q10 nữa.
+- Mẫu chưa biết, xung đột hay kết nối nhiều BlackBerry thì dừng; offline có thể chọn rõ mẫu. Trước khi tải và chuẩn bị Root kiểm tra lại, đổi mẫu xóa lựa chọn image cũ.
+- Cố định kích thước gói bản gốc Q20 / Passport mới, SHA-256 và node tải đã đối chiếu. Build và flash Root tự động vẫn giới hạn Q10, giữ giới hạn tương thích điện thoại gốc.
 
-## 0.3.3-r7 · 组合网络服务标志修正 · 2026-10-29
+## 0.3.3-r7 · Sửa cờ dịch vụ mạng tổ hợp · 2026-10-29
 
-- 修复 r6 只判断 network_service 等于 1 的漏判；33555457 等包含紧急标志的组合也会阻止安装、启动和更新。
-- 按位核对 LTE 数据服务；缺失或无效位图保留未知，不再仅凭 cnice connected=true 放行。报告和界面分别展示紧急标志与 LTE 数据服务位。
-- 保留 APN 覆盖文件限制；手机实际仍无法上网时不能将“仅剩配置限制”的旧显示当成已恢复。此修正尚未解决设备的实际入网故障。
+- Sửa lỗi bỏ sót của r6 chỉ phán đoán network_service bằng 1; tổ hợp chứa cờ khẩn cấp như 33555457 cũng sẽ chặn cài, khởi động và cập nhật.
+- Đối chiếu từng bit dịch vụ dữ liệu LTE; bitmap thiếu hay không hợp lệ giữ chưa biết, không còn chỉ dựa vào cnice connected=true để cho qua. Báo cáo và giao diện hiển thị riêng cờ khẩn cấp và bit dịch vụ dữ liệu LTE.
+- Giữ giới hạn file ghi đè APN; khi điện thoại thực tế vẫn không vào mạng thì không thể coi hiển thị cũ "chỉ còn giới hạn cấu hình" là đã khôi phục. Bản sửa này chưa giải quyết lỗi vào mạng thực tế của thiết bị.
 
-## 0.3.3-r6 · 本地 Q20 网络诊断测试版 · 2026-10-29
+## 0.3.3-r6 · Bản kiểm thử chẩn đoán mạng Q20 local · 2026-10-29
 
-- 修正 LTE 仅紧急服务仍显示 4G 检查通过的问题；已知不可用状态不能被旧的 connected=true 读数覆盖。
-- 读取数据服务实际状态、数据服务设置和 internet 的存在/启用/可连接/激活状态；缺少 APN 或 connected 时继续保留未知，不以 active 替代连接成功。
-- 检查详情和排查摘要区分状态 OFF 与设置 OFF，记录经过类型与范围校验的网络服务及 LTE 频段位图；不由位图推断运营商或注册成功。
-- 保留用户 APN 覆盖文件及原有安装前基线限制。此版本修复诊断，不表示已修复 Q20 电信入网；依据和限制见[网络诊断记录](NETWORK-DIAGNOSTICS.md)。
+- Sửa vấn đề LTE chỉ còn dịch vụ khẩn cấp vẫn hiển thị kiểm tra 4G pass; trạng thái đã biết không dùng được không thể bị số đọc connected=true cũ ghi đè.
+- Đọc trạng thái thực tế của dịch vụ dữ liệu, cài đặt dịch vụ dữ liệu và trạng thái tồn tại/bật/có thể kết nối/đã kích hoạt của internet; khi thiếu APN hay connected thì tiếp tục giữ chưa biết, không dùng active thay cho kết nối thành công.
+- Chi tiết kiểm tra và tóm tắt xử lý phân biệt trạng thái OFF và cài đặt OFF, ghi dịch vụ mạng và bitmap băng tần LTE đã qua kiểm chứng loại/phạm vi; không suy nhà mạng hay đăng ký thành công từ bitmap.
+- Giữ file ghi đè APN của người dùng và giới hạn baseline trước khi cài gốc. Phiên bản này sửa chẩn đoán, không có nghĩa đã sửa vào mạng Telecom trên Q20; căn cứ và giới hạn xem [bản ghi chẩn đoán mạng](NETWORK-DIAGNOSTICS.md).
 
-## 未发布 · 来电配置说明与上游方案对照 · 2026-10-29
+## Chưa phát hành · Giải thích cấu hình cuộc gọi đến và đối chiếu phương án upstream · 2026-10-29
 
-- 检查详情和复制/导出的排查摘要统一展示六项已有来电配置观察，补充接口差异说明与稳定编号；缺失、无效值保留为未知，观察值不作通话验收或操作许可。
-- 归档 bb10root VoLTE Addon 固定提交的配置差异、可实验方向及未采用方案，附中英文说明和机器可读来源记录。
-- 仅修改桌面解释与资料；手机端载荷、运营商模板、注册判定、安装/恢复条件和硬件验收范围保持原有版本。未构建或发布新的 EXE/DMG。
+- Chi tiết kiểm tra và tóm tắt xử lý sao chép/xuất thống nhất hiển thị sáu quan sát cấu hình cuộc gọi đến hiện có, bổ sung giải thích khác biệt giao diện và đánh số ổn định; thiếu, giá trị không hợp lệ giữ là chưa biết, giá trị quan sát không làm nghiệm thu cuộc gọi hay cho phép thao tác.
+- Lưu trữ khác biệt cấu hình của commit cố định bb10root VoLTE Addon, hướng có thể thử nghiệm và phương án chưa dùng, kèm giải thích Trung–Anh và bản ghi nguồn đọc được bằng máy.
+- Chỉ sửa giải thích và tài liệu trên desktop; tải trọng phía điện thoại, template nhà mạng, phán đoán đăng ký, điều kiện cài/khôi phục và phạm vi nghiệm thu phần cứng giữ phiên bản gốc. Chưa build hay phát hành EXE/DMG mới.
 
-## 0.3.3-r5 · 双平台诊断与完整源码发布 · 2026-10-29
+## 0.3.3-r5 · Chẩn đoán hai nền tảng và phát hành mã nguồn đầy đủ · 2026-10-29
 
-- 逐项展示语音策略、加密状态、IMS 进程、VPN 和配置检查的当前值、要求值与建议；未读到的值不再与正常值混淆。
-- 底层逐项读取，单项失败保留其他结果；沿用原有安装条件。
-- 待处理项优先、筛选与完整说明阅读区；可复制带软件修订和编号的排查摘要，JSON 导出保留同一快照。
-- 区分未安装、运行中和读取失败；已通过的自动启动检查不再显示关闭自启动的要求。
-- 汇总 r4 的电信 `ctlte` 模板与 APN 诊断，提供相同源码构建的 Windows EXE、Mac universal2 DMG 与源码 ZIP；签名、公证和检查结果随发布附件提供。
-- 纳入此前的 Q10 竖屏演示、字幕、封面、审片证据与录制脚本；公开材料使用相对路径与显式散列清单，构建缓存留在本地。
-- 仍为实验版；打包与回归测试不代表新增机型、运营商或真实手机通话验收。
+- Hiển thị từng mục giá trị hiện tại, giá trị yêu cầu và đề xuất của kiểm tra chính sách giọng, trạng thái mã hóa, tiến trình IMS, VPN và cấu hình; giá trị chưa đọc được không còn lẫn với giá trị bình thường.
+- Đọc từng mục ở tầng dưới, một mục lỗi giữ kết quả mục khác; dùng điều kiện cài gốc.
+- Mục đang chờ ưu tiên, lọc và khu đọc giải thích đầy đủ; có thể sao chép tóm tắt xử lý kèm sửa đổi phần mềm và đánh số, xuất JSON giữ cùng snapshot.
+- Phân biệt chưa cài, đang chạy và đọc lỗi; kiểm tra tự khởi động đã pass không còn hiển thị yêu cầu tắt tự khởi động.
+- Tổng hợp template `ctlte` Telecom và chẩn đoán APN của r4, cung cấp Windows EXE, DMG Mac universal2 và ZIP mã nguồn build từ cùng mã nguồn; kết quả ký, công chứng và kiểm tra đi kèm phụ lục phát hành.
+- Đưa video demo dọc Q10 trước đây, phụ đề, ảnh bìa, bằng chứng duyệt và script ghi; tài liệu công khai dùng đường tương đối và danh sách hash tường minh, bộ nhớ đệm build ở lại local.
+- Vẫn là bản thử nghiệm; đóng gói và kiểm thử regression không đại diện cho nghiệm thu máy, nhà mạng hay gọi trên điện thoại thật mới.
 
-## 0.3.3-r4 · 本地诊断测试版 · 2026-10-29
+## 0.3.3-r4 · Bản kiểm thử chẩn đoán local · 2026-10-29
 
-- 电信试用模板补充识别 `ctlte`，保留数据实际连接、原厂配置与安装前状态检查。
-- APN 提示区分模板不匹配、匹配但未连接、状态未知；报告记录固定白名单内的 APN 名称及独立连接状态。
-- 安装前配置检查提供逐项只读结果；非默认配置不等于损坏，预检不自动删除或复位。LTE 快照不证明注册成功或实际频段。
-- 本地软件回归与打包检查不替代 Q20 电信实机复测；尚未发布或建立新的通话验收结论。
+- Template thử Telecom bổ sung nhận diện `ctlte`, giữ kết nối dữ liệu thực tế, cấu hình gốc và kiểm tra trạng thái trước khi cài.
+- Nhắc APN phân biệt template không khớp, khớp nhưng chưa kết nối, trạng thái chưa biết; báo cáo ghi tên APN trong whitelist cố định và trạng thái kết nối độc lập.
+- Kiểm tra cấu hình trước khi cài cung cấp kết quả chỉ đọc từng mục; cấu hình không mặc định không bằng hỏng, kiểm tra trước không tự xóa hay reset. Snapshot LTE không chứng minh đăng ký thành công hay băng tần thực tế.
+- Regression phần mềm local và kiểm tra đóng gói không thay kiểm tra lại Telecom Q20 trên máy thật; chưa phát hành hay thiết lập kết luận nghiệm thu cuộc gọi mới.
 
 ## 0.3.3-r3 · 2026-10-29
 
-- 自动比较各下载节点的实际样本速度，优先使用当前网络下更快的节点；失败或持续低速时切换，并保留可用进度。
-- 跨节点续传核对重叠内容，区分各节点 ETag，完整 SHA-256 校验仍为强制要求；补充 Q10 固件直连节点和已验证工具镜像。
-- 首次 Root 页面增加浏览器下载来源选择、复制链接、选择文件或粘贴路径导入固件；导入完全离线，校验成功后可继续自动准备。
-- Windows EXE 与 Mac 通用 DMG 共用下载器；手机端载荷仍为 `0.3.3`。本次不新增手机刷写或通话验收。
+- Tự so sánh tốc độ mẫu thực tế của từng node tải, ưu tiên node nhanh hơn trên mạng hiện tại; khi lỗi hay chậm kéo dài thì chuyển, và giữ tiến độ dùng được.
+- Tiếp tục qua node đối chiếu nội dung chồng lấn, phân biệt ETag từng node, kiểm chứng SHA-256 đầy đủ vẫn bắt buộc; bổ sung node direct link firmware Q10 và image công cụ đã kiểm chứng.
+- Trang Root lần đầu thêm chọn nguồn tải qua trình duyệt, sao chép link, chọn file hay dán đường dẫn để import firmware; import hoàn toàn offline, sau khi kiểm chứng thành công có thể tiếp tục chuẩn bị tự động.
+- Windows EXE và DMG Mac universal dùng chung trình tải; tải trọng phía điện thoại vẫn là `0.3.3`. Lần này không thêm flash điện thoại hay nghiệm thu cuộc gọi.
 
-从 [本次 Release](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.3.3-r3) 下载对应包与校验文件。下载细节见[首次使用指南](FIRST-RUN.md#下载中断或一直失败)。
+Tải gói và file kiểm chứng tương ứng từ [Release lần này](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.3.3-r3). Chi tiết tải xem [hướng dẫn lần đầu](FIRST-RUN.md#tải-bị-gián-đoạn-hoặc-luôn-thất-bại).
 
 ## 0.3.3-r2 · 2026-10-29
 
-修正真实 Q10 验收中发现的旧刷机目录导入障碍：目录内含大量或很深的构建文件时，可选择“只检查当前文件夹”，无需移动密钥或手写 SSH 配置。界面明确显示扫描范围；多组密钥、缺少可信手机身份或本层扫描不完整时仍停止，并在实际 Root 验证成功后才记住连接。
+Sửa trở ngại import thư mục flash cũ phát hiện trong nghiệm thu Q10 thật: khi thư mục chứa nhiều hay rất sâu file build, có thể chọn "chỉ kiểm tra thư mục hiện tại", không cần di chuyển khóa hay viết tay cấu hình SSH. Giao diện hiển thị rõ phạm vi quét; nhiều nhóm khóa, thiếu danh tính điện thoại đáng tin hay quét lớp này chưa đầy đủ thì vẫn dừng, và chỉ sau khi kiểm chứng Root thực tế thành công mới ghi nhớ kết nối.
 
-同时修复真实 QNX 文件映射导致手机授权误报不支持布局的问题：按实际文件身份核验授权文件与主机密钥，不再只比较路径文字。升级后可在授权第一步重新保存同编号脚本，保留原密钥和进度。
+Đồng thời sửa vấn đề ánh xạ file QNX thật khiến ủy quyền điện thoại báo sai bố cục không hỗ trợ: kiểm chứng file ủy quyền và khóa host theo danh tính file thực tế, không chỉ so chữ đường dẫn. Sau khi nâng cấp có thể lưu lại script cùng số hiệu ở bước ủy quyền đầu, giữ khóa gốc và tiến độ.
 
-本版仅更新桌面应用，手机端载荷仍为 `0.3.3`。Windows EXE、Mac 通用公证 DMG、哈希与实际验收范围见 [本次 Release](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.3.3-r2)。已有正常运行的手机服务可直接连接检查，无需重新 Root。
+Phiên bản này chỉ cập nhật ứng dụng desktop, tải trọng phía điện thoại vẫn là `0.3.3`. Windows EXE, DMG Mac universal đã công chứng, hash và phạm vi nghiệm thu thực tế xem [Release lần này](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.3.3-r2). Service điện thoại đang chạy bình thường có thể kết nối kiểm tra trực tiếp, không cần Root lại.
 
 ## 0.3.3-r1 · 2026-10-29
 
-本版整合全部本地开发分支。桌面版本为 `0.3.3-r1`，手机端载荷为 `0.3.3`，继续作为实验性预发布提供。
+Phiên bản này tích hợp toàn bộ nhánh phát triển local. Phiên bản desktop là `0.3.3-r1`, tải trọng phía điện thoại là `0.3.3`, tiếp tục cung cấp dưới dạng pre-release thử nghiệm.
 
-- **连接手机**：用“连接手机 / 连接帮助”引导检查 USB、网络、手机身份、登录授权和有效 Root。可选择原刷机文件夹恢复个人材料，SSH 路径及别名放入高级设置；连接失败不会自动进入首次 Root。
-- **继续未完成的操作**：重新打开时复查上次成功连接；保留未完成授权的原密钥、请求编号和步骤，已完成的镜像准备可重新校验后继续。刷写结果不明确时仍暂停。
-- **下载恢复**：固定材料支持断点续传、有限重试、大小与速度进度，以及可操作的失败提示。服务器不支持续传时安全重新下载；完成后仍必须通过 SHA-256 校验，失败缓存不会作为有效材料使用。
-- **桌面控件**：统一按钮、输入框、下拉框、标签页、进度条和滚动条样式，优化紧凑窗口及向导页面的滚动，保留原生键盘和控件行为。
-- **社区研究**：增加有来源和适用范围的社区记录，以及只读来电配置诊断；在“更多 → 社区研究与适配进展”和导出报告中查看。社区案例不等于本项目实机验收。
-- **兼容性保护**：未验证的机型或运营商组合要求关闭自动启动并手动启动；Passport 的安装、启动和自动恢复保持暂停，直到提供器生命周期得到验证。实验选项不能绕过该限制。
-- **发布整合**：保留此前 Mac 连接诊断、原生 Q10 Root 实验入口、IMS 启动和验收修正；合并历史分支时保留后续修复，更新中英文使用说明。
-- **跨平台修复**：修复 Mac 向导内容缩短后的旧滚动范围，为隔离构建补齐 SSL 动态库路径及子进程传递，并显式打包 SSL/crypto 库；公证前先运行不依赖构建环境的离线应用自检。
+- **Kết nối điện thoại**: dùng "kết nối điện thoại / trợ giúp kết nối" hướng dẫn kiểm tra USB, mạng, danh tính điện thoại, ủy quyền đăng nhập và Root hợp lệ. Có thể chọn thư mục flash gốc để khôi phục tài liệu cá nhân, đường SSH và bí danh đưa vào cài đặt nâng cao; kết nối lỗi không tự vào Root lần đầu.
+- **Tiếp tục thao tác chưa xong**: khi mở lại kiểm tra lại lần kết nối thành công trước; giữ khóa gốc, số hiệu yêu cầu và bước của ủy quyền chưa xong, chuẩn bị image đã xong có thể kiểm chứng lại rồi tiếp tục. Khi kết quả flash không rõ thì vẫn tạm dừng.
+- **Khôi phục tải xuống**: tài liệu cố định hỗ trợ tiếp tục ngắt quãng, thử lại có giới hạn, tiến độ kích thước và tốc độ, cùng nhắc lỗi có thể thao tác. Khi máy chủ không hỗ trợ tiếp tục thì tải lại an toàn; sau khi xong vẫn phải qua kiểm chứng SHA-256, bộ nhớ đệm lỗi không dùng làm tài liệu hợp lệ.
+- **Control giao diện**: thống nhất kiểu nút, ô nhập, dropdown, tab, thanh tiến độ và thanh cuộn, tối ưu cuộn cửa sổ gọn và trang hướng dẫn, giữ hành vi bàn phím và control gốc.
+- **Nghiên cứu cộng đồng**: thêm bản ghi cộng đồng có nguồn và phạm vi áp dụng, cùng chẩn đoán cấu hình cuộc gọi đến chỉ đọc; xem trong "thêm → nghiên cứu cộng đồng và tiến độ thích ứng" và báo cáo xuất. Trường hợp cộng đồng không bằng nghiệm thu trên máy thật của dự án này.
+- **Bảo vệ tương thích**: tổ hợp máy hay nhà mạng chưa kiểm chứng yêu cầu tắt tự khởi động và khởi động thủ công; cài, khởi động và tự khôi phục của Passport giữ tạm dừng, cho tới khi vòng đời provider được kiểm chứng. Tùy chọn thử nghiệm không thể vòng qua giới hạn này.
+- **Tích hợp phát hành**: giữ chẩn đoán kết nối Mac trước đây, lối vào thử nghiệm Root Q10 gốc, khởi động IMS và sửa nghiệm thu; khi hợp nhất nhánh lịch sử giữ bản sửa tiếp theo, cập nhật hướng dẫn sử dụng Trung–Anh.
+- **Sửa liên nền tảng**: sửa phạm vi cuộn cũ sau khi nội dung hướng dẫn Mac ngắn lại, bổ sung đường thư viện động SSL và truyền tiến trình con cho build cô lập, và đóng gói tường minh thư viện SSL/crypto; trước khi công chứng chạy tự kiểm tra ứng dụng offline không phụ thuộc môi trường build.
 
-### 下载和更新
+### Tải xuống và cập nhật
 
-从 [本次 Release](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.3.3-r1) 获取 Windows x64 EXE、Mac Apple Silicon / Intel 通用 DMG 或公开源码 ZIP，并核对各自的 SHA-256。构建、自检、公证和最终检查结果随 Release 提供。
+Lấy Windows x64 EXE, DMG Mac Apple Silicon / Intel universal hay ZIP mã nguồn công khai từ [Release lần này](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.3.3-r1), và đối chiếu SHA-256 của từng gói. Kết quả build, tự kiểm tra, công chứng và kiểm tra cuối đi kèm Release.
 
-已有正常通话服务时，更新桌面应用后先连接并检查手机状态。不要为更新桌面而重新 Root 或刷机；手机载荷升级需要另行预检和确认。个人密钥与连接材料不在发布包中。
+Khi đã có dịch vụ gọi bình thường, sau khi cập nhật ứng dụng desktop thì kết nối và kiểm tra trạng thái điện thoại trước. Đừng Root lại hay flash lại chỉ để cập nhật desktop; nâng cấp tải trọng điện thoại cần kiểm tra trước và xác nhận riêng. Khóa cá nhân và tài liệu kết nối không nằm trong gói phát hành.
 
-### 验证范围
+### Phạm vi kiểm chứng
 
-本次检查覆盖源码回归、公开文件白名单与散列、两平台打包资源和离线应用自检；最终结果以 Release 的验收附件为准。Windows EXE 未做 Authenticode 签名。Mac 包沿用 Developer ID 签名、Apple 公证及附加票据流程。
+Lần kiểm tra này bao phủ regression mã nguồn, whitelist và hash file công khai, tài nguyên đóng gói hai nền tảng và tự kiểm tra ứng dụng offline; kết quả cuối lấy phụ lục nghiệm thu của Release làm chuẩn. Windows EXE chưa ký Authenticode. Gói Mac dùng ký Developer ID, công chứng Apple và quy trình đính kèm ticket.
 
-本次发布不新增手机首刷、持久授权、重启、通话、长时间稳定性或 Intel 实机运行的验收。先前 Q10 / 联通及 Mac r5 的实机记录保留其原有版本和范围，不能代替 `0.3.3` 载荷验收。Q20 / Passport 不可使用 Q10 首刷镜像。
+Bản phát hành này không thêm nghiệm thu flash lần đầu trên điện thoại, ủy quyền bền, khởi động lại, gọi điện, ổn định lâu dài hay chạy thực tế trên Intel. Bản ghi trên máy thật Q10 / Unicom và Mac r5 trước đây giữ phiên bản và phạm vi gốc, không thể thay nghiệm thu tải trọng `0.3.3`. Q20 / Passport không được dùng image flash lần đầu của Q10.
 
 ## 0.3.2-r6 · 2026-10-29
 
-修复 Mac Root 检测与 USB 诊断，补齐三种手机状态的连接指引，集成 macOS 14+ 原生 Q10 首次准备和分阶段刷写实验入口，并修复 Windows 测试的权限及控制台编码兼容性。详情及原始验证范围见 [r6 Release](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.3.2-r6)。
+Sửa phát hiện Root Mac và chẩn đoán USB, bổ sung hướng dẫn kết nối cho ba trạng thái điện thoại, tích hợp lối vào thử nghiệm chuẩn bị lần đầu Q10 gốc macOS 14+ và flash theo giai đoạn, và sửa tương thích quyền và mã hóa console của kiểm thử Windows. Chi tiết và phạm vi kiểm chứng gốc xem [Release r6](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.3.2-r6).

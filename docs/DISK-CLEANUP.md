@@ -1,50 +1,50 @@
-# 电脑磁盘占用与手动清理
+# Dung lượng đĩa máy tính và dọn dẹp thủ công
 
-**手动清理适用于 r42 及后续版本；r43 EXE / DMG 已包含下方自动复用和清理改动。**
+**Dọn dẹp thủ công áp dụng cho r42 trở lên; EXE / DMG r43 đã gồm các thay đổi tự dùng lại và dọn dẹp bên dưới.**
 
-## 保存位置
+## Vị trí lưu
 
-| 使用方式 | 个人材料根目录 | 下载缓存 |
+| Cách dùng | Thư mục gốc tài liệu cá nhân | Bộ nhớ đệm tải xuống |
 | --- | --- | --- |
 | Windows EXE | `%LOCALAPPDATA%\bb10-volte\private` | `%LOCALAPPDATA%\bb10-volte\private\downloads` |
-| macOS 应用 | `~/Library/Application Support/bb10-volte/private` | `~/Library/Application Support/bb10-volte/private/downloads` |
-| 源码运行 | 项目目录下的 `private/` | 项目目录下的 `downloads/` |
+| Ứng dụng macOS | `~/Library/Application Support/bb10-volte/private` | `~/Library/Application Support/bb10-volte/private/downloads` |
+| Chạy từ mã nguồn | `private/` trong thư mục dự án | `downloads/` trong thư mục dự án |
 
-Windows 按 **Win + R**，粘贴路径后回车即可打开，以 `%LOCALAPPDATA%` 实际展开的位置为准。Mac 在 Finder 按 **Shift + Command + G**，粘贴路径。
+Trên Windows nhấn **Win + R**, dán đường dẫn rồi Enter là mở, lấy vị trí `%LOCALAPPDATA%` triển khai thực tế làm chuẩn. Trên Mac nhấn **Shift + Command + G** trong Finder rồi dán đường dẫn.
 
-桌面版可以在「更多 → 存储位置与磁盘清理」，以及首次使用和系统升级里的同名按钮，另行选择一个文件夹。之后开始的自动下载写入该文件夹下的 `downloads`，新的 Root / 系统升级准备写入该文件夹下的 `root-kit-<编号>`。不选择时仍用上表的位置。已有文件不会搬走，正在进行的下载、准备或刷写也不会改道。所选文件夹不存在、是链接或不能写时，这些操作继续使用原来的位置，连接、安装和状态查看不受影响。清理列表按用途和大小逐项勾选，默认都不勾；密钥、连接、日志和刷写记录不会出现在列表里。Root 刷写完成，以及原版系统写入完成并等待开机时，会打开同一窗口且只列出这一次的内容，默认按钮是「不清理」。
+Bản desktop có thể chọn một thư mục khác ở "Thêm → Vị trí lưu trữ & dọn dẹp đĩa", cũng như nút cùng tên trong lần đầu sử dụng và nâng cấp hệ thống. Các lượt tải tự động bắt đầu sau đó ghi vào `downloads` trong thư mục đó, lần chuẩn bị Root / nâng cấp hệ thống mới ghi vào `root-kit-<số hiệu>` trong thư mục đó. Không chọn thì vẫn dùng vị trí trong bảng trên. File hiện có không bị chuyển đi, lượt tải, chuẩn bị hay flash đang chạy cũng không bị đổi hướng. Khi thư mục đã chọn không tồn tại, là liên kết hoặc không ghi được, các thao tác này tiếp tục dùng vị trí ban đầu, kết nối, cài đặt và xem trạng thái không bị ảnh hưởng. Danh sách dọn dẹp cho chọn từng mục theo mục đích và kích thước, mặc định không chọn mục nào; khóa, kết nối, nhật ký và bản ghi flash không xuất hiện trong danh sách. Khi flash Root hoàn tất, và khi việc ghi hệ thống gốc hoàn tất và đang chờ khởi động, sẽ mở cùng cửa sổ và chỉ liệt kê nội dung của lần đó, nút mặc định là "Không dọn dẹp".
 
-## 可以删除哪些内容
+## Nội dung nào được xóa
 
-先关闭所有 bb10-volte 程序、驱动安装窗口和刷写窗口。**正在刷机、刷写中断、手机还没有正常开机或结果不明时，保留 Root 和升级材料，先处理恢复。**
+Đóng hết mọi chương trình bb10-volte, cửa sổ cài driver và cửa sổ flash trước. **Khi đang flash, flash bị gián đoạn, điện thoại chưa bật bình thường hay kết quả chưa rõ, hãy giữ tài liệu Root và nâng cấp, xử lý khôi phục trước.**
 
-如果能确认**只是电脑端下载、解包或构建失败，从未开始手机刷写**，可以删除该失败包的 `stock`、`images`、`stock-upgrade` 子目录后重新准备，同样保留根目录的密钥和日志。无法确认是否已刷写时，按上面的恢复要求保留材料。
+Nếu xác nhận được **chỉ là tải xuống, giải nén hay build phía máy tính thất bại, chưa từng bắt đầu flash điện thoại**, có thể xóa các thư mục con `stock`, `images`, `stock-upgrade` của gói thất bại đó rồi chuẩn bị lại, vẫn giữ khóa và nhật ký ở thư mục gốc. Khi không xác nhận được đã flash hay chưa, giữ tài liệu theo yêu cầu khôi phục ở trên.
 
-以下路径均相对于上表的个人材料根目录；表中 Root 包的完成条件之外，也适用上述“确认从未开始刷写”的失败准备情况：
+Các đường dẫn dưới đây đều tương đối so với thư mục gốc tài liệu cá nhân trong bảng trên; ngoài điều kiện hoàn thành của gói Root trong bảng, cũng áp dụng cho trường hợp chuẩn bị thất bại "xác nhận chưa từng bắt đầu flash" ở trên:
 
-| 路径 | 删除条件及影响 |
+| Đường dẫn | Điều kiện xóa và ảnh hưởng |
 | --- | --- |
-| `downloads/` | 下载缓存，可删除内容或整个子目录。包括固件压缩包、工具包、`.partial`、旧 `.invalid-*` 和 `.importing`；以后需要时会重新下载，未完成的下载进度会丢失。源码用户的缓存位置见上表。 |
-| `root-kit/stock/`、`root-kit-*/stock/` | 解包后的原厂固件。手机已正常启动、Root 和连接已确认，不需要继续升级或恢复时可删；再次准备需要重新解包。 |
-| `root-kit/images/`、`root-kit-*/images/` | Root 镜像与构建中间文件，通常是占用最大的部分。适用上述相同条件；删除后不能继续使用这份镜像刷写。 |
-| `root-kit/stock-upgrade/`、`root-kit-*/stock-upgrade/` | Mac 升级用的签名分区，同样只在升级、Root、开机和连接均完成且无需恢复后删除。 |
-| `windows-usb/`、`windows-usb-*` | 解包的驱动安装材料。驱动安装已结束且不需要排查安装日志时可删；不会卸载已装入 Windows 的驱动。后续重新安装需要重新准备。 |
+| `downloads/` | Bộ nhớ đệm tải xuống, có thể xóa nội dung hoặc cả thư mục con. Gồm gói firmware, gói công cụ, `.partial`, `.invalid-*` cũ và `.importing`; khi cần sẽ tải lại, tiến độ tải chưa xong sẽ mất. Vị trí cache của người dùng mã nguồn xem bảng trên. |
+| `root-kit/stock/`, `root-kit-*/stock/` | Firmware gốc đã giải nén. Điện thoại đã bật bình thường, Root và kết nối đã xác nhận, không cần nâng cấp hay khôi phục tiếp thì có thể xóa; lần chuẩn bị sau cần giải nén lại. |
+| `root-kit/images/`, `root-kit-*/images/` | Image Root và file trung gian của quá trình build, thường là phần chiếm nhiều dung lượng nhất. Áp dụng cùng điều kiện trên; sau khi xóa không thể dùng image này để flash tiếp. |
+| `root-kit/stock-upgrade/`, `root-kit-*/stock-upgrade/` | Phân vùng đã ký dùng cho nâng cấp trên Mac, cũng chỉ xóa sau khi nâng cấp, Root, bật máy và kết nối đều xong và không cần khôi phục. |
+| `windows-usb/`, `windows-usb-*` | Tài liệu cài driver đã giải nén. Có thể xóa sau khi cài driver xong và không cần tra nhật ký cài đặt; không gỡ driver đã cài vào Windows. Lần cài sau cần chuẩn bị lại. |
 
-`root-kit-*` 和 `windows-usb-*` 中的 `*` 表示随机后缀，例如 `root-kit-a1b2c3d4e5f6`。**请打开这些目录，仅按上表删除对应子目录，不要照着通配符批量删除整个 Root 包。**
+`*` trong `root-kit-*` và `windows-usb-*` nghĩa là hậu tố ngẫu nhiên, ví dụ `root-kit-a1b2c3d4e5f6`. **Hãy mở các thư mục này, chỉ xóa thư mục con tương ứng theo bảng trên, đừng xóa hàng loạt cả gói Root theo ký tự đại diện.**
 
-**必须保留** `q10_root_rsa`、`q10_host_rsa` 及各自 `.pub`、`ssh_config`、`known_hosts`、连接配置、原始备份、`setup-state.json`、`firmware-upgrade.json`、构建/刷写日志和其他记录。不要删除整个 `private` 或 `root-kit*`，也不要靠删除 `root-flash.lock` 解除未确认的刷写状态。这些文件体积很小，丢失密钥可能导致电脑无法再连接已 Root 的手机。
+**Phải giữ** `q10_root_rsa`, `q10_host_rsa` và file `.pub` tương ứng, `ssh_config`, `known_hosts`, cấu hình kết nối, bản sao lưu gốc, `setup-state.json`, `firmware-upgrade.json`, nhật ký build/flash và các bản ghi khác. Đừng xóa toàn bộ `private` hay `root-kit*`, cũng đừng xóa `root-flash.lock` để gỡ trạng thái flash chưa xác nhận. Các file này rất nhỏ, mất khóa có thể làm máy tính không kết nối được nữa với điện thoại đã Root.
 
-Windows 单文件 EXE 运行时还会解包到 `%TEMP%\_MEI...`，正常退出会自动清理。异常退出可能残留；`_MEI` 也被其他软件使用，不能一概删除。只处理已确认属于 bb10-volte 且所有相关进程已退出的目录，例如其中 `project.json` 的 `name` 是 `bb10-volte`。浏览器下载的固件、重复 EXE/DMG 则保存在用户自行选择的位置，常见为系统“下载”文件夹，不在程序缓存的自动管理范围内。
+EXE Windows một file khi chạy còn giải nén vào `%TEMP%\_MEI...`, thoát bình thường sẽ tự dọn. Thoát bất thường có thể để lại; `_MEI` cũng được phần mềm khác dùng, không được xóa tất cả. Chỉ xử lý thư mục đã xác nhận thuộc về bb10-volte và mọi tiến trình liên quan đã thoát, ví dụ `project.json` trong đó có `name` là `bb10-volte`. Firmware tải bằng trình duyệt, EXE/DMG trùng lặp thì nằm ở vị trí do người dùng tự chọn, thường là thư mục "Tải xuống" của hệ thống, không nằm trong phạm vi quản lý tự động của bộ nhớ đệm chương trình.
 
-## 后续源码的改动
+## Thay đổi trong mã nguồn sau này
 
-- 重复准备前，核对完整型号、平台、配方、两份成品镜像、原厂固件及个人密钥；一致时复用已有目录，复用检查先于新构建的剩余空间要求。完整且配方一致的旧记录也能接续；无法证明匹配的旧包不自动删除。已开始刷写、已刷写或状态不明的记录不重置。
-- 同一材料目录只允许一个准备任务；下载和导入继续使用文件锁。崩溃后锁由系统释放。
-- 失败的新构建清理本次的 `stock`、`images`、`autoroot` 大文件，保留根目录中的密钥、连接文件和失败日志。下次准备也检查带本程序管理标记的中断构建；旧版无标记目录留给用户按上表清理。
-- 成功后删除已校验完的分区中间文件，保留原厂固件和两份成品镜像。典型 Q10 旧包仅中间文件就约 9 GB；实际释放量随型号而变，不代表新构建不需要临时空间。
-- 已有完整固件时，重复导入只校验，不再生成完整导入副本。导入/下载成功后清理对应文件的冗余续传进度；失败校验只保留小型记录，不再积累多份损坏固件。可继续使用的下载进度仍保留。
-- Windows Q20 原厂 EXE 与缓存相同且文件系统支持时使用硬链接，共享一份数据；不支持则复制。删除一个名称不影响另一个，空间在最后一个硬链接删除后才释放。
-- 驱动准备先校验并复用已有安装材料；新准备的失败输出和成功后的解包中间文件会清理。安装时仍执行原有散列与签名检查。
-- “首次使用与连接帮助”和“手机系统升级”新增“存储位置与磁盘清理”，显示本机实际目录。
+- Trước khi chuẩn bị lặp lại, đối chiếu đầy đủ mẫu máy, nền tảng, công thức, hai image thành phẩm, firmware gốc và khóa cá nhân; nếu khớp thì dùng lại thư mục hiện có, bước kiểm tra dùng lại chạy trước yêu cầu dung lượng trống còn lại của lần build mới. Bản ghi cũ đầy đủ và công thức khớp cũng có thể tiếp nối; gói cũ không chứng minh được khớp thì không tự xóa. Bản ghi đã bắt đầu flash, đã flash hay trạng thái chưa rõ thì không đặt lại.
+- Một thư mục tài liệu chỉ cho phép một nhiệm vụ chuẩn bị; tải xuống và nhập tiếp tục dùng khóa file. Sau khi crash, khóa được hệ thống giải phóng.
+- Lần build mới thất bại sẽ dọn các file lớn `stock`, `images`, `autoroot` của lần đó, giữ khóa, file kết nối và nhật ký lỗi ở thư mục gốc. Lần chuẩn bị sau cũng kiểm tra bản build dở có dấu quản lý của chương trình này; thư mục bản cũ không có dấu thì để người dùng dọn theo bảng trên.
+- Sau khi thành công, xóa file trung gian của phân vùng đã kiểm chứng xong, giữ firmware gốc và hai image thành phẩm. Gói Q10 cũ điển hình chỉ riêng file trung gian đã khoảng 9 GB; lượng giải phóng thực tế tùy mẫu máy, không có nghĩa lần build mới không cần không gian tạm.
+- Khi đã có firmware đầy đủ, lần nhập lặp lại chỉ kiểm chứng, không tạo thêm bản sao nhập đầy đủ. Sau khi nhập/tải thành công, dọn tiến độ tiếp tục dư thừa của file tương ứng; kiểm chứng thất bại chỉ giữ bản ghi nhỏ, không tích nhiều firmware hỏng. Tiến độ tải còn dùng được vẫn giữ.
+- EXE gốc Windows Q20 và cache giống nhau mà filesystem hỗ trợ thì dùng hard link, chia sẻ một bản dữ liệu; không hỗ trợ thì sao chép. Xóa một tên không ảnh hưởng tên còn lại, dung lượng chỉ giải phóng khi hard link cuối cùng bị xóa.
+- Việc chuẩn bị driver kiểm chứng và dùng lại tài liệu cài đặt đã có trước; đầu ra thất bại của lần chuẩn bị mới và file trung gian giải nén sau khi thành công sẽ được dọn. Khi cài đặt vẫn thực hiện kiểm tra hàm băm và chữ ký như cũ.
+- "Lần đầu sử dụng & trợ giúp kết nối" và "Nâng cấp hệ thống điện thoại" thêm mục "Vị trí lưu trữ & dọn dẹp đĩa", hiển thị thư mục thực tế trên máy.
 
-这些是电脑端离线准备改动，不代表新增手机实测或改变任何型号、运营商的验收结果。
+Đây là các thay đổi chuẩn bị offline phía máy tính, không có nghĩa có thêm nghiệm thu trên máy thật hay thay đổi kết quả nghiệm thu của bất kỳ mẫu máy, nhà mạng nào.

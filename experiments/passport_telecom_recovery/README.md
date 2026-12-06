@@ -1,40 +1,40 @@
-> Historical research only. Not installed by r20 desktop or mobile. Current service uses the reviewed unified r18 payload.
+> Chỉ để nghiên cứu lịch sử. Không được cài bởi bản desktop hay bản di động r20. Dịch vụ hiện tại dùng payload thống nhất r18 đã rà soát.
 
-# Passport 电信重启恢复
+# Khôi phục sau khi khởi động lại trên Passport Telecom
 
-本轮基线为 Cursor 已部署并在 Passport SQW100-4 上跑通的电信方案。先从手机完整备份 304 个文件，逐项核验原清单的 15 个载荷文件。原控制包装器 SHA-256 为 `e1206f67ca8a48100de53a68523c65c22448e0728b92bfcb1e12f627cf729eb7`，本轮仅更新该 Python 包装器，其余 14 项载荷包括原生模块、IMS 组件、软件加密驱动、配置请求和启动 shell 均保持原字节。
+Baseline lần này là phương án Telecom đã được Cursor triển khai và chạy thông trên Passport SQW100-4. Trước tiên sao lưu đầy đủ 304 file từ điện thoại, kiểm tra từng mục trong 15 file payload của danh sách gốc. Wrapper điều khiển gốc có SHA-256 là `e1206f67ca8a48100de53a68523c65c22448e0728b92bfcb1e12f627cf729eb7`, lần này chỉ cập nhật wrapper Python đó, 14 mục payload còn lại gồm module gốc, thành phần IMS, driver mã hóa phần mềm, yêu cầu cấu hình và shell khởi động đều giữ nguyên từng byte.
 
-## 漏项与恢复顺序
+## Mục thiếu và thứ tự khôi phục
 
-原电信流程仍是 1,800 秒手动测试。到期后它按设计停止 IMS，恢复 DCA 来源及 UE0/voice0，并清除数据优先标记。电信既不在自动启动许可名单中，自动配置函数也没有接入电信的冷启动快速路径。因此手动测试成功不等于之后可以长期运行或在重启后自动恢复。
+Quy trình Telecom gốc vẫn là kiểm tra thủ công trong 1.800 giây. Hết hạn, nó dừng IMS theo thiết kế, khôi phục nguồn DCA và UE0/voice0, đồng thời xóa cờ ưu tiên dữ liệu. Telecom vừa không nằm trong danh sách cho phép tự khởi động, hàm cấu hình tự động cũng chưa nối vào đường khởi động lạnh nhanh của Telecom. Vì vậy kiểm tra thủ công thành công không đồng nghĩa với việc sau đó chạy lâu dài được hay tự khôi phục sau khi khởi động lại.
 
-这次重启的现场状态为：SIM 归属 460-11，UE0，GSM/460-00 紧急服务，无自有 IMS；软件提供器已被正常重启清除。独立名称工作进程已在新开机周期运行，但它正确地没有给其他服务网络强行套用“中国电信”。名称补丁没有修改无线电或 IMS 参数。
+Trạng thái tại chỗ của lần khởi động lại này là: SIM thuộc 460-11, UE0, dịch vụ khẩn cấp GSM/460-00, không có IMS riêng; provider phần mềm đã bị khởi động lại bình thường xóa sạch. Tiến trình tên độc lập đã chạy trong chu kỳ bật máy mới, nhưng nó đã không ép “中国电信” lên mạng dịch vụ khác một cách đúng đắn. Bản vá tên không sửa tham số radio hay IMS.
 
-先核对并归档已恢复的旧运行记录，重新保存四份 DCA 原文到电脑并核验散列，通过 Cursor 原来的 DCA 流程写入数据优先。机主再从电源菜单正常重启，让 Passport 基带重新读取 UE1。本轮没有把飞行模式当作基带冷启动。冷启动后已恢复 460-11 正常 LTE，名称进程自行恢复“中国电信”。
+Trước tiên đối chiếu và lưu trữ bản ghi chạy cũ đã khôi phục, lưu lại bốn file DCA gốc lên máy tính và kiểm tra hàm băm, ghi ưu tiên dữ liệu qua quy trình DCA gốc của Cursor. Chủ máy khởi động lại bình thường từ menu nguồn để baseband của Passport đọc lại UE1. Lần này không coi chế độ máy bay là khởi động lạnh cho baseband. Sau khởi động lạnh đã khôi phục LTE bình thường 460-11, tiến trình tên tự khôi phục “中国电信”.
 
-## 包装器改动
+## Thay đổi wrapper
 
-- 将电信基础配置加入“可凭实机回执授权”的自动启动范围，继续要求双向通话、双方声音、LTE 和完整 SIP 对话回执；不预先写入成功标志。
-- 电信回执增加当前 SIM 指纹约束。自动配置前再次核对回执、持久化标记、DCA 备份计划及当前 SIM；同一运营商的另一张卡也不能沿用当前卡的回执。
-- 自动管理器先将公共 prepare_connection 的最早电信调用接到 Passport 流程，再在配置阶段调用原来已经跑通的 `telecom_ensure_lte` 冷启动快速路径，并将 DCA 恢复计划写入本次 journal。底层连接、原生 IMS 补丁和 APN 配置保持原方案。
-- 手动验证仍使用有期限的测试模式。人工验收后启用已有 AutoRoot v4 入口，正常重启后的正式管理器走原自动服务路径，不创建手动测试 deadline 或手动 watchdog。停止时仍按原有归属检查恢复配置并保留软件提供器到正常重启，不在线卸载提供器。
+- Đưa cấu hình cơ bản của Telecom vào phạm vi tự khởi động “có thể cấp phép bằng biên nhận máy thật”, tiếp tục yêu cầu biên nhận cuộc gọi hai chiều, âm thanh hai bên, LTE và hội thoại SIP đầy đủ; không ghi trước cờ thành công.
+- Biên nhận Telecom thêm ràng buộc vân tay của SIM hiện tại. Trước khi cấu hình tự động, kiểm tra lại biên nhận, cờ bền vững, kế hoạch sao lưu DCA và SIM hiện tại; một SIM khác của cùng nhà mạng cũng không được dùng chung biên nhận của SIM này.
+- Trình quản lý tự động trước tiên nối lệnh gọi Telecom sớm nhất của `prepare_connection` công cộng sang quy trình Passport, rồi ở giai đoạn cấu hình gọi đường khởi động lạnh nhanh `telecom_ensure_lte` vốn đã chạy thông, đồng thời ghi kế hoạch khôi phục DCA vào journal lần này. Kết nối tầng dưới, bản vá IMS gốc và cấu hình APN giữ nguyên phương án gốc.
+- Kiểm tra thủ công vẫn dùng chế độ kiểm tra có hạn. Sau khi người dùng nghiệm thu, bật cổng AutoRoot v4 hiện có, trình quản lý chính thức sau khi khởi động lại bình thường đi theo đường dịch vụ tự động gốc, không tạo deadline kiểm tra thủ công hay watchdog thủ công. Khi dừng vẫn khôi phục cấu hình theo kiểm tra thuộc quyền gốc và giữ provider phần mềm tới khi khởi động lại bình thường, không gỡ provider khi đang trực tuyến.
 
-这套独立现场恢复只覆盖本机当前验收的电信卡。其他会话的通用换卡调度器和 Windows/Mac 程序整合是另一项工作，不在本轮直接改写。
+Bộ khôi phục tại chỗ độc lập này chỉ bao quát SIM Telecom đã nghiệm thu trên máy này. Bộ lập lịch đổi SIM chung của các phiên khác và tích hợp chương trình Windows/Mac là công việc khác, không viết lại trực tiếp trong lần này.
 
-## 验收
+## Nghiệm thu
 
-当前进度、配置散列和实际通话／重启结果见 [现场记录](../../materials/passport-telecom-recovery-2026-10-31.json)。在记录完成前，手动 IMS 注册不等于双向通话或自动重启验收通过。
+Tiến độ hiện tại, hàm băm cấu hình và kết quả gọi thoại/khởi động lại thực tế xem tại [bản ghi tại chỗ](../../materials/passport-telecom-recovery-2026-10-31.json). Trước khi bản ghi hoàn tất, đăng ký IMS thủ công không đồng nghĩa với vượt qua nghiệm thu gọi thoại hai chiều hay tự khởi động lại.
 
 ```powershell
 python -m unittest discover -s experiments/passport_telecom_recovery -p 'test_passport_*.py' -v
 ```
 
-57 项检查包括原有提供器保留、未知进程和配置保护，以及电信自动启动、旧 lease 到期不影响自动管理器、同运营商换卡拒绝和 DCA 计划归属。真实重启和声音仍须以机主与现场信令为准。
+57 kiểm tra gồm giữ provider gốc, bảo vệ tiến trình và cấu hình lạ, cùng tự khởi động Telecom, lease cũ hết hạn không ảnh hưởng trình quản lý tự động, từ chối đổi SIM cùng nhà mạng và thuộc quyền của kế hoạch DCA. Khởi động lại thật và âm thanh vẫn lấy chủ máy và tín hiệu tại chỗ làm chuẩn.
 
-第一轮自动尝试已触发，但遗漏公共函数的最早电信分支，进入原生 IMS 被动等待；在任何提供器／IMS 配置前由电脑停止，保留该轮未通过的记录。第二版补上该分支，并直接用公共 prepare_connection 的实际源码增加回归检查。第二版已通过实际菜单重启：新管理器由 autoroot-v4-addon 启动，管理器至注册在线为 36.334 秒，电脑启动次数为 0。它没有当前开机周期的手动 lease 或 watchdog；全机开机耗时未测。
+Lần thử tự động đầu tiên đã kích hoạt nhưng bỏ sót nhánh Telecom sớm nhất của hàm công cộng, rơi vào chờ bị động của IMS gốc; máy tính dừng lại trước mọi cấu hình provider/IMS, giữ lại bản ghi chưa đạt của lần đó. Bản thứ hai bổ sung nhánh đó, đồng thời dùng trực tiếp mã nguồn thực tế của `prepare_connection` công cộng để thêm kiểm tra hồi quy. Bản thứ hai đã vượt qua khởi động lại bằng menu thực tế: trình quản lý mới do autoroot-v4-addon khởi động, thời gian từ trình quản lý tới đăng ký trực tuyến là 36,334 giây, số lần máy tính khởi động là 0. Nó không có lease thủ công hay watchdog trong chu kỳ bật máy hiện tại; tổng thời gian bật máy chưa đo.
 
-重启后检查到 omadm 来源回到已备份的原始缺失字段状态，其余三份来源仍为自有 data_centric 内容。它们均满足 Cursor 原计划检查器允许的“原文或自有应用内容”；原生 UE 值为 1，正常电信 LTE 与 IMS 在线。观察脚本据此回报实际状态，没有为满足过严断言而重新写入 DCA。
+Sau khi khởi động lại, kiểm tra thấy nguồn omadm đã về trạng thái trường thiếu gốc đã sao lưu, ba nguồn còn lại vẫn là nội dung data_centric riêng. Tất cả đều thỏa điều kiện “nội dung gốc hoặc nội dung ứng dụng riêng” mà bộ kiểm tra trong kế hoạch gốc của Cursor cho phép; giá trị UE gốc là 1, LTE Telecom bình thường và IMS trực tuyến. Script quan sát báo cáo trạng thái thực tế theo đó, không ghi lại DCA để thỏa assertion quá chặt.
 
-最终验收：正常重启后，由开机入口自动注册，随后拔 USB 完成呼入、呼出、双方声音及 LTE 验收，名称由机主确认正确。信令接听后分别约 5.872／13.741 秒，55 个采样均为 LTE。原手动期限为本地 16:16:57；16:17:40 再检查时，仍为同一自动管理器和同一原生 IMS 进程，保持 connected／200 OK 和 LTE，当前目录没有 lease 或 watchdog。此时自动进程运行约 13 分钟，不能表述为完成了 30 分钟自动服务浸泡测试。
+Nghiệm thu cuối: sau khi khởi động lại bình thường, cổng bật máy tự đăng ký, sau đó rút USB để hoàn tất nghiệm thu gọi đến, gọi đi, âm thanh hai bên và LTE, tên do chủ máy xác nhận là đúng. Sau khi tín hiệu bắt máy, thời gian lần lượt khoảng 5,872/13,741 giây, 55 mẫu đều là LTE. Hạn thủ công gốc là 16:16:57 giờ địa phương; kiểm tra lại lúc 16:17:40 vẫn là cùng trình quản lý tự động và cùng tiến trình IMS gốc, giữ connected/200 OK và LTE, thư mục hiện tại không có lease hay watchdog. Lúc này tiến trình tự động đã chạy khoảng 13 phút, không được diễn đạt là đã hoàn tất kiểm tra ngâm dịch vụ tự động 30 phút.
 
-最终私有快照为 365 文件、8,929,918 字节，下载后全部散列通过。完整 SIP 和身份文件只保存在私有目录；公开记录只含脱敏结论和参数。
+Snapshot riêng cuối cùng gồm 365 file, 8.929.918 byte, tải về xong tất cả hàm băm đều đạt. SIP đầy đủ và file danh tính chỉ lưu trong thư mục riêng; bản ghi công khai chỉ chứa kết luận và tham số đã ẩn thông tin nhạy cảm.

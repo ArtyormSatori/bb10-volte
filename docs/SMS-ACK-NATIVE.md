@@ -1,77 +1,77 @@
-# MT 短信 ACK 原生关联修复候选
+# Ứng cử viên sửa liên kết ACK gốc của MT SMS
 
-**r14 发布范围：** 服务启用原生 MT ACK 关联修复。Q20／联通与 Passport／移动的原生短短信、两段长短信、相同内容两条独立消息、无重复观察及双向短通话已通过。完整范围见[实机验收](SMS-ROOT-ACCEPTANCE-2026-11-01.md)。离线验证器仍只证明指令和 ELF 条件，构造器默认保留语音模式供显式比较。
+**Phạm vi phát hành r14:** dịch vụ bật sửa liên kết ACK gốc của MT. SMS ngắn gốc, SMS dài hai đoạn, hai tin nhắn độc lập cùng nội dung, không quan sát thấy trùng lặp và cuộc gọi ngắn hai chiều trên Q20／Unicom và Passport／di động đã qua. Phạm vi đầy đủ xem [nghiệm thu thực máy](SMS-ROOT-ACCEPTANCE-2026-11-01.md). Trình kiểm tra ngoại tuyến vẫn chỉ chứng minh điều kiện lệnh và ELF, trình tạo mặc định giữ chế độ thoại để so sánh một cách tường minh.
 
-[English](SMS-ACK-NATIVE.en.md) · [短信域与取证](SMS-DIAGNOSTICS.md)
+[English](SMS-ACK-NATIVE.en.md) · [Miền SMS và lấy chứng cứ](SMS-DIAGNOSTICS.md)
 
-2026-11-01 初次离线调查定位了缺失的关联构造，并实现源码候选。后续 Q20 私有候选首次启动在 QNX 动态加载器内触发 SIGSEGV，早于 IMS 主程序。新增第三个 LOAD 段使此加载器的文本重定位基址被替换；通用 ELF 检查和调用点仿真未覆盖这个平台限制。
+Ngày 2026-11-01, lần điều tra ngoại tuyến đầu tiên đã xác định cấu trúc liên kết còn thiếu và triển khai ứng cử viên mã nguồn. Sau đó lần khởi động đầu tiên của ứng cử viên riêng trên Q20 đã kích hoạt SIGSEGV trong trình tải động QNX, trước cả chương trình chính IMS. Việc thêm đoạn LOAD thứ ba khiến địa chỉ cơ sở tái định vị văn bản của trình tải này bị thay thế; kiểm tra ELF chung và mô phỏng điểm gọi không bao phủ giới hạn của nền tảng này.
 
-修订候选保留两个 LOAD 头，扩展原 RX 映射并保留原 RW 覆盖和零填充。原版与修订版均通过同机 `LD_TLO=1` 依赖枚举，旧候选在同一检查中复现崩溃。修订版随后已在 Q20 Root-v2 上实际启动，验证代码 RX、缓存 RW；该次 REGISTER 超时，未观察到 SIP 响应，已停用恢复。该次失败记录予以保留；后续新刷 AutoRoot v4 上的网关 ACK、短信收件及通话回归已通过。 进度见[实机验收记录](SMS-ROOT-ACCEPTANCE-2026-11-01.md)。
+Ứng cử viên sửa đổi giữ hai header LOAD, mở rộng ánh xạ RX gốc và giữ nguyên phạm vi bao phủ RW gốc cùng phần đệm 0. Cả bản gốc và bản sửa đều qua liệt kê phụ thuộc `LD_TLO=1` trên cùng máy, ứng cử viên cũ tái hiện sự cố trong cùng lần kiểm tra đó. Bản sửa sau đó đã thực sự khởi động trên Q20 Root-v2, kiểm tra code là RX, bộ đệm là RW; lần REGISTER đó bị timeout, không quan sát được phản hồi SIP, đã dừng và khôi phục. Bản ghi thất bại lần đó được giữ lại; lần flash lại AutoRoot v4 mới sau đó, ACK gateway, nhận SMS và hồi quy cuộc gọi đã qua. Tiến độ xem [bản ghi nghiệm thu thực máy](SMS-ROOT-ACCEPTANCE-2026-11-01.md).
 
-## 定位结果
+## Kết quả xác định vị trí
 
-分析对象是 OS 10.3.3.3216 的 `ims_rrm`，SHA-256 为 `043d38b0f08cf6a9696ef405f3976679e32ff9ad943ec35294c3d3da69a12b67`。下列地址均为此 ELF 的静态虚拟地址；两个 hook 位置也等于文件偏移，运行时须加装载基址。其他固件不套用地址。
+Đối tượng phân tích là `ims_rrm` của OS 10.3.3.3216, SHA-256 là `043d38b0f08cf6a9696ef405f3976679e32ff9ad943ec35294c3d3da69a12b67`. Các địa chỉ dưới đây đều là địa chỉ ảo tĩnh của ELF này; hai vị trí hook cũng bằng độ lệch file, khi chạy phải cộng địa chỉ cơ sở tải. Không áp dụng địa chỉ cho firmware khác.
 
-| 原生位置 | 已核实的行为 |
+| Vị trí gốc | Hành vi đã kiểm chứng |
 | --- | --- |
-| `SmsManagerImpl::onTransactionStart`，`0x2eed42` | 进入接收 MESSAGE 的 raw 分支，该入口由多种内容类型共用。`0x2eeff2` 调用 `0x218098` 取得正文，随后调用 `onSmsRaw`；此处 `r5` 是同一 SMS manager。候选在此显式核对 3GPP Content-Type。 |
-| `ImsEngineSmsMgr::onSmsRaw`，`0xdaf7a` | `0xdb0ae..0xdb0e4` 将下行 P-Asserted-Identity 保存到 engine `+0x548`。传给蜂窝短信服务的 TLV 没有携带下行 Call-ID。 |
-| `ImsApiSmsSend::process`，`0x7c0de` | RP 报告分支在 `0x7c8ec` 取出上述网关地址，`0x7ca8e` 经 SMS manager 虚表调用 raw send，没有传下行 Call-ID。 |
-| `SmsManagerImpl` raw send，`0x2ee2c4` | 3GPP 分支经 `0x303a5c` 新建 MESSAGE。`0x2ee3c6` 调用 Request-URI setter；随后提交事务。此处 `r4` 是 manager，`r9` 是 RPDU 长度，`r10` 是 RPDU 指针。 |
+| `SmsManagerImpl::onTransactionStart`, `0x2eed42` | Vào nhánh raw nhận MESSAGE, lối vào này được nhiều loại nội dung dùng chung. `0x2eeff2` gọi `0x218098` để lấy phần thân, rồi gọi `onSmsRaw`; ở đây `r5` là cùng một SMS manager. Ứng cử viên tại đây đối chiếu tường minh 3GPP Content-Type. |
+| `ImsEngineSmsMgr::onSmsRaw`, `0xdaf7a` | `0xdb0ae..0xdb0e4` lưu P-Asserted-Identity chiều xuống vào engine `+0x548`. TLV gửi cho dịch vụ SMS di động không mang Call-ID chiều xuống. |
+| `ImsApiSmsSend::process`, `0x7c0de` | Nhánh báo cáo RP lấy địa chỉ gateway nêu trên tại `0x7c8ec`, `0x7ca8e` gọi raw send qua bảng ảo của SMS manager, không truyền Call-ID chiều xuống. |
+| `SmsManagerImpl` raw send, `0x2ee2c4` | Nhánh 3GPP tạo MESSAGE mới qua `0x303a5c`. `0x2ee3c6` gọi setter của Request-URI; sau đó nộp giao dịch. Ở đây `r4` là manager, `r9` là độ dài RPDU, `r10` là con trỏ RPDU. |
 
-这条路径保留了 RPDU，却没有把原下行 Call-ID 带到 ACK 的 `In-Reply-To`。二进制中存在这个头的字符串和通用操作，并不代表短信发送端会构造它；例如 `0x1b55ec` 的引用属于通用头删除逻辑。ACK 自己生成新 Call-ID 是独立事务的正常行为，不能把它替换成下行 Call-ID 来修复。
+Đường này giữ lại RPDU, nhưng không đưa Call-ID chiều xuống gốc vào `In-Reply-To` của ACK. Trong nhị phân có chuỗi của header này và thao tác chung, không có nghĩa phía gửi SMS sẽ tạo nó; ví dụ tham chiếu tại `0x1b55ec` thuộc về logic xóa header chung. Việc ACK tự tạo Call-ID mới là hành vi bình thường của giao dịch độc lập, không thể thay nó bằng Call-ID chiều xuống để sửa.
 
-[ETSI TS 124 341 V12.6.0 §5.3.2.4](https://www.etsi.org/deliver/etsi_ts/124300_124399/124341/12.06.00_60/ts_124341v120600p.pdf) 要求 RP 报告的 `In-Reply-To` 指向下行 MESSAGE 的 Call-ID，Request-URI 和 To 指向该次下行 P-Asserted-Identity 中的网关。
+[ETSI TS 124 341 V12.6.0 §5.3.2.4](https://www.etsi.org/deliver/etsi_ts/124300_124399/124341/12.06.00_60/ts_124341v120600p.pdf) yêu cầu `In-Reply-To` của báo cáo RP trỏ tới Call-ID của MESSAGE chiều xuống, Request-URI và To trỏ tới gateway trong P-Asserted-Identity chiều xuống đó.
 
-历史证据与这个缺陷相符，但证据强度不同：
+Bằng chứng lịch sử phù hợp với khiếm khuyết này, nhưng mức độ bằng chứng khác nhau:
 
-- Passport SQW100-4／电信 460-11：`capture-01` 的 ACK 后明确收到 `400 Cannot find In-Reply-To`，位于 868 行；MT、ACK 分别从 797、844 行开始。
-- Q20 SQC100-2／移动 460-00：`capture-19` 的 ACK 后收到 `400 Decode SIP message Fail`，位于 4371 行；MT、ACK 分别从 4300、4347 行开始。此响应没有明确指出 In-Reply-To，不能仅凭 SIP 400 归为同因。
-- Q20／联通 460-01：仍只有用户反馈摘要。四次重投、参考号和“delivered over SIP”尚未在这台设备的原始日志中独立核实。
+- Passport SQW100-4／Telecom 460-11: ACK của `capture-01` sau đó nhận rõ `400 Cannot find In-Reply-To`, tại dòng 868; MT, ACK lần lượt bắt đầu từ dòng 797, 844.
+- Q20 SQC100-2／di động 460-00: ACK của `capture-19` sau đó nhận `400 Decode SIP message Fail`, tại dòng 4371; MT, ACK lần lượt bắt đầu từ dòng 4300, 4347. Phản hồi này không chỉ rõ In-Reply-To, không thể chỉ dựa vào SIP 400 mà quy về cùng nguyên nhân.
+- Q20／Unicom 460-01: vẫn chỉ có tóm tắt phản hồi của người dùng. Bốn lần gửi lại, số tham chiếu và "delivered over SIP" chưa được kiểm chứng độc lập trong nhật ký gốc của thiết bị này.
 
-两份历史日志 SHA-256、元数据和脱敏事务解析在[初次排查记录](../materials/sms-investigation-2026-11-01.json)。日志的 slog2 路径会隐藏关联头值，不能以日志省略或 `PII` 占位符单独证明线上缺头；本次结论同时依据原生数据流。现有材料不能认定联通网关存在已知缺陷。
+SHA-256 của hai nhật ký lịch sử, siêu dữ liệu và phân tích giao dịch đã khử nhạy cảm nằm trong [bản ghi điều tra lần đầu](../materials/sms-investigation-2026-11-01.json). Đường dẫn slog2 của nhật ký sẽ ẩn giá trị header liên kết, không thể chỉ dựa vào việc nhật ký lược bỏ hay placeholder `PII` để chứng minh bản tin trên đường thiếu header; kết luận lần này đồng thời dựa vào luồng dữ liệu gốc. Tài liệu hiện có không thể kết luận gateway Unicom có khiếm khuyết đã biết.
 
-## 候选如何修复
+## Ứng cử viên sửa như thế nào
 
-[driver/sms_ack.c](../driver/sms_ack.c) 在接收回调之前保存下行上下文，在原生提交 ACK 事务之前补齐关联。它只处理 `application/vnd.3gpp.sms` 的 RP-DATA（类型 1）与对应 RP-ACK／RP-ERROR（类型 2／4）。原生 3GPP2 分支、MO RP-DATA、RP-SMMA 和重试策略保持原行为。
+[driver/sms_ack.c](../driver/sms_ack.c) lưu ngữ cảnh chiều xuống trước callback nhận, và bổ sung liên kết trước khi phía gốc nộp giao dịch ACK. Nó chỉ xử lý RP-DATA (loại 1) của `application/vnd.3gpp.sms` và RP-ACK／RP-ERROR tương ứng (loại 2／4). Nhánh 3GPP2 gốc, MO RP-DATA, RP-SMMA và chiến lược thử lại giữ nguyên hành vi gốc.
 
-缓存键是 SMS manager 身份与 RP 参考号；值包含 Call-ID、网关 URI、完整 RPDU 和时间。使用 32 个槽位、180 秒期限，头部最多 511 字节、RPDU 最多 255 字节。完整 RPDU 仅用于内存中的冲突检查，不记录或输出短信正文；期限是本候选的保守实现边界，不是运营商重试上限。
+Khóa bộ đệm là danh tính SMS manager và số tham chiếu RP; giá trị gồm Call-ID, URI gateway, RPDU đầy đủ và thời gian. Dùng 32 slot, hạn 180 giây, header tối đa 511 byte, RPDU tối đa 255 byte. RPDU đầy đủ chỉ dùng cho kiểm tra xung đột trong bộ nhớ, không ghi hay xuất nội dung SMS; thời hạn là ranh giới triển khai thận trọng của ứng cử viên này, không phải giới hạn thử lại của nhà mạng.
 
-收到匹配报告时使用该次 MT 的网关，避免从“最后一条收到的短信”借地址。`In-Reply-To` 写入原 Call-ID；Request-URI 使用原生 URI 类型的构造、验证及复制接口；To 写成 `<URI>`，以保留 `;user=phone` 等 URI 参数的含义，遵循 [RFC 3261 §20.10](https://www.rfc-editor.org/rfc/rfc3261#section-20.10)。ACK 的自身 Call-ID 和 RPDU 原样保留。
+Khi nhận được báo cáo khớp, dùng gateway của lần MT đó, tránh mượn địa chỉ từ "tin nhắn cuối cùng nhận được". `In-Reply-To` ghi Call-ID gốc; Request-URI dùng giao diện tạo, kiểm tra và sao chép của loại URI gốc; To viết thành `<URI>`, để giữ ý nghĩa các tham số URI như `;user=phone`, theo [RFC 3261 §20.10](https://www.rfc-editor.org/rfc/rfc3261#section-20.10). Call-ID riêng của ACK và RPDU giữ nguyên.
 
-相同活动参考号对应不同 Call-ID、网关或 RPDU 时，该键被标记为歧义，即使此前已经构造过 ACK 也不覆盖。完全相同的重传不延长缓存期限。缺字段、多值身份、无法解析的地址、超限、缓存满或过期时保留原生行为。错过一次接收捕获（如缓存锁竞争或取时失败）会使旧缓存代际失效，避免恢复后误用旧参考号。已有 In-Reply-To 不被覆盖。缓存锁仅保护内存访问，不跨原生 API 调用持有。
+Khi cùng một số tham chiếu đang hoạt động ứng với Call-ID, gateway hay RPDU khác nhau, khóa đó bị đánh dấu mơ hồ, dù trước đó đã tạo ACK cũng không ghi đè. Việc truyền lại hoàn toàn giống nhau không kéo dài hạn bộ đệm. Khi thiếu trường, danh tính nhiều giá trị, địa chỉ không phân tích được, vượt giới hạn, bộ đệm đầy hay hết hạn thì giữ hành vi gốc. Việc bỏ lỡ một lần bắt khi nhận (như cạnh tranh khóa bộ đệm hay lấy thời gian thất bại) sẽ làm thế hệ bộ đệm cũ mất hiệu lực, tránh dùng nhầm số tham chiếu cũ sau khi khôi phục. In-Reply-To đã có không bị ghi đè. Khóa bộ đệm chỉ bảo vệ truy cập bộ nhớ, không giữ qua các lần gọi API gốc.
 
-这些边界意味着候选没有保证所有异常流量都能修复；它避免在关联不充分时猜测。没有新增发送事务、自动重发或 Hub 去重，因此不会用正文相同作为丢弃短信的理由。
+Các ranh giới này nghĩa là ứng cử viên không đảm bảo sửa được mọi lưu lượng bất thường; nó tránh đoán mò khi liên kết chưa đủ. Không thêm giao dịch gửi mới, tự gửi lại hay khử trùng lặp ở Hub, nên sẽ không lấy lý do nội dung giống nhau để loại bỏ SMS.
 
-## 二进制与 ABI 边界
+## Ranh giới nhị phân và ABI
 
-[device/ims_image.py](../device/ims_image.py) 仍从 SHA-256 受校验的原生文件构造临时副本。新增代码是本项目独立编写的实现（按 [LICENSE](../LICENSE) 授权），没有在仓库中分发原厂固件或复制其他项目的 GPL 实现。
+[device/ims_image.py](../device/ims_image.py) vẫn tạo bản sao tạm từ file gốc đã kiểm tra SHA-256. Code mới thêm là triển khai độc lập do dự án này tự viết (cấp phép theo [LICENSE](../LICENSE)), không phân phối firmware gốc hay sao chép triển khai GPL của dự án khác trong kho.
 
-- 接收 hook：`0x2eeff2` 原指令 `29 f7 51 f8`，即 `BL 0x218098`。保存寄存器、捕获上下文，返回原 getter 的 `message + 0x20`。
-- 报告 hook：`0x2ee3c6` 原指令 `c7 f6 c5 fc`，即 `BL 0x1b5d54`。先执行原 URI setter，再尝试补齐关联；保留 r4–r11 与栈对齐。
-- 使用原生头映射查找 `0x16d14c`、头存在检查 `0x2185e8`、复制型头 setter `0x218e80`。SAL String 是一个数据指针；正文长度使用原生 `0x1ffa94`。头数组的值指针位于 `+4`，数量位于 `+8`，与原生读取器 `0x218574` 一致。
-- 原生 URI 值类型大小为 `0x7c`，构造／验证／复制／析构入口分别是 `0x23ea94`、`0x23c596`、`0x1b5d54`、`0x66140`。Thumb 入口使用低位 1；`clock_gettime` PLT `0x5b57c` 使用 ARM 状态。
-- 时间调用沿用此二进制已有的 `clock_gettime(2, ...)` ABI，读取两个 32 位字段。取时失败或时间倒退不关联；没有用其他 QNX 版本的宏值猜测该固件 ABI。
+- Hook nhận: `0x2eeff2` lệnh gốc `29 f7 51 f8`, tức `BL 0x218098`. Lưu thanh ghi, bắt ngữ cảnh, trả về `message + 0x20` của getter gốc.
+- Hook báo cáo: `0x2ee3c6` lệnh gốc `c7 f6 c5 fc`, tức `BL 0x1b5d54`. Chạy setter URI gốc trước, rồi thử bổ sung liên kết; giữ r4–r11 và căn chỉnh ngăn xếp.
+- Dùng ánh xạ header gốc để tìm `0x16d14c`, kiểm tra header tồn tại `0x2185e8`, setter header dạng sao chép `0x218e80`. SAL String là một con trỏ dữ liệu; độ dài phần thân dùng hàm gốc `0x1ffa94`. Con trỏ giá trị của mảng header nằm ở `+4`, số lượng ở `+8`, khớp với trình đọc gốc `0x218574`.
+- Loại giá trị URI gốc có kích thước `0x7c`, các lối vào tạo／kiểm tra／sao chép／hủy lần lượt là `0x23ea94`, `0x23c596`, `0x1b5d54`, `0x66140`. Lối vào Thumb dùng bit thấp 1; PLT `clock_gettime` `0x5b57c` dùng trạng thái ARM.
+- Lệnh gọi thời gian theo ABI `clock_gettime(2, ...)` sẵn có của nhị phân này, đọc hai trường 32-bit. Khi lấy thời gian thất bại hay thời gian đi ngược thì không liên kết; không dùng giá trị macro của phiên bản QNX khác để đoán ABI của firmware này.
 
-ELF 保留原来的两个 LOAD 头及两个 PT_NOTE；扩展原 RX 映射，代码仍位于文件偏移与虚拟地址相同的 `0x500000`。原 RW 映射随后覆盖其原有范围，零填充尾部扩展到 `0x4a3000` 起的缓存区；新增代码与 unwind 表位于 RW 页范围之外。原生 15,823 个 ARM unwind 条目全部重定位复制，并附加 shim 的 unwind 条目；原装载地址、动态导入、解释器和 RELRO 不变，无 RWX 段。原短信代码只改上述两个 4 字节调用点。Q20 修订版实际进程映射已核验，不能推广为其他设备的运行证明。
+ELF giữ nguyên hai header LOAD gốc và hai PT_NOTE; mở rộng ánh xạ RX gốc, code vẫn nằm tại `0x500000` nơi độ lệch file và địa chỉ ảo bằng nhau. Ánh xạ RW gốc sau đó bao phủ phạm vi gốc của nó, phần đệm 0 ở đuôi mở rộng tới vùng bộ đệm bắt đầu tại `0x4a3000`; code mới thêm và bảng unwind nằm ngoài phạm vi trang RW. Toàn bộ 15.823 mục unwind ARM gốc được sao chép sau khi tái định vị, kèm thêm mục unwind của shim; địa chỉ tải gốc, import động, trình thông dịch và RELRO không đổi, không có đoạn RWX. Code SMS gốc chỉ sửa hai điểm gọi 4 byte nêu trên. Ánh xạ tiến trình thực tế của bản sửa Q20 đã được kiểm chứng, không thể mở rộng thành bằng chứng chạy trên thiết bị khác.
 
-离线验证覆盖 ELF 结构和指令执行，**不能替代 BB10 原生 C++ API、SIP 栈与网络集成验收**。依赖枚举通过也不证明 IMS 注册、短信或通话可用。
+Việc kiểm tra ngoại tuyến bao phủ cấu trúc ELF và thực thi lệnh, **không thay thế nghiệm thu tích hợp API C++ gốc của BB10, ngăn xếp SIP và mạng**. Liệt kê phụ thuộc qua cũng không chứng minh IMS đăng ký, SMS hay cuộc gọi dùng được.
 
-## 三机三网的范围
+## Phạm vi ba máy ba mạng
 
-| 精确变体 | 移动 460-00 | 联通 460-01 | 电信 460-11 |
+| Biến thể chính xác | Di động 460-00 | Unicom 460-01 | Telecom 460-11 |
 | --- | --- | --- | --- |
-| Q10 SQN100-3 | 共用这两个调用点 | 共用这两个调用点 | 共用这两个调用点 |
-| Q20 SQC100-2 | 共用；历史 ACK SIP 400 | 共用；用户变体未确认 | 共用这两个调用点 |
-| Passport SQW100-4 | 共用这两个调用点 | 共用这两个调用点 | 共用；历史明确缺关联头拒绝 |
+| Q10 SQN100-3 | Dùng chung hai điểm gọi này | Dùng chung hai điểm gọi này | Dùng chung hai điểm gọi này |
+| Q20 SQC100-2 | Dùng chung; SIP 400 của ACK trong lịch sử | Dùng chung; biến thể của người dùng chưa xác nhận | Dùng chung hai điểm gọi này |
+| Passport SQW100-4 | Dùng chung hai điểm gọi này | Dùng chung hai điểm gọi này | Dùng chung; lịch sử bị từ chối rõ do thiếu header liên kết |
 
-九种配置均启用原生 3GPP SMS，使用同一固定哈希的固件。移动临时副本额外修改的是 EarlySdp 语音行为，不改变短信调用点；联通与电信使用相同的另一份临时副本。[九组合验证记录](../materials/sms-ack-native-verification.json) 包含实际生成的镜像哈希和各三种 ASLR 基址下的调用点仿真结果。表中的“共用”是代码覆盖结论，不能当作九台／九网短信复现或修复验收。不推广到其他变体、固件、WFC 或 3GPP2 短信。
+Cả chín cấu hình đều bật SMS 3GPP gốc, dùng cùng firmware có hash cố định. Bản sao tạm của di động còn sửa thêm hành vi thoại EarlySdp, không đổi điểm gọi SMS; Unicom và Telecom dùng cùng một bản sao tạm khác. [Bản ghi kiểm tra chín tổ hợp](../materials/sms-ack-native-verification.json) chứa hash image thực tế đã tạo và kết quả mô phỏng điểm gọi dưới ba địa chỉ cơ sở ASLR khác nhau cho từng loại. "Dùng chung" trong bảng là kết luận về bao phủ code, không được coi là nghiệm thu tái hiện hay sửa SMS trên chín máy／chín mạng. Không mở rộng sang biến thể, firmware, WFC hay SMS 3GPP2 khác.
 
-另对三款设备的[历史二进制存档](../materials/sms-ack-native-archives.json) 逐字节比对了短信域、引擎、接收、报告构造区间和两个调用点：Q20、Passport 的原厂文件哈希相同；Q10 的历史电信 r6 临时镜像哈希不同，但上述短信区间全部相同。这是对本地存档的验证，不是本次读取三台实机的结果。
+Ngoài ra đã so sánh từng byte [kho lưu trữ nhị phân lịch sử](../materials/sms-ack-native-archives.json) của ba thiết bị trên các khoảng miền SMS, engine, nhận, tạo báo cáo và hai điểm gọi: file gốc của Q20, Passport có hash giống nhau; image tạm Telecom r6 lịch sử của Q10 có hash khác, nhưng mọi khoảng SMS nêu trên đều giống nhau. Đây là kiểm tra trên kho lưu trữ cục bộ, không phải kết quả đọc lại ba máy thực trong lần này.
 
-## 复现与待验收
+## Tái hiện và mục chờ nghiệm thu
 
-编译器固定为 Zig 0.13.0，不自动下载安装。维护者在源码根目录执行：
+Trình biên dịch cố định là Zig 0.13.0, không tự tải hay cài đặt. Người duy trì chạy tại thư mục gốc mã nguồn:
 
 ```text
 python tools/build_sms_ack.py --zig <Zig-0.13.0-executable>
@@ -80,23 +80,23 @@ python -m unittest discover -s tests -p "test_sms*.py" -v
 python tools/verify_sms_ack.py --native private/ims_rrm --report private/new-sms-ack-verification.json
 ```
 
-第一条命令重新编译并比较已提交的机器码；仅显式 `--write` 才更新它。[生成清单](../materials/sms-ack-shim.json) 固定 C 源码、机器码、符号、编译选项和 unwind 数据。验证器只读本地原生文件，拒绝未知 SHA-256，输出不含原始日志、号码、地址或短信内容。CI 在 Windows／Linux 上安装 Unicorn 并执行同一套机器码回归；本次本地执行平台为 Windows。
+Lệnh đầu tiên biên dịch lại và so sánh machine code đã nộp; chỉ `--write` tường minh mới cập nhật nó. [Danh sách tạo](../materials/sms-ack-shim.json) cố định mã nguồn C, machine code, ký hiệu, tùy chọn biên dịch và dữ liệu unwind. Trình kiểm tra chỉ đọc file gốc cục bộ, từ chối SHA-256 không xác định, đầu ra không chứa nhật ký gốc, số, địa chỉ hay nội dung SMS. CI cài Unicorn trên Windows／Linux và chạy cùng bộ hồi quy machine code; lần thực thi cục bộ này chạy trên Windows.
 
-测试覆盖按反馈构造的 E3→FA→FB→0C 序列、交错网关、相同参考号冲突、有效期、缓存竞争、时钟失败、错误输入、已有关联头、URI 参数和多基址 ABI。该四参考号用例是合成输入，不是对用户原始报文的回放。
+Kiểm tra bao phủ dãy E3→FA→FB→0C được tạo theo phản hồi, gateway xen kẽ, xung đột cùng số tham chiếu, thời hạn, cạnh tranh bộ đệm, lỗi đồng hồ, đầu vào lỗi, header liên kết đã có, tham số URI và ABI nhiều địa chỉ cơ sở. Trường hợp dùng bốn số tham chiếu này là đầu vào tổng hợp, không phải phát lại bản tin gốc của người dùng.
 
-实机下一步应先确认临时 IMS 能在 QNX 正常加载，再短时采集同一条 MT 与 ACK 的原始 SIP：检查 `In-Reply-To == 下行 Call-ID`、RP 参考号、网关 Request-URI／To 和 SIP 成功响应，并观察至少 180 秒、Hub 只新增一次。随后验证并发短信、长短信分段、合法重复内容、MO、语音、正常重启／关机换卡及停用恢复。原生 SIP 文件日志的开关、保存与恢复步骤见[取证文档](SMS-DIAGNOSTICS.md#查看-sip-与-in-reply-to)。
+Bước thực máy tiếp theo nên xác nhận IMS tạm có thể tải bình thường trên QNX trước, rồi thu thập ngắn cùng một MT và ACK ở dạng SIP gốc: kiểm tra `In-Reply-To == Call-ID chiều xuống`, số tham chiếu RP, Request-URI／To của gateway và phản hồi SIP thành công, đồng thời quan sát ít nhất 180 giây để Hub chỉ thêm một lần. Sau đó kiểm tra SMS đồng thời, phân đoạn SMS dài, nội dung trùng hợp lệ, MO, thoại, khởi động lại bình thường／tắt máy đổi SIM và dừng khôi phục. Công tắc, lưu và bước khôi phục của nhật ký file SIP gốc xem [tài liệu lấy chứng cứ](SMS-DIAGNOSTICS.md#xem-sip-và-in-reply-to).
 
-升级器会备份并替换已知载荷的 `ims_image.py`，新临时镜像只在服务正常重新启动后生成；运行中的进程不会被热改写。正式源码中的原生候选仍默认关闭；Q20 私有验收的失败及修订见上文，旧的语音验收不能用于新镜像。用户所述 `bb10root/bb10-volte main+PR#1` 是另一个 C 项目，本项目 Python 载荷不可直接覆盖其安装；需基于同一受校验的原生文件采用相应集成方式并实机验收。
+Trình nâng cấp sẽ sao lưu và thay `ims_image.py` của payload đã biết, image tạm mới chỉ được tạo sau khi dịch vụ khởi động lại bình thường; tiến trình đang chạy sẽ không bị ghi nóng. Ứng cử viên gốc trong mã nguồn chính thức vẫn mặc định tắt; thất bại nghiệm thu riêng của Q20 và bản sửa xem phần trên, nghiệm thu thoại cũ không dùng được cho image mới. Cái người dùng nói tới `bb10root/bb10-volte main+PR#1` là một dự án C khác, payload Python của dự án này không thể ghi đè trực tiếp cài đặt của nó; cần dựa trên cùng file gốc đã kiểm tra để dùng cách tích hợp tương ứng và nghiệm thu thực máy.
 
-## 电信发出短信（MO SMS-over-IMS）本地完成回执候选（r46）
+## Ứng cử viên hồi đáp hoàn tất cục bộ cho SMS gửi đi của Telecom (MO SMS-over-IMS) (r46)
 
-在中国电信（`460-03`／`460-11`）网络中，上行 `application/vnd.3gpp.sms` `RP-DATA`（类型 `0x00`）经 SIP `MESSAGE` 发送后，电信 IP-SM-GW 返回 SIP `202 Accepted`，短信实际送达对端，但网关不再另行下发承载 3GPP `RP-ACK` 的 SIP `MESSAGE`。对 OS 10.3.3.3216 原厂 `ims_rrm` 与 `qct_rrm` 的反汇编确认：
+Trong mạng China Telecom (`460-03`／`460-11`), sau khi RP-DATA `application/vnd.3gpp.sms` chiều lên (loại `0x00`) được gửi qua SIP `MESSAGE`, IP-SM-GW của Telecom trả về SIP `202 Accepted`, SMS thực tế đã tới đối tác, nhưng gateway không gửi thêm SIP `MESSAGE` mang 3GPP `RP-ACK` nữa. Việc phân tích mã hợp ngữ (disassembly) của `ims_rrm` và `qct_rrm` gốc của OS 10.3.3.3216 xác nhận:
 
-- `ims_rrm` 的 `ImsEngineSmsMgr::onSmsDeliverySuccess`（`0xdaa5e..0xdab48`）收到 `202 Accepted` 时，仅构造并发送 `NOTIFY_SMS_OUTGOING_RP_PDU_STATUS`（TLV `0x1014`：`(0x103d=0, 0x103e=tx_id)`）。
-- `qct_rrm` 的 `0xe5080..0xe6234` 在 3GPP 短信模式下仅将 `0x1014` 记为 SIP 传输层已接收，不推进出站短信状态机；必须继续收到 `NOTIFY_SMS_INCOMING_RP_PDU`（TLV `0x1015`）并经 `libradioutil.so.0.1` 的 `SmsDecode3gppSmRlPdu`（`0xf2cd`）解码出匹配 `RP-MR` 的 3GPP `RP-ACK`（2 字节 `03 <RP-MR>`），才完成出站事务并清除 Hub 的“发送中”。
+- `ImsEngineSmsMgr::onSmsDeliverySuccess` của `ims_rrm` (`0xdaa5e..0xdab48`) khi nhận `202 Accepted` chỉ tạo và gửi `NOTIFY_SMS_OUTGOING_RP_PDU_STATUS` (TLV `0x1014`: `(0x103d=0, 0x103e=tx_id)`).
+- `0xe5080..0xe6234` của `qct_rrm` ở chế độ SMS 3GPP chỉ ghi `0x1014` là tầng truyền SIP đã nhận, không đẩy máy trạng thái SMS gửi đi; phải tiếp tục nhận `NOTIFY_SMS_INCOMING_RP_PDU` (TLV `0x1015`) và qua `SmsDecode3gppSmRlPdu` (`0xf2cd`) của `libradioutil.so.0.1` giải mã ra 3GPP `RP-ACK` khớp `RP-MR` (2 byte `03 <RP-MR>`), mới hoàn tất giao dịch gửi đi và xóa trạng thái "đang gửi" của Hub.
 
-因此，r46 在同一固定 `ims_rrm` 临时副本上新增显式开关 `telecom_mo_ack=True`（r46 覆盖 `460-03`／`460-11`，r47 扩展至电信全部四个商用号段 `460-03`／`05`／`11`／`12`；移动／联通保持原 2 钩子 `sms_ack_binary` 不变）：
+Do đó, r46 trên cùng bản sao tạm `ims_rrm` cố định thêm công tắc tường minh `telecom_mo_ack=True` (r46 bao phủ `460-03`／`460-11`, r47 mở rộng sang toàn bộ bốn dải số thương mại của Telecom `460-03`／`05`／`11`／`12`; di động／Unicom giữ nguyên `sms_ack_binary` 2 hook gốc):
 
-- `0x2ee3c6` 替换为 `sms_telecom_tx_hook`：对下行报告（`0x02`／`0x04`）保持原 `In-Reply-To` 关联；对上行 3GPP MO `RP-DATA`（`0x00`，长度 `>= 3`）读取 `msg+0x14` 处的 SIP `tx_id` 与 `rpdu[1]` 处的 `RP-MR` 记入独立 `mo_cache`（16 槽位，180 秒期限），缓存基址 `cache` 仍固定在 `0x4a3000` 以保持既有 `sms_busy_recovery` 偏移不变。
-- `0xdaae2`（替换 `BL 0x139084`）在构造 `0x1014` TLV 时按 `(engine=r5, tx_id=*(sp+0x20))` 匹配并弹出待完成 `RP-MR`；`0xdab44`（替换 `BL 0x11ec60`）先调用原发送器投递 `0x1014`，仅当原 IPC 返回 `>= 0` 且存在刚弹出的有效记录时，复用原厂 `0x139084` 与 `0x11ec60` 紧接补发 28 字节 `0x1015` TLV（`0x1041={0x03, RP-MR}`、`0x1042={0x02}`、`0x1044={0,0,0,0}`）。
-- 钩子入口均使用显式 `.thumb_func` 汇编桩对齐 8 字节栈并经 `BLX` 进入 C 实现，避免 Thumb `BL` 直跳 ARM 函数触发非法指令。离线 64 组 ASLR 仿真与 ELF 检查已通过，并已在 `SQC100-2`（中国电信 `460-11`）真机实测确认通过。
+- `0x2ee3c6` thay bằng `sms_telecom_tx_hook`: với báo cáo chiều xuống (`0x02`／`0x04`) giữ liên kết `In-Reply-To` gốc; với MO 3GPP RP-DATA chiều lên (`0x00`, độ dài `>= 3`) đọc SIP `tx_id` tại `msg+0x14` và `RP-MR` tại `rpdu[1]` rồi ghi vào `mo_cache` độc lập (16 slot, hạn 180 giây), địa chỉ cơ sở bộ đệm `cache` vẫn cố định tại `0x4a3000` để giữ nguyên độ lệch `sms_busy_recovery` hiện có.
+- `0xdaae2` (thay `BL 0x139084`) khi tạo TLV `0x1014` sẽ khớp và lấy ra `RP-MR` đang chờ hoàn tất theo `(engine=r5, tx_id=*(sp+0x20))`; `0xdab44` (thay `BL 0x11ec60`) gọi bộ gửi gốc trước để chuyển TLV `0x1014`, chỉ khi IPC gốc trả về `>= 0` và có bản ghi vừa lấy ra hợp lệ mới tái dùng `0x139084` và `0x11ec60` gốc ngay sau đó để gửi bù TLV `0x1015` 28 byte (`0x1041={0x03, RP-MR}`, `0x1042={0x02}`, `0x1044={0,0,0,0}`).
+- Các lối vào hook đều dùng stub hợp ngữ `.thumb_func` tường minh để căn chỉnh ngăn xếp 8 byte và vào triển khai C qua `BLX`, tránh lệnh `BL` Thumb nhảy thẳng tới hàm ARM gây lỗi lệnh không hợp lệ. Mô phỏng ASLR ngoại tuyến 64 nhóm và kiểm tra ELF đã qua, và đã xác nhận qua trên thực máy `SQC100-2` (China Telecom `460-11`).

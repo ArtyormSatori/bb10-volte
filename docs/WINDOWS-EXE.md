@@ -1,69 +1,69 @@
 # bb10-volte Windows EXE
 
 <!-- unified-current:start -->
-**当前实验版 0.5.0-r8** 使用统一的“三网自动适配”入口。型号、运营商范围、号码显示与当前验收结果见[统一流程](AUTO-CARRIERS.md)；首次 Root 与日常换卡是独立步骤。
+**Bản thử nghiệm hiện tại 0.5.0-r8** dùng cổng "tự động tương thích ba mạng" thống nhất. Mẫu máy, phạm vi nhà mạng, hiển thị số và kết quả nghiệm thu hiện tại xem [Quy trình thống nhất](AUTO-CARRIERS.md); Root lần đầu và đổi thẻ hằng ngày là hai bước độc lập.
 <!-- unified-current:end -->
 
 
-[English](WINDOWS-EXE.en.md) · [GUI 操作](GUI.md) · [macOS / DMG](MACOS.md)
+**Tiếng Việt** | [简体中文](WINDOWS-EXE.zh.md) | [English](WINDOWS-EXE.en.md) · [Thao tác GUI](GUI.md) · [macOS / DMG](MACOS.md)
 
-使用本轮提供的候选包 `bb10-volte-0.5.0-r8-windows-x64.exe`，双击即可启动。Python、Tcl/Tk、SSH/SCP、运营商模板、固定手机端载荷、操作指南与第三方许可均已内置。不需要在测试者电脑安装 Python、OpenSSH、Git 或 Codex。EXE 为单文件便携版，启动时会解压到系统临时目录，正常退出后清理；启动和正常使用不需要管理员权限；首次驱动安装会单独请求 Windows UAC。
+Dùng gói candidate của lần này `bb10-volte-0.5.0-r8-windows-x64.exe`, nhấn đúp là chạy. Python, Tcl/Tk, SSH/SCP, template nhà mạng, tải trọng cố định phía điện thoại, hướng dẫn thao tác và giấy phép bên thứ ba đều tích hợp sẵn. Không cần cài Python, OpenSSH, Git hay Codex trên máy người thử. EXE là bản portable một file, khi chạy sẽ giải nén vào thư mục tạm của hệ thống, thoát bình thường sẽ dọn sạch; khởi động và dùng bình thường không cần quyền quản trị; lần đầu cài driver sẽ xin riêng UAC của Windows.
 
-目标为 Windows 10 / 11 x64，实际打包与启动验证在 Windows 11 x64 上完成。当前 EXE 未做 Windows Authenticode 签名；发布页同时提供 SHA-256。Apple 开发者证书不能用来签 Windows EXE。
+Mục tiêu là Windows 10 / 11 x64, việc đóng gói và xác minh khởi động thực tế hoàn thành trên Windows 11 x64. EXE hiện tại chưa ký Windows Authenticode; trang phát hành đồng thời cung cấp SHA-256. Chứng chỉ nhà phát triển Apple không dùng để ký EXE Windows được.
 
-## 发给测试者
+## Gửi cho người thử
 
-1. 本轮实验版与对应 `.exe.sha256` 一起交付；公开 [Releases](https://github.com/Octo-o-o-o/bb10-volte/releases) 保存已发布版本。
-2. 已 Root 手机使用自己的可信连接；首次准备可进入“首次使用”，按型号自动获取工具、驱动和 Q10 / Q20 / Q30 Root 材料；导入后继续准备镜像，再确认刷写。见[首次使用](FIRST-RUN.md)。
-3. 打开 EXE，点击“检查设备”自动查找已有个人配置；也可主动导入。默认 `bb10-root` 与旧 `q10-root` 都支持，别名不限定手机型号。
-4. 对本轮支持的三款准确型号进入“三网自动适配”，核对当前 SIM，并选择“备份并安装自动适配”。旧的单运营商模板入口保留自身的实验限制。
-5. 安装和回读通过后，用手机菜单正常重启并解锁，等待自动注册，再拔掉 USB 验证系统拨号器的呼入、呼出和声音。以后正常关机换卡即可由手机自动配置；Passport 改变电信入网策略时可能需要再重启一次。
+1. Bản thử nghiệm lần này giao cùng file `.exe.sha256` tương ứng; [Releases](https://github.com/Octo-o-o-o/bb10-volte/releases) công khai lưu các phiên bản đã phát hành.
+2. Điện thoại đã Root dùng kết nối tin cậy của riêng mình; chuẩn bị lần đầu có thể vào "Lần đầu sử dụng", tự lấy công cụ, driver và tài liệu Root Q10 / Q20 / Q30 theo mẫu máy; nhập xong tiếp tục chuẩn bị image, rồi xác nhận flash. Xem [Lần đầu sử dụng](FIRST-RUN.md).
+3. Mở EXE, nhấn "Kiểm tra thiết bị" để tự tìm cấu hình cá nhân đã có; cũng có thể nhập chủ động. Mặc định hỗ trợ cả `bb10-root` và `q10-root` cũ, alias không ràng buộc mẫu máy.
+4. Với ba mẫu máy chính xác được hỗ trợ lần này, vào "Tự động tương thích ba mạng", đối chiếu SIM hiện tại, rồi chọn "Sao lưu và cài đặt tự động tương thích". Cổng template từng nhà mạng cũ giữ lại giới hạn thử nghiệm của riêng nó.
+5. Sau khi cài đặt và đọc lại đạt, dùng menu trên điện thoại khởi động lại bình thường và mở khóa, chờ tự đăng ký, rồi rút USB để xác minh gọi đến, gọi đi và âm thanh bằng trình quay số hệ thống. Sau này tắt máy bình thường để đổi thẻ thì điện thoại tự cấu hình; khi Passport thay đổi chính sách vào mạng Telecom có thể cần khởi động lại thêm một lần.
 
-OS 仍要求 **10.3.3.3216**，原生文件哈希、ARM32、SIM 类型、APN 和原厂配置检查不放宽。当前三款准确变体与逐运营商验收见[三网自动适配](AUTO-CARRIERS.md)；当前源码已接入 Q20 / Passport 对应机型的自动 Root 流程，首刷实机验收仍待完成。
+HĐH vẫn yêu cầu **10.3.3.3216**, kiểm tra hàm băm file gốc, ARM32, loại SIM, APN và cấu hình gốc không nới lỏng. Ba biến thể chính xác hiện tại và nghiệm thu theo từng nhà mạng xem [Tự động tương thích ba mạng](AUTO-CARRIERS.md); mã nguồn hiện tại đã nối quy trình Root tự động cho Q20 / Passport của mẫu máy tương ứng, nghiệm thu flash đầu trên máy thật vẫn chờ hoàn thành.
 
-## 离线边界
+## Ranh giới offline
 
-**电脑无需接入互联网即可运行已经准备好的 EXE 和手机服务流程；首次 Root / 驱动向导仅在用户主动进入并确认时获取缺失材料。** 手机注册 IMS 与实际通话需要运营商网络。
+**Máy tính không cần internet vẫn chạy được EXE và quy trình dịch vụ điện thoại đã chuẩn bị; trình hướng dẫn Root / driver lần đầu chỉ lấy tài liệu còn thiếu khi người dùng chủ động vào và xác nhận.** Điện thoại đăng ký IMS và gọi thật cần mạng nhà mạng.
 
-| 阶段 / 材料 | EXE 内置 | 什么时候需要获取 |
+| Giai đoạn / Tài liệu | Có sẵn trong EXE | Khi nào cần lấy |
 | --- | --- | --- |
-| Python 3.14.9、Tcl/Tk 9.0.4、SSH/SCP、crypto DLL | 是 | 启动不下载，不依赖系统 Python / SSH |
-| 固定手机端脚本、辅助模块、JSON 模板、指南 | 是 | 运行不下载；固件原生文件在手机上校验 |
-| 黑莓 Windows USB 驱动 | 否 | 向导自动下载、解包与校验，确认后通过 UAC 安装；也可预先缓存 |
-| AutoRoot v4、对应机型固件、首次 Root 所需库和工具 | 否 | Windows Q10 向导自动获取和准备；首次下载需要互联网，缓存完整后可离线准备 |
-| 每台手机的私钥、SSH 配置、主机信任记录 | 否 | 为设备单独生成并验证；不是从网上下载共用密钥 |
-| 开通 VoLTE 的 SIM / LTE / IMS 网络 | 不适用 | 注册和通话需要运营商服务，不能在飞行模式下验收 |
-| 账号、在线激活、付费校验、遥测、自动更新、AI API | 无 | 没有这些运行依赖 |
+| Python 3.14.9, Tcl/Tk 9.0.4, SSH/SCP, crypto DLL | Có | Khởi động không tải xuống, không dựa vào Python / SSH của hệ thống |
+| Script cố định phía điện thoại, module phụ trợ, template JSON, hướng dẫn | Có | Khi chạy không tải xuống; file firmware gốc được kiểm chứng trên điện thoại |
+| Driver USB Windows của BlackBerry | Không | Trình hướng dẫn tự tải xuống, giải nén và kiểm chứng, sau khi xác nhận sẽ cài qua UAC; cũng có thể lưu cache trước |
+| AutoRoot v4, firmware mẫu máy tương ứng, thư viện và công cụ cần cho Root lần đầu | Không | Trình hướng dẫn Windows Q10 tự lấy và chuẩn bị; lần tải đầu cần internet, cache đầy đủ xong có thể chuẩn bị offline |
+| Khóa riêng, cấu hình SSH, bản ghi tin cậy host của từng điện thoại | Không | Tạo và xác minh riêng cho từng thiết bị; không tải khóa dùng chung từ mạng |
+| SIM đã mở VoLTE / mạng LTE / IMS | Không áp dụng | Đăng ký và gọi cần dịch vụ nhà mạng, không nghiệm thu được ở chế độ máy bay |
+| Tài khoản, kích hoạt online, kiểm tra trả phí, telemetry, tự cập nhật, AI API | Không có | Không có các phụ thuộc chạy này |
 
-正常业务使用 SSH/SCP 到所选手机，并可读取直接 USB 地址的匿名机型发现信息。首次准备按固定清单下载 HTTPS 材料。自定义 `ssh_config` 可自行指定网络主机、代理或跳板，这会改变连接路径；准备步骤只运行已核验的固定工具与本项目脚本。操作系统本身的证书、杀毒或信誉查询不属于本程序逻辑，因此不承诺整台 Windows 电脑零网络流量。
+Hoạt động nghiệp vụ bình thường dùng SSH/SCP tới điện thoại đã chọn, và có thể đọc thông tin phát hiện mẫu máy ẩn danh của địa chỉ USB trực tiếp. Lần chuẩn bị đầu tải tài liệu HTTPS theo danh sách cố định. `ssh_config` tùy chỉnh có thể tự chỉ định host mạng, proxy hoặc jump host, điều này làm thay đổi đường kết nối; các bước chuẩn bị chỉ chạy công cụ cố định đã kiểm chứng và script của dự án này. Chứng chỉ, diệt virus hay truy vấn uy tín của chính hệ điều hành không thuộc logic của chương trình này, vì vậy không cam kết toàn bộ máy Windows không có lưu lượng mạng.
 
-首次准备的固定下载来源和散列见 [sources.json](../materials/sources.json)、[usb-drivers.json](../materials/usb-drivers.json)。`0.3.3-r8` 按准确硬件型号获取 Q10、Classic（Q20）或 Passport（Q30）原版固件，自动下载、浏览器链接与导入校验使用同一映射。公共工具包括 AutoRoot v4、libusb、LZO、7-Zip、固定 Git for Windows / OpenSSL 文件及 USB 驱动；`0.5.0-r14`已接入 Q10、Classic（Q20）、Passport（Q30）的自动 Root 准备和分阶段刷写。请按准确硬件型号选择对应固件；首次刷写会清空数据。Windows 三款固件的离线构建与校验已通过。r14 已完成 Windows／Passport SQW100-4 与 Apple 芯片 Mac／Q20 SQC100-2 的首次 Root、新密钥 UID 0、首次安装及正常菜单重启自动启动；原生阶段使用验收入口执行，完整 GUI 首次使用、Q10 首刷及 Intel USB 刷写尚未验收。**没有一种材料必须在每次运行时重新在线下载**；可以预先获取、校验后离线传递。
+Nguồn tải cố định và hàm băm của lần chuẩn bị đầu xem [sources.json](../materials/sources.json), [usb-drivers.json](../materials/usb-drivers.json). `0.3.3-r8` lấy firmware gốc Q10, Classic (Q20) hoặc Passport (Q30) theo đúng mẫu phần cứng, việc tải tự động, liên kết trình duyệt và kiểm chứng nhập dùng cùng một ánh xạ. Công cụ công cộng gồm AutoRoot v4, libusb, LZO, 7-Zip, file Git for Windows / OpenSSL cố định và driver USB; `0.5.0-r14` đã nối phần chuẩn bị Root tự động và flash theo giai đoạn cho Q10, Classic (Q20), Passport (Q30). Hãy chọn firmware tương ứng theo đúng mẫu phần cứng; lần flash đầu sẽ xóa dữ liệu. Việc build và kiểm chứng offline cho firmware Windows của ba mẫu đã đạt. r14 đã hoàn thành Root lần đầu, UID 0 khóa mới, cài đặt lần đầu và tự khởi động sau khi khởi động lại từ menu bình thường trên Windows / Passport SQW100-4 và Mac Apple Silicon / Q20 SQC100-2; giai đoạn gốc chạy qua cổng nghiệm thu, nghiệm thu đầy đủ lần đầu dùng GUI, lần flash đầu Q10 và flash USB trên Intel vẫn chưa xong. **Không có tài liệu nào bắt buộc phải tải lại online mỗi lần chạy**; có thể lấy trước, kiểm chứng rồi chuyển offline.
 
-## 保存位置与升级
+## Vị trí lưu và nâng cấp
 
-EXE 的私有日志和临时请求使用 `%LOCALAPPDATA%\bb10-volte\private`，不写进临时解包目录或 EXE 所在目录。用户导入、导出的 JSON 配置使用自己选择的位置。升级时退出旧程序再换新版 EXE，个人 SSH 文件和用户目录中的记录保留。源码运行时仍使用项目内 `private/`。
+Nhật ký riêng và yêu cầu tạm của EXE dùng `%LOCALAPPDATA%\bb10-volte\private`, không ghi vào thư mục giải nén tạm hay thư mục chứa EXE. Cấu hình JSON do người dùng nhập/xuất dùng vị trí do chính người dùng chọn. Khi nâng cấp, thoát chương trình cũ rồi thay EXE mới, file SSH cá nhân và bản ghi trong thư mục người dùng được giữ lại. Khi chạy từ mã nguồn vẫn dùng `private/` trong dự án.
 
-“版本与开源许可”显示打包版本和完整第三方许可；“使用与恢复指南”读取包内文档。程序不检测更新，维护者以新文件交付版本。
+"Phiên bản & giấy phép nguồn mở" hiển thị phiên bản đóng gói và giấy phép đầy đủ của bên thứ ba; "Hướng dẫn sử dụng & khôi phục" đọc tài liệu trong gói. Chương trình không kiểm tra cập nhật, người bảo trì giao phiên bản bằng file mới.
 
-## 打包与检查
+## Đóng gói và kiểm tra
 
-维护者在 Windows x64 上安装 Python **3.14.9**（含 Tcl/Tk **9.0.4**），在源码目录执行：
+Người bảo trì cài Python **3.14.9** (kèm Tcl/Tk **9.0.4**) trên Windows x64, rồi chạy trong thư mục mã nguồn:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r tools/windows-freeze-requirements.txt
-.\.venv\Scripts\python.exe tools/build_windows.py
+.\\.venv\\Scripts\\python.exe -m pip install -r tools/windows-freeze-requirements.txt
+.\\.venv\\Scripts\\python.exe tools/build_windows.py
 ```
 
-构建工具首次从 [固定 Windows 运行时清单](../materials/windows-runtime.json) 获取官方 OpenSSH ZIP 和 Tcl/Tk 许可；检查 SHA-256，在线构建额外验证微软签名。只取客户端和 crypto DLL，不安装 SSH 服务。当前固定上游版本名含 `Preview`，不把它宣称为稳定版。实际 Q10 连接使用经验证的 AES-CTR；旧 QNX SSH 宣告的 GCM 会让新客户端握手断开。旧 RSA 算法仅限此手机连接，已知主机严格校验保留。
+Công cụ build lần đầu lấy ZIP OpenSSH chính thức và giấy phép Tcl/Tk từ [danh sách runtime Windows cố định](../materials/windows-runtime.json); kiểm tra SHA-256, khi build online sẽ xác minh thêm chữ ký Microsoft. Chỉ lấy client và crypto DLL, không cài dịch vụ SSH. Tên phiên bản upstream cố định hiện tại có chứa `Preview`, đừng tuyên bố đó là bản ổn định. Kết nối Q10 thực tế dùng AES-CTR đã kiểm chứng; GCM mà SSH QNX cũ khai báo sẽ làm client mới ngắt handshake. Thuật toán RSA cũ chỉ giới hạn cho kết nối điện thoại này, việc kiểm chứng host nghiêm ngặt đã biết vẫn được giữ.
 
-材料和构建依赖均已缓存时，可以运行 `tools/build_windows.py --offline`；缓存缺失或散列不符立即停止，不自动替换。可用以下离线诊断验证发布文件：
+Khi tài liệu và phụ thuộc build đều đã cache, có thể chạy `tools/build_windows.py --offline`; cache thiếu hoặc hàm băm không khớp sẽ dừng ngay, không tự thay thế. Có thể dùng chẩn đoán offline sau để xác minh file phát hành:
 
 ```powershell
-$app = Start-Process .\dist\bb10-volte-0.5.0-r8-windows-x64.exe -ArgumentList '--self-test selftest.json' -Wait -PassThru
-Get-Content .\selftest.json
+$app = Start-Process .\\dist\\bb10-volte-0.5.0-r8-windows-x64.exe -ArgumentList '--self-test selftest.json' -Wait -PassThru
+Get-Content .\\selftest.json
 ```
 
-自检不连接手机，检查解释器、Tk 界面、编辑器往返、SSH/SCP、载荷散列和持久目录。构建脚本还回读 EXE 内部归档逐项校验资源，拒绝私钥、个人配置、固件和个人镜像混入。`--preflight-report report.json --ssh-config <个人配置>` 可执行只读兼容性预检；会在手机上传并清理检查脚本，不改通话配置。
+Tự kiểm tra không kết nối điện thoại, kiểm tra trình thông dịch, giao diện Tk, vòng lặp trình soạn thảo, SSH/SCP, hàm băm tải trọng và thư mục bền. Script build còn đọc lại archive bên trong EXE để kiểm chứng từng tài nguyên, từ chối khóa riêng, cấu hình cá nhân, firmware và image cá nhân lẫn vào. `--preflight-report report.json --ssh-config <cấu hình cá nhân>` có thể chạy kiểm tra trước tương thích chỉ đọc; nó sẽ tải lên rồi dọn script kiểm tra trên điện thoại, không sửa cấu hình cuộc gọi.
 
-实测范围和未覆盖项见 [桌面打包验收](../materials/desktop-package-acceptance.json)。隔离 PATH 的实测不是一台完全没有安装过 Python 的全新虚拟机；Windows 10 仍待验证；三款准确变体的当前运营商验收见[统一流程](AUTO-CARRIERS.md)。
+Phạm vi thực nghiệm và các mục chưa bao phủ xem [Nghiệm thu đóng gói desktop](../materials/desktop-package-acceptance.json). Lần thực nghiệm PATH cô lập không phải máy ảo hoàn toàn mới chưa từng cài Python; Windows 10 vẫn chờ kiểm chứng; nghiệm thu nhà mạng hiện tại của ba biến thể chính xác xem [Quy trình thống nhất](AUTO-CARRIERS.md).

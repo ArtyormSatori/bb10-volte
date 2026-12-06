@@ -1,24 +1,24 @@
-# 批量收机：先试测、集中验收、按证据登记
+# Thu máy hàng loạt: thử nghiệm trước, nghiệm thu tập trung, đăng ký theo bằng chứng
 
-2026-11-07 起，机主希望加快多台设备适配。已有清空授权继续有效；优先使用现有系统和 Root。每台仍按完整后缀、板型、OS、实际 SIM 归属网络独立登记。携转号码按实际 SIM 识别。
+Từ 2026-11-07, chủ máy muốn đẩy nhanh việc tương thích nhiều thiết bị. Giấy phép xóa dữ liệu đã có vẫn tiếp tục có hiệu lực; ưu tiên dùng hệ thống và Root hiện có. Mỗi máy vẫn đăng ký độc lập theo hậu tố đầy đủ, dạng bo mạch, OS, mạng thuộc về của SIM thực tế. Số thuê bao chuyển mạng được nhận dạng theo SIM thực tế.
 
-1. **一次收机检查。** 读取身份、系统、Root、六个原生文件指纹、LTE/数据、现有服务及恢复条件。生成本台私有绑定和原配置备份。不要每换一张卡就重复配对、刷机、制作恢复镜像。
-2. **先复用候选。** 原生基线一致、已有恢复实现的组合，使用同一个冻结引擎，准备本台的精确试测范围。候选可以涵盖计划测试的卡，公开支持仍按已通过的组合登记。未知原生文件、板型冲突或未实现的恢复流程进入专项适配。
-3. **每张卡一轮集中测试。** 自动读取注册、LTE、备份、启动、短信忙状态和通话状态；机主一次集中确认呼入/呼出、双向声音、通话数据、短/长短信及两条相同内容短信。观察开始后再测试。已注册本身不能填写声音或实际收信通过。
-4. **按实际状态重启。** 保存策略或释放旧提供器时保留正常重启；如果策略已生效且当前启动已经连接，就继续测试。恢复路径按本台、本引擎实际做一次完整核验，其他卡的已验证部分可引用原证据并注明版本，出现差异再补测。
-5. **自动汇总证据。** `tools/intake_acceptance.py` 对 17 项检查核对文件哈希和完整型号/板型/系统/PLMN，自动输出已适配、带短信限制、待补测、失败或待产品集成。未做项目保持未知。每条结论保存来源、版本和复用范围；工具不从日志推断双向声音或可见消息条数。
-6. **集中同步和出包。** 同一设备计划内运营商测试完后，统一同步共享运行限制、桌面目录、手机版目录/标签、文档，再构建一组候选。最终包做安装、启动、页面和基本通话/短信复核；相同代码不因单张 SIM 通过反复出包。多个设备可以共用同一发行批次，个别设备的问题单独记录。
+1. **Kiểm tra thu máy một lần.** Đọc danh tính, hệ thống, Root, dấu vân tay sáu file gốc, LTE/dữ liệu, dịch vụ hiện có và điều kiện khôi phục. Tạo liên kết riêng cho máy này và bản sao lưu cấu hình gốc. Đừng lặp lại ghép nối, flash, tạo image khôi phục mỗi khi đổi thẻ.
+2. **Tái dùng ứng viên trước.** Tổ hợp nào có baseline gốc giống nhau, đã có cách khôi phục, thì dùng cùng engine đã đóng băng, chuẩn bị phạm vi thử nghiệm chính xác cho máy này. Ứng viên có thể bao phủ các thẻ dự định kiểm tra, hỗ trợ công khai vẫn đăng ký theo tổ hợp đã qua. File gốc chưa biết, xung đột dạng bo mạch hay quy trình khôi phục chưa triển khai thì đi vào tương thích chuyên biệt.
+3. **Mỗi thẻ một vòng kiểm tra tập trung.** Tự động đọc trạng thái đăng ký, LTE, sao lưu, khởi động, trạng thái bận của SMS và trạng thái cuộc gọi; chủ máy xác nhận tập trung một lần: gọi đến/gọi đi, âm thanh hai chiều, dữ liệu cuộc gọi, SMS ngắn/dài và hai SMS có nội dung giống nhau. Bắt đầu quan sát rồi mới kiểm tra. Chỉ riêng trạng thái "đã đăng ký" không được điền vào mục âm thanh hay mục nhận tin thực tế.
+4. **Khởi động lại theo trạng thái thực tế.** Khi lưu chính sách hay giải phóng provider cũ thì giữ lần khởi động lại bình thường; nếu chính sách đã có hiệu lực và lần khởi động hiện tại đã kết nối thì tiếp tục kiểm tra. Đường khôi phục kiểm tra đầy đủ một lần theo đúng máy này, engine này, phần đã xác minh của thẻ khác có thể trích dẫn bằng chứng gốc và ghi rõ phiên bản, có khác biệt thì kiểm tra bổ sung.
+5. **Tự động tổng hợp bằng chứng.** `tools/intake_acceptance.py` đối chiếu hash file và model/dạng bo mạch/hệ thống/PLMN đầy đủ cho 17 mục kiểm tra, tự động kết luận đã tương thích, có giới hạn SMS, chờ kiểm tra bổ sung, thất bại hay chờ tích hợp sản phẩm. Mục chưa làm giữ nguyên là chưa biết. Mỗi kết luận lưu nguồn, phiên bản và phạm vi tái dùng; công cụ không suy ra âm thanh hai chiều hay số tin nhắn hiển thị từ nhật ký.
+6. **Đồng bộ tập trung và đóng gói.** Sau khi kiểm tra xong các nhà mạng trong kế hoạch của cùng một thiết bị, đồng bộ thống nhất giới hạn chạy dùng chung, thư mục desktop, thư mục/nhãn của bản mobile, tài liệu, rồi mới build một nhóm ứng viên. Gói cuối cùng làm kiểm tra lại về cài đặt, khởi động, giao diện và gọi/SMS cơ bản; cùng một mã nguồn không đóng gói lặp lại chỉ vì một SIM đã qua. Nhiều thiết bị có thể dùng chung một đợt phát hành, vấn đề riêng của từng thiết bị ghi riêng.
 
-验证清单保存为 JSON。`sources` 只保存案例目录内的相对路径和 SHA-256；`checks` 用 JSON Pointer 引用原始验收记录里的布尔事实。`scope_note` 明确测试版本，引用旧版本时明确写明，不自动声称全部项目在最新包重测。
+Danh sách kiểm tra được lưu thành JSON. `sources` chỉ lưu đường dẫn tương đối trong thư mục ca kiểm tra và SHA-256; `checks` dùng JSON Pointer để tham chiếu tới sự kiện boolean trong hồ sơ nghiệm thu gốc. `scope_note` nêu rõ phiên bản kiểm tra, khi trích dẫn phiên bản cũ thì ghi rõ, không tự động khẳng định mọi mục đã kiểm tra lại trên gói mới nhất.
 
 ```powershell
-python tools/intake_acceptance.py --manifest <本案例清单.json> --evidence-root <本案例目录> --output <新的判定.json> --registry materials/device-intake-validation.json
+python tools/intake_acceptance.py --manifest <danh-sach-ca-nay.json> --evidence-root <thu-muc-ca-nay> --output <phan-dinh-moi.json> --registry materials/device-intake-validation.json
 ```
 
-示例真实案例是 SQW100-1／移动 460-00 的 `477b-mobile00-acceptance-input.json`，输入证据包含 436、464、475、476。汇总登记在 `materials/device-intake-validation.json`。最初清单引用了错误的字段名，479 检查拒绝登记；修正引用后 479b／480 通过，原始输入和失败记录保留。
+Ca thật làm ví dụ là `477b-mobile00-acceptance-input.json` của SQW100-1 / Mobile 460-00, bằng chứng đầu vào gồm 436, 464, 475, 476. Kết quả tổng hợp đăng ký trong `materials/device-intake-validation.json`. Danh sách ban đầu trích dẫn sai tên trường, lần kiểm tra 479 từ chối đăng ký; sửa lại tham chiếu thì 479b/480 qua, dữ liệu đầu vào gốc và hồ sơ thất bại được giữ lại.
 
-`adapted` 表示证据要求通过且项目现有精确运行范围已允许；新型号若测试通过但产品范围尚未同步，会得到 `validated_pending_integration`，随后由当前适配会话完成一次集成和构建。工具本身不连接手机、不修改型号白名单、不发布软件。它是收机工作流工具，未增加手机客户端上的自动认证按钮。
+`adapted` có nghĩa yêu cầu bằng chứng đã qua và phạm vi chạy chính xác hiện có của dự án đã cho phép; model mới nếu kiểm tra qua nhưng phạm vi sản phẩm chưa đồng bộ thì nhận `validated_pending_integration`, sau đó phiên tương thích hiện tại hoàn thành một lần tích hợp và build. Bản thân công cụ không kết nối điện thoại, không sửa danh sách cho phép model, không phát hành phần mềm. Nó là công cụ quy trình thu máy, không thêm nút xác thực tự động trên ứng dụng điện thoại.
 
-短信例外只接受同一完整型号、板型、系统和运营商下有来源的机主授权，并单列失败或未知的短信项。不能用该例外跳过身份、备份、恢复、语音或数据验证。SQW100-1 的电信已知短信问题继续保留，不继承为其他型号的授权。
+Ngoại lệ SMS chỉ chấp nhận giấy phép của chủ máy có nguồn, trong cùng model đầy đủ, dạng bo mạch, hệ thống và nhà mạng, và liệt kê riêng từng mục SMS thất bại hoặc chưa biết. Không được dùng ngoại lệ này để bỏ qua xác minh danh tính, sao lưu, khôi phục, thoại hay dữ liệu. Vấn đề SMS đã biết của SQW100-1 trên Telecom tiếp tục được giữ, không kế thừa thành giấy phép cho model khác.
 
-此次 SQW100-1 的大量重复操作还包括：首次电脑配对修复、换入无效电信卡后的对照、短信故障取证、旧手机版升级识别修正，以及逐运营商多次打包。这些处理不作为后续每台设备的固定步骤。配置明细见 [SQW100-1 改动对照](SQW100-1-CONFIGURATION-DELTA.md)。
+Đợt thao tác lặp lại lượng lớn trên SQW100-1 lần này còn gồm: sửa ghép nối máy tính lần đầu, đối chiếu sau khi lắp thẻ Telecom không hợp lệ, lấy chứng cứ lỗi SMS, sửa nhận dạng nâng cấp bản mobile cũ, và đóng gói nhiều lần theo từng nhà mạng. Các xử lý này không phải bước cố định cho mỗi thiết bị về sau. Chi tiết cấu hình xem [Đối chiếu thay đổi SQW100-1](SQW100-1-CONFIGURATION-DELTA.md).

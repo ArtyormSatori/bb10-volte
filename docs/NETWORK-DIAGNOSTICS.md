@@ -1,119 +1,119 @@
-# Q20 电信网络诊断记录
+# Bản ghi chẩn đoán mạng Telecom trên Q20
 
-2026-10-29 社区反馈：Classic SQC100-4 / OS 10.3.3.3216，电信 SIM。以下仅包含与故障有关的字段，不含设备或用户身份。
+Phản hồi cộng đồng ngày 2026-10-29: Classic SQC100-4 / OS 10.3.3.3216, SIM Telecom. Dưới đây chỉ gồm các trường liên quan tới sự cố, không chứa định danh thiết bị hay người dùng.
 
-## 2026-11-01 · 0.5.0-r8 后续反馈
+## 2026-11-01 · Phản hồi tiếp theo sau 0.5.0-r8
 
-**本日后续回传更新：** 已收到 `Desktop.rar`，其中 8 个配置/启动文件与上游网页包对应项完全一致。反馈者重新说明：自写 446 未起作用，网页包曾恢复通话，但短信和拔卡后的恢复异常。本次采集记录主要为命令兼容性错误，未取得有效网络快照。详见 [回传核对结论](SQC1004-RETURNED-EVIDENCE.md)；补问与只读命令已合并为 [第二轮清单](SQC1004-FOLLOWUP-R2.md)。以下保留之前各阶段的证据与推理，不再把早期关于 446 的归因当作已确认事实。
+**Cập nhật dữ liệu trả về trong ngày:** đã nhận `Desktop.rar`, trong đó 8 file cấu hình/khởi động khớp hoàn toàn với mục tương ứng trong gói web của upstream. Người phản hồi giải thích lại: file 446 tự viết không có tác dụng, gói web từng khôi phục cuộc gọi, nhưng SMS và việc khôi phục sau khi rút SIM bất thường. Bản ghi thu thập lần này chủ yếu là lỗi tương thích lệnh, chưa lấy được ảnh chụp mạng hiệu quả. Xem [kết luận đối chiếu dữ liệu trả về](SQC1004-RETURNED-EVIDENCE.md); câu hỏi bổ sung và lệnh chỉ đọc đã gộp thành [danh sách vòng hai](SQC1004-FOLLOWUP-R2.md). Dưới đây giữ nguyên bằng chứng và suy luận của các giai đoạn trước, không còn coi việc quy nguyên nhân ban đầu cho 446 là sự thật đã xác nhận.
 
-同一硬件型号的新快照仍未正常入网：`network_service=1` 含紧急服务标志而无 LTE 数据位，`data_service_mode=ON`、`data_services_status=OFF`，`data_connected=false`、APN 未知。internet 的 enabled/connectable/active 为 true，不能抵消这些失败条件。全部配置覆盖检查通过；`ims_count=1` 是另一个等待项，进程数量不足以确定它来自系统还是其他工具。
+Ảnh chụp mới của cùng mẫu phần cứng vẫn chưa vào mạng bình thường: `network_service=1` chứa cờ dịch vụ khẩn cấp mà không có bit dữ liệu LTE, `data_service_mode=ON`, `data_services_status=OFF`, `data_connected=false`, APN không xác định. Các giá trị enabled/connectable/active của internet là true không thể bù cho các điều kiện thất bại này. Mọi kiểm tra bao phủ cấu hình đều qua; `ims_count=1` là một mục chờ khác, số lượng tiến trình không đủ để xác định nó đến từ hệ thống hay công cụ khác.
 
-原报告的三项阻断是有效的；发现的桌面缺陷是主结论优先显示 IMS 数量、ON/OFF 文案含糊，以及列表长提示截断。未发布修订优先展示入网失败，直接区分设置 ON 与实际 OFF；选中列表项目后在下方完整换行展示处理方法。复制摘要与界面使用相同解释，不将未知值当作关闭或零。
+Ba mục chặn trong báo cáo gốc là hợp lệ; khiếm khuyết desktop phát hiện được là kết luận chính hiển thị số lượng IMS lên trước, văn bản ON/OFF mơ hồ, và gợi ý trong danh sách dài bị cắt. Bản sửa chưa phát hành ưu tiên hiển thị trực tiếp lỗi vào mạng, phân biệt rõ cài đặt ON với thực tế OFF; sau khi chọn mục trong danh sách, hiển thị đầy đủ cách xử lý xuống dòng bên dưới. Việc sao chép tóm tắt và giao diện dùng cùng một cách diễn giải, không coi giá trị chưa biết là tắt hay bằng 0.
 
-报告使用的是通用 `china-telecom` 试用模板，没有 `lte_attach` 入网修复。三网自动适配的 Q20 准入为 **SQC100-2 / CLASSICATT**，这份 **SQC100-4** 报告不在该范围；勾选实验试用不会扩大三网流程的型号准入。新增界面及摘要说明这一差异，沿用手机端载荷、准入、备份和恢复规则。即使后续 IMS 进程自行退出，当前网络阻断仍然存在。
+Báo cáo dùng mẫu dùng thử `china-telecom` chung, không có sửa vào mạng `lte_attach`. Điều kiện vào của ba nhà mạng tự động thích ứng cho Q20 là **SQC100-2 / CLASSICATT**, báo cáo **SQC100-4** này nằm ngoài phạm vi đó; việc tích vào dùng thử nghiệm sẽ không mở rộng điều kiện vào mẫu máy của quy trình ba nhà mạng. Giao diện và tóm tắt mới thêm giải thích sự khác biệt này, vẫn theo quy tắc payload phía điện thoại, điều kiện vào, sao lưu và khôi phục. Dù sau đó tiến trình IMS tự thoát, trở ngại mạng hiện tại vẫn tồn tại.
 
-本轮只有用户提供的快照，没有连接反馈者的手机，**未修复或验收该手机的真实入网和通话**。现有数据缺少注册拒绝原因、IMS 进程来源及该硬件版本的策略验证，不能把数据开关、APN 或频段认定为唯一原因。后续应在原机核对这些信息和实际移动数据；不能用删除配置、结束未知 IMS 或套用 SQC100-2 参数来代替定位。独立的 SQC100-4 成功转述记录见 `materials/q20-peer-telecom-comparison-2026-10-31.json`，其缺少最终加载路径和原生策略读数，仍不构成本工具的实机验收。
+Vòng này chỉ có ảnh chụp do người dùng cung cấp, không kết nối điện thoại của người phản hồi, **chưa sửa hay nghiệm thu việc vào mạng và cuộc gọi thật của điện thoại đó**. Dữ liệu hiện có thiếu nguyên nhân từ chối đăng ký, nguồn gốc tiến trình IMS và việc kiểm chứng chính sách của phiên bản phần cứng này, không thể kết luận công tắc dữ liệu, APN hay băng tần là nguyên nhân duy nhất. Về sau nên đối chiếu các thông tin này và dữ liệu di động thực tế trên máy gốc; không thể dùng việc xóa cấu hình, kết thúc IMS chưa rõ hay áp tham số SQC100-2 để thay cho việc xác định vị trí. Bản ghi thuật lại thành công độc lập của SQC100-4 xem trong `materials/q20-peer-telecom-comparison-2026-10-31.json`, nó thiếu đường dẫn tải cuối cùng và số đọc chính sách gốc, vẫn chưa cấu thành nghiệm thu thực máy của công cụ này.
 
-后续 SSH 补充：用户确认在“不做任何操作”的情况下无法 4G 上网。两次读取 `/pps/services/ims/status_public` 均为 `default_ran::lte`、`status::disconnected`、`sys_list={"cellular":"disconnected"}`、`profiles=[]`；`/pps/services/ims/status_persistent` 只有对象头。这里的默认 IMS 接入类型不能证明无线网络已经正常注册；空 profiles 和空持久状态对象也不能单独证明配置损坏或需要人工补写。
+Bổ sung SSH sau đó: người dùng xác nhận trong tình trạng "không làm gì" thì không lên được 4G. Hai lần đọc `/pps/services/ims/status_public` đều là `default_ran::lte`, `status::disconnected`, `sys_list={"cellular":"disconnected"}`, `profiles=[]`; `/pps/services/ims/status_persistent` chỉ có đầu đối tượng. Loại truy cập IMS mặc định ở đây không chứng minh mạng vô tuyến đã đăng ký bình thường; profiles trống và đối tượng trạng thái bền trống cũng không thể một mình chứng minh cấu hình hỏng hay cần viết bổ sung thủ công.
 
-仅上述 PPS 输出没有提供无线层正常入网或实际数据成功证据，不改变该快照的安装阻断。配置层 `ue_usage_setting` 与语音域读数也不能代替基带实际生效回读。随后用户补充的历史成功线索如下。
+Chỉ riêng đầu ra PPS nêu trên không cung cấp bằng chứng vào mạng ở tầng vô tuyến bình thường hay dữ liệu thực tế thành công, không làm thay đổi trở ngại cài đặt của ảnh chụp đó. Số đọc `ue_usage_setting` và miền thoại ở tầng cấu hình cũng không thay thế được việc đọc lại thực tế đã có hiệu lực của baseband. Sau đó người dùng bổ sung manh mối thành công trong lịch sử như sau.
 
-### 同机同卡的历史成功线索
+### Manh mối thành công trong lịch sử của cùng máy cùng SIM
 
-本次远程取证使用 [SQC100-4 只读排查与回传清单](SQC1004-READONLY-COLLECTION.md)：当前状态与成功时保存的文件分开回传，保留旧包、AI 实际命令及变更时间线，不要求重新安装来重建现场。
+Lần lấy chứng cứ từ xa này dùng [danh sách chỉ đọc và dữ liệu trả về của SQC100-4](SQC1004-READONLY-COLLECTION.md): trạng thái hiện tại và file đã lưu lúc thành công được trả về riêng, giữ lại gói cũ, lệnh thực tế của AI và dòng thời gian thay đổi, không yêu cầu cài đặt lại để tái tạo hiện trường.
 
-用户进一步说明：同一台 SQC100-4、同一张电信 SIM，曾通过本项目旧版并配合 AI 辅助操作成功上网、打电话。此前还引用了 [bb10root VoLTE Addon 页面](https://bb10.root.sx/blog/volte)。尚未取得当时的本项目版本、AI 最终操作、成功时载荷与配置及从成功到失败的变更过程；不能仅凭网页链接断言实际使用的是上游原版插件。当前工具未纳入这个硬件版本的自动适配，不等于硬件或 SIM 被证明不可用。
+Người dùng giải thích thêm: cùng một chiếc SQC100-4, cùng một SIM Telecom, từng dùng phiên bản cũ của dự án này phối hợp thao tác hỗ trợ bằng AI để lên mạng, gọi điện thành công. Trước đó còn trích dẫn [trang bb10root VoLTE Addon](https://bb10.root.sx/blog/volte). Chưa lấy được phiên bản dự án lúc đó, thao tác cuối cùng của AI, payload và cấu hình lúc thành công, cùng quá trình thay đổi từ thành công tới thất bại; không thể chỉ dựa vào liên kết trang web mà khẳng định thực tế dùng plugin gốc của upstream. Việc công cụ hiện tại chưa đưa phiên bản phần cứng này vào tự động thích ứng không tương đương với việc phần cứng hay SIM đã được chứng minh là không dùng được.
 
-排查重点因此调整为重建历史成功状态：确认是否缺少 AI 附加的入网配置、加载路径或启动步骤，并检查停用、重刷、迁移或更新过程；现有证据尚不能在这些原因之间作出选择。不得把“先恢复上网”当作没有入网适配方案时的循环前提，也不能只撤掉当前网络检查来替代适配。
+Trọng tâm điều tra vì vậy chuyển sang tái tạo trạng thái thành công trong lịch sử: xác nhận có thiếu cấu hình vào mạng, đường dẫn tải hay bước khởi động mà AI đã thêm hay không, đồng thời kiểm tra quá trình dừng, flash lại, di chuyển hay cập nhật; bằng chứng hiện có chưa đủ để lựa chọn giữa các nguyên nhân này. Không được coi "khôi phục lên mạng trước" là tiền đề vòng tròn khi chưa có phương án thích ứng vào mạng, cũng không thể chỉ gỡ kiểm tra mạng hiện tại để thay cho việc thích ứng.
 
-离线重放同一组公开事实：`c643c2b`、`deae82e` 的旧版预检把 LTE 类型判为通过，但仍因 APN 状态未知和 IMS 基线而拒绝安装；`0d03ddc`、`e942ced`、`9850415` 另外明确报告紧急服务。五个版本的 `can_install` 与 `can_start` 均为 false。重放使用当前共享的 profile/native 定义，仅比较预检函数，不是执行五个历史安装包，更不代表重现了 AI 当时的操作。因此尚无依据将失败归因于新版单独收紧 LTE 位图检查。
+Phát lại ngoại tuyến cùng một nhóm sự thật công khai: bản kiểm tra trước phiên bản cũ `c643c2b`, `deae82e` phán loại LTE là qua, nhưng vẫn từ chối cài đặt do trạng thái APN chưa biết và đường cơ sở IMS; `0d03ddc`, `e942ced`, `9850415` còn báo rõ dịch vụ khẩn cấp. Cả năm phiên bản đều có `can_install` và `can_start` là false. Việc phát lại dùng định nghĩa profile/native chung hiện tại, chỉ so sánh hàm kiểm tra trước, không phải chạy năm gói cài đặt lịch sử, càng không đại diện cho việc tái hiện thao tác của AI lúc đó. Do đó chưa có căn cứ để quy thất bại cho việc phiên bản mới siết riêng kiểm tra bitmap LTE.
 
-本地 2026-10-31 的 SQC100-4 电信转述记录另有线索：曾出现 carrier ID 为 446、CDSC 实际路径却指向 `carrier-339-volte.xml`，后称调整文件并重启后恢复。尚未确认该记录就是本次反馈者的成功现场。公开上游固定提交 `8ac271b` 的 [find_carrier_xml](https://github.com/bb10root/bb10-volte/blob/8ac271b5b1170ae98c60dd248dc5c4485edf95f3/src/ims_manager.c#L300) 返回目录中首个文件名以 `carrier-` 开头且包含 `.xml` 的条目，没有核对 SIM 的 carrier ID；追加 `.disabled` 也仍满足这个文件名条件。故不能直接重复转述记录中的改名操作，仍须取得实际加载路径和成功的 446 配置。上游网页与当前源码目录未自带 446 电信模板，这也要求核对 AI 是否补过配置，而非假定下载原版即可重现。
+Bản ghi thuật lại Telecom SQC100-4 tại chỗ ngày 2026-10-31 còn có manh mối khác: từng xuất hiện carrier ID là 446, nhưng đường dẫn CDSC thực tế lại trỏ tới `carrier-339-volte.xml`, sau đó nói đã điều chỉnh file và khởi động lại thì khôi phục. Chưa xác nhận bản ghi đó chính là hiện trường thành công của người phản hồi lần này. Commit cố định công khai của upstream `8ac271b` có [find_carrier_xml](https://github.com/bb10root/bb10-volte/blob/8ac271b5b1170ae98c60dd248dc5c4485edf95f3/src/ims_manager.c#L300) trả về mục đầu tiên trong thư mục có tên file bắt đầu bằng `carrier-` và chứa `.xml`, không đối chiếu carrier ID của SIM; việc thêm `.disabled` vẫn thỏa điều kiện tên file này. Vì vậy không thể lặp lại trực tiếp thao tác đổi tên trong bản ghi thuật lại, vẫn cần lấy đường dẫn tải thực tế và cấu hình 446 đã thành công. Trang web upstream và thư mục mã nguồn hiện tại không tự mang mẫu Telecom 446, điều này cũng yêu cầu đối chiếu xem AI có bổ sung cấu hình hay không, chứ không giả định tải bản gốc là tái hiện được.
 
-## 已观察到的事实
+## Các sự thật đã quan sát
 
-- `cnice/status` 中存在 `internet`；`enabled=true`、`connectable=false`、`active=false`，没有 `apn` 或 `connected` 字段；`data_services_status=OFF`。
-- `radioctrl/status_public` 报告 `power_status=ON`、`network_technology=["lte"]`、`network_service=1`、LTE `active_bands=16`、`band_capability=16846939`。
-- 用户此前提供的 `446.json` 只覆盖 internet 的 APN 为 ctlte，无 IMS 段。报告原厂 `/etc/carrier/config/446.xml` 的 SHA-256 为 `d94f9b7eaa664a9ac496475e706bb837c364635400dd1af9a79608337d57f407`，与本地原厂样本相同；样本 internet APN 为 ctnet。
+- `cnice/status` có `internet`; `enabled=true`, `connectable=false`, `active=false`, không có trường `apn` hay `connected`; `data_services_status=OFF`.
+- `radioctrl/status_public` báo `power_status=ON`, `network_technology=["lte"]`, `network_service=1`, LTE `active_bands=16`, `band_capability=16846939`.
+- `446.json` do người dùng cung cấp trước đó chỉ bao phủ APN internet là ctlte, không có đoạn IMS. File gốc `/etc/carrier/config/446.xml` được báo cáo có SHA-256 là `d94f9b7eaa664a9ac496475e706bb837c364635400dd1af9a79608337d57f407`, giống mẫu gốc tại chỗ; APN internet trong mẫu là ctnet.
 
-数据服务 OFF 是实际状态，不证明用户关了设置。r6 单独只读采集 `cnice/status_persistent` 的 `data_service_mode`，未读到则标未知，不写入该对象。也不读取或导出其其他内容。
+Trạng thái dịch vụ dữ liệu OFF là trạng thái thực tế, không chứng minh người dùng đã tắt cài đặt. r6 chỉ thu thập ở chế độ chỉ đọc `data_service_mode` của `cnice/status_persistent`, không đọc được thì đánh dấu chưa biết, không ghi vào đối tượng đó. Cũng không đọc hay xuất nội dung khác của nó.
 
-## 网络服务枚举依据
+## Căn cứ liệt kê dịch vụ mạng
 
-本地原厂 cellular-control 样本 SHA-256：`1fb9b34d9e4b401ce2e7add1dff20f1c8c08dc926d6f25b0ae6b586f122470ec`。
+SHA-256 của mẫu cellular-control gốc tại chỗ: `1fb9b34d9e4b401ce2e7add1dff20f1c8c08dc926d6f25b0ae6b586f122470ec`.
 
-离线检查其 Thumb `service_to_str`（地址 `0x5aff0`）：`0x5b000` 比较参数 1，`0x5b002` 跳转到 `0x5b118`，`0x5b11a` 返回字符串 EMERGENCY。另有 0→NONE、0x100→DATA、0x200000→DATA_LTE 分支。这是 BB10 原生样本证据，不借用 Android 或旧版 BlackBerry Java 的数值定义。
+Kiểm tra ngoại tuyến Thumb `service_to_str` của nó (địa chỉ `0x5aff0`): `0x5b000` so sánh tham số 1, `0x5b002` nhảy tới `0x5b118`, `0x5b11a` trả về chuỗi EMERGENCY. Ngoài ra còn có nhánh 0→NONE, 0x100→DATA, 0x200000→DATA_LTE. Đây là bằng chứng mẫu gốc của BB10, không mượn định nghĩa giá trị của Android hay BlackBerry Java cũ.
 
-r6 只比较整数是否等于 1，后来证明这是错误的：这些值是可组合的位标志。r7 按位读取 0x1（EMERGENCY）与 0x200000（DATA_LTE），紧急标志存在、LTE 数据位缺失，或位图缺失/类型无效时均不允许网络检查通过。该原生样本未从反馈者设备重新导出；枚举不新增写操作或绕过现有系统/原生文件检查。
+r6 chỉ so sánh số nguyên có bằng 1 hay không, sau đó chứng minh là sai: các giá trị này là cờ bit có thể kết hợp. r7 đọc theo bit 0x1 (EMERGENCY) và 0x200000 (DATA_LTE), khi cờ khẩn cấp tồn tại mà bit dữ liệu LTE thiếu, hoặc bitmap thiếu/loại không hợp lệ thì đều không cho kiểm tra mạng qua. Mẫu gốc này chưa được xuất lại từ thiết bị của người phản hồi; việc liệt kê không thêm thao tác ghi hay vượt qua kiểm tra file hệ thống/gốc hiện có.
 
-## r6 后续反馈与 r7 修正
+## Phản hồi sau r6 và sửa r7
 
-同日 21:35 的报告出现 `data_service_mode=ON`、`data_services_status=ON`、internet active/connectable/connected 均为 true、运行时 APN 为 ctnet，但用户确认手机界面仍为 ctlte、实际无法上网且仅紧急通话。
+Báo cáo cùng ngày lúc 21:35 xuất hiện `data_service_mode=ON`, `data_services_status=ON`, internet active/connectable/connected đều true, APN lúc chạy là ctnet, nhưng người dùng xác nhận giao diện điện thoại vẫn là ctlte, thực tế không lên được mạng và chỉ gọi khẩn cấp.
 
-该报告的 `network_service=33555457`，即 `0x02000401`，包含：
+`network_service` của báo cáo đó là `33555457`, tức `0x02000401`, bao gồm:
 
-- `0x1`：EMERGENCY。
-- `0x400`：CONCURRENT_VOICE_AND_DATA。
-- `0x02000000`：IMS_VOICE_SUPPORTED。
+- `0x1`: EMERGENCY.
+- `0x400`: CONCURRENT_VOICE_AND_DATA.
+- `0x02000000`: IMS_VOICE_SUPPORTED.
 
-它不含 `0x00200000`（DATA_LTE）。能力标志不能抵消紧急状态，也不能代替正常 LTE 数据服务。r6 的“只剩安装前状态”显示漏掉了这项矛盾，不能据此判断网络已恢复；r7 纠正组合位图检查，即使假设其他安装前条件均通过，仍会阻止安装、更新和启动。
+Nó không chứa `0x00200000` (DATA_LTE). Cờ khả năng không thể bù cho trạng thái khẩn cấp, cũng không thay thế được dịch vụ dữ liệu LTE bình thường. Hiển thị "chỉ còn trạng thái trước khi cài đặt" của r6 đã bỏ sót mâu thuẫn này, không thể dựa vào đó phán mạng đã khôi phục; r7 sửa kiểm tra bitmap kết hợp, dù giả định các điều kiện trước khi cài đặt khác đều qua, vẫn chặn cài đặt, cập nhật và khởi động.
 
-本地 qct_rrm 样本（SHA-256 `71835f701affcb9254eadb4ee299e8f7d07547543b3e0f61519456b8241dcb3b`）的 `ss_determineNetworkServiceLte` 在 `0x7e852` 设置 LTE 数据位；`0x7e8c4..0x7e8de` 根据 IMS voice support 字段单独设置 `0x02000400`（常量位于 `0x7e90c`）。两个路径独立，支持上述能力与实际服务的区别。本地既有 Q10 LTE 样本位图为 2098186，即 `0x0020040a`，含 LTE 数据位而无紧急位；不将其作为 Q20 实机验收。
+Mẫu qct_rrm tại chỗ (SHA-256 `71835f701affcb9254eadb4ee299e8f7d07547543b3e0f61519456b8241dcb3b`) có `ss_determineNetworkServiceLte` đặt bit dữ liệu LTE tại `0x7e852`; `0x7e8c4..0x7e8de` dựa vào trường IMS voice support để đặt riêng `0x02000400` (hằng số nằm tại `0x7e90c`). Hai đường độc lập, hỗ trợ sự phân biệt giữa khả năng và dịch vụ thực tế nêu trên. Bitmap mẫu LTE Q10 sẵn có tại chỗ là 2098186, tức `0x0020040a`, chứa bit dữ liệu LTE mà không có bit khẩn cấp; không lấy nó làm nghiệm thu thực máy Q20.
 
-尚不能确定不同层读数不一致来自状态延迟、配置未生效、连接失效还是其他原因。r7 保留原始只读观察及各位解释，不用其中一层覆盖另一层，也未放宽 APN 覆盖目录限制。
+Chưa thể xác định số đọc không nhất quán giữa các tầng đến từ độ trễ trạng thái, cấu hình chưa có hiệu lực, kết nối mất hiệu lực hay nguyên nhân khác. r7 giữ nguyên quan sát chỉ đọc gốc và diễn giải từng bit, không dùng một tầng để ghi đè tầng khác, cũng chưa nới giới hạn thư mục bao phủ APN.
 
-## 频段解读限制
+## Giới hạn diễn giải băng tần
 
-按第 N−1 位对应 Band N 解读能力位图 16846939，可得到 B1/2/4/5/7/13/17/25，与对方系统关于页一致；同一解读下活动位图 16 对应 B5。这个交叉核对支持 B5 线索，但不证明其为电信小区、不证明成功注册，也不证明拒绝原因。产品保留原始数值，不把位图 16 显示成 B16。
+Diễn giải bitmap khả năng 16846939 theo quy tắc bit thứ N−1 ứng với Band N, được B1/2/4/5/7/13/17/25, khớp với trang giới thiệu hệ thống của đối tác; theo cùng cách diễn giải, bitmap hoạt động 16 ứng với B5. Việc đối chiếu chéo này hỗ trợ manh mối B5, nhưng không chứng minh nó là cell Telecom, không chứng minh đã đăng ký thành công, cũng không chứng minh nguyên nhân từ chối. Sản phẩm giữ nguyên giá trị gốc, không hiển thị bitmap 16 thành B16.
 
-## 修复范围与待验证项
+## Phạm vi sửa và mục chờ kiểm chứng
 
-r7 保留 r6 对 internet 服务与设置的观察，并修正组合紧急标志的漏判。真实 APN 匹配、布尔 connected=true、无线层 LTE 数据服务位和无紧急标志仍不足以证明真实上网或通话，只是预检的必要条件。未知配置、APN 覆盖目录及其他安装前条件继续按原规则处理。
+r7 giữ nguyên quan sát của r6 về dịch vụ internet và cài đặt, đồng thời sửa việc bỏ sót phán đoán cờ khẩn cấp kết hợp. Việc APN thật khớp, boolean connected=true, bit dịch vụ dữ liệu LTE ở tầng vô tuyến và không có cờ khẩn cấp vẫn chưa đủ để chứng minh lên mạng hay gọi điện thật, chỉ là điều kiện cần của kiểm tra trước. Cấu hình chưa biết, thư mục bao phủ APN và các điều kiện trước khi cài đặt khác tiếp tục xử lý theo quy tắc gốc.
 
-尚未确认数据服务设置、当时驻留的运营商、注册拒绝原因，或使用 ctnet/自动选网后能否入网。不能据此宣布 B3 不支持是唯一原因，也不能承诺改 APN、删覆盖文件、Root 或 VoLTE 安装能修复。现有证据不支持自动修改基带或运营商配置。
+Chưa xác nhận cài đặt dịch vụ dữ liệu, nhà mạng đang trú lúc đó, nguyên nhân từ chối đăng ký, hay việc dùng ctnet/tự chọn mạng sau đó có vào mạng được hay không. Không thể dựa vào đó tuyên bố B3 không hỗ trợ là nguyên nhân duy nhất, cũng không thể hứa đổi APN, xóa file bao phủ, Root hay cài VoLTE là sửa được. Bằng chứng hiện có không hỗ trợ việc tự sửa baseband hay cấu hình nhà mạng.
 
-## PLMN 识别与 VoLTE 适配范围
+## Nhận diện PLMN và phạm vi thích ứng VoLTE
 
-更新于 2026-11-23。
+Cập nhật ngày 2026-11-23.
 
-PLMN 由三位 MCC 和两位或三位 MNC 组成，MNC 的前导零有意义。`sim_plmn` 来自 SIM 的归属网（HPLMN），是选择 VoLTE 模板的依据。`serving_plmn` 来自无线层的当前服务网，在漫游时可以与归属网不同，未取得有效服务网时留空。信号搜索结果、运营商显示名或 SIM 的手机号都不能代替归属网。[3GPP TS 23.003](https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/17.10.00_60/ts_123003v171000p.pdf)
+PLMN gồm MCC ba chữ số và MNC hai hoặc ba chữ số, số 0 ở đầu của MNC có ý nghĩa. `sim_plmn` lấy từ mạng gốc của SIM (HPLMN), là căn cứ chọn mẫu VoLTE. `serving_plmn` lấy từ mạng phục vụ hiện tại ở tầng vô tuyến, khi roaming có thể khác mạng gốc, khi chưa lấy được mạng phục vụ hợp lệ thì để trống. Kết quả tìm sóng, tên hiển thị của nhà mạng hay số điện thoại của SIM đều không thay thế được mạng gốc. [3GPP TS 23.003](https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/17.10.00_60/ts_123003v171000p.pdf)
 
-### 中国大陆
+### Trung Quốc đại lục
 
-| 运营商或用途 | PLMN | 项目状态 |
+| Nhà mạng hoặc mục đích | PLMN | Trạng thái dự án |
 | --- | --- | --- |
-| 中国移动 | 460-00、02、04、07、08 | 现有自动配置入口，实测按型号、实卡和版本记录 |
-| 中国联通 | 460-01、06、09 | 现有自动配置入口，实测按型号、实卡和版本记录 |
-| 中国电信 | 460-03、05、11、12 | 现有自动配置入口，实测按型号、实卡和版本记录 |
-| 中国移动 | 460-13 | 允许使用中国移动候选模板自动尝试，界面标注未实测 |
-| 中国广电 | 460-15 | 允许原厂配置路线自动尝试，实际 LTE 频段和 IMS 待验证 |
-| 中国铁通 | 460-20 | 允许原厂配置路线自动尝试，2G/GSM-R 无法满足 LTE 条件 |
+| China Mobile | 460-00, 02, 04, 07, 08 | Lối vào cấu hình tự động hiện có, thực đo theo mẫu máy, SIM thật và phiên bản |
+| China Unicom | 460-01, 06, 09 | Lối vào cấu hình tự động hiện có, thực đo theo mẫu máy, SIM thật và phiên bản |
+| China Telecom | 460-03, 05, 11, 12 | Lối vào cấu hình tự động hiện có, thực đo theo mẫu máy, SIM thật và phiên bản |
+| China Mobile | 460-13 | Cho phép dùng mẫu ứng cử viên China Mobile để thử tự động, giao diện ghi chú chưa thực đo |
+| China Broadcasting Network | 460-15 | Cho phép dùng tuyến cấu hình gốc để thử tự động, băng tần LTE thực tế và IMS chờ kiểm chứng |
+| China Tietong | 460-20 | Cho phép dùng tuyến cấu hình gốc để thử tự động, 2G/GSM-R không thỏa điều kiện LTE |
 
-前三行描述项目现有准入。中国移动在招股书列示了 460-13 的核配及有效期。中国联通美洲发布的代码表将 460-20 列为中国铁通，国家铁路局将 GSM-R 定义为铁路调度和运行安全的专用网络。看到 460-20 本身不足以确定手机屏幕上的字段来源或实际接入网络。[中国移动招股说明书](https://static.cninfo.com.cn/finalpage/2021-12-21/1211972455.PDF) · [中国联通美洲代码表](https://unicomam.com/zh/tools/mcc-mnc/cn/) · [国家铁路局 GSM-R 文件](https://www.nra.gov.cn/jglz/sbjg/fgsb/202204/t20220405_292249.shtml)
+Ba dòng đầu mô tả điều kiện vào hiện có của dự án. China Mobile trong bản cáo bạch niêm yết việc cấp mã 460-13 và thời hạn hiệu lực. Bảng mã do China Unicom Americas phát hành liệt kê 460-20 là China Tietong, Cục Đường sắt Quốc gia định nghĩa GSM-R là mạng chuyên dụng cho điều độ và an toàn vận hành đường sắt. Việc chỉ thấy 460-20 không đủ để xác định nguồn của trường trên màn hình điện thoại hay mạng truy cập thực tế. [Bản cáo bạch của China Mobile](https://static.cninfo.com.cn/finalpage/2021-12-21/1211972455.PDF) · [Bảng mã China Unicom Americas](https://unicomam.com/zh/tools/mcc-mnc/cn/) · [Văn bản GSM-R của Cục Đường sắt Quốc gia](https://www.nra.gov.cn/jglz/sbjg/fgsb/202204/t20220405_292249.shtml)
 
-### 其他市场的试测候选
+### Ứng cử viên thử đo ở thị trường khác
 
-下表列出可按原厂配置路线自动尝试的 PLMN 示例。该路线适用于其他有效归属网代码，界面标注未实测。分配以所引公报或主管机关资料为准。
+Bảng dưới liệt kê ví dụ PLMN có thể thử tự động theo tuyến cấu hình gốc. Tuyến này áp dụng cho các mã mạng gốc hợp lệ khác, giao diện ghi chú chưa thực đo. Việc phân bổ căn cứ vào công báo hay tài liệu của cơ quan chủ quản được trích dẫn.
 
-| 地区 | PLMN 示例 |
+| Khu vực | Ví dụ PLMN |
 | --- | --- |
-| 香港 | 454-00 HKT、454-03 Hutchison、454-06 SmarTone、454-12 中国移动香港 |
-| 澳门 | 455-01 CTM、455-03 Hutchison、455-07 中国电信澳门 |
-| 台湾 | 466-92 中华电信、466-97 台湾大哥大、466-01 远传 |
-| 日本 | 440-10 NTT DOCOMO、440-11 Rakuten Mobile |
-| 韩国 | 450-05 SK Telecom、450-06 LG U+、450-08 KT |
-| 英国、德国 | 234-15 Vodafone UK、262-01 Telekom Deutschland |
-| 美国 | 310-260 T-Mobile USA、310-410 AT&T Mobility |
+| Hồng Kông | 454-00 HKT, 454-03 Hutchison, 454-06 SmarTone, 454-12 China Mobile Hồng Kông |
+| Ma Cao | 455-01 CTM, 455-03 Hutchison, 455-07 China Telecom Ma Cao |
+| Đài Loan | 466-92 Chunghwa Telecom, 466-97 Taiwan Mobile, 466-01 Far EasTone |
+| Nhật Bản | 440-10 NTT DOCOMO, 440-11 Rakuten Mobile |
+| Hàn Quốc | 450-05 SK Telecom, 450-06 LG U+, 450-08 KT |
+| Anh, Đức | 234-15 Vodafone UK, 262-01 Telekom Deutschland |
+| Mỹ | 310-260 T-Mobile USA, 310-410 AT&T Mobility |
 
-[ITU E.212 公报附件](https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.212B-2023-PDF-E.pdf) · [台湾 NCC 移动网络识别码核配资料](https://www.ncc.gov.tw/chinese/show_file.aspx?file_sn=40977&table_name=news)
+[Phụ lục công báo ITU E.212](https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.212B-2023-PDF-E.pdf) · [Tài liệu cấp mã nhận diện mạng di động của NCC Đài Loan](https://www.ncc.gov.tw/chinese/show_file.aspx?file_sn=40977&table_name=news)
 
-自动尝试时，程序核对当前 USIM、实际 HPLMN、原厂运营商配置与恢复备份。其他运营商使用这张 SIM 对应的原厂 XML 生成候选，按原厂配置推导数据 APN 和可识别的 IMS 参数。原厂配置缺失、OTA 覆盖、SIM 路径不匹配或 LTE 条件不成立时，程序会显示具体阻断原因。实测记录仍需覆盖 LTE 数据、IMS 注册、双向通话与音频、短信、重启和恢复。
+Khi thử tự động, chương trình đối chiếu USIM hiện tại, HPLMN thực tế, cấu hình nhà mạng gốc và bản sao lưu khôi phục. Nhà mạng khác dùng XML gốc tương ứng với SIM này để tạo ứng cử viên, suy ra APN dữ liệu và tham số IMS có thể nhận diện theo cấu hình gốc. Khi cấu hình gốc thiếu, OTA ghi đè, đường dẫn SIM không khớp hay điều kiện LTE không được thỏa mãn, chương trình sẽ hiển thị nguyên nhân chặn cụ thể. Bản ghi thực đo vẫn cần bao phủ dữ liệu LTE, đăng ký IMS, cuộc gọi hai chiều và âm thanh, SMS, khởi động lại và khôi phục.
 
-统一服务候选只接纳在 SQW100-1 上采集并核对过的空白 v3 覆盖 `36.json` / `404.json`。文件须为普通文件并逐字节匹配空服务列表，其他文件名、符号链接、非空或改动的内容仍会阻断。现有文件原位保留。同一实机安装空配置修复后台后，正常开机读到 LTE 和 IMS 200 OK。机主报告本次实测正常。逐项通话、声音、短信、数据及恢复结果按原实机记录的范围保留。
+Ứng cử viên dịch vụ thống nhất chỉ chấp nhận bao phủ v3 trống đã thu thập và đối chiếu trên SQW100-1 là `36.json` / `404.json`. File phải là file thường và khớp từng byte với danh sách dịch vụ trống, tên file khác, symlink, nội dung không trống hay đã sửa vẫn sẽ chặn. File hiện có được giữ nguyên tại chỗ. Sau khi cài đặt thực máy đó sửa nền bằng cấu hình trống, lần khởi động bình thường đọc được LTE và IMS 200 OK. Chủ máy báo cáo lần thực đo này bình thường. Kết quả từng mục về cuộc gọi, âm thanh, SMS, dữ liệu và khôi phục được giữ theo phạm vi bản ghi thực máy gốc.
 
 
-### 韩国 KT M Mobile 450-08
+### KT M Mobile Hàn Quốc 450-08
 
-[Issue #10](https://github.com/Octo-o-o-o/bb10-volte/issues/10) 的 Verizon Classic SQC100-5 报告系统 `MM#6`、无 LTE，以及应用提示检测到 ISIM。若原始消息确认是 3GPP EMM/MM 拒绝原因 6，标准释义为 *Illegal ME*。仅凭设备显示无法确定网络拒绝的具体理由。KT M Mobile 对某些外购设备提供型号登记，请运营商确认准确型号与服务资格。ISIM 属于独立的 IMS 认证路径，当前仍需实卡和原生认证流程验证。 [3GPP TS 24.301](https://www.etsi.org/deliver/etsi_ts/124300_124399/124301/18.07.00_60/ts_124301v180700p.pdf) · [KT M Mobile 官方说明](https://www.ktmmobile.com/cs/faqList.do?ctgVal=05&pageNo=2&sbstCtg=05)
+[Issue #10](https://github.com/Octo-o-o-o/bb10-volte/issues/10) báo cáo Classic Verizon SQC100-5 hiển thị hệ thống `MM#6`, không có LTE, và ứng dụng nhắc đã phát hiện ISIM. Nếu tin nhắn gốc xác nhận đây là nguyên nhân từ chối EMM/MM 3GPP số 6, diễn giải theo tiêu chuẩn là *Illegal ME*. Chỉ dựa vào hiển thị của thiết bị không thể xác định lý do từ chối cụ thể của mạng. KT M Mobile cung cấp đăng ký mẫu máy cho một số thiết bị mua ngoài, hãy nhờ nhà mạng xác nhận mẫu máy chính xác và tư cách dịch vụ. ISIM thuộc về đường xác thực IMS độc lập, hiện vẫn cần SIM thật và quy trình xác thực gốc để kiểm chứng. [3GPP TS 24.301](https://www.etsi.org/deliver/etsi_ts/124300_124399/124301/18.07.00_60/ts_124301v180700p.pdf) · [Giải thích chính thức của KT M Mobile](https://www.ktmmobile.com/cs/faqList.do?ctgVal=05&pageNo=2&sbstCtg=05)
 
-保持系统网络设置和原配置，在电脑运行 `python tools/ai_skill.py --lang en volte probe`，或在手机版检查状态后导出诊断。可报告 `sim_plmn`、`serving_plmn`、`sim_has_isim`、`radio_lte`、`lte_data_connected`、`lte_bands_disabled`（r60 起仅在无线已开启、未驻留 LTE 且 LTE 能力位图为 0 时提示，不会在 3G/2G/搜网期误报）、应用版本和系统界面是否显示拒因。先确认同卡在已知兼容终端能接入 LTE，以及 Classic 原厂状态下是否能接入。反馈只需这些字段和观察结果。海外非 `460` 卡（含勾选 `allow_isim` 保留原生 ISIM 凭据或原厂 `0.xml` 回落的场景）可通过桌面/手机端海外配置页或 `tools/overseas_carrier.py` / `tools/ai_skill.py overseas` 试测；实际 LTE、IMS、通话和短信结果仍待真机验证。
+Giữ nguyên cài đặt mạng hệ thống và cấu hình gốc, trên máy tính chạy `python tools/ai_skill.py --lang en volte probe`, hoặc kiểm tra trạng thái trên bản điện thoại rồi xuất chẩn đoán. Có thể báo cáo `sim_plmn`, `serving_plmn`, `sim_has_isim`, `radio_lte`, `lte_data_connected`, `lte_bands_disabled` (từ r60 trở đi chỉ nhắc khi vô tuyến đã bật, chưa trú LTE và bitmap khả năng LTE bằng 0, sẽ không báo nhầm trong lúc 3G/2G/tìm mạng), phiên bản ứng dụng và giao diện hệ thống có hiển thị nguyên nhân từ chối hay không. Trước hết xác nhận cùng SIM trên thiết bị tương thích đã biết có truy cập được LTE hay không, và Classic ở trạng thái gốc có truy cập được hay không. Phản hồi chỉ cần các trường này và kết quả quan sát. SIM ngoài `460` ở nước ngoài (gồm trường hợp tích `allow_isim` để giữ thông tin xác thực ISIM gốc hay fallback `0.xml` gốc) có thể thử đo qua trang cấu hình nước ngoài trên desktop/bản điện thoại hoặc `tools/overseas_carrier.py` / `tools/ai_skill.py overseas`; kết quả thực tế về LTE, IMS, cuộc gọi và SMS vẫn chờ kiểm chứng trên thực máy.

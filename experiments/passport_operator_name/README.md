@@ -1,25 +1,25 @@
-> Historical research only. Not installed by r20 desktop or mobile. Current service uses the reviewed unified r18 payload.
+> Chỉ để nghiên cứu lịch sử. Không được cài bởi bản desktop hay bản di động r20. Dịch vụ hiện tại dùng payload thống nhất r18 đã rà soát.
 
-# Passport 电信名称修正
+# Sửa tên nhà mạng Telecom trên Passport
 
-适用于本次已核验的 Passport SQW100-4 / WINDERMERE4ROW / BB10 10.3.3.3216。机主确认顶部已由 `460-11` 变为“中国电信”。记录见 [现场验收](../../materials/passport-operator-name-validation-2026-10-31.json)。
+Áp dụng cho Passport SQW100-4 / WINDERMERE4ROW / BB10 10.3.3.3216 đã xác minh trong lần này. Chủ máy xác nhận tên ở phía trên đã đổi từ `460-11` thành “中国电信”. Bản ghi xem tại [nghiệm thu tại chỗ](../../materials/passport-operator-name-validation-2026-10-31.json).
 
-手机原厂 `BBSE-se13-network-override-list.txt` 为 9,231 字节，SHA-256 `bddd9ab02035490838c39c2ca33668d920753083153ffcd209a640d28febf810`，缺少 460-11。将完整原文保存在私有备份，在副本尾部追加唯一的 `中国电信|中国电信|460|11` UTF-8 行，副本 SHA-256 为 `48cf1cf31f55f5fe5c0632ae70283a2a282724270180a5ae9905f8ec562c9f59`。
+Bảng gốc `BBSE-se13-network-override-list.txt` trên điện thoại có 9.231 byte, SHA-256 `bddd9ab02035490838c39c2ca33668d920753083153ffcd209a640d28febf810`, thiếu 460-11. Lưu toàn bộ văn bản gốc vào bản sao lưu riêng, rồi nối thêm một dòng UTF-8 duy nhất `中国电信|中国电信|460|11` vào cuối bản sao, SHA-256 của bản sao là `48cf1cf31f55f5fe5c0632ae70283a2a282724270180a5ae9905f8ec562c9f59`.
 
-`name.py` 使用 QNX `pathmgr_symlink` 将名称表路径指向副本，再仅更新 UICC `current_ons` 的长短名称。系统 RUM 和 navigator 随之自行显示“中国电信”，没有写入这些下游对象。原厂表字节不被覆盖；[QNX 文档](https://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_lib_ref/p/pathmgr_symlink.html)说明该内存链接会随重启消失。
+`name.py` dùng `pathmgr_symlink` của QNX để trỏ đường dẫn bảng tên sang bản sao, rồi chỉ cập nhật tên dài/ngắn của `current_ons` trong UICC. RUM của hệ thống và navigator theo đó tự hiển thị “中国电信”, không ghi vào các đối tượng hạ nguồn này. Bảng gốc không bị ghi đè byte nào; [tài liệu QNX](https://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_lib_ref/p/pathmgr_symlink.html) nói rõ link trong bộ nhớ này sẽ biến mất khi khởi động lại.
 
-部署目录 `/var/rootdata/passport_operator_name` 与已有电信试验目录独立，包含本目录的 `name.py`、`start.sh`，以及从固定散列源码复制的 `device/native.py`、`device/device_info.py`（部署时分别名为 `native.py`、`device_info.py`）。四份文件的散列写入本目录独立 manifest，执行前逐项回读；本机仅针对这组文件授予 PathTrust。
+Thư mục triển khai `/var/rootdata/passport_operator_name` độc lập với thư mục thử nghiệm Telecom hiện có, gồm `name.py`, `start.sh` của thư mục này, cùng `device/native.py`, `device/device_info.py` sao chép từ mã nguồn có hàm băm cố định (khi triển khai đổi tên thành `native.py`, `device_info.py`). Hàm băm của bốn file được ghi vào manifest riêng của thư mục này, trước khi chạy sẽ đọc lại từng mục; máy này chỉ cấp PathTrust cho đúng nhóm file đó.
 
-`name.py install` 建立 `/var/addons/passport-operator-name/init/start.sh` 和独立 enabled 标记。启动脚本最多等待 Root 完成 120 秒，再由名称工作进程每 10 秒核对一次。同卡处于 460-11 归属 LTE、非漫游且正常服务时补上名称；不覆盖已有非数字品牌名，换到其他网络时移除自己的覆盖。停用时先移除本组件 enabled 标记，等待工作进程退出；它会清理自己的内存链接。未知链接、未知表内容均保留并拒绝覆盖。
+`name.py install` tạo `/var/addons/passport-operator-name/init/start.sh` và cờ enabled riêng. Script khởi động chờ Root hoàn tất tối đa 120 giây, rồi tiến trình tên kiểm tra lại mỗi 10 giây. Khi cùng SIM đang ở LTE thuộc 460-11, không chuyển vùng và dịch vụ bình thường thì bổ sung tên; không ghi đè tên thương hiệu không phải số đã có, khi chuyển sang mạng khác thì gỡ lớp phủ của mình. Khi tắt, trước tiên gỡ cờ enabled của thành phần này, chờ tiến trình làm việc thoát; nó sẽ dọn link trong bộ nhớ của mình. Link lạ, nội dung bảng lạ đều được giữ nguyên và từ chối ghi đè.
 
-本轮已验证入口文件散列、实际手动执行入口、重复执行复用同一工作进程以及手机顶部显示。**尚未进行正常菜单重启验收**，不把入口手动执行等同于实机重启通过。
+Lần này đã xác minh hàm băm file cổng, chạy thủ công cổng thực tế, chạy lặp lại dùng chung một tiến trình làm việc và tên hiển thị trên đầu điện thoại. **Chưa nghiệm thu khởi động lại bình thường bằng menu**, không được coi việc chạy cổng thủ công tương đương với vượt qua kiểm tra khởi động lại trên máy thật.
 
-本轮操作前，原电信测试服务的 1,800 秒期限已到期，原程序自行完成配置恢复，IMS 进程为空；残留的 `200 OK` 不是当前注册证据。本补丁仅修复名称，没有启动、停止或改写原电信 VoLTE 服务，也没有修改其自动启动许可。通话和电信重启入网应由原流程另行验收。
+Trước khi thao tác lần này, hạn 1.800 giây của dịch vụ thử Telecom gốc đã hết, chương trình gốc tự hoàn tất khôi phục cấu hình, tiến trình IMS trống; `200 OK` còn sót lại không phải bằng chứng đăng ký hiện tại. Bản vá này chỉ sửa tên, không khởi động, dừng hay viết lại dịch vụ VoLTE Telecom gốc, cũng không sửa giấy phép tự khởi động của nó. Cuộc gọi và vào mạng sau khởi động lại của Telecom nên được nghiệm thu riêng theo quy trình gốc.
 
-本地检查：
+Kiểm tra tại chỗ:
 
 ```powershell
 python -m unittest discover -s tests -p test_passport_operator_name.py -v
 ```
 
-7 项测试覆盖 Passport 的多位服务状态、错误归属卡、漫游、紧急服务、其他名称覆盖、原始表保留、真实品牌名称保留、换卡后的恢复隔离、保留新的非名称字段以及缺少 addons 父目录时的安装。
+7 bài kiểm tra bao quát nhiều trạng thái dịch vụ trên Passport, thẻ gán lỗi sai, chuyển vùng, dịch vụ khẩn cấp, lớp phủ tên khác, giữ nguyên bảng gốc, giữ nguyên tên thương hiệu thật, cô lập khôi phục sau khi đổi thẻ, giữ các trường không phải tên mới, và trường hợp thiếu thư mục cha addons khi cài đặt.

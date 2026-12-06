@@ -1,26 +1,26 @@
-# 完整型号与实测进度
+# Toàn bộ mẫu máy và tiến độ thực nghiệm
 
-桌面 r42／手机版 0.1.0.43 开放全部目录型号的三网入口。桌面 r44／手机版 0.1.0.44 修复已开放型号在没有旧服务残留时的鲜机检查；桌面 r45／手机版 0.1.0.45 统一三网呼入 SIP/SDP 信令兼容配置；桌面 r46／手机版 0.1.0.46 修复中国电信发出短信本地卡在“发送中”的问题并在 LTE VoLTE 注册成功后自动点亮右上角状态栏黑莓图标（已在 SQC100-2 电信卡实测）；桌面 r47／手机版 0.1.0.47 补齐移动（`460-00/02/04/07/08`）、联通（`460-01/06/09`）、电信（`460-03/05/11/12`）全号段准入与原厂 `0.xml` 兜底，并修复 Passport 电信呼入接通无声回归（恢复 `Omit200OkSdp=1`、保留 `EarlySdp=0`）；桌面 r48／手机版 0.1.0.48 加固 3GPP OI 后缀与基站默认承载 APN 引导、扩展三网 12 号段运营商名称兜底与 QNX Python 3.2 异常／超时防护，并完善手机端首次拒因提示与 BAR 资产校验。实测状态不作为启用门槛；Root、原生文件、SIM、备份和恢复条件仍需满足。下表历史记录来自不同版本和不同样机，不等于全部型号已在新版逐项重测。
+Desktop r42 / mobile 0.1.0.43 mở cổng ba mạng cho toàn bộ mẫu máy trong danh mục. Desktop r44 / mobile 0.1.0.44 sửa bước kiểm tra máy mới cho mẫu máy đã mở khi không còn dịch vụ cũ; desktop r45 / mobile 0.1.0.45 thống nhất cấu hình tương thích tín hiệu SIP/SDP gọi đến ba mạng; desktop r46 / mobile 0.1.0.46 sửa lỗi tin nhắn gửi đi của China Telecom kẹt ở "Đang gửi" trên máy và tự thắp sáng biểu tượng BlackBerry ở góc trên bên phải trên thanh trạng thái sau khi đăng ký LTE VoLTE thành công (đã thực nghiệm trên thẻ Telecom SQC100-2); desktop r47 / mobile 0.1.0.47 bổ sung đầy đủ dải số Mobile (`460-00/02/04/07/08`), Unicom (`460-01/06/09`), Telecom (`460-03/05/11/12`) và dự phòng `0.xml` gốc, đồng thời sửa lỗi hồi quy gọi đến Telecom trên Passport không có tiếng sau khi nối máy (khôi phục `Omit200OkSdp=1`, giữ `EarlySdp=0`); desktop r48 / mobile 0.1.0.48 gia cố hậu tố 3GPP OI và hướng dẫn APN bearer mặc định của trạm gốc, mở rộng dự phòng tên nhà mạng ba mạng 12 dải số và bảo vệ ngoại lệ/thời gian chờ của QNX Python 3.2, đồng thời hoàn thiện nhắc lý do từ chối lần đầu và kiểm chứng tài sản BAR phía điện thoại. Trạng thái thực nghiệm không phải ngưỡng bật; vẫn phải thỏa điều kiện Root, file gốc, SIM, sao lưu và khôi phục. Bản ghi lịch sử trong bảng dưới lấy từ phiên bản và máy mẫu khác nhau, không có nghĩa toàn bộ mẫu máy đã được kiểm tra lại từng mục trên bản mới.
 
-| 型号 | 移动 | 联通 | 电信 |
+| Mẫu máy | Mobile | Unicom | Telecom |
 | --- | --- | --- | --- |
-| SQN100-1 | 理论可试／未实测 | 理论可试／未实测 | 理论可试／未实测 |
-| SQN100-2 | 理论可试／未实测 | 理论可试／未实测 | 理论可试／未实测 |
-| SQN100-3 | 实测可用 | 实测可用 | 实测有问题 |
-| SQN100-4 | 理论可试／未实测 | 理论可试／未实测 | 理论可试／未实测 |
-| SQN100-5 | 理论可试／未实测 | 理论可试／未实测 | 理论可试／未实测 |
-| SQC100-1 | 实测可用 | 实测可用 | 实测可用 |
-| SQC100-2 | 实测可用 | 实测可用 | 实测可用 |
-| SQC100-3 | 实测可用 | 实测可用 | 实测可用 |
-| SQC100-4 | 实测未通过 | 实测未通过 | 实测有问题 |
-| SQC100-5 | 理论可试／未实测 | 理论可试／未实测 | 理论可试／未实测 |
-| SQW100-1 | 实测可用 | 实测可用 | 实测有问题 |
-| SQW100-2 | 理论可试／未实测 | 理论可试／未实测 | 理论可试／未实测 |
-| SQW100-3 | 理论可试／未实测 | 理论可试／未实测 | 理论可试／未实测 |
-| SQW100-4 | 实测可用 | 实测可用 | 实测有问题 |
-| SQK100-1 | 实测可用 | 实测可用 | 实测可用 |
-| SQK100-2 | 理论可试／未实测 | 理论可试／未实测 | 理论可试／未实测 |
+| SQN100-1 | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm |
+| SQN100-2 | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm |
+| SQN100-3 | Thực nghiệm dùng được | Thực nghiệm dùng được | Thực nghiệm có vấn đề |
+| SQN100-4 | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm |
+| SQN100-5 | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm |
+| SQC100-1 | Thực nghiệm dùng được | Thực nghiệm dùng được | Thực nghiệm dùng được |
+| SQC100-2 | Thực nghiệm dùng được | Thực nghiệm dùng được | Thực nghiệm dùng được |
+| SQC100-3 | Thực nghiệm dùng được | Thực nghiệm dùng được | Thực nghiệm dùng được |
+| SQC100-4 | Thực nghiệm không đạt | Thực nghiệm không đạt | Thực nghiệm có vấn đề |
+| SQC100-5 | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm |
+| SQW100-1 | Thực nghiệm dùng được | Thực nghiệm dùng được | Thực nghiệm có vấn đề |
+| SQW100-2 | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm |
+| SQW100-3 | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm |
+| SQW100-4 | Thực nghiệm dùng được | Thực nghiệm dùng được | Thực nghiệm có vấn đề |
+| SQK100-1 | Thực nghiệm dùng được | Thực nghiệm dùng được | Thực nghiệm dùng được |
+| SQK100-2 | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm | Về lý thuyết dùng thử được / chưa thực nghiệm |
 
-每个型号的项目范围、已知问题和来源见 [共享适配表](../materials/compatibility-matrix.json)，每台机器的手动去重记录见 [手动进度](INTAKE-MANUAL-PROGRESS.md)。SQW100-2 尚无已核实的量产身份；SQK100-2 为官方认证型号，本地尚无实机和已核验的首次刷写配方。
+Phạm vi dự án, vấn đề đã biết và nguồn của từng mẫu máy xem [bảng tương thích chung](../materials/compatibility-matrix.json), bản ghi khử trùng thủ công của từng máy xem [tiến độ thủ công](INTAKE-MANUAL-PROGRESS.md). SQW100-2 chưa có danh tính sản xuất đã kiểm chứng; SQK100-2 là mẫu máy chứng nhận chính thức, trong nước chưa có máy thật và công thức flash đầu đã kiểm chứng.
 
-2026-11-10 新增一台 SQN100-3／R085／10.3.3.3216：电信 460-11、手机版 0.1.0.43／桌面引擎 r43 在蓝灯修复后完成安装重启，IMS 已注册；机主确认呼入／呼出、双方声音、基础短信收发和通话中移动数据网页正常。历史电信问题与短信细项保留原限制，HTTP／HTTPS 分项及短信计数等未单独确认；见 [本机手动进度](INTAKE-MANUAL-PROGRESS.md)。
+Ngày 2026-11-10 bổ sung một máy SQN100-3 / R085 / 10.3.3.3216: Telecom 460-11, mobile 0.1.0.43 / desktop engine r43 hoàn thành cài đặt và khởi động lại sau khi sửa đèn xanh, IMS đã đăng ký; chủ máy xác nhận gọi đến/gọi đi, âm thanh hai chiều, gửi/nhận SMS cơ bản và duyệt web bằng dữ liệu di động trong lúc gọi đều bình thường. Vấn đề Telecom lịch sử và các mục SMS chi tiết giữ nguyên giới hạn cũ, các mục HTTP/HTTPS và đếm SMS chưa xác nhận riêng; xem [tiến độ thủ công của máy này](INTAKE-MANUAL-PROGRESS.md).

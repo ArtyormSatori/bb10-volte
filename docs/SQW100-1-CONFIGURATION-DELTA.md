@@ -1,33 +1,33 @@
-# SQW100-1 本次适配的实际改动
+# SQW100-1 Các thay đổi thực tế của lần tương thích này
 
-对象：SQW100-1／WINDERMEREEMEA／10.3.3.3216。最终候选为 Windows r29、手机版 0.1.0.30。移动 460-00 的最终验收已完成；移动 460-07、联通 460-01 保留各自已验收版本；电信 460-11 语音和数据已适配，短信发送状态与重复收信问题继续单列。
+Đối tượng: SQW100-1／WINDERMEREEMEA／10.3.3.3216. Ứng viên cuối cùng là Windows r29, bản di động 0.1.0.30. Nghiệm thu cuối cùng của China Mobile 460-00 đã hoàn tất; China Mobile 460-07, China Unicom 460-01 giữ phiên bản đã nghiệm thu của riêng mình; China Telecom 460-11 đã tương thích thoại và dữ liệu, vấn đề trạng thái gửi SMS và nhận trùng tiếp tục liệt kê riêng.
 
-| 项目 | 适配前 | 最终方案 |
+| Hạng mục | Trước khi tương thích | Phương án cuối cùng |
 | --- | --- | --- |
-| 精确型号范围 | 产品未接纳此 Passport 后缀 | 绑定 SQW100-1、WINDERMEREEMEA、系统及原生文件指纹；分别接纳实测 460-00／01／07／11 |
-| 语音域偏好 | 读回 0 | 读回 3，即项目现有 IMS 优先策略；PS_ONLY=1 的旧卡对照没有留在最终方案 |
-| UE 使用策略 | 读回 0 | 读回 1；在 `ims`、`ims_defaults`、`omadm`、`test` 四个已备份 DCA 对象加入 `ue_usage_setting::data_centric` |
-| IMS 系统字段 | 配置未开启本项目的 LTE 语音/短信 | IR92、LTE、voice/sms、SMS-over-IP、当前运营商 IMS 域名；当前移动 460-00 域名为 `ims.mnc000.mcc460.3gppnetwork.org` |
-| IMS 专用数据连接 | 无本项目配置覆盖 | 从实际原厂模板生成 IMS 服务配置副本，APN 为 `ims`，保留原厂模板和其他业务配置 |
-| IMS 运行方式 | 原系统路径与逻辑 | 复用项目已有临时 IMS 副本、公共配置入口、普通语音处理、移动 EarlySdp 及短信报告关联处理；原始原生文件哈希仍匹配 |
-| 加密与启动 | 本项目模块未加载、未自启动 | 使用已有软件加密提供器和受管理的开机服务；停用后保留模块到正常重启释放 |
-| 升级与恢复 | 尚未验证该后缀 | 增加精确准入和旧载荷升级识别；备份、升级、停用恢复及正常启动已按版本记录 |
+| Phạm vi model chính xác | Sản phẩm chưa tiếp nhận hậu tố Passport này | Gắn SQW100-1, WINDERMEREEMEA, hệ thống và fingerprint tập tin gốc; tiếp nhận riêng 460-00／01／07／11 đã thử thực tế |
+| Ưu tiên voice domain | Đọc lại là 0 | Đọc lại là 3, tức chính sách ưu tiên IMS hiện có của dự án; đối chiếu PS_ONLY=1 của SIM cũ không giữ trong phương án cuối cùng |
+| Chính sách sử dụng UE | Đọc lại là 0 | Đọc lại là 1; thêm `ue_usage_setting::data_centric` vào bốn đối tượng DCA đã sao lưu `ims`, `ims_defaults`, `omadm`, `test` |
+| Trường hệ thống IMS | Cấu hình chưa bật thoại/SMS LTE của dự án này | IR92, LTE, voice/sms, SMS-over-IP, tên miền IMS của nhà mạng hiện tại; tên miền IMS của China Mobile 460-00 hiện tại là `ims.mnc000.mcc460.3gppnetwork.org` |
+| Kết nối dữ liệu chuyên dụng IMS | Không có cấu hình bao phủ của dự án này | Tạo bản sao cấu hình dịch vụ IMS từ mẫu gốc thực tế, APN là `ims`, giữ mẫu gốc và các cấu hình nghiệp vụ khác |
+| Cách chạy IMS | Đường dẫn và logic của hệ thống gốc | Tái dùng bản sao IMS tạm thời đã có của dự án, lối vào cấu hình công khai, xử lý thoại thông thường, EarlySdp của China Mobile và xử lý liên kết báo cáo SMS; hash tập tin gốc vẫn khớp |
+| Mã hóa và khởi động | Module của dự án này chưa nạp, chưa tự khởi động | Dùng software crypto provider đã có và dịch vụ khởi động được quản lý; sau khi dừng vẫn giữ module đến khi khởi động lại bình thường để giải phóng |
+| Nâng cấp và khôi phục | Chưa xác minh hậu tố này | Thêm điều kiện cho phép chính xác và nhận dạng nâng cấp payload cũ; sao lưu, nâng cấp, khôi phục khi dừng và khởi động bình thường đã ghi theo phiên bản |
 
-当前移动 460-00 的恢复日志列出 **3 个 PPS 对象、7 个字段**。具体逐字段前后值见 [机器可读对照](../materials/sqw100-1-configuration-delta-2026-11-07.json)。另外有四份 DCA 文件、私有 IMS 身份配置及临时运行文件；因此“7 个字段”不是整个安装的全部改动数。SIM 身份内容只保存在本机私有证据中。
+Nhật ký khôi phục hiện tại của China Mobile 460-00 liệt kê **3 đối tượng PPS, 7 trường**. Giá trị trước/sau từng trường xem [đối chiếu đọc được bằng máy](../materials/sqw100-1-configuration-delta-2026-11-07.json). Ngoài ra còn bốn tập tin DCA, cấu hình danh tính IMS riêng tư và tập tin chạy tạm thời; vì vậy "7 trường" không phải tổng số thay đổi của toàn bộ lần cài đặt. Nội dung danh tính SIM chỉ lưu trong bằng chứng riêng tư của máy này.
 
-| 实测网络 | 原厂模板 | 普通数据 APN | IMS 域名中的 MNC |
+| Mạng đã thử thực tế | Mẫu gốc | APN dữ liệu thông thường | MNC trong tên miền IMS |
 | --- | --- | --- | --- |
-| 移动 460-00 | 404.xml | cmnet | 000 |
-| 移动 460-07（携转卡） | 404.xml | cmnet | 007 |
-| 联通 460-01 | 36.xml | 3gnet | 001 |
-| 电信 460-11 | 446.xml | ctnet／ctlte | 011 |
+| China Mobile 460-00 | 404.xml | cmnet | 000 |
+| China Mobile 460-07 (SIM chuyển mạng giữ số) | 404.xml | cmnet | 007 |
+| China Unicom 460-01 | 36.xml | 3gnet | 001 |
+| China Telecom 460-11 | 446.xml | ctnet／ctlte | 011 |
 
-电信额外复用了已存在的 446.xml 代理修复：在路径、归属网络和原文件哈希全部吻合时，只从生成副本的 `ctnet` 上网条目移除 `10.0.0.200:80`，保留原厂和 MMS 配置。本机 174—179 的证据读回确认生成配置及三个系统对象中的旧代理已移除。这项改动不应用于移动、联通或任意未知运营商模板。
+China Telecom còn tái dùng bản sửa proxy 446.xml đã có: khi đường dẫn, home network và hash tập tin gốc đều khớp, chỉ gỡ `10.0.0.200:80` khỏi mục lên mạng `ctnet` của bản sao đã tạo, giữ cấu hình gốc và MMS. Bằng chứng 174—179 của máy này đọc lại xác nhận proxy cũ đã gỡ khỏi cấu hình đã tạo và ba đối tượng hệ thống. Thay đổi này không áp cho mẫu của China Mobile, China Unicom hay bất kỳ nhà mạng không rõ nào.
 
-没有重刷系统、替换 radio 固件，也没有把外部反馈的 PS_ONLY 或关闭 IR92 预条件作为全机型统一设置。当前移动专用临时副本确实包含 EarlySdp 调整；这与修改 `UsePreconditions` 是不同的操作。
+Không flash lại hệ thống, không thay radio firmware, cũng không lấy PS_ONLY trong phản hồi bên ngoài hay việc tắt tiền điều kiện IR92 làm thiết lập thống nhất cho toàn bộ model. Bản sao tạm thời chuyên dụng hiện tại của China Mobile đúng là có điều chỉnh EarlySdp; đây là thao tác khác với việc sửa `UsePreconditions`.
 
-从已通过移动 460-00 功能测试的私有候选到最终 0.1.0.30，18 个后台文件中只有 5 个变化：`carrier_policy.py`、`compatibility.py`、`profiles.py`、`unified_install.py`、`unified_migrate.py`。这些用于准入、兼容与升级，并保留另一台 SQC100-4 的限制；没有再次修改该候选的语音或短信引擎。移动 00 的新增需求主要是精确登记和产品集成，不能据此假定所有新后缀只需加入名单。
+Từ ứng viên riêng tư đã qua thử nghiệm chức năng China Mobile 460-00 đến bản cuối 0.1.0.30, trong 18 tập tin backend chỉ có 5 tập tin thay đổi: `carrier_policy.py`, `compatibility.py`, `profiles.py`, `unified_install.py`, `unified_migrate.py`. Các tập tin này dùng cho việc cho phép, tương thích và nâng cấp, đồng thời giữ giới hạn của một máy SQC100-4 khác; không sửa lại engine thoại hay SMS của ứng viên đó. Nhu cầu mới của China Mobile 00 chủ yếu là đăng ký chính xác và tích hợp sản phẩm, không thể từ đó giả định mọi hậu tố mới chỉ cần thêm vào danh sách.
 
-主要证据：044／164／308 的模板；410 的原始策略和六个原生文件；453／458 的恢复及模块释放；461 的升级备份和五文件差异；466／467 的当前启动；472 的 57 个签名运行文件与 18 个后台文件；475 的最终验收；476 的配置差异。长短信、相同内容短信和 HTTP/HTTPS 依据436的私有候选实测，最终版另做了通话、数据、短短信和页面复核。
+Bằng chứng chính: mẫu của 044／164／308; chính sách gốc và sáu tập tin gốc của 410; khôi phục và giải phóng module của 453／458; sao lưu nâng cấp và chênh lệch năm tập tin của 461; lần khởi động hiện tại của 466／467; 57 tập tin chạy đã ký và 18 tập tin backend của 472; nghiệm thu cuối cùng của 475; chênh lệch cấu hình của 476. SMS dài, SMS cùng nội dung và HTTP/HTTPS dựa trên thử thực tế ứng viên riêng tư của 436, bản cuối đã làm thêm kiểm tra lại cuộc gọi, dữ liệu, SMS ngắn và trang.
 
-后续加速流程见 [批量收机工作流](INTAKE-FAST-PATH.md)：先在一个冻结候选上测试计划内运营商，集中确认和自动登记证据，再统一集成、出包。
+Quy trình tăng tốc tiếp theo xem [quy trình nhận máy hàng loạt](INTAKE-FAST-PATH.md): trước tiên thử các nhà mạng trong kế hoạch trên một ứng viên đã đóng băng, tập trung xác nhận và tự động đăng ký bằng chứng, rồi mới tích hợp và xuất gói thống nhất.

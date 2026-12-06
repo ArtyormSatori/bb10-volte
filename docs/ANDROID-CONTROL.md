@@ -1,24 +1,24 @@
-# 用另一台设备做 IMS 对照
+# Dùng một thiết bị khác làm đối chiếu IMS
 
-本方案由 BB10 设备自己获得网络参数和完成 SIM 认证（当前在 Q10 上验证）；安装不需要把安卓手机接在旁边。安卓对照的价值是确认卡与套餐能正常提供 IMS 语音，以及区分卡、数据连接和电话状态。本次实际对照是 Lenovo TB350XC / Android12，使用同运营商主副卡中的另一张卡。
+Phương án này do chính thiết bị BB10 lấy tham số mạng và hoàn thành xác thực SIM (hiện kiểm chứng trên Q10); việc cài đặt không cần cắm điện thoại Android bên cạnh. Giá trị của việc đối chiếu bằng Android là xác nhận thẻ và gói cước có cung cấp được thoại IMS bình thường hay không, đồng thời phân biệt trạng thái của thẻ, kết nối dữ liệu và điện thoại. Lần đối chiếu thực tế này dùng Lenovo TB350XC / Android 12, với thẻ còn lại trong cặp thẻ chính/phụ cùng nhà mạng.
 
-主副卡属于同一套餐也有各自的 SIM 身份，不能复制另一张卡的 IMSI、IMPI、IMPU 或认证结果。本项目从 BB10 设备当前插入的 USIM 派生身份。
+Thẻ chính/phụ dù cùng một gói cước vẫn có định danh SIM riêng, không được sao chép IMSI, IMPI, IMPU hay kết quả xác thực của thẻ kia. Dự án này suy ra định danh từ USIM đang cắm trong thiết bị BB10.
 
-## Android 的只读方法
+## Phương pháp chỉ đọc trên Android
 
-1. 使用自己允许调试的设备，开启 USB 调试并在手机确认电脑授权。用官方 [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools) 中的 ADB。
-2. 执行 `adb devices -l`，选定正确设备。以下 `$deviceSerial` 必须换成那台设备在本机显示的序列号。
-3. 建立私有目录，读取服务列表；不同厂家暴露的服务名称不同。
+1. Dùng thiết bị do chính mình cho phép gỡ lỗi, bật USB debugging và xác nhận ủy quyền máy tính trên điện thoại. Dùng ADB trong [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools) chính thức.
+2. Chạy `adb devices -l`, chọn đúng thiết bị. `$deviceSerial` dưới đây phải thay bằng số serial thiết bị hiển thị trên máy này.
+3. Tạo thư mục riêng, đọc danh sách dịch vụ; tên dịch vụ mỗi hãng công bố khác nhau.
 
    ```powershell
-   $deviceSerial = '替换为自己的设备序列号'
+   $deviceSerial = 'Thay bằng số serial thiết bị của bạn'
    New-Item -ItemType Directory -Force private/android-control
    adb -s $deviceSerial shell dumpsys -l > private/android-control/services.txt
    adb -s $deviceSerial shell getprop ro.product.model
    adb -s $deviceSerial shell getprop ro.build.version.release
    ```
 
-4. 本次联想实际可读取的服务包括以下几项。某项不存在或拒绝访问时记录结果，不为此更改基带或刷写配置。
+4. Các dịch vụ đọc được thực tế trên chiếc Lenovo lần này gồm những mục sau. Mục nào không tồn tại hoặc bị từ chối truy cập thì ghi lại kết quả, không vì thế mà thay baseband hay flash cấu hình.
 
    ```powershell
    adb -s $deviceSerial shell dumpsys -t 12 mtkIms > private/android-control/mtkIms.txt
@@ -29,26 +29,26 @@
    adb -s $deviceSerial shell dumpsys -t 12 connectivity > private/android-control/connectivity.txt
    ```
 
-5. 在私有输出里依次核对：IMS 是否注册、MMTEL 语音能力是否可用、IMS 数据连接是否建立、IP 类型和网络返回的 P-CSCF。最后用系统拨号器实际测试双方声音；配置开关和注册状态各自只能证明其中一层。
+5. Trong đầu ra riêng, đối chiếu lần lượt: IMS đã đăng ký chưa, khả năng thoại MMTEL có dùng được không, kết nối dữ liệu IMS đã thiết lập chưa, loại IP và P-CSCF mà mạng trả về. Cuối cùng dùng trình quay số hệ thống kiểm tra thực tế âm thanh hai chiều; công tắc cấu hình và trạng thái đăng ký mỗi thứ chỉ chứng minh được một tầng.
 
-`mtkIms` 是这台联想的实现名称，不能套用到所有安卓设备。高通平台有另一套 QMI/厂商服务；鸿蒙设备也不能假设开放相同 ADB 或系统转储接口。优先使用该设备本身已允许的只读诊断。
+`mtkIms` là tên triển khai của riêng chiếc Lenovo này, không áp dụng được cho mọi thiết bị Android. Nền tảng Qualcomm có một bộ dịch vụ QMI/nhà cung cấp khác; thiết bị HarmonyOS cũng không thể giả định mở cùng giao diện ADB hay system dump. Ưu tiên dùng chẩn đoán chỉ đọc mà chính thiết bị đó đã cho phép.
 
-## 如何把对照结果用于 BB10 设备
+## Cách dùng kết quả đối chiếu cho thiết bị BB10
 
-| 观察 | 可用于判断 | 不能直接复制 |
+| Quan sát | Dùng để đánh giá | Không được sao chép trực tiếp |
 | --- | --- | --- |
-| 同运营商卡能注册且可高清通话 | 运营商侧存在可用 IMS 业务 | 另一张卡的私有身份或会话凭据 |
-| IMS APN、IP 类型 | 数据连接配置的方向 | 另一台设备当时的动态地址 |
-| P-CSCF、路由、QCI | IMS 专用连接已建立 | 把临时 P-CSCF 硬编码成长期配置 |
-| MMTEL voice capability | 该设备当前可提供 IMS 语音 | 认为 BB10 设备的普通语音选择器已放行 |
-| 系统拨号成功和双方声音 | 当前端到端通话成立 | 仅凭状态栏图标作同等结论 |
+| Thẻ cùng nhà mạng đăng ký được và gọi HD được | Phía nhà mạng có dịch vụ IMS dùng được | Định danh riêng hay thông tin xác thực phiên của thẻ khác |
+| IMS APN, loại IP | Hướng cấu hình kết nối dữ liệu | Địa chỉ động của thiết bị khác tại thời điểm đó |
+| P-CSCF, tuyến, QCI | Kết nối chuyên dụng IMS đã thiết lập | Ghi cứng P-CSCF tạm thời thành cấu hình lâu dài |
+| Khả năng thoại MMTEL | Thiết bị này hiện cung cấp được thoại IMS | Cho rằng bộ chọn thoại thông thường của thiết bị BB10 đã cho phép |
+| Quay số hệ thống thành công và âm thanh hai chiều | Cuộc gọi đầu cuối hiện tại thành công | Chỉ dựa vào biểu tượng thanh trạng thái để kết luận tương đương |
 
-对照日志可能带号码、IMEI、SIM 标识和认证资料，保留在 `private/`。对外仅整理匿名化状态、时间和结论。
+Nhật ký đối chiếu có thể chứa số điện thoại, IMEI, định danh SIM và tài liệu xác thực, giữ trong `private/`. Đối ngoại chỉ tổng hợp trạng thái, thời gian và kết luận đã ẩn danh.
 
-## 原始资料
+## Tài liệu gốc
 
-- [AOSP IMS 架构](https://source.android.com/docs/core/connect/ims)：框架与厂商 IMS 实现的关系。
-- [AOSP ISIM 读取代码](https://android.googlesource.com/platform/frameworks/opt/telephony/+/81ddb88/src/java/com/android/internal/telephony/ims/IsimUiccRecords.java)：ISIM 的 IMPI、IMPU、DOMAIN 文件读取；这些不是任意应用可读取的普通属性。
-- [libqmi UIM 定义](https://github.com/linux-mobile-broadband/libqmi/blob/main/data/qmi-service-uim.json)：卡和应用状态查询的公开定义。本次 Q10 由原生库只读验证 USIM READY，没有 ISIM。
-- [qmicli 作者文档](https://www.freedesktop.org/software/libqmi/man/latest/qmicli.1.html)：区分卡状态、数据连接和 IMS 状态的诊断入口；BB10 设备不直接依赖该工具。
-- BB10 的身份派生与实际实现见 [设计说明](DESIGN.md)。
+- [Kiến trúc IMS của AOSP](https://source.android.com/docs/core/connect/ims): quan hệ giữa framework và triển khai IMS của nhà cung cấp.
+- [Mã đọc ISIM của AOSP](https://android.googlesource.com/platform/frameworks/opt/telephony/+/81ddb88/src/java/com/android/internal/telephony/ims/IsimUiccRecords.java): việc đọc file IMPI, IMPU, DOMAIN của ISIM; đây không phải thuộc tính thông thường mà ứng dụng bất kỳ cũng đọc được.
+- [Định nghĩa UIM của libqmi](https://github.com/linux-mobile-broadband/libqmi/blob/main/data/qmi-service-uim.json): định nghĩa công khai để truy vấn trạng thái thẻ và ứng dụng. Lần này Q10 được thư viện gốc kiểm chứng chỉ đọc USIM READY, không có ISIM.
+- [Tài liệu tác giả qmicli](https://www.freedesktop.org/software/libqmi/man/latest/qmicli.1.html): cổng chẩn đoán để phân biệt trạng thái thẻ, kết nối dữ liệu và trạng thái IMS; thiết bị BB10 không phụ thuộc trực tiếp công cụ này.
+- Việc suy ra định danh và triển khai thực tế trên BB10 xem [Giải thích thiết kế](DESIGN.md).

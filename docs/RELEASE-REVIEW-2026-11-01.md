@@ -1,38 +1,38 @@
-# r13 集成与发布评审
+# Đánh giá tích hợp và phát hành r13
 
-范围：以公开 `v0.5.0-r10`／`0091630` 为基线，核对当前工作区的会话、分支、未提交内容以及 r11/r12 候选，形成 `0.5.0-r13`。评审发现的问题在本轮修复；这是本次发布的代码评审和验证，不是新一轮手机硬件验收。
+Phạm vi: lấy `v0.5.0-r10`/`0091630` công khai làm baseline, đối chiếu phiên làm việc, nhánh, nội dung chưa commit hiện tại cùng ứng cử r11/r12 để tạo `0.5.0-r13`. Các vấn đề phát hiện trong đợt đánh giá đã được sửa trong vòng này; đây là đánh giá mã và kiểm chứng cho bản phát hành này, không phải đợt nghiệm thu phần cứng điện thoại mới.
 
-## 已整合的输入
+## Đầu vào đã tích hợp
 
-| 输入 | 处理与覆盖 |
+| Đầu vào | Xử lý và phạm vi bao phủ |
 | --- | --- |
-| `77419a3` 固件与配对 | 包含 `031e746` 的三机型 Root 实现、原版升级、版本回读、重复写入拦截、手机授权指引和 Mac CA 修复；按最终合并内容复核 |
-| `36a5a92` 短信 | 合并发送域策略、原值恢复、载荷备份升级、离线诊断、C／ARM ACK 候选与机器码测试；补上默认关闭原生候选的发布保护 |
-| `f0c14db` SQC100-4 | 合并 ON/OFF 区别、进程来源说明及准确机型边界；不扩大自动适配准入 |
-| `9850415`／`b797744` 及后续只读回传说明 | 补入发布期间新增的同机同卡历史成功线索、旧预检对照和分层回传清单；命令只读，缺失／未识别字段不按通过处理，未将反馈手机宣称为已修复 |
-| `0091630` 桌面要求 | 保留 Windows 10/11 x64、Apple Silicon macOS 11+、Intel macOS 10.15+ 及 Mac 首次 Root macOS 14+ 的说明 |
-| 旧主目录、固件分流和百度备用下载副本 | 与此前集成快照、公开历史及当前实现逐文件比较；功能已整合，旧说明由新版替代；原始收款截图保留在本地，发布沿用已处理的展示图 |
-| Q20 移动旧适配未提交清单 | 核对历史实际载荷和重启后通话记录，补入最终 `a517c79c…` 清单，未覆盖旧识别值 |
-| Q10／Q20／Passport 早期运营商分支 | 当前统一实现与逐项证据已由 r8/r10 集成；保留历史来源，不把旧实验版本号覆盖到新版本 |
+| `77419a3` firmware và ghép nối | Bao gồm triển khai Root ba mẫu máy, nâng cấp gốc, đọc lại phiên bản, chặn ghi lặp, hướng dẫn ủy quyền điện thoại và sửa CA trên Mac của `031e746`; kiểm tra lại theo nội dung hợp nhất cuối cùng |
+| `36a5a92` SMS | Hợp nhất chính sách miền gửi, khôi phục giá trị gốc, nâng cấp sao lưu tải trọng, chẩn đoán ngoại tuyến, ứng cử ACK C/ARM và kiểm thử mã máy; bổ sung bảo vệ phát hành tắt mặc định ứng cử native |
+| `f0c14db` SQC100-4 | Hợp nhất khác biệt ON/OFF, giải thích nguồn tiến trình và ranh giới mẫu máy chính xác; không mở rộng quyền truy cập tự động thích ứng |
+| `9850415`/`b797744` và giải thích chỉ đọc trả về sau đó | Bổ sung manh mối thành công lịch sử cùng máy cùng thẻ mới xuất hiện trong thời gian phát hành, đối chiếu kiểm tra trước cũ và danh sách trả về phân tầng; lệnh chỉ đọc, trường thiếu/không nhận diện không được xử lý như đã qua, không tuyên bố điện thoại phản hồi đã được sửa |
+| `0091630` yêu cầu desktop | Giữ giải thích về Windows 10/11 x64, Apple Silicon macOS 11+, Intel macOS 10.15+ và Mac first Root macOS 14+ |
+| Thư mục chính cũ, phân luồng firmware và bản sao tải dự phòng Baidu | So sánh từng file với ảnh chụp tích hợp trước, lịch sử công khai và triển khai hiện tại; chức năng đã tích hợp, giải thích cũ được bản mới thay thế; ảnh chụp màn hình nhận tiền gốc giữ ở local, bản phát hành dùng ảnh trưng bày đã xử lý |
+| Danh sách chưa commit của bản thích ứng Q20 Mobile cũ | Đối chiếu tải trọng thực lịch sử và nhật ký cuộc gọi sau khởi động lại, bổ sung danh sách `a517c79c…` cuối cùng, không bao phủ giá trị nhận diện cũ |
+| Nhánh nhà mạng sớm Q10/Q20/Passport | Triển khai thống nhất hiện tại và bằng chứng từng mục đã được r8/r10 tích hợp; giữ nguồn lịch sử, không ghi đè số phiên bản thử nghiệm cũ lên phiên bản mới |
 
-## 发现、修复与证据
+## Phát hiện, bản sửa và bằng chứng
 
-1. **原生短信候选会默认替换全部已支持机型的 IMS 镜像。** `device/ims_image.py` 在常规启动时无条件进入 `sms_ack_binary`，但候选自身记录 QNX loader 和网关尚未验证。r13 将它改为显式 `sms_ack=True` 才启用，日常服务保持原有语音镜像；源码、生成器、仿真及离线验证仍完整保留。`tools/verify_sms_ack.py` 使用本机固定哈希原厂文件，验证默认两种语音镜像与已知哈希相同，再对显式候选执行九种组合、三种装载基址的 27 次调用点验证。默认路径回归还验证没有调用 shim。
-2. **Q20 移动最终已验收的旧载荷未进入发布识别清单。** `tools/q20_managed.py` 会在上传检查器之前拒绝缺失的 `a517c79c…` 清单。已与历史设备回读文件核对 SHA-256，并在 `materials/q20-managed-adapter.json` 增补该值、保留先前版本。回归使用真实脱敏文件清单，确认已知版本进入检查，改动后的清单在上传前拒绝。历史验收边界见 `materials/q20-mobile-autostart-validation.json`。
-3. **固件导入失败提示把所有机型都称作 `.7z`。** Q20 原版输入实际是 EXE；已将中英文提示改为保留所选原版固件格式，下载、哈希和机型检查不变。
-4. **新增诊断选择测试未模拟 Mac 的实际窗口状态。** Mac 的 Tk 不向未映射的控件派发原生选择事件；已分别复现隐藏与映射窗口的行为。测试现先映射透明窗口并处理事件，再验证选择、换行和刷新清空；界面实现无需修改。
-5. **Linux CI 没有显示服务，新增固件 GUI 回归无法创建窗口。** 已改用 Xvfb 执行整套 Linux 测试，让界面逻辑实际参与 CI；Windows 继续使用桌面测试环境。
+1. **Ứng cử SMS native sẽ thay thế mặc định toàn bộ image IMS của mọi mẫu máy đã hỗ trợ.** `device/ims_image.py` khi khởi động thường sẽ vô điều kiện đi vào `sms_ack_binary`, nhưng chính ứng cử ghi nhận QNX loader và cổng vẫn chưa được kiểm chứng. r13 đổi thành chỉ bật khi `sms_ack=True` tường minh, dịch vụ hằng ngày giữ image thoại gốc; mã nguồn, trình tạo, mô phỏng và kiểm chứng ngoại tuyến vẫn được giữ đầy đủ. `tools/verify_sms_ack.py` dùng file gốc có băm cố định trên máy này, kiểm chứng hai image thoại mặc định trùng băm đã biết, rồi thực hiện kiểm chứng 27 điểm gọi trên chín tổ hợp, ba địa chỉ nền tải đối với ứng cử tường minh. Kiểm thử hồi quy đường mặc định còn kiểm chứng không gọi shim.
+2. **Tải trọng cũ đã nghiệm thu cuối cùng của Q20 Mobile chưa vào danh sách nhận diện phát hành.** `tools/q20_managed.py` sẽ từ chối danh sách `a517c79c…` còn thiếu trước bộ kiểm tra tải lên. Đã đối chiếu SHA-256 với file đọc lại từ thiết bị lịch sử, bổ sung giá trị đó vào `materials/q20-managed-adapter.json`, giữ các phiên bản trước. Kiểm thử hồi quy dùng danh sách file đã khử nhạy cảm thật, xác nhận phiên bản đã biết đi vào bước kiểm tra, danh sách sau thay đổi bị từ chối trước khi tải lên. Ranh giới nghiệm thu lịch sử xem tại `materials/q20-mobile-autostart-validation.json`.
+3. **Thông báo lỗi nhập firmware gọi mọi mẫu máy đều là `.7z`.** Đầu vào gốc thực tế của Q20 là EXE; đã đổi thông báo tiếng Trung và tiếng Anh thành giữ nguyên định dạng firmware gốc đã chọn, việc tải, băm và kiểm tra mẫu máy không đổi.
+4. **Kiểm thử lựa chọn chẩn đoán mới không mô phỏng trạng thái cửa sổ thực trên Mac.** Tk trên Mac không phát sự kiện chọn native tới control chưa map; đã tái hiện riêng hành vi của cửa sổ ẩn và cửa sổ đã map. Kiểm thử giờ map cửa sổ trong suốt trước rồi xử lý sự kiện, sau đó kiểm chứng lựa chọn, xuống dòng và xóa khi làm mới; triển khai giao diện không cần sửa.
+5. **CI Linux không có máy chủ hiển thị, kiểm thử hồi quy GUI firmware mới không tạo được cửa sổ.** Đã chuyển sang chạy toàn bộ bộ kiểm thử Linux bằng Xvfb để logic giao diện thực sự tham gia CI; Windows tiếp tục dùng môi trường kiểm thử desktop.
 
-## 核查覆盖
+## Phạm vi kiểm tra
 
-- Root／升级：Q10、Q20、Passport 机型与材料绑定；旧／当前／未知／较新 OS；独立清空确认；共享写入锁、阶段令牌和防重复执行；中断状态及升级后 OS 回读；Windows 与 Mac 原生流程。
-- 连接：现有 Root 和身份检查、手机配对路径与权限、恢复记录和用户提示。未关闭 SSH 主机校验或 TLS 证书验证。
-- 短信：PPS 字段保存／恢复、旧安装升级、并发配置拒绝覆盖；原生 shim 的可复现构建、ARM／Thumb 调用约定、缓存冲突／失效及 ELF 结构；诊断报告隐私边界。
-- 桌面：SQC100-4 的适配边界、安装许可、完成页、中英文、Root 按钮状态和打包资源。
-- 发布：公开文件白名单、载荷哈希、源码 ZIP 往返核验、两平台实际包自检、Mac Developer ID 签名及 Apple 公证、R2／GitHub 完整下载校验、中英文官网静态与浏览器回归。最终结果和精确制品哈希随 Release 的 `release-validation.json` 提供。
+- Root/nâng cấp: ràng buộc mẫu máy và vật liệu Q10, Q20, Passport; OS cũ/hiện tại/chưa biết/mới hơn; xác nhận xóa độc lập; khóa ghi chung, token giai đoạn và chống thực thi lặp; trạng thái gián đoạn và đọc lại OS sau nâng cấp; quy trình native Windows và Mac.
+- Kết nối: kiểm tra Root và danh tính hiện có, đường ghép nối điện thoại và quyền, bản ghi khôi phục và nhắc người dùng. Không tắt kiểm tra máy chủ SSH hay xác thực chứng chỉ TLS.
+- SMS: lưu/khôi phục trường PPS, nâng cấp cài đặt cũ, từ chối ghi đè cấu hình đồng thời; build tái lập được của shim native, quy ước gọi ARM/Thumb, xung đột/hết hiệu lực bộ nhớ đệm và cấu trúc ELF; ranh giới riêng tư của báo cáo chẩn đoán.
+- Desktop: ranh giới thích ứng SQC100-4, giấy phép cài đặt, trang hoàn tất, tiếng Trung/tiếng Anh, trạng thái nút Root và tài nguyên đóng gói.
+- Phát hành: danh sách trắng file công khai, băm tải trọng, kiểm chứng qua lại ZIP mã nguồn, tự kiểm tra gói thực trên hai nền tảng, ký Developer ID và công chứng Apple trên Mac, kiểm tra tải đầy đủ R2/GitHub, hồi quy tĩnh và trình duyệt của website tiếng Trung/tiếng Anh. Kết quả cuối cùng và băm artifact chính xác đi kèm `release-validation.json` của Release.
 
-## 明确未验收
+## Chưa nghiệm thu rõ ràng
 
-没有对日用手机刷写、重启、改写 IMS 或发送短信。旧 OS → 原版升级 → Root → 连接的完整实机闭环、首次 Root、原生短信候选的 QNX 加载和网关接受、真实重复短信消除、Intel Mac 执行、极空间大固件完整下载及长期稳定性仍未验收。r7/r8 的九组合语音／换卡／显示记录不替代这些项目。短信发送策略也尚无实机验收，不能把软件回归结果称为真实短信修复成功。
+Không flash, khởi động lại, ghi đè IMS hay gửi SMS trên điện thoại dùng hằng ngày. Vòng khép kín thực nghiệm đầy đủ OS cũ → nâng cấp gốc → Root → kết nối, first Root, tải QNX và cổng chấp nhận của ứng cử SMS native, loại bỏ SMS trùng lặp thật, thực thi trên Intel Mac, tải đầy đủ firmware lớn từ ZSpace và tính ổn định dài hạn vẫn chưa được nghiệm thu. Bản ghi chín tổ hợp thoại/đổi thẻ/hiển thị của r7/r8 không thay thế các mục này. Chính sách gửi SMS cũng chưa có nghiệm thu trên máy thật, không thể gọi kết quả hồi quy phần mềm là đã sửa SMS thật thành công.
 
-Mac＋Q20 的 r10 连接／USB 拔插历史验收与 r13 的包级验证分别记录。Windows EXE 无 Authenticode 签名；Mac 使用既有 Developer ID、公证和装订票据。平台支持下限与实际测试机器范围分别说明。
+Nghiệm thu lịch sử kết nối/tháo cắm USB trên Mac+Q20 của r10 và kiểm chứng cấp gói của r13 được ghi riêng. EXE Windows không có chữ ký Authenticode; Mac dùng Developer ID, công chứng và vé đính kèm hiện có. Giới hạn dưới hỗ trợ nền tảng và phạm vi máy kiểm thử thực tế được nói rõ riêng.

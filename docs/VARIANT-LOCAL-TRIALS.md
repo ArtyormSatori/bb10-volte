@@ -1,51 +1,51 @@
-> 历史记录：r42 已开放全部目录型号，以下旧版入口限制已被新策略替代。当前范围以[适配表](COMPATIBILITY.md)为准，原试验结果仍按原版本保留。
+> Lịch sử: r42 đã mở toàn bộ model theo thư mục, các giới hạn lối vào bản cũ dưới đây đã được thay bằng chính sách mới. Phạm vi hiện tại lấy [bảng tương thích](COMPATIBILITY.md) làm chuẩn, kết quả thử nghiệm cũ vẫn giữ nguyên theo phiên bản gốc.
 
-# 新后缀本地试测
+# Thử nghiệm local cho hậu tố mới
 
-2026-11-07 SQC100-4 更新：电信 460-11 保持自动流程及已知短信提示；联通按机主要求标记为不支持适配，手动试装入口关闭；移动 460-00 未通过 LTE 入网。当前导出 14 个候选，其中 11 个手动、3 个只读。见 [SQC100-4 记录](SQC100-4-INTAKE-2026-11-06.md)。
+Cập nhật SQC100-4 ngày 2026-11-07: Telecom 460-11 giữ quy trình tự động và cảnh báo SMS đã biết; Unicom được đánh dấu là không hỗ trợ thích ứng theo yêu cầu của chủ máy, lối vào thử cài thủ công đã đóng; Mobile 460-00 không qua được đăng ký mạng LTE. Hiện xuất 14 ứng viên, trong đó 11 thủ công, 3 chỉ đọc. Xem [bản ghi SQC100-4](SQC100-4-INTAKE-2026-11-06.md).
 
-[按完整型号复制、下载可直接转发的测试说明与反馈表](https://bb10-volte.octoooo.com/trials.html)。
+[Hướng dẫn kiểm thử và biểu mẫu phản hồi có thể sao chép theo đúng model đầy đủ, tải về và chuyển tiếp trực tiếp](https://bb10-volte.octoooo.com/trials.html).
 
-[English](VARIANT-LOCAL-TRIALS.en.md) · [完整研究](ALL-VARIANTS-COVERAGE-PLAN.md)
+**Tiếng Việt** | [简体中文](VARIANT-LOCAL-TRIALS.zh.md) | [English](VARIANT-LOCAL-TRIALS.en.md) · [Nghiên cứu đầy đủ](ALL-VARIANTS-COVERAGE-PLAN.md)
 
-2026-11-07 本地候选 r29／手机版 0.1.0.30：SQW100-1／WINDERMEREEMEA 新增移动 460-00，与联通 460-01、移动 460-07、电信 460-11 进入精确自动流程。移动 460-00 私有后台功能和正常重启通过；新包安装、页面、停用恢复按版本单独验收。电信短信发送卡住与重复接收问题仍保留，不阻断启用。见[收机记录](SQW100-1-INTAKE-2026-11-06.md)。此次仅扩展已验证移动 PLMN，不增加型号/运营商候选数量；其他 MNC 不开放。以下 r15 的 19 配置说明记录旧发行范围。
+Ứng viên local r29／điện thoại 0.1.0.30 ngày 2026-11-07: SQW100-1／WINDERMEREEMEA bổ sung Mobile 460-00, cùng Unicom 460-01, Mobile 460-07, Telecom 460-11 vào quy trình tự động chính xác. Chức năng nền riêng của Mobile 460-00 và khởi động lại bình thường đã đạt; cài gói mới, trang, dừng/khôi phục nghiệm thu riêng theo từng phiên bản. Vấn đề SMS Telecom gửi bị kẹt và nhận trùng lặp vẫn giữ lại, không chặn việc bật. Xem [bản ghi nhận máy](SQW100-1-INTAKE-2026-11-06.md). Lần này chỉ mở rộng PLMN Mobile đã kiểm chứng, không tăng số lượng ứng viên model/nhà mạng; các MNC khác không mở. 19 mô tả cấu hình r15 dưới đây ghi lại phạm vi phát hành cũ.
 
-这是为尚无新增真机配合而准备的**实验入口**，不代表这些后缀已经开通成功。它复用现有手动服务，增加准确型号绑定、六个原生文件检查、固定运营商配置及分开的安装/启动步骤；不把待适配型号加入三网自动服务白名单。
+Đây là **lối vào thử nghiệm** chuẩn bị cho trường hợp chưa có thêm máy thật phối hợp, không có nghĩa các hậu tố này đã mở thành công. Nó tái sử dụng dịch vụ thủ công hiện có, thêm ràng buộc đúng model, kiểm tra sáu file gốc, cấu hình nhà mạng cố định và tách riêng bước cài đặt/khởi động; không đưa model đang chờ thích ứng vào whitelist dịch vụ tự động ba mạng.
 
-仅用于已经具备有效 AutoRoot v4 / Root SSH 的手机。没有 Root 时先停在准备说明，不要求用户为了提供报告而清空重刷。新 Root 的镜像与加载器仍按完整研究中的逐后缀限制处理。
+Chỉ dùng cho điện thoại đã có AutoRoot v4 / Root SSH hợp lệ. Khi chưa có Root thì dừng ở hướng dẫn chuẩn bị, không yêu cầu người dùng xóa sạch và flash lại chỉ để cung cấp báo cáo. Image và bootloader của Root mới vẫn xử lý theo giới hạn từng hậu tố trong nghiên cứu đầy đủ.
 
-## 可交给测试者的组合
+## Tổ hợp có thể giao cho người thử
 
-| 硬件后缀 | 手动试用候选 |
+| Hậu tố phần cứng | Ứng viên thử thủ công |
 |---|---|
-| SQN100-1、SQN100-5 | 电信 460-11，需当地已有可用 LTE B5 数据 |
-| SQC100-1、SQC100-3、SQC100-5 | 移动 460-00、联通 460-01、电信 460-11 |
-| SQW100-3 | 三个运营商均先检查和导出；原生停止/恢复未验证，安装仍阻断 |
+| SQN100-1、SQN100-5 | Telecom 460-11, cần có dữ liệu LTE B5 khả dụng tại địa phương |
+| SQC100-1、SQC100-3、SQC100-5 | Mobile 460-00、Unicom 460-01、Telecom 460-11 |
+| SQW100-3 | Cả ba nhà mạng đều kiểm tra và xuất trước; dừng/khôi phục gốc chưa kiểm chứng, cài đặt vẫn bị chặn |
 
-当前共 11 个手动候选、3 个只读候选。全部都要求真实手机通过 OS 10.3.3.3216、QNX ARM32、Root、原生文件、无 ISIM 的 USIM、归属 PLMN、有效 LTE 数据、原厂模板与干净状态检查。频段交集不保证当地覆盖或通话成功。
+Hiện tổng cộng 11 ứng viên thủ công, 3 ứng viên chỉ đọc. Tất cả đều yêu cầu điện thoại thật đạt OS 10.3.3.3216, QNX ARM32, Root, file gốc, USIM không có ISIM, PLMN quê nhà, dữ liệu LTE hợp lệ, mẫu gốc và kiểm tra trạng thái sạch. Giao tần số không đảm bảo phủ sóng địa phương hay cuộc gọi thành công.
 
-当前已适配的 SQN100-3、SQC100-2、SQW100-4 继续使用“三网自动适配”。SQN100-2/-4 的国内组合、SQC100-4/移动，以及身份未确认的 SQW100-2 不提供此试装路径。其他 MNC 或 ISIM 不在本批试测内。
+Các model đã thích ứng SQN100-3, SQC100-2, SQW100-4 tiếp tục dùng "thích ứng tự động ba mạng". Tổ hợp trong nước của SQN100-2/-4, SQC100-4/Mobile, và SQW100-2 chưa xác nhận danh tính không có đường thử cài này. Các MNC khác hay ISIM không nằm trong đợt thử này.
 
-## 用户操作
+## Thao tác của người dùng
 
-SQW100-3 只执行检查和导出反馈，跳过下列 4–7 步；不要安装、启动或执行停用恢复。可直接转发的 Passport 说明已按只读流程单独编写。
+SQW100-3 chỉ thực hiện kiểm tra và xuất phản hồi, bỏ qua các bước 4–7 dưới đây; không cài đặt, khởi động hay thực hiện dừng/khôi phục. Hướng dẫn Passport có thể chuyển tiếp trực tiếp đã viết riêng theo quy trình chỉ đọc.
 
-1. 使用 r15 的 Windows EXE 或 macOS DMG，并核对随包 SHA-256。r15 包含候选入口，但不代表新增机型已验收。整个试测使用同一个包；手机已有正在运行的三网自动服务或手机版事务时，先保留现状，不能用实验入口覆盖。
-2. 从“更多 → 候选机型本地试测”进入，选择手机“设置 → 关于”中的完整后缀和实际运营商，点击“检查本机条件”。正式界面也可从“更多 → 候选机型本地试测”进入。首次检查不会自动勾选实验同意，也不会安装、刷机或重启。
-3. 没通过时，按具体项目处理；通过“更多 → 导出检查报告”保存 JSON。未知文件版本、错误后缀、缺少 LTE 数据、SIM 不匹配或恢复未验证，不能靠反复点击或修改配置跳过。
-4. 手动候选通过技术检查后，用户明确勾选实验试用并重新检查，再确认已有备份、SIM 已开通 VoLTE且无通话。点击“安装并验证”只安装，不自动启动。此路径不修改基带入网策略；电信手机必须已经有正常 LTE 数据。
-5. 安装回读完成后再单独点击“启动并验证”。使用手机系统拨号器自行测试呼入、呼出、双向声音和全程 LTE。注册成功只能作为开始通话测试的条件，不能当作通话验收。
-6. 测试短短信、长短信、两条内容相同但分别发送的短信和短信发送；观察后续是否重复投递。无需在反馈中提供短信内容或对方号码。
-7. 点击“更多 → 停用并恢复”，等待恢复核对完成。再正常重启，确认没有自动启动。重启后若要继续试用，选择相同候选、重新检查并手动启动；不要热插拔换卡。停止/恢复未通过时保留报告，不重复安装。
-8. 通过“遇到问题 / 反馈”保存反馈 ZIP，并附上脱敏检查报告及试测结果表。未做的项目填“未测试”，不能由 IMS 注册或程序退出码代填成功。
+1. Dùng Windows EXE r15 hoặc macOS DMG, đối chiếu SHA-256 kèm theo gói. r15 có lối vào ứng viên, nhưng không có nghĩa model mới đã được nghiệm thu. Toàn bộ đợt thử dùng cùng một gói; nếu điện thoại đã có dịch vụ tự động ba mạng đang chạy hoặc transaction điện thoại, giữ nguyên hiện trạng, không dùng lối vào thử nghiệm để ghi đè.
+2. Vào từ "Thêm → Thử nghiệm local model ứng viên", chọn hậu tố đầy đủ trong "Cài đặt → Giới thiệu" của điện thoại và nhà mạng thực tế, bấm "Kiểm tra điều kiện máy này". Giao diện chính thức cũng vào được từ "Thêm → Thử nghiệm local model ứng viên". Lần kiểm tra đầu tiên không tự tick đồng ý thử nghiệm, cũng không cài đặt, flash hay khởi động lại.
+3. Khi không đạt, xử lý theo từng mục cụ thể; qua "Thêm → Xuất báo cáo kiểm tra" để lưu JSON. Phiên bản file không rõ, hậu tố sai, thiếu dữ liệu LTE, SIM không khớp hay khôi phục chưa kiểm chứng thì không thể bỏ qua bằng cách bấm lại nhiều lần hay sửa cấu hình.
+4. Sau khi ứng viên thủ công qua kiểm tra kỹ thuật, người dùng tick rõ đồng ý thử nghiệm và kiểm tra lại, rồi xác nhận đã có sao lưu, SIM đã mở VoLTE và không có cuộc gọi. Bấm "Cài đặt và kiểm chứng" chỉ cài đặt, không tự khởi động. Đường này không sửa chính sách đăng ký mạng của baseband; điện thoại Telecom phải đã có dữ liệu LTE bình thường.
+5. Sau khi đọc lại cài đặt xong thì bấm riêng "Khởi động và kiểm chứng". Dùng trình quay số hệ thống của điện thoại tự kiểm tra cuộc gọi đến, cuộc gọi đi, âm thanh hai chiều và LTE suốt cuộc gọi. Đăng ký thành công chỉ là điều kiện để bắt đầu kiểm tra cuộc gọi, không được coi là nghiệm thu cuộc gọi.
+6. Kiểm tra tin nhắn ngắn, tin nhắn dài, hai tin nhắn nội dung giống hệt nhau nhưng gửi riêng và việc gửi tin nhắn; quan sát sau đó có gửi lại trùng lặp không. Không cần đưa nội dung tin nhắn hay số đối phương vào phản hồi.
+7. Bấm "Thêm → Dừng và khôi phục", chờ đối chiếu khôi phục hoàn tất. Rồi khởi động lại bình thường, xác nhận không tự khởi động. Sau khi khởi động lại nếu muốn thử tiếp, chọn cùng ứng viên, kiểm tra lại và khởi động thủ công; không tháo lắp SIM khi đang nóng. Khi dừng/khôi phục không đạt thì giữ lại báo cáo, không cài lại.
+8. Qua "Gặp vấn đề / Phản hồi" để lưu ZIP phản hồi, kèm báo cáo kiểm tra đã khử nhạy cảm và bảng kết quả thử nghiệm. Mục chưa làm điền "chưa kiểm tra", không được lấy đăng ký IMS hay mã thoát chương trình điền thay thành công.
 
-如果 SSH 连接失败，仍需电脑系统、试测包文件名和具体连接错误。手机版就绪后可复用相同试测条件省去此传输步骤；本工具不安装手机版，也不重复实现手机安装事务。
+Nếu kết nối SSH thất bại, vẫn cần hệ điều hành máy tính, tên file gói thử nghiệm và lỗi kết nối cụ thể. Sau khi bản điện thoại sẵn sàng có thể tái sử dụng cùng điều kiện thử nghiệm để bỏ bước truyền này; công cụ này không cài bản điện thoại, cũng không triển khai lại transaction cài đặt trên điện thoại.
 
-## 本地材料与源码入口
+## Tài liệu local và lối vào mã nguồn
 
-候选窗口的“导出试测配置与结果表”会在所选目录创建新子目录，包含 19 个绑定型号的配置、42 格范围表和空白结果表，不连接手机，不覆盖旧目录。
+Nút "Xuất cấu hình thử nghiệm và bảng kết quả" của cửa sổ ứng viên sẽ tạo thư mục con mới trong thư mục đã chọn, chứa 19 cấu hình gắn model, bảng phạm vi 42 ô và bảng kết quả trống, không kết nối điện thoại, không ghi đè thư mục cũ.
 
-源码环境可执行：
+Môi trường mã nguồn có thể chạy:
 
 ```sh
 python tools/gui.py --variant-trials
@@ -53,14 +53,14 @@ python tools/gui.py --trial-variant SQC100-3 --trial-operator unicom
 python tools/variant_trials.py --export /path/to/new-trial-folder
 ```
 
-r15 的 Windows EXE 和 Mac 通用 DMG 均包含试测入口及 Python/Tk。旧 r14 包不包含此入口；本轮没有新增后缀的真机验收。
+Windows EXE và Mac DMG universal của r15 đều có lối vào thử nghiệm cùng Python/Tk. Gói r14 cũ không có lối vào này; đợt này không có thêm nghiệm thu máy thật cho hậu tố mới.
 
-## 与手机版合并
+## Hợp nhất với bản điện thoại
 
-- 复用 `tools/variant_trials.py` 产生的配置和 `device/profiles.py` 保留前缀 `variant-trial-` 的解析与验证；手机不应直接导入依赖桌面路径/翻译的工具模块。
-- 手机的 legacy inspect/install/start 使用同一 `device/compatibility.py`，因此型号绑定、六个散列、手动策略和 Passport 恢复限制都在设备端重新检查。
-- 手机报告输出的字段允许集需加入 `variant_trial`，以保留经过校验的未知板型、六个散列和试测目标。该字段不是安装许可，也不是实机通过记录。
-- 配置中自启动固定 false。安装后不连带 start；手机界面也应把两步分开。不能让 UI 把“候选可检查”显示成“已支持”。
-- 本分支更新固定允许替换集合时只增加 `profiles.py` 与 `compatibility.py` 两个已审查 Python 文件，原生二进制仍不允许替换。与手机版事务合并后重新生成两份载荷清单并回归 r14 迁移、半安装和恢复。
+- Tái sử dụng cấu hình do `tools/variant_trials.py` tạo và logic phân tích/kiểm chứng của `device/profiles.py` giữ tiền tố `variant-trial-`; phía điện thoại không được import trực tiếp module công cụ phụ thuộc đường dẫn desktop/bản dịch.
+- Inspect/install/start legacy trên điện thoại dùng chung `device/compatibility.py`, nên ràng buộc model, sáu hash, chính sách thủ công và giới hạn khôi phục Passport đều được kiểm tra lại ở phía thiết bị.
+- Tập trường cho phép trong đầu ra báo cáo của điện thoại cần thêm `variant_trial`, để giữ lại board chưa biết đã kiểm chứng, sáu hash và mục tiêu thử nghiệm. Trường này không phải giấy phép cài đặt, cũng không phải bản ghi máy thật đã đạt.
+- Tự khởi động trong cấu hình cố định là false. Sau khi cài đặt không kèm start; giao diện điện thoại cũng phải tách hai bước. Không được để UI hiển thị "ứng viên có thể kiểm tra" thành "đã hỗ trợ".
+- Khi nhánh này cập nhật tập hợp cho phép thay thế cố định thì chỉ tăng thêm hai file Python đã rà soát `profiles.py` và `compatibility.py`, nhị phân gốc vẫn không cho phép thay thế. Sau khi hợp nhất với transaction bản điện thoại thì tạo lại hai danh sách payload và hồi quy migration r14, nửa cài đặt và khôi phục.
 
-自动服务白名单、原生补丁及额外 Passport 后缀的恢复路径没有被放宽。新后缀是否正式支持，需要据收到的真实报告和通话/SMS/恢复记录再逐项决定。
+Whitelist dịch vụ tự động, bản vá gốc và đường khôi phục cho hậu tố Passport bổ sung không được nới lỏng. Hậu tố mới có chính thức được hỗ trợ hay không cần quyết định từng mục dựa trên báo cáo thật nhận được và bản ghi cuộc gọi/SMS/khôi phục.

@@ -1,53 +1,53 @@
-# 激活可靠性、前台恢复与后台等待
+# Độ tin cậy kích hoạt, khôi phục foreground và chờ nền
 
-2026-11-08：本地候选 desktop r36 / mobile 0.1.0.37，preview `idle1108`。优先顺序：保持通话服务、明确需要处理时引导用户、减少无意义的后台工作。未安装到手机，未发布；不能把旧版通话验收或主机测试当成本候选的实机功耗和通话结果。
+2026-11-08: candidate local desktop r36 / mobile 0.1.0.37, preview `idle1108`. Thứ tự ưu tiên: giữ dịch vụ gọi, khi cần xử lý thì hướng dẫn người dùng rõ ràng, giảm công việc nền vô nghĩa. Chưa cài lên điện thoại, chưa phát hành; không thể coi nghiệm thu cuộc gọi phiên bản cũ hay kiểm thử host là kết quả tiêu thụ điện và cuộc gọi trên máy thật của candidate này.
 
-## 正常使用
+## Sử dụng bình thường
 
-手机界面、短期配置任务、常驻通话服务是不同的进程。手机界面进入后台或锁屏就停止轮询；每次进入前台最多请求亮屏十分钟。配置任务保存结果后退出。真正提供 IMS 注册和系统拨号器通话的原生进程继续运行；关闭手机界面、退出电脑版或断开 USB 不会要求它退出。
+Giao diện điện thoại, nhiệm vụ cấu hình ngắn hạn, dịch vụ gọi thường trú là các tiến trình khác nhau. Giao diện điện thoại vào nền hay khóa màn hình thì dừng thăm dò; mỗi lần vào foreground yêu cầu sáng màn hình tối đa mười phút. Nhiệm vụ cấu hình thoát sau khi lưu kết quả. Tiến trình gốc thực sự cung cấp đăng ký IMS và cuộc gọi qua trình quay số hệ thống tiếp tục chạy; đóng giao diện điện thoại, thoát bản máy tính hay ngắt USB không yêu cầu nó thoát.
 
-管理器保留当前开机的所有权、恢复和换卡判断。直接退出管理器既会丢失这些能力，也会使现有两端的存活核验不通过。该候选保留管理器，但降低稳定时的工作量：
+Trình quản lý giữ quyền sở hữu, khôi phục và phán đoán đổi thẻ của lần khởi động hiện tại. Thoát trực tiếp trình quản lý vừa mất các khả năng này, vừa khiến kiểm chứng sống còn hiện có của hai đầu không pass. Candidate này giữ trình quản lý, nhưng giảm khối lượng công việc khi ổn định:
 
-| 情况 | 管理器行为 |
+| Tình huống | Hành vi của trình quản lý |
 | --- | --- |
-| 开始注册 | 保留每 3 秒观察，连续 60 秒确认 IMS、200 OK、LTE 和无线电 ON 后结束快速观察 |
-| 稳定连接 | 用只读 PPS 订阅等待相关状态变化；等待期间每隔 30 秒核对停止、进程退出和 SIM 保护条件，变化时提前唤醒；每 5 分钟做一次完整检查和日志/资源归属收集 |
-| 已连接后暂时掉网 | 交由原生 IMS 自身处理；管理器仅短期观察 60 秒，随后回到等待；不再次配置或拉起 IMS |
-| 长时间等待注册、无线电关闭或状态不明 | 初始快速观察最多 120 秒，之后同样降低频率；不会永远每 3 秒扫描日志 |
-| 事件订阅不支持、失效、EOF 或反复报告相同值 | 关闭这组观察描述符，回退到每 30 秒观察；不重启或恢复 IMS |
-| 手动停用或确定换卡后的停止 | 仍走已有受保护的恢复流程；等待状态每 30 秒观察一次停止条件，仍在原 180 秒恢复预算内 |
+| Bắt đầu đăng ký | Giữ quan sát mỗi 3 giây, sau khi xác nhận liên tục 60 giây IMS, 200 OK, LTE và radio ON thì kết thúc quan sát nhanh |
+| Kết nối ổn định | Dùng đăng ký PPS chỉ đọc để chờ thay đổi trạng thái liên quan; trong lúc chờ cứ mỗi 30 giây đối chiếu điều kiện dừng, tiến trình thoát và bảo vệ SIM, có thay đổi thì đánh thức sớm; mỗi 5 phút làm một lần kiểm tra đầy đủ và thu thập nhật ký/tài nguyên thuộc về |
+| Đã kết nối rồi tạm mất mạng | Giao cho IMS gốc tự xử lý; trình quản lý chỉ quan sát ngắn hạn 60 giây, sau đó quay lại chờ; không cấu hình lại hay kéo IMS lên nữa |
+| Chờ đăng ký lâu, radio tắt hay trạng thái không rõ | Quan sát nhanh ban đầu tối đa 120 giây, sau đó cũng giảm tần suất tương tự; không quét nhật ký mỗi 3 giây mãi |
+| Đăng ký sự kiện không hỗ trợ, hỏng, EOF hay báo lặp cùng giá trị | Đóng nhóm mô tả quan sát này, quay về quan sát mỗi 30 giây; không khởi động lại hay khôi phục IMS |
+| Dừng sau khi dừng thủ công hay xác định đổi thẻ | Vẫn đi theo quy trình khôi phục đã được bảo vệ hiện có; trạng thái chờ quan sát điều kiện dừng mỗi 30 giây một lần, vẫn trong ngân sách khôi phục 180 giây gốc |
 
-事件过滤只关心 IMS、无线电及 SIM 的相关字段。打开方式只读，不创建或发布 PPS 对象；关闭管理器时释放描述符。采用 full mode 避免为每个事件累积 delta 队列。机制依据 [QNX PPS 6.5 架构说明](https://qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_sys_arch/pps.html)及 [QNX 文件描述符等待说明](https://get.qnx.com/developers/docs/7.0.0/com.qnx.doc.pps.developer/topic/subscribe_notification_filedescriptor.html)。实际 BB10 过滤/通知行为仍需实机确认，回退路径保留。
+Lọc sự kiện chỉ quan tâm các trường liên quan IMS, radio và SIM. Cách mở chỉ đọc, không tạo hay phát hành đối tượng PPS; khi đóng trình quản lý thì giải phóng mô tả. Dùng full mode để tránh tích lũy hàng đợi delta cho mỗi sự kiện. Cơ chế dựa theo [Mô tả kiến trúc QNX PPS 6.5](https://qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_sys_arch/pps.html) và [Mô tả chờ mô tả file QNX](https://get.qnx.com/developers/docs/7.0.0/com.qnx.doc.pps.developer/topic/subscribe_notification_filedescriptor.html). Hành vi lọc/thông báo thực tế trên BB10 vẫn cần xác nhận trên máy thật, đường quay lại giữ nguyên.
 
-状态文件仅在状态变化或文件缺失时写入，不再定时刷写相同心跳。辅助显示结果也只在内容变化时保存。两端的“已连接”继续读取当前开机、管理器/原生进程、SIM 和实时系统状态，不把旧状态文件的时间戳当作存活凭证。
+File trạng thái chỉ ghi khi trạng thái thay đổi hay file thiếu, không còn ghi đè định kỳ cùng heartbeat. Kết quả hiển thị phụ cũng chỉ lưu khi nội dung thay đổi. "Đã kết nối" của hai đầu tiếp tục đọc lần khởi động hiện tại, tiến trình quản lý/gốc, SIM và trạng thái hệ thống thời gian thực, không coi timestamp của file trạng thái cũ là bằng chứng sống còn.
 
-## 不把未知状态当成停止依据
+## Không coi trạng thái chưa biết là căn cứ dừng
 
-旧版在 SIM 信息连续缺失 30 秒后可停止服务；监控、日志或状态保存异常也可能进入配置恢复分支。本候选移除这两类误判路径：
+Phiên bản cũ có thể dừng dịch vụ sau khi thông tin SIM thiếu liên tục 30 giây; bất thường khi giám sát, nhật ký hay lưu trạng thái cũng có thể vào nhánh khôi phục cấu hình. Candidate này loại bỏ hai đường phán đoán sai này:
 
-- SIM 暂时未就绪、锁定、身份字段冲突或读取失败，均保持正在运行的 IMS。等待多久都不会因此推断换卡。
-- 只有旧卡摘要有效、新卡 READY 身份有效且不同、再次读取一致、两次确认通话空闲，才考虑换卡处理。提醒发送后还会再次核对卡和通话空闲，避免通知期间开始通话后继续停止。
-- 监控读取、日志采集、辅助显示或状态文件保存失败，不停止、重启或重新配置正在运行的原生 IMS。
-- 首次配置失败仍保留已有恢复逻辑；显式停用、真实换卡、正常关机和原生 IMS 自身退出仍分别处理。这不承诺运营商或无线电永不掉网。
+- SIM tạm chưa sẵn sàng, bị khóa, trường danh tính xung đột hay đọc lỗi, đều giữ IMS đang chạy. Chờ bao lâu cũng không vì vậy mà suy ra đổi thẻ.
+- Chỉ khi digest thẻ cũ hợp lệ, danh tính READY của thẻ mới hợp lệ và khác, đọc lại nhất quán, hai lần xác nhận cuộc gọi đang rảnh, mới xem xét xử lý đổi thẻ. Sau khi gửi nhắc vẫn đối chiếu lại thẻ và cuộc gọi rảnh, tránh tiếp tục dừng sau khi cuộc gọi bắt đầu trong lúc thông báo.
+- Giám sát đọc, thu thập nhật ký, hiển thị phụ hay lưu file trạng thái lỗi, không dừng, khởi động lại hay cấu hình lại IMS gốc đang chạy.
+- Lần cấu hình đầu lỗi vẫn giữ logic khôi phục hiện có; dừng tường minh, đổi thẻ thật, tắt máy bình thường và IMS gốc tự thoát vẫn xử lý riêng. Điều này không cam kết nhà mạng hay radio không bao giờ rớt mạng.
 
-## 提醒与手动继续
+## Nhắc nhở và tiếp tục thủ công
 
-同次开机的确定换卡提醒引导正常重启；换卡重启后提示打开应用查看当前状态。手机和桌面均提供明确的换卡步骤：正常重启并解锁 → 手动检查状态 → 按本次检查结果继续。它们不会把“检查状态”变成重新安装、重复启用或自动重启。
+Nhắc đổi thẻ đã xác định trong cùng lần khởi động hướng dẫn khởi động lại bình thường; sau khi khởi động lại do đổi thẻ thì nhắc mở ứng dụng xem trạng thái hiện tại. Điện thoại và desktop đều cung cấp bước đổi thẻ rõ ràng: khởi động lại bình thường và mở khóa → kiểm tra trạng thái thủ công → tiếp tục theo kết quả kiểm tra lần này. Chúng không biến "kiểm tra trạng thái" thành cài lại, bật lặp hay khởi động lại tự động.
 
-现有克制通知门槛保留：已知配置失败并恢复、明确恢复未完成、明确需要重启以及确定的任务结果才可能通知；暂时无信号、读取失败、短信忙、单独非 200 注册回应、退出是否属于关机不明等仍保持静默。未知不会被显示为已激活。通知不强制把界面拉到前台，不因回执不明反复发送。
+Ngưỡng thông báo kiềm chế hiện có giữ nguyên: chỉ cấu hình lỗi đã biết và đã khôi phục, khôi phục chưa hoàn tất rõ ràng, rõ ràng cần khởi động lại và kết quả nhiệm vụ đã xác định mới có thể thông báo; tạm không có tín hiệu, đọc lỗi, SMS bận, phản hồi đăng ký không phải 200 đơn lẻ, việc thoát có thuộc tắt máy hay không chưa rõ vẫn giữ im lặng. Chưa biết không được hiển thị thành đã kích hoạt. Thông báo không ép giao diện lên foreground, không gửi lặp vì biên nhận không rõ.
 
-LTE-only 默认值、停用后恢复精确原网络模式的入口、已有设备准入和每次开机一次原生启动限制保持原有候选行为。换卡后的正常开机会按当前卡执行必要的初始化；需要额外重启时由明确状态引导。
+Giá trị mặc định LTE-only, lối vào khôi phục đúng chế độ mạng gốc sau khi dừng, việc chấp nhận thiết bị hiện có và giới hạn một lần khởi động gốc mỗi lần khởi động giữ nguyên hành vi candidate gốc. Lần khởi động bình thường sau khi đổi thẻ sẽ thực hiện khởi tạo cần thiết theo thẻ hiện tại; khi cần khởi động lại thêm thì trạng thái rõ ràng sẽ hướng dẫn.
 
-## 普通重启和卸载
+## Khởi động lại bình thường và gỡ cài đặt
 
-同一 SIM 普通重启仍须运行必要的启动步骤：当前实现依赖开机后重建的临时原生进程、运行配置及软件加密提供者。跳过这些步骤不能保证通话可用。无需为此打开界面，完成后进入低频等待。
+Cùng SIM khởi động lại bình thường vẫn phải chạy các bước khởi động cần thiết: triển khai hiện tại dựa vào tiến trình gốc tạm được tái tạo sau khi khởi động, cấu hình đang chạy và nhà cung cấp mã hóa phần mềm. Bỏ qua các bước này không đảm bảo gọi được. Không cần mở giao diện vì việc này, sau khi xong thì vào chờ tần suất thấp.
 
-仅通过系统删除手机应用图标/BAR，不等于应用内部的“完整停用并卸载”。服务和开机入口安装在应用沙盒外；按现有代码布局，删除界面不会主动移除它们。但本次未进行“删除 BAR → 正常重启 → 通话”的实机验收，不把这个推断当成已验证保证。保留界面便于接收后的检查、诊断和恢复；若只想减少后台开销，关闭界面即可。应用内部完整卸载会恢复配置、移除服务与入口，不能保留本方案提供的激活。
+Chỉ xóa biểu tượng ứng dụng / BAR trên điện thoại qua hệ thống, không bằng "dừng hoàn toàn và gỡ cài đặt" bên trong ứng dụng. Dịch vụ và lối vào lúc khởi động cài ngoài sandbox ứng dụng; theo bố cục code hiện có, xóa giao diện không chủ động gỡ chúng. Nhưng lần này chưa làm nghiệm thu trên máy thật "xóa BAR → khởi động lại bình thường → gọi điện", không coi suy luận này là bảo đảm đã kiểm chứng. Giữ giao diện để tiện kiểm tra, chẩn đoán và khôi phục sau khi nhận; nếu chỉ muốn giảm chi phí nền, đóng giao diện là đủ. Gỡ cài đặt đầy đủ bên trong ứng dụng sẽ khôi phục cấu hình, gỡ dịch vụ và lối vào, không thể giữ kích hoạt mà phương án này cung cấp.
 
-## 验证边界
+## Ranh giới kiểm chứng
 
-主机测试覆盖：稳定/丢网/未知状态、长时间等待、PPS 事件唤醒与超时、EOF/订阅失败/相同值风暴、时钟回拨、日志和磁盘写入失败、明确和不明确的换卡、通话期间延后停止、两端手动引导、原有通知与升级门禁。测试使用虚拟时钟、真实 POSIX 管道或隔离夹具，不读写手机。
+Kiểm thử host bao phủ: trạng thái ổn định/mất mạng/chưa biết, chờ lâu, đánh thức sự kiện PPS và timeout, EOF/đăng ký lỗi/bão giá trị giống nhau, đồng hồ quay ngược, lỗi ghi nhật ký và đĩa, đổi thẻ rõ ràng và không rõ ràng, hoãn dừng trong lúc gọi, hướng dẫn thủ công hai đầu, thông báo gốc và cổng nâng cấp. Kiểm thử dùng đồng hồ ảo, pipe POSIX thật hay fixture cô lập, không đọc ghi điện thoại.
 
-QNX 编译、签名包验证、Windows 离线自检及两端实际制品的后台文件逐一比较单独记录。实机待验：事件等待是否生效、锁屏后连续呼入呼出与声音、待机跨网络变化、换卡与恢复、正常开机、LTE-only 短信/数据、真实通知以及同条件的电量/CPU/内存对照。数值功耗和“完全不占资源”均没有证据。
+Biên dịch QNX, kiểm chứng gói chữ ký, tự kiểm tra offline Windows và so sánh từng file nền của sản phẩm thật hai đầu ghi riêng. Còn chờ kiểm tra trên máy thật: chờ sự kiện có hiệu lực không, khóa màn hình rồi gọi đến gọi đi liên tục và âm thanh, chờ qua thay đổi mạng, đổi thẻ và khôi phục, khởi động bình thường, SMS/dữ liệu LTE-only, thông báo thật và đối chiếu điện lượng/CPU/bộ nhớ cùng điều kiện. Số liệu tiêu thụ điện và "hoàn toàn không chiếm tài nguyên" đều không có bằng chứng.
 
-本地证据位于 `research/mobile-idle-notices-20261108-followup/`；公开验证摘要见 `materials/mobile-lifecycle-validation-2026-11-08.json`。旧 r35/mobile36 的验证记录保留，不覆盖为新版结果。
+Bằng chứng local ở `research/mobile-idle-notices-20261108-followup/`; tóm tắt kiểm chứng công khai xem `materials/mobile-lifecycle-validation-2026-11-08.json`. Bản ghi kiểm chứng của r35/mobile36 cũ giữ nguyên, không ghi đè thành kết quả phiên bản mới.

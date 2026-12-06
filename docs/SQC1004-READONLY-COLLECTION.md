@@ -1,101 +1,101 @@
-# SQC100-4 电信：旧版成功配置与当前状态回传
+# SQC100-4 China Telecom: cấu hình thành công bản cũ và gửi về trạng thái hiện tại
 
-适用现场：同一台 SQC100-4、同一张电信 SIM，曾用本项目旧版配合 AI 操作成功上网和打电话，目前无法正常使用移动数据。目标是比对两个状态，找出实际生效的配置和中间的变更。
+Hiện trường áp dụng: cùng một máy SQC100-4, cùng một SIM China Telecom, từng dùng bản cũ của dự án này phối hợp với thao tác AI để lên mạng và gọi điện thành công, hiện không dùng được dữ liệu di động bình thường. Mục tiêu là đối chiếu hai trạng thái, tìm ra cấu hình thực tế có hiệu lực và thay đổi ở giữa.
 
-## 1. 先保留当前现场
+## 1. Giữ nguyên hiện trường trước đã
 
-请保持现在的 SIM、网络设置和工具状态，先采集，再讨论修复。此次不需要重新安装、恢复旧版、重启、切换飞行模式、改 APN、改名或删除 XML、结束进程，也不要重新执行聊天记录里的修复命令。
+Giữ SIM, cài đặt mạng và trạng thái công cụ hiện tại, thu thập trước, rồi mới bàn sửa. Lần này không cần cài lại, khôi phục bản cũ, khởi động lại, bật/tắt chế độ máy bay, đổi APN, đổi tên hay xóa XML, kết thúc tiến trình, cũng đừng chạy lại lệnh sửa trong lịch sử trò chuyện.
 
-首版采集命令已撤下，执行入口和修订命令见第二节链接。材料整理规则继续保留供查阅。
+Lệnh thu thập bản đầu đã rút xuống, lối vào thực thi và lệnh sửa đổi xem liên kết ở mục hai. Quy tắc sắp xếp tài liệu tiếp tục giữ để tra cứu.
 
-不要回传整个运营商/SIM 私有对象。进程参数、文件名和另行下载的文件仍需按第 5 节检查。
+Đừng gửi về toàn bộ đối tượng riêng tư của nhà mạng/SIM. Tham số tiến trình, tên tập tin và tập tin tải riêng vẫn cần kiểm tra theo mục 5.
 
-## 2. 首版命令已撤下，请使用修订版
+## 2. Lệnh bản đầu đã rút xuống, dùng bản sửa đổi
 
-反馈机运行首版命令遇到 printf/id 缺失、awk 直接读取 PPS 的 Message too long 错误，回显还出现转义或转发格式损坏。首版只做了普通文件上的离线验证，没有覆盖这台 BB10 的 PPS 读取限制，不能继续作为可执行采集指引。
+Máy của người phản hồi chạy lệnh bản đầu gặp lỗi thiếu printf/id, awk đọc trực tiếp PPS báo Message too long, tiếng vọng còn xuất hiện escape hay định dạng chuyển tiếp bị hỏng. Bản đầu chỉ kiểm tra offline trên tập tin thông thường, không bao phủ giới hạn đọc PPS của máy BB10 này, không thể tiếp tục làm hướng dẫn thu thập có thể thực thi.
 
-请使用 [第二轮统一补充清单](SQC1004-FOLLOWUP-R2.md)。修订版先验证 dd 是否可用，再使用 256 KiB 的单次读取和管道筛选；使用独立短命令，保留错误，不执行包内入口。原始首版保留在 Git 历史供维护者核对。
+Dùng [danh sách bổ sung thống nhất vòng hai](SQC1004-FOLLOWUP-R2.md). Bản sửa đổi kiểm tra dd có dùng được trước, rồi dùng một lần đọc 256 KiB và lọc qua pipeline; dùng lệnh ngắn độc lập, giữ lại lỗi, không thực thi lối vào trong gói. Bản đầu gốc giữ trong lịch sử Git để người duy trì đối chiếu.
 
-已回传材料的用户不用重新收集下面全部文件，请以第二轮清单列出的缺项为准。
+Người dùng đã gửi tài liệu không cần thu thập lại toàn bộ tập tin dưới đây, lấy các mục còn thiếu trong danh sách vòng hai làm chuẩn.
 
-## 3. 当前手机上需要下载的文件
+## 3. Tập tin cần tải trên điện thoại hiện tại
 
-用现有 SSH 客户端的 SFTP/文件下载功能，**只从手机下载到电脑**，不要上传、移动、压缩或覆盖手机上的文件。下列路径不存在就标记“不存在”，权限不足就标记“无法读取”，不用新建或修复它。
+Dùng chức năng tải tập tin SFTP của SSH client hiện có, **chỉ tải từ điện thoại về máy tính**, đừng tải lên, di chuyển, nén hay ghi đè tập tin trên điện thoại. Đường dẫn dưới đây không tồn tại thì đánh dấu "không tồn tại", không đủ quyền thì đánh dấu "không đọc được", không cần tạo mới hay sửa nó.
 
-| 优先级 | 路径/文件 | 回传用途 |
+| Ưu tiên | Đường dẫn/Tập tin | Mục đích gửi về |
 | --- | --- | --- |
-| 必要，存在就提供 | `/var/addons/volte/data/` 内全部 `carrier-*-volte.xml*` 文件 | 包括 446、339、36、其他编号及 `.disabled`、`.bak` 等已有副本；保留真实文件名。只发 446 无法排查误选其他 XML。 |
-| 必要，存在就提供 | `/etc/carrier/config/446.xml`；采集输出中实际选中的其他 `/etc/carrier/config/数字.xml` | 对比原厂数据 APN、IMS 段及 carrier ID。不要把整个原厂目录打包。 |
-| 必要，存在就提供 | `/var/radio/cdsc/` 内运营商 XML；三个项目目录的 `runtime/carrier/` 内 XML | 三个目录为 `/var/rootdata/q10_volte`、`/var/q20_volte`、`/var/bb10_volte`。保留来源路径；不要合并覆盖同名文件。 |
-| 必要，存在就提供 | 以上三个项目目录顶层的 `installation.json`、`payload-manifest.json`、`payload.json`、`carrier-profile.json`、`profile-request.json` | 判断具体版本、载荷和选择的模板。逐个核对敏感字段后再发。不是要求提供全部目录。 |
-| 必要，存在就提供 | `/var/addons/volte/init/`、`/var/addons/q10-unicom-volte/init/`、`/var/addons/bb10-unified-volte/init/` 内启动脚本 | 只下载文本，不执行。用于核对启动的是哪个版本、哪个路径。 |
-| 必要，若曾被 AI 修改 | 实际改过的启动脚本、服务脚本、XML、JSON、DCA 配置；电脑上当时生成的 `446.json` 等自定义配置 | 提供原路径、修改日期、当时是否实际运行；若不记得，写“不确定”，不要根据猜测补写。 |
-| 补充，存在就提供 | 四个 `/var/dca/sources/{ims,ims_defaults,omadm,test}/services/carrier_config/radio_common/cellular_protocol_configuration` 文件 | 上述命令已提取关键字段；下载这些现有文件可比对其他策略项。不要把整个 DCA 目录打包。 |
-| 补充，若当时改过 | `/var/etc/autostart.conf` 中本项目相关行，以及这些行指向的启动脚本 | 无关服务行不用发，注明删去了无关内容。 |
+| Bắt buộc, có thì cung cấp | Toàn bộ tập tin `carrier-*-volte.xml*` trong `/var/addons/volte/data/` | Gồm 446, 339, 36, số khác và bản sao `.disabled`, `.bak` đã có; giữ tên tập tin thật. Chỉ gửi 446 thì không điều tra được việc chọn nhầm XML khác. |
+| Bắt buộc, có thì cung cấp | `/etc/carrier/config/446.xml`; XML `/etc/carrier/config/số.xml` khác mà kết quả thu thập thực tế đã chọn | Đối chiếu APN dữ liệu gốc, đoạn IMS và carrier ID. Đừng đóng gói toàn bộ thư mục gốc. |
+| Bắt buộc, có thì cung cấp | XML nhà mạng trong `/var/radio/cdsc/`; XML trong `runtime/carrier/` của ba thư mục dự án | Ba thư mục là `/var/rootdata/q10_volte`, `/var/q20_volte`, `/var/bb10_volte`. Giữ đường dẫn nguồn; đừng gộp ghi đè tập tin trùng tên. |
+| Bắt buộc, có thì cung cấp | `installation.json`, `payload-manifest.json`, `payload.json`, `carrier-profile.json`, `profile-request.json` ở thư mục gốc của ba thư mục dự án trên | Xác định phiên bản, payload và mẫu đã chọn cụ thể. Đối chiếu từng trường nhạy cảm rồi mới gửi. Không yêu cầu cung cấp toàn bộ thư mục. |
+| Bắt buộc, có thì cung cấp | Script khởi động trong `/var/addons/volte/init/`, `/var/addons/q10-unicom-volte/init/`, `/var/addons/bb10-unified-volte/init/` | Chỉ tải văn bản, không thực thi. Để đối chiếu đang khởi động phiên bản nào, đường dẫn nào. |
+| Bắt buộc, nếu từng bị AI sửa | Script khởi động, script dịch vụ, XML, JSON, cấu hình DCA thực tế đã sửa; `446.json` và cấu hình tùy chỉnh khác đã tạo trên máy tính lúc đó | Cung cấp đường dẫn gốc, ngày sửa, lúc đó có thực sự chạy không; nếu không nhớ, viết "không chắc", đừng viết bổ sung theo phỏng đoán. |
+| Bổ sung, có thì cung cấp | Bốn tập tin `/var/dca/sources/{ims,ims_defaults,omadm,test}/services/carrier_config/radio_common/cellular_protocol_configuration` | Lệnh trên đã trích trường quan trọng; tải các tập tin hiện có này có thể đối chiếu hạng mục chính sách khác. Đừng đóng gói toàn bộ thư mục DCA. |
+| Bổ sung, nếu lúc đó đã sửa | Dòng liên quan đến dự án này trong `/var/etc/autostart.conf`, và script khởi động mà các dòng đó trỏ tới | Dòng dịch vụ không liên quan không cần gửi, ghi rõ đã bỏ nội dung không liên quan. |
 
-如果输出的 `cdsc_xml` / `xmlfile_path` / `preloadedConfigFile` 指向表格外的路径，请补充**脱敏后的路径和对应运营商配置文件**；路径若显示 `other_path_not_exported`，说明自动输出隐藏了陌生路径。请在本地核对该字段后补充，不要回传整个 `status_private`。
+Nếu `cdsc_xml` / `xmlfile_path` / `preloadedConfigFile` trong kết quả trỏ tới đường dẫn ngoài bảng, bổ sung **đường dẫn và tập tin cấu hình nhà mạng tương ứng sau khi làm mờ**; nếu đường dẫn hiển thị `other_path_not_exported`, nghĩa là kết quả tự động đã ẩn đường dẫn lạ. Đối chiếu trường đó ở máy cục bộ rồi bổ sung, đừng gửi về toàn bộ `status_private`.
 
-`/var/ims/carrier/imsconfig_user.xml` 本轮只需存在性，不要发送运行时原文；它可能包含 SIM 派生身份。不要回传 `state.json`、整个 `runtime/`、整个手机备份、私钥、Root 镜像、完整 SIM 私有状态或 SIP/AKA 认证日志。
+`/var/ims/carrier/imsconfig_user.xml` vòng này chỉ cần xác nhận có tồn tại, đừng gửi nguyên văn lúc chạy; nó có thể chứa danh tính phái sinh từ SIM. Đừng gửi về `state.json`, toàn bộ `runtime/`, toàn bộ sao lưu điện thoại, khóa riêng, ảnh Root, toàn bộ trạng thái SIM riêng tư hay nhật ký xác thực SIP/AKA.
 
-## 4. 旧版成功时的材料：这部分最关键
+## 4. Tài liệu lúc bản cũ thành công: phần này quan trọng nhất
 
-请单独建立电脑文件夹 `03-old-working/`，和当前手机下载的 `02-current-files/` 分开。现在手机上的文件，即使文件名相同，也不能直接标成“成功时的版本”。
+Lập riêng thư mục trên máy tính `03-old-working/`, tách khỏi `02-current-files/` tải từ điện thoại hiện tại. Tập tin trên điện thoại hiện tại, dù tên giống nhau, cũng không thể ghi thẳng thành "phiên bản lúc thành công".
 
-1. **当时实际使用的项目包**：原始 ZIP/安装包文件名、版本号/桌面修订号、下载地址或 Git 提交；仍保留原始发行包就一起提供。若是自己打包的工程目录，只取相关代码、配置并按第 5 节去除私有资料。若只剩链接，提供链接和大约下载日期。不要重新下载最新版来代替旧包。若还用过上游 `volte.zip`，也请单独提供其来源和原包。
-2. **AI 实际执行记录**：相关对话导出或终端日志，至少包含实际执行的命令、生成/修改文件的完整内容和执行后的输出。请区分“建议但没执行”“执行失败”“确实执行成功”；尤其保留安装、停用、删除/改名、DCA/语音域修改、启动和重启步骤的顺序。只需这次操作相关段落，不用发送完整聊天历史。
-3. **成功时保存的配置副本**：当时的 446 运营商 XML、自定义 JSON、启动/服务脚本和改过的 DCA 文件；既要成功后的版本，也要还保留的修改前备份。每个文件注明“成功后保存”“修改前备份”或“来源不确定”。
-4. **成功证据**：当时的检查报告、加载的 XML 路径、终端输出和已有通话/数据测试记录。有截图可以附上；没有就按下面模板回忆，不要求现在重新操作。
+1. **Gói dự án thực tế đã dùng lúc đó**: tên tập tin ZIP/gói cài đặt gốc, số phiên bản/số sửa đổi desktop, địa chỉ tải hay commit Git; nếu còn giữ gói phát hành gốc thì cung cấp cùng. Nếu là thư mục project tự đóng gói, chỉ lấy code, cấu hình liên quan và loại bỏ tài liệu riêng tư theo mục 5. Nếu chỉ còn liên kết, cung cấp liên kết và ngày tải khoảng chừng. Đừng tải lại bản mới nhất để thay thế bản cũ. Nếu còn dùng volte.zip của upstream, cung cấp riêng nguồn và gói gốc của nó.
+2. **Hồ sơ thực thi thực tế của AI**: xuất trò chuyện liên quan hay nhật ký terminal, ít nhất gồm lệnh thực tế đã chạy, nội dung đầy đủ của tập tin đã tạo/sửa và kết quả sau khi chạy. Phân biệt "đề xuất nhưng không chạy", "chạy thất bại", "đã chạy thành công"; đặc biệt giữ thứ tự các bước cài đặt, dừng, xóa/đổi tên, sửa DCA/voice domain, khởi động và khởi động lại. Chỉ cần đoạn liên quan đến thao tác lần này, không cần gửi toàn bộ lịch sử trò chuyện.
+3. **Bản sao cấu hình đã lưu lúc thành công**: XML nhà mạng 446 lúc đó, JSON tùy chỉnh, script khởi động/dịch vụ và tập tin DCA đã sửa; vừa cần phiên bản sau khi thành công, vừa cần bản sao lưu trước khi sửa còn giữ. Mỗi tập tin ghi rõ "đã lưu sau khi thành công", "sao lưu trước khi sửa" hay "nguồn không chắc".
+4. **Bằng chứng thành công**: báo cáo kiểm tra lúc đó, đường dẫn XML đã nạp, kết quả terminal và hồ sơ thử cuộc gọi/dữ liệu đã có. Có ảnh chụp màn hình thì đính kèm; không có thì nhớ lại theo mẫu dưới đây, không yêu cầu thao tác lại ngay bây giờ.
 
-找不到旧包、日志或成功快照时，直接写“未保存”。AI 生成的事后总结可以附上，但请标明它是总结，不能替代原始命令和文件。
+Không tìm được gói cũ, nhật ký hay ảnh chụp thành công thì viết thẳng "chưa lưu". Bản tóm tắt sau sự việc do AI tạo có thể đính kèm, nhưng ghi rõ đó là tóm tắt, không thay thế lệnh gốc và tập tin.
 
-## 5. 回传前在电脑上检查敏感内容
+## 5. Kiểm tra nội dung nhạy cảm trên máy tính trước khi gửi về
 
-本轮只需要技术配置。请在**电脑上的分享副本**中遮掉手机号、IMSI、ICCID、IMEI、设备 PIN、账号/密码、SSH 私钥、带身份的 SIP URI（IMPI/IMPU）、认证密钥和 token。截图也要检查。原件自行保留，不要编辑手机原文件。
+Vòng này chỉ cần cấu hình kỹ thuật. Trong **bản sao chia sẻ trên máy tính**, che số điện thoại, IMSI, ICCID, IMEI, PIN thiết bị, tài khoản/mật khẩu, khóa riêng SSH, SIP URI mang danh tính (IMPI/IMPU), khóa xác thực và token. Ảnh chụp màn hình cũng kiểm tra. Bản gốc tự giữ, đừng sửa tập tin gốc trên điện thoại.
 
-保留字段名和结构，用 `[REDACTED]` 替换敏感值；注明哪些文件被脱敏。保留型号、系统版本、运营商 MCC/MNC、carrier ID、APN、非个人身份的运营商域名、策略枚举、服务状态、文件路径和哈希，这些是比对所需信息。若路径包含个人目录名，仅遮掉个人部分。哈希来自原文件，脱敏后文件内容变化是正常的。
+Giữ tên trường và cấu trúc, dùng `[REDACTED]` thay giá trị nhạy cảm; ghi rõ tập tin nào đã làm mờ. Giữ model, phiên bản hệ thống, MCC/MNC nhà mạng, carrier ID, APN, tên miền nhà mạng không mang danh tính cá nhân, liệt kê chính sách, trạng thái dịch vụ, đường dẫn tập tin và hash, đây là thông tin cần cho đối chiếu. Nếu đường dẫn chứa tên thư mục cá nhân, chỉ che phần cá nhân. Hash lấy từ tập tin gốc, sau khi làm mờ nội dung tập tin thay đổi là bình thường.
 
-## 6. 填写这份说明，一起发回
+## 6. Điền bản giải thích này, gửi kèm
 
-保存为 `04-timeline.txt`，不知道的写“不确定”，不要推测：
+Lưu thành `04-timeline.txt`, không biết thì viết "không chắc", đừng phỏng đoán:
 
 ```text
-当前采集时间（本地时间、时区）：
-手机时间是否准确：
-同一台 SQC100-4、同一张电信 SIM：是 / 否 / 不确定
-当前 OS / Root 方案及版本：
-旧版成功时的 OS / Root 方案及版本（与当前是否相同）：
-当前电脑工具完整版本 / 桌面修订号：
-旧版成功时的项目包文件名 / 版本 / 来源：
-AI 操作记录：已附 / 未保存 / 仅剩事后总结
+Thời gian thu thập hiện tại (giờ địa phương, múi giờ):
+Giờ trên điện thoại có chính xác không:
+Cùng một máy SQC100-4, cùng một SIM China Telecom: có / không / không chắc
+OS / phương án và phiên bản Root hiện tại:
+OS / phương án và phiên bản Root lúc bản cũ thành công (có giống hiện tại không):
+Phiên bản đầy đủ của công cụ máy tính hiện tại / số sửa đổi desktop:
+Tên tập tin / phiên bản / nguồn của gói dự án lúc bản cũ thành công:
+Hồ sơ thao tác của AI: đã đính kèm / chưa lưu / chỉ còn tóm tắt sau sự việc
 
-最后一次确认正常的大约时间：
-当时实际移动数据能上网：是 / 否 / 未测
-当时验证上网时 Wi-Fi、USB 网络是否排除：是 / 否 / 不确定
-当时主动呼出：接通且双向有声音 / 仅拨号 / 未测
-当时接听来电：能到达、接听且双向有声音 / 其他 / 未测
-当时通话是否全程保持 LTE：有记录 / 没有记录 / 不确定
-当时是否验证重启后仍正常：是 / 否 / 不确定
-成功时实际加载的 XML 路径：已附记录 / 未保存
-是否曾调整 carrier-339、carrier-36、carrier-446（改名/增删/切换加载路径）：
+Lần cuối xác nhận bình thường vào khoảng thời gian:
+Lúc đó dữ liệu di động thực sự lên mạng được: có / không / chưa đo
+Lúc đó khi kiểm chứng lên mạng có loại trừ Wi-Fi, mạng USB không: có / không / không chắc
+Lúc đó gọi đi chủ động: nối máy và hai chiều có tiếng / chỉ quay số / chưa đo
+Lúc đó nghe cuộc gọi đến: đến được, nghe được và hai chiều có tiếng / khác / chưa đo
+Lúc đó cuộc gọi có giữ LTE toàn bộ không: có bản ghi / không có bản ghi / không chắc
+Lúc đó có kiểm chứng sau khi khởi động lại vẫn bình thường không: có / không / không chắc
+Đường dẫn XML thực tế đã nạp lúc thành công: đã đính kèm bản ghi / chưa lưu
+Có từng điều chỉnh carrier-339, carrier-36, carrier-446 (đổi tên/thêm xóa/chuyển đường dẫn nạp) không:
 
-从最后一次成功到当前失败，按顺序列出发生过的操作：
-1. 时间 — 操作（更新/卸载/停用/重刷/换卡/改 APN/改名或删除配置等）— 使用版本 — 操作后现象
+Từ lần thành công cuối đến khi lỗi hiện tại, liệt kê thao tác đã xảy ra theo thứ tự:
+1. Thời gian — thao tác (cập nhật/gỡ cài đặt/dừng/flash lại/đổi SIM/đổi APN/đổi tên hay xóa cấu hình, v.v.) — phiên bản đã dùng — hiện tượng sau thao tác
 2.
-第一次发现失败是在上面哪一步后：
-当前是否仍能偶尔上网或通话（只写已有观察）：
-采集时 Wi-Fi / USB 连接状态，最近是否刚开机或切换网络：
-哪些要求的文件不存在、无法读取或未保存：
-哪些分享文件做了脱敏：
+Lần đầu phát hiện lỗi là sau bước nào ở trên:
+Hiện tại có còn thỉnh thoảng lên mạng hay gọi được không (chỉ viết quan sát đã có):
+Trạng thái Wi-Fi / kết nối USB lúc thu thập, gần đây có vừa bật máy hay chuyển mạng không:
+Tập tin yêu cầu nào không tồn tại, không đọc được hay chưa lưu:
+Tập tin chia sẻ nào đã làm mờ:
 ```
 
-最后一次性发送：
+Gửi một lần cuối cùng:
 
-- `01-current-state.txt`：此次命令的完整实际输出。
-- `02-current-files/`：当前文件，按原路径保留子目录。
-- `03-old-working/`：旧包、AI 实际操作记录、成功时配置和已有证据。
-- `04-timeline.txt`：填写后的情况说明。
-- `05-preflight/`：已经保存的 `bb10-volte-preflight.json`、排查摘要和界面截图，注明各自采集时间和工具版本。无需为本轮下载或启动另一版工具。
+- `01-current-state.txt`: kết quả thực tế đầy đủ của lệnh lần này.
+- `02-current-files/`: tập tin hiện tại, giữ thư mục con theo đường dẫn gốc.
+- `03-old-working/`: gói cũ, hồ sơ thao tác thực tế của AI, cấu hình lúc thành công và bằng chứng đã có.
+- `04-timeline.txt`: bản giải thích đã điền.
+- `05-preflight/`: `bb10-volte-preflight.json`, tóm tắt điều tra và ảnh chụp giao diện đã lưu, ghi rõ thời gian thu thập và phiên bản công cụ của từng thứ. Không cần vì vòng này mà tải hay khởi động một phiên bản công cụ khác.
 
-这些材料在**电脑上**打包后发回即可。我们会先比较版本、实际加载路径、XML 内容、启动链和 DCA 来源，再决定是否需要下一轮设备操作；本轮不承诺仅凭快照就能确定基带拒绝原因。
+Các tài liệu này đóng gói **trên máy tính** rồi gửi về là được. Chúng tôi sẽ so sánh trước phiên bản, đường dẫn nạp thực tế, nội dung XML, chuỗi khởi động và nguồn DCA, rồi mới quyết định có cần vòng thao tác thiết bị tiếp theo không; vòng này không cam kết chỉ dựa vào ảnh chụp là xác định được nguyên nhân baseband từ chối.
 
-维护者依据：进程命令使用 QNX 的 [`pidin arguments`](https://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_utilities/p/pidin.html) 查询接口。配置路径与字段依据本项目已有诊断及该设备反馈；当前安装状态不能证明旧配置来源或历史通话结果。
+Căn cứ cho người duy trì: lệnh tiến trình dùng giao diện truy vấn [`pidin arguments`](https://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_utilities/p/pidin.html) của QNX. Đường dẫn và trường cấu hình dựa trên chẩn đoán đã có của dự án này và phản hồi của thiết bị đó; trạng thái cài đặt hiện tại không chứng minh được nguồn cấu hình cũ hay kết quả cuộc gọi lịch sử.

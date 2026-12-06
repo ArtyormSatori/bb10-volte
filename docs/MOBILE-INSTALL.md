@@ -1,89 +1,88 @@
-# 手机原生应用：安装与使用
+# Ứng dụng gốc trên điện thoại: cài đặt và sử dụng
 
-**简体中文** | [English](MOBILE-INSTALL.en.md)
+**Tiếng Việt** | [简体中文](MOBILE-INSTALL.zh.md) | [English](MOBILE-INSTALL.en.md)
 
-安装或启用 VoLTE 时，若检测到移动网络关闭，点击“继续开启 VoLTE”会先尝试自动打开移动网络。程序确认 ON 并重新核对 SIM 后继续原任务；已完成的备份会保留。系统拒绝、超时或状态不明时，请检查移动网络和飞行模式设置后继续。自动开启仅随显式激活操作执行，状态刷新和开机后台不自动开启网络。本版本实机验收待测。
+Khi cài đặt hay bật VoLTE, nếu phát hiện mạng di động đang tắt, bấm "tiếp tục bật VoLTE" sẽ thử tự bật mạng di động trước. Chương trình xác nhận đã ON và đối chiếu lại SIM rồi tiếp tục nhiệm vụ gốc; bản sao lưu đã hoàn tất được giữ lại. Khi hệ thống từ chối, hết thời gian hay trạng thái không rõ, hãy kiểm tra cài đặt mạng di động và chế độ máy bay rồi tiếp tục. Tự bật chỉ chạy kèm thao tác kích hoạt tường minh, làm mới trạng thái và nền lúc khởi động không tự bật mạng. Bản này nghiệm thu trên máy thật đang chờ kiểm tra.
 
-当前发行：桌面 r42／手机版 0.1.0.43，采用管理协议 2。四大家族全部目录后缀开放三网入口，实测与未知分别记录。包含可选的[手机内电脑授权](COMPUTER-PAIRING.md)、换卡指导和电信短信状态提示。各型号历史实测不代替本版整包验收；详见[发行记录](RELEASE-r42.md)。下载入口见[桌面安装器](https://bb10-volte.octoooo.com/mobile-installer.html)和[手动 BAR](https://bb10-volte.octoooo.com/mobile-manual.html)。
+Bản phát hành hiện tại: desktop r42 / bản điện thoại 0.1.0.43, dùng giao thức quản lý 2. Tất cả hậu tố thư mục của bốn dòng máy đều mở lối vào ba mạng, đã kiểm tra thực tế và chưa biết ghi riêng. Gồm tùy chọn [ủy quyền máy tính trong điện thoại](COMPUTER-PAIRING.md), hướng dẫn đổi thẻ và nhắc trạng thái SMS Telecom. Kết quả kiểm tra thực tế lịch sử của từng máy không thay thế nghiệm thu toàn bộ gói của bản này; xem chi tiết [bản ghi phát hành](RELEASE-r42.md). Lối vào tải xuống xem [desktop installer](https://bb10-volte.octoooo.com/mobile-installer.html) và [BAR thủ công](https://bb10-volte.octoooo.com/mobile-manual.html).
 
-本版增加前台最多 10 分钟亮屏、后台停止界面刷新、稳定连接后降低检查/写盘频率、默认仅 LTE 与原网络模式恢复入口，以及仅对明确结果发出的需处理提示。实际待机功耗、仅 LTE 通话/短信和通知仍待实机验收；详见[行为与验证范围](MOBILE-LIFECYCLE-2026-11-08.md)。
+Bản này thêm sáng màn hình tối đa 10 phút ở foreground, dừng làm mới giao diện ở nền, giảm tần suất kiểm tra/ghi đĩa sau khi kết nối ổn định, mặc định chỉ LTE và lối vào khôi phục chế độ mạng gốc, cùng nhắc cần xử lý chỉ gửi cho kết quả rõ ràng. Tiêu thụ điện chờ thực tế, gọi/SMS chỉ LTE và thông báo vẫn chờ nghiệm thu trên máy thật; xem chi tiết [hành vi và phạm vi kiểm chứng](MOBILE-LIFECYCLE-2026-11-08.md).
 
+Bản này sẽ kiểm tra trạng thái bận còn sót của SMS trong lần khởi động bình thường đã kiểm chứng của Passport, xác nhận dịch vụ SMS rảnh rồi mới xử lý. Nếu vẫn hiển thị "đang chờ dịch vụ SMS rảnh", hãy xuất báo cáo, đừng gửi lại SMS đã đến hay khởi động lại liên tục. Vấn đề trạng thái gửi Telecom vẫn giữ riêng.
+Trang này đồng thời mô tả tương tác mã nguồn tiếp theo chưa phát hành: kiểm tra cuộc gọi là tùy chọn, sau khi khởi động lại hàng ngày không cần mở ứng dụng. Gói 0.1.0.43 đã phát hành vẫn dùng lời nhắc cũ; cơ chế tự khởi động nền không thay đổi vì lần điều chỉnh giao diện này.
 
-本版会在已核验 Passport 的正常启动中检查短信残留忙状态，确认短信服务空闲后再处理。若仍显示“等待短信服务空闲”，请导出报告，不要重发已送达短信或连续重启。电信发送状态问题仍单独保留。
-本页同时描述尚未发布的后续源码交互：通话检查可选，日常重启后无需打开应用。已发行的 0.1.0.43 包仍使用旧提示；后台自动启动机制不因这次界面调整改变。
+**Tuyến khuyên dùng: Root sẵn sàng → BAR gốc → dịch vụ cài hệ thống BB10 đăng ký → sao lưu và bật trong điện thoại.** Installer trên máy và hỗ trợ bằng máy tính là các lối vào cài lần đầu khác nhau của cùng một ứng dụng gốc; cài biểu tượng không bằng bật dịch vụ. Bản này gồm bản sửa proxy CTNET Telecom, phiên bản và phạm vi kiểm tra thực tế từng thiết bị xem [bản ghi nghiệm thu](MOBILE-VALIDATION.md).
 
-**推荐路线：Root 就绪 → 原生 BAR → BB10 系统安装服务注册 → 手机内备份与启用。** 本机安装器与电脑辅助是同一原生应用的不同首装入口；安装图标不等于启用服务。本版包含电信 CTNET 代理修复，版本和各设备实测范围见[验收记录](MOBILE-VALIDATION.md)。
+Nghiệm thu tập trung dùng [danh sách kiểm tra nghiệm thu thủ công một lần](MOBILE-MANUAL-ACCEPTANCE.md). Nhiệm vụ hiện có xử lý trước theo lời nhắc; khởi động lại bình thường và chờ tới thông báo Root thành công của hệ thống, rồi mở ứng dụng và kiểm tra nhiệm vụ gốc, không cần bật hay cập nhật lặp. v8 đã được chủ máy kiểm chứng tự hoàn tất nhiệm vụ dừng cũ và cập nhật r16→r17; bản ghi nghiệm thu cuộc gọi của v10 đã kiểm chứng đóng mở lại vẫn giữ.
 
-集中验收请使用[一次人工验收清单](MOBILE-MANUAL-ACCEPTANCE.md)。已有任务先按提示处理；正常重启并等到系统 Root 成功通知后，打开应用并检查原任务，不用重复启用或更新。v8 已由机主验证自动完成旧停用任务及 r16→r17 更新；v10 的通话验收记录已验证关闭重开后保留。
+## Xác định dùng đường nào trước
 
-## 先判断使用哪条路径
-
-| 手机状态 | 从哪里开始 | 是否可以全程不接电脑 |
+| Trạng thái điện thoại | Bắt đầu từ đâu | Có thể hoàn toàn không cắm máy tính không |
 | --- | --- | --- |
-| 已 Root，已有可用的本机 BAR 安装器 | 手机浏览器下载 BAR，用现有安装器打开 | 具备本机路线；仍须验证该 Root 环境、最终安装版本与权限 |
-| 已 Root，没有可用本机 BAR 安装器 | 使用 r42 桌面“更多 → 安装手机应用”引导一次 | 首次需要电脑；安装后在手机内点击管理 |
-| 已有有效 Root 终端、AutoRoot v4 本机 installer | 可选 bootstrap ZIP 与包内版本对应命令 | 保留终端路线；每个目标版本须独立验证，不要求普通用户手输命令 |
-| 原厂未 Root | 使用现有 Windows/Mac 首次 Root 与安装流程 | 当前不能在手机上从零完成 |
-| AutoRoot v2/v3 或其他 Root | 分别验证本地 helper、BAR 安装与启动权限 | 不套用 v4 的结论；Q20 v2 引擎支持不等于本机引导已验证 |
+| Đã Root, đã có installer BAR trên máy dùng được | Trình duyệt điện thoại tải BAR, dùng installer hiện có mở | Có tuyến trên máy; vẫn phải kiểm chứng môi trường Root đó, phiên bản cài cuối và quyền |
+| Đã Root, không có installer BAR trên máy dùng được | Dùng desktop r42 "thêm → cài ứng dụng điện thoại" dẫn một lần | Lần đầu cần máy tính; sau khi cài thì bấm quản lý trong điện thoại |
+| Đã có terminal Root hợp lệ, installer trên máy AutoRoot v4 | Tùy chọn bootstrap ZIP và lệnh tương ứng phiên bản trong gói | Giữ tuyến terminal; mỗi phiên bản mục tiêu phải kiểm chứng độc lập, không yêu cầu người dùng thông thường gõ lệnh tay |
+| Gốc chưa Root | Dùng quy trình Root lần đầu và cài đặt hiện có trên Windows/Mac | Hiện không thể hoàn tất từ con số không trên điện thoại |
+| AutoRoot v2/v3 hay Root khác | Kiểm chứng riêng helper local, cài BAR và quyền khởi động | Không áp dụng kết luận của v4; hỗ trợ engine v2 trên Q20 không bằng bootstrap trên máy đã kiểm chứng |
 
-AutoRoot v4 的作者说明了 unsigned BAR 和本地权限 helper；这不代表任意“已 Root”系统都具备同一环境。参考[作者说明](https://bb10.root.sx/blog/autoroot-v4)。应用不会下载或执行 Root 漏洞，不会刷机，也不修改全局 PathTrust。
+Tác giả AutoRoot v4 đã giải thích unsigned BAR và helper quyền local; điều này không có nghĩa mọi hệ thống "đã Root" đều có cùng môi trường. Xem [giải thích của tác giả](https://bb10.root.sx/blog/autoroot-v4). Ứng dụng không tải xuống hay chạy lỗ hổng Root, không flash máy, cũng không sửa PathTrust toàn cục.
 
-**不想输入命令的用户**：已有本机 BAR 安装器时直接点击安装；没有时用桌面“更多 → 安装手机应用”，它使用内置并核验的 BAR。Q20 上 Android APK 调用 Root helper 的试验出现内核重启，该路线已停止；普通 ZIP 不是可点击的原生安装器。
+**Người dùng không muốn nhập lệnh**: khi đã có installer BAR trên máy thì bấm trực tiếp để cài; khi không có thì dùng desktop "thêm → cài ứng dụng điện thoại", nó dùng BAR tích hợp và đã kiểm chứng. Thử nghiệm Android APK gọi Root helper trên Q20 xuất hiện khởi động lại kernel, tuyến đó đã dừng; ZIP thông thường không phải installer gốc có thể bấm.
 
-## 第一次装应用
+## Lần đầu cài ứng dụng
 
-1. 从同次候选交付或项目正式 HTTPS Release 获取目标 **0.1.0.43** 的 BAR 与校验信息。已有 BAR Installer 时用它打开；系统安装确认由你完成。
-2. 没有本机 BAR 安装器时，连接已 Root 手机，在 r42 桌面选择“更多 → 安装手机应用”，检查型号并确认；桌面使用内置 BAR，核对完整包、应用身份、安装结果及文件。结果不明时查询原任务，不重复提交。熟悉 Root 终端的用户也可使用同版本 bootstrap ZIP 的 `INSTALL.txt`。
-3. 安装成功需要同一任务的 SUD 最终 success 和实际注册应用版本 0.1.0.43；旧图标或仅有 completed 提示不足以证明成功。
-4. 正常解锁，接受系统权限，打开应用核对版本；首次无缓存时点检查。Root 入口不可用时按原方法恢复，不绕过系统权限或锁屏。
+1. Lấy BAR và thông tin kiểm chứng của mục tiêu **0.1.0.43** từ cùng lần giao candidate hay HTTPS Release chính thức của dự án. Khi đã có BAR Installer thì dùng nó mở; xác nhận cài hệ thống do bạn hoàn tất.
+2. Khi không có installer BAR trên máy, kết nối điện thoại đã Root, trên desktop r42 chọn "thêm → cài ứng dụng điện thoại", kiểm tra máy và xác nhận; desktop dùng BAR tích hợp, đối chiếu gói đầy đủ, danh tính ứng dụng, kết quả cài và file. Khi kết quả không rõ thì tra cứu nhiệm vụ gốc, không gửi lặp. Người dùng quen terminal Root cũng có thể dùng `INSTALL.txt` của bootstrap ZIP cùng phiên bản.
+3. Cài thành công cần SUD success cuối của cùng nhiệm vụ và phiên bản ứng dụng đăng ký thực tế 0.1.0.43; biểu tượng cũ hay chỉ nhắc completed không đủ chứng minh thành công.
+4. Mở khóa bình thường, chấp nhận quyền hệ thống, mở ứng dụng đối chiếu phiên bản; lần đầu không có bộ nhớ đệm thì bấm kiểm tra. Khi lối vào Root không dùng được thì khôi phục theo cách gốc, không vòng qua quyền hệ thống hay khóa màn hình.
 
-第一次下载的可信来源很重要。BAR 中自带的公钥只能保护后续组件，不能自行证明这个 BAR 来自项目。发行页必须同时公布 SHA-256 和固定发行公钥指纹；bootstrap ZIP、BAR、运行组件 ZIP 不可混用。
+Nguồn đáng tin của lần tải đầu rất quan trọng. Khóa công khai đi kèm trong BAR chỉ bảo vệ thành phần tiếp theo, không thể tự chứng minh BAR này đến từ dự án. Trang phát hành phải đồng thời công bố SHA-256 và vân tay khóa công khai phát hành cố định; bootstrap ZIP, BAR, ZIP thành phần chạy không được dùng lẫn.
 
-## 最简单的激活流程
+## Quy trình kích hoạt đơn giản nhất
 
-**有旧安装或恢复任务时先检查。** 按首页提示处理原任务，不能用新任务覆盖。旧多阶段任务若缺少新版安全保护，应用会保留现场并提示导出诊断，不会自动续跑。受支持的旧服务停用、恢复并正常重启后，主按钮提供“更新手机服务”；使用 BAR 内置载荷更新到 r42，不用另选同版本 ZIP。r42 包含针对特定电信配置的代理修复。只有真正未安装服务的手机才执行下面的首次“开启”。
+**Khi có bản cài cũ hay nhiệm vụ khôi phục thì kiểm tra trước.** Xử lý nhiệm vụ gốc theo lời nhắc trên trang chính, không thể dùng nhiệm vụ mới ghi đè. Nhiệm vụ nhiều giai đoạn cũ nếu thiếu bảo vệ an toàn phiên bản mới, ứng dụng sẽ giữ hiện trường và nhắc xuất chẩn đoán, không tự chạy tiếp. Sau khi service cũ được hỗ trợ dừng, khôi phục và khởi động lại bình thường, nút chính cung cấp "cập nhật dịch vụ điện thoại"; dùng tải trọng tích hợp trong BAR cập nhật lên r42, không cần chọn thêm ZIP cùng phiên bản. r42 gồm bản sửa proxy cho cấu hình Telecom cụ thể. Chỉ điện thoại thực sự chưa cài dịch vụ mới thực hiện lần "bật" đầu dưới đây.
 
-1. 选择备份位置。有已挂载 SD 卡时优先使用 SD 卡；没有时可使用手机内部 Documents。内部副本不能防止整机丢失或存储损坏，后续应另存一份。
-2. 点击 **开启 VoLTE**。程序重新检查设备/原生文件/当前 SIM/通话空闲状态，保存原件，再导出备份并逐文件读回校验。备份失败时不会激活。提交与核验期间显示等待提示并阻止重复操作；任务在手机后台运行，关闭后重新打开可手动查询同一任务。
-3. 按提示使用电源菜单**正常重启**。已启用的自动服务会随开机启动，网络就绪可能需要约 3–5 分钟；已有未完成任务时仍须打开应用检查并按提示继续。需要打开时，先等待系统 Root 成功提示；图标没反应时不要连续点击。Passport 网络策略发生变化时可能还需要一次正常重启，界面会单独说明。
-4. 服务连接后即可使用系统拨号器接打电话。通话检查和记录是**可选的**：可在实际使用中确认呼出、呼入、双方声音及通话时的 LTE，再选择记录。应用不会代拨；IMS 注册成功不等于实际通话已经验证。正式设备验收可单独使用[人工验收清单](MOBILE-MANUAL-ACCEPTANCE.md)。
-5. 短信能力另行检查。可选的通话记录只对当前开机、SIM 和服务载荷有效；重启、换卡或载荷变化后，旧记录不代表当前环境已经验证，但不影响继续使用。
+1. Chọn vị trí sao lưu. Khi có thẻ SD đã gắn thì ưu tiên dùng thẻ SD; khi không có thì có thể dùng Documents trong điện thoại. Bản trong không phòng được mất toàn bộ máy hay hỏng bộ nhớ, sau đó nên lưu thêm một bản khác.
+2. Bấm **bật VoLTE**. Chương trình kiểm tra lại thiết bị/file gốc/SIM hiện tại/trạng thái cuộc gọi rảnh, lưu bản gốc, rồi xuất bản sao lưu và đọc lại từng file để kiểm chứng. Sao lưu lỗi thì không kích hoạt. Trong lúc gửi và kiểm chứng hiển thị nhắc chờ và chặn thao tác lặp; nhiệm vụ chạy nền trên điện thoại, sau khi đóng mở lại có thể tra cứu thủ công cùng nhiệm vụ.
+3. Dùng menu nguồn **khởi động lại bình thường** theo lời nhắc. Service tự động đã bật sẽ khởi động theo máy, mạng sẵn sàng có thể mất khoảng 3–5 phút; khi đã có nhiệm vụ chưa xong thì vẫn phải mở ứng dụng kiểm tra và tiếp tục theo lời nhắc. Khi cần mở, chờ trước thông báo Root thành công của hệ thống; khi biểu tượng không phản hồi thì đừng bấm liên tục. Khi chính sách mạng của Passport thay đổi có thể cần thêm một lần khởi động lại bình thường, giao diện sẽ giải thích riêng.
+4. Sau khi dịch vụ kết nối là có thể dùng trình quay số hệ thống nghe/gọi. Kiểm tra và ghi cuộc gọi là **tùy chọn**: có thể xác nhận trong lúc dùng thực tế gọi đi, gọi đến, âm thanh hai chiều và LTE trong lúc gọi, rồi chọn ghi lại. Ứng dụng không quay số thay; đăng ký IMS thành công không bằng cuộc gọi thực tế đã kiểm chứng. Nghiệm thu thiết bị chính thức có thể dùng riêng [danh sách kiểm tra nghiệm thu thủ công](MOBILE-MANUAL-ACCEPTANCE.md).
+5. Khả năng SMS kiểm tra riêng. Bản ghi cuộc gọi tùy chọn chỉ có hiệu lực cho lần khởi động, SIM và tải trọng dịch vụ hiện tại; sau khi khởi động lại, đổi thẻ hay tải trọng thay đổi, bản ghi cũ không đại diện cho môi trường hiện tại đã kiểm chứng, nhưng không ảnh hưởng tiếp tục sử dụng.
 
-以后换卡先关机再换，正常开机即可自动选择已支持的运营商。日常管理不需要 USB、SSH、桌面常驻或电脑联网。
+Sau này đổi thẻ thì tắt máy trước rồi đổi, khởi động bình thường là tự chọn nhà mạng đã hỗ trợ. Quản lý hàng ngày không cần USB, SSH, desktop thường trú hay máy tính online.
 
-本版整合了[连接成功弹窗与 BlackBerry Hub 通知](MOBILE-CONNECTION-NOTIFICATION.md)：后台服务每次开机首次确认当前 SIM 注册后提醒一次，无须打开应用。现有服务需要按更新流程升级；SQW100-1 的独立通知测试已由机主确认，完整开机自动触发尚待验收。
+Bản này tích hợp [popup kết nối thành công và thông báo BlackBerry Hub](MOBILE-CONNECTION-NOTIFICATION.md): service nền mỗi lần khởi động, sau khi lần đầu xác nhận SIM hiện tại đã đăng ký thì nhắc một lần, không cần mở ứng dụng. Service hiện có cần nâng cấp theo quy trình cập nhật; kiểm thử thông báo độc lập của SQW100-1 đã được chủ máy xác nhận, tự kích hoạt khi khởi động đầy đủ vẫn chờ nghiệm thu.
 
-首次安装或升级后，如果没有缓存，首页会请你手动检查一次。以后普通打开、切回前台或解锁时先显示上次结果，不自动检测；有身份明确的未完成任务时会在前台自动核对一次。日常重启后无需打开应用；需要确认实时状态或管理服务时再打开并检查。旧状态不能直接授权更改，可选通话记录保存时也会重新检查当前 SIM、开机和 IMS。应用检查在 150 秒没有实际校验进度时超时，整次请求上限为 15 分钟；其他独立的底层命令超时不变。
+Sau khi cài lần đầu hay nâng cấp, nếu không có bộ nhớ đệm, trang chính sẽ mời bạn kiểm tra thủ công một lần. Sau đó mở bình thường, quay lại foreground hay mở khóa thì hiển thị trước kết quả lần trước, không tự phát hiện; khi có nhiệm vụ chưa xong với danh tính rõ ràng thì sẽ tự đối chiếu một lần ở foreground. Sau khi khởi động lại hàng ngày không cần mở ứng dụng; khi cần xác nhận trạng thái thời gian thực hay quản lý dịch vụ thì mở và kiểm tra. Trạng thái cũ không thể ủy quyền trực tiếp thay đổi, khi lưu bản ghi cuộc gọi tùy chọn cũng sẽ kiểm tra lại SIM, lần khởi động và IMS hiện tại. Ứng dụng kiểm tra hết thời gian khi 150 giây không có tiến độ kiểm chứng thực tế, toàn bộ yêu cầu giới hạn 15 phút; các timeout lệnh tầng dưới độc lập khác không đổi.
 
-## 更新、停用、恢复
+## Cập nhật, dừng, khôi phục
 
-- **应用内置版本更新**：旧服务完成停用恢复后，可直接应用当前 BAR 内置的签名载荷。该入口用于旧安装接管，不需要重新下载同版本 ZIP。
-- **运行组件更新**：高级页面在线检查，或选择正式发行的更高版本 `-update.zip`。同版或旧版 ZIP 不用于普通更新。下载受大小限制、HTTPS 证书和域名限制；Root 中另行验签并生成私有快照。未知发行者、文件变动或路径异常会被拒绝。
-- **应用界面更新**：安装同一应用 ID/作者 ID 的新版 BAR。组件 ZIP 不替换 C++/QML 界面。保留原应用身份是覆盖升级和应用设置保留的前提。
-- **桌面旧引擎接管**：受支持的旧载荷更新到 r42 时，要先停用、等待恢复、正常重启，再用新应用更新到管理协议 2；各起点分别验收。请使用 r42 桌面管理端；旧桌面不能管理未知的新载荷。新桌面和手机共用设备端锁和事务记录，不能同时写入；不能承诺阻止已经越过旧校验的旧进程。
-- **回滚**：按提示满足所需停用和正常重启条件，使用归档回滚上次更新的服务或管理组件；不能选择任意文件作为原件。为保护任务，管理组件可能保留新版，无法安全回退的旧管理组件会被拒绝。若旧引擎只认识真实桌面回执，而本次只有手机备份，回滚会拒绝，不会伪造桌面来源。
-- **完整卸载服务**：应用内选择卸载。先停用、恢复、正常重启，然后继续核验并移除本项目拥有的载荷和启动入口；按提示再正常重启，验证原厂状态。原始备份与诊断仍保留。最后可在系统中移除应用图标。
-- **直接删除图标**不会移除后台服务。未知文件、第三方改动、未结束的恢复事务会阻止清理；不会广泛删除目录。
+- **Cập nhật phiên bản tích hợp trong ứng dụng**: sau khi service cũ hoàn tất dừng khôi phục, có thể áp dụng trực tiếp tải trọng đã ký tích hợp trong BAR hiện tại. Lối vào này dùng cho bản cài cũ tiếp quản, không cần tải lại ZIP cùng phiên bản.
+- **Cập nhật thành phần chạy**: trang nâng cao kiểm tra online, hoặc chọn `-update.zip` phiên bản cao hơn đã phát hành chính thức. ZIP cùng phiên bản hay phiên bản cũ không dùng cho cập nhật thông thường. Tải xuống chịu giới hạn kích thước, chứng chỉ HTTPS và tên miền; trong Root kiểm chứng chữ ký riêng và tạo snapshot riêng. Nhà phát hành chưa biết, file thay đổi hay đường dẫn bất thường sẽ bị từ chối.
+- **Cập nhật giao diện ứng dụng**: cài BAR phiên bản mới cùng App ID/author ID. ZIP thành phần không thay giao diện C++/QML. Giữ danh tính ứng dụng gốc là tiền đề cho nâng cấp ghi đè và giữ cài đặt ứng dụng.
+- **Tiếp quản engine cũ trên desktop**: khi tải trọng cũ được hỗ trợ cập nhật lên r42, phải dừng trước, chờ khôi phục, khởi động lại bình thường, rồi dùng ứng dụng mới cập nhật lên giao thức quản lý 2; từng điểm bắt đầu nghiệm thu riêng. Hãy dùng đầu quản lý desktop r42; desktop cũ không thể quản lý tải trọng mới chưa biết. Desktop mới và điện thoại dùng chung khóa và bản ghi giao dịch phía thiết bị, không thể ghi đồng thời; không thể cam kết chặn được tiến trình cũ đã qua kiểm chứng cũ.
+- **Rollback**: theo lời nhắc thỏa điều kiện dừng và khởi động lại bình thường cần thiết, dùng bản lưu trữ rollback service hay thành phần quản lý của lần cập nhật trước; không thể chọn file tùy ý làm bản gốc. Để bảo vệ nhiệm vụ, thành phần quản lý có thể giữ phiên bản mới, thành phần quản lý cũ không rollback an toàn được sẽ bị từ chối. Nếu engine cũ chỉ nhận biên nhận desktop thật, mà lần này chỉ có bản sao lưu điện thoại, rollback sẽ từ chối, không giả mạo nguồn desktop.
+- **Gỡ cài đặt đầy đủ dịch vụ**: chọn gỡ trong ứng dụng. Dừng trước, khôi phục, khởi động lại bình thường, rồi tiếp tục kiểm chứng và gỡ tải trọng và lối vào khởi động mà dự án sở hữu; theo lời nhắc khởi động lại bình thường lần nữa, kiểm chứng trạng thái gốc. Bản sao lưu gốc và chẩn đoán vẫn giữ. Cuối cùng có thể gỡ biểu tượng ứng dụng trong hệ thống.
+- **Xóa trực tiếp biểu tượng** không gỡ service nền. File chưa biết, thay đổi của bên thứ ba, giao dịch khôi phục chưa kết thúc sẽ chặn dọn dẹp; không xóa rộng thư mục.
 
-备份与报告保存在所选存储的 `BB10-VoLTE/<随机操作ID>/`。**原始备份用于恢复，不要公开上传。** “诊断报告”和“兼容性报告”只包含白名单字段，不包含 IMSI、ICCID、IMEI、手机号、SIM 摘要或原始日志。导出位置在界面保留。
+Sao lưu và báo cáo lưu trong `BB10-VoLTE/<ID thao tác ngẫu nhiên>/` của bộ nhớ đã chọn. **Bản sao lưu gốc dùng để khôi phục, đừng tải lên công khai.** "Báo cáo chẩn đoán" và "báo cáo tương thích" chỉ gồm trường trong allowlist, không gồm IMSI, ICCID, IMEI, số điện thoại, digest SIM hay nhật ký gốc. Vị trí xuất giữ trong giao diện.
 
-## 哪些设备可用
+## Thiết bị nào dùng được
 
-Q10 SQN100-1～5、Q20 SQC100-1～5、Passport SQW100-1～4、P’9983 SQK100-1～2 的目录入口均已开放。SQW100-2 身份仍待核实；入口存在不代表已确认量产型号。实测通过、未实测和历史失败都允许尝试，详细范围见[完整型号适配表](COMPATIBILITY.md)。
+Lối vào thư mục của Q10 SQN100-1～5, Q20 SQC100-1～5, Passport SQW100-1～4, P'9983 SQK100-1～2 đều đã mở. Danh tính SQW100-2 vẫn chờ kiểm chứng; lối vào tồn tại không đại diện cho mẫu sản xuất đã xác nhận. Đã kiểm tra thực tế, chưa kiểm tra và lỗi lịch sử đều cho phép thử, phạm vi chi tiết xem [bảng thích ứng máy đầy đủ](COMPATIBILITY.md).
 
-运行仍需有效 Root、OS `10.3.3.3216`、匹配原生文件、无 ISIM 的 USIM、运营商开通和可恢复备份。现有归属网络模板为移动 `460-00/07`、联通 `460-01`、电信 `460-11`。不按实测状态或频段说明拦截，但软件无法增加硬件没有的频段。首次 Root 的固件配方独立核对，SQK100-2 尚无首刷配方。
+Chạy vẫn cần Root hợp lệ, OS `10.3.3.3216`, file gốc khớp, USIM không ISIM, nhà mạng đã mở và bản sao lưu có thể khôi phục. Mẫu mạng thuộc về hiện có là Mobile `460-00/07`, Unicom `460-01`, Telecom `460-11`. Không chặn theo trạng thái kiểm tra thực tế hay mô tả băng tần, nhưng phần mềm không thể thêm băng tần phần cứng không có. Công thức firmware của Root lần đầu đối chiếu độc lập, SQK100-2 chưa có công thức flash đầu.
 
-各后缀已统一进入首页自动路线，高级页不再提供旧后缀试测菜单。旧有通用配置和既有实验安装的恢复机制保留；新用户按首页检查、备份并开启即可。
+Các hậu tố đã thống nhất vào tuyến tự động trên trang chính, trang nâng cao không còn cung cấp menu thử nghiệm hậu tố cũ. Cấu hình chung cũ và cơ chế khôi phục của bản cài thử nghiệm hiện có giữ lại; người dùng mới kiểm tra, sao lưu và bật theo trang chính là đủ.
 
-### 实验路线的恢复边界
+### Ranh giới khôi phục của tuyến thử nghiệm
 
-上面的“原件导出备份 → 激活 → 完整更新/回滚/卸载”是**自动协议 2**流程，不直接套用到旧实验路线。历史普通试测不使用电信附着修改，其恢复依据是每次启动时保存的 PPS journal，不能宣称已经取得自动协议 2 的原件导出回执。需要另备个人数据；导出的试测检查记录带 `last_checked_not_live`，只是上次检查，不是实时状态或通话验收。
+"Xuất sao lưu bản gốc → kích hoạt → cập nhật/rollback/gỡ cài đặt đầy đủ" ở trên là quy trình **giao thức 2 tự động**, không áp trực tiếp cho tuyến thử nghiệm cũ. Thử nghiệm thông thường lịch sử không dùng sửa đổi attach Telecom, khôi phục của nó dựa vào journal PPS lưu mỗi lần khởi động, không thể tuyên bố đã lấy được biên nhận xuất bản gốc tự động của giao thức 2. Cần chuẩn bị riêng dữ liệu cá nhân; bản ghi kiểm tra thử nghiệm đã xuất mang `last_checked_not_live`, chỉ là lần kiểm tra trước, không phải trạng thái thời gian thực hay nghiệm thu cuộc gọi.
 
-- **停止实验适配**：关闭旧实验自动启动标记并等待恢复，不只是发出停止请求。
-- **更新实验适配**：须先停用并恢复、没有悬挂安装事务，再使用既有旧引擎更新流程。中断的 install-transaction 保留，不能盲重试或删除记录。
-- **卸载实验启动项**：调用旧路线卸载启动入口，保留私有载荷和备份；这不等于自动协议 2 的完整文件移除。
-- **没有新增实验回滚**：不能将自动协议 2 的回滚按钮或原件回执承诺套用于实验安装。历史只读诊断本身没有授权写入。
+- **Dừng thử nghiệm**: tắt dấu tự khởi động thử nghiệm cũ và chờ khôi phục, không chỉ gửi yêu cầu dừng.
+- **Cập nhật thử nghiệm**: phải dừng và khôi phục trước, không có giao dịch cài treo, rồi mới dùng quy trình cập nhật engine cũ hiện có. install-transaction bị gián đoạn giữ lại, không thể thử lại mù hay xóa bản ghi.
+- **Gỡ mục khởi động thử nghiệm**: gọi tuyến cũ gỡ lối vào khởi động, giữ tải trọng riêng và bản sao lưu; điều này không bằng gỡ file đầy đủ của giao thức 2 tự động.
+- **Không có rollback thử nghiệm mới**: không thể áp nút rollback của giao thức 2 tự động hay cam kết biên nhận bản gốc cho bản cài thử nghiệm. Bản thân chẩn đoán chỉ đọc lịch sử không có ủy quyền ghi.
 
-未识别的设备也能生成部分兼容性报告；缺少一个属性不会导致所有事实都丢失。更多机型需要对应原生文件、Root 入口、无线频段/ABI、恢复和实际通话证据。仅扩展机型名称或取消哈希门槛无法可靠地新增支持。
+Thiết bị chưa nhận diện cũng có thể tạo báo cáo tương thích một phần; thiếu một thuộc tính không khiến mọi sự thật đều mất. Thêm máy cần file gốc tương ứng, lối vào Root, băng tần vô tuyến/ABI, khôi phục và bằng chứng gọi thực tế. Chỉ mở rộng tên máy hay hủy ngưỡng hash không thể thêm hỗ trợ đáng tin.
 
-r42 桌面与手机共用型号准入和实测目录；离线校验不算新增手机版实机验收。构建和发布流程见[手机构建与发布](MOBILE-RELEASE.md)，交互细节见[界面契约](MOBILE-UX.md)。
+Desktop r42 và điện thoại dùng chung quyền truy cập máy và thư mục đã kiểm tra thực tế; kiểm chứng offline không tính là nghiệm thu trên máy thật mới của bản điện thoại. Quy trình build và phát hành xem [build và phát hành trên điện thoại](MOBILE-RELEASE.md), chi tiết tương tác xem [hợp đồng giao diện](MOBILE-UX.md).

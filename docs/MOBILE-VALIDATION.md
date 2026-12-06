@@ -1,137 +1,137 @@
-# 原生手机候选验收记录
+# Bản ghi nghiệm thu candidate trên điện thoại gốc
 
-当前源码候选为手机 **0.1.0.18 / 桌面 r19 / 后台服务 r18**。v18 已完成 QNX SDK 构建及两位独立包复核；内层签名、全部成员、平台摘要、QML、双语文案、ARM 程序独立重编译和 r18 原载荷均已核对。桌面安装清单已固定完整 v18 BAR；Windows 自动测试 882 项（76 项平台跳过）和 Mac 882 项（无跳过）通过。机主随后重刷 Q10；新系统上通过 Mac mini 既有 Root 配对和固定桌面安装器后端首次安装 v18，提交前确认应用不存在、没有待处理安装任务；同一任务的 SUD success、注册版本和全部 70 个安装文件均通过核验，并再次检查同一任务。机主确认首次打开显示尚未检查且不转圈，首次手动检查约 11 秒并进入可启用状态；关闭重开后显示“上次检查”且没有自动转圈，再次手动检查约 5～6 秒，状态正确。这不是桌面图形界面或手机点击首装的验收；新系统启用及重启后的 LTE、IMS、服务文件、机主通话与短信和保存记录已核验；浏览器在 4G 上网仍失败，详见下文。旧系统的通话记录不直接沿用，保存耗时未单独计时。v18 BAR 仍为开发模式，内层发行者签名不是 BlackBerry 平台签名。v17 三件产物经过两位独立复核：60 个内层签名成员、69 个 BAR 平台摘要、bootstrap 内嵌 BAR、固定 SDK 独立编译的 ARM 程序与启动器，以及沿用的 r18 服务载荷均核对通过。BAR 为开发模式，内层发行者签名不是 BlackBerry 平台发行签名。
+Candidate mã nguồn hiện tại là mobile **0.1.0.18 / desktop r19 / service nền r18**. v18 đã hoàn thành build QNX SDK và hai lần kiểm tra gói độc lập; chữ ký lớp trong, toàn bộ thành viên, digest nền tảng, QML, văn bản song ngữ, biên dịch lại độc lập chương trình ARM và tải trọng r18 gốc đều đã đối chiếu. Danh sách cài đặt desktop đã cố định BAR v18 đầy đủ; kiểm thử tự động Windows 882 mục (76 mục bỏ qua theo nền tảng) và Mac 882 mục (không bỏ qua) đều pass. Chủ máy sau đó flash lại Q10; trên hệ thống mới, lần đầu cài v18 qua Root pairing có sẵn trên Mac mini và backend installer desktop cố định, trước khi gửi đã xác nhận ứng dụng không tồn tại, không có nhiệm vụ cài đang chờ; cùng nhiệm vụ đạt SUD success, phiên bản đã đăng ký và toàn bộ 70 file cài đều pass kiểm chứng, và kiểm tra lại cùng nhiệm vụ. Chủ máy xác nhận lần mở đầu hiển thị chưa kiểm tra và không quay vòng, lần kiểm tra thủ công đầu mất khoảng 11 giây rồi vào trạng thái có thể bật; đóng rồi mở lại hiển thị "lần kiểm tra trước" và không tự quay vòng, lần kiểm tra thủ công tiếp theo mất khoảng 5–6 giây, trạng thái đúng. Đây không phải nghiệm thu cài lần đầu bằng GUI desktop hay chạm trên điện thoại; việc bật trên hệ thống mới và LTE, IMS, file dịch vụ, cuộc gọi và SMS của chủ máy sau khi khởi động lại cùng bản ghi đã lưu đã được kiểm chứng; trình duyệt vẫn không vào mạng trên 4G, xem chi tiết bên dưới. Bản ghi cuộc gọi của hệ thống cũ không được dùng tiếp trực tiếp, thời gian lưu chưa được đo riêng. BAR v18 vẫn ở chế độ phát triển, chữ ký nhà phát hành lớp trong không phải chữ ký nền tảng BlackBerry. Ba sản phẩm của v17 đã qua hai lần kiểm tra độc lập: 60 thành viên có chữ ký lớp trong, 69 digest nền tảng BAR, BAR bootstrap nhúng, chương trình ARM và launcher biên dịch độc lập bằng SDK cố định, cùng tải trọng dịch vụ r18 dùng lại đều đã đối chiếu pass. BAR ở chế độ phát triển, chữ ký nhà phát hành lớp trong không phải chữ ký phát hành nền tảng BlackBerry.
 
-Q10 SQN100-3 已通过固定桌面安装器后端从 v16 升级到 v17，同一安装任务取得 SUD 最终 success，注册版本和全部安装文件均已核验。升级前后原件备份与 r18 服务载荷一致，已保存的通话验收记录、同一开机及 IMS/LTE 均核对正常；这次没有使用桌面图形界面验收。机主随后确认首页显示“上次检查：当前 SIM 已完成通话验收”，手动检查约 15 秒后仍显示验收通过。其他 v17 手机界面、保存耗时及设备组合仍需单独验收，不能由安装回执推断通过。
+Q10 SQN100-3 đã nâng cấp từ v16 lên v17 qua backend installer desktop cố định, cùng nhiệm vụ cài đạt SUD success cuối cùng, phiên bản đã đăng ký và toàn bộ file cài đều đã kiểm chứng. Bản sao lưu gốc trước và sau khi nâng cấp và tải trọng dịch vụ r18 nhất quán, bản ghi nghiệm thu cuộc gọi đã lưu, cùng lần khởi động và IMS/LTE đều đối chiếu bình thường; lần này không dùng nghiệm thu GUI desktop. Chủ máy sau đó xác nhận trang chính hiển thị "lần kiểm tra trước: SIM hiện tại đã hoàn tất nghiệm thu cuộc gọi", kiểm tra thủ công mất khoảng 15 giây rồi vẫn hiển thị nghiệm thu pass. Các giao diện điện thoại v17 khác, thời gian lưu và tổ hợp thiết bị vẫn cần nghiệm thu riêng, không thể suy ra pass từ biên nhận cài đặt.
 
-v18 的检查和保存会先校验应用签名清单；已有对应 Root 私有快照时，每次仍完整验签并核对实际执行快照的全部内容、权限和目录结构。首次建立快照仍完整校验应用来源；已存在时不再逐项读取未执行的应用来源副本，确定不会被选中的旧组件也不再逐项读取正文，因此这些未执行副本的内容损坏不一定立即报出。签名清单、旧组件目录结构和实际执行内容仍检查。首次检查可能较慢，后续耗时和实机交互待验证；此次更改不改 r18 无线服务。
+Việc kiểm tra và lưu của v18 sẽ kiểm chứng trước danh sách chữ ký ứng dụng; khi đã có snapshot riêng của Root tương ứng, mỗi lần vẫn ký kiểm chứng đầy đủ và đối chiếu toàn bộ nội dung, quyền và cấu trúc thư mục của snapshot thực thi thực tế. Lần tạo snapshot đầu vẫn kiểm chứng đầy đủ nguồn ứng dụng; khi đã tồn tại thì không đọc từng mục bản sao nguồn ứng dụng chưa thực thi nữa, thành phần cũ chắc chắn không được chọn cũng không đọc từng mục phần thân nữa, vì vậy nội dung hỏng của các bản sao chưa thực thi đó không nhất thiết bị báo ngay. Danh sách chữ ký, cấu trúc thư mục thành phần cũ và nội dung thực thi thực tế vẫn được kiểm tra. Lần kiểm tra đầu có thể chậm hơn, thời gian các lần sau và tương tác trên máy thật còn chờ kiểm chứng; thay đổi này không sửa dịch vụ vô tuyến r18.
 
-重刷后的 Q10 首次激活需在重启后手动检查已有任务，系统当时的移动网络开关为关闭，后台等待网络超时后完成配置恢复。原件和手机内部导出副本的四份文件、回执均已核验；机主随后打开移动网络并看到 4G，再正常重启一次。该次开机已只读核验电信卡、LTE、IMS 注册成功以及 18 个 r18 服务文件与清单逐字一致。机主确认呼出、呼入、再呼出各至少两分钟，双向声音和全程 4G 正常，四项验收保存后关闭重开仍显示已通过；只读检查确认验收记录已保存。机主亦确认双向短英文、百字以上中文及每方向两条相同内容的短信均正常。通话期间的周期状态采样保持 IMS/LTE 在线，但不能独立证明通话时长或声音；这些结果均为重刷后新记录，不沿用旧系统验收。
+Q10 sau khi flash lại, lần kích hoạt đầu cần kiểm tra thủ công nhiệm vụ hiện có sau khi khởi động lại, công tắc mạng di động của hệ thống lúc đó đang tắt, nền chờ hết thời gian chờ mạng rồi hoàn tất khôi phục cấu hình. Bốn file của bản gốc và bản xuất nội bộ trên điện thoại cùng biên nhận đều đã kiểm chứng; chủ máy sau đó bật mạng di động và thấy 4G, rồi khởi động lại bình thường một lần nữa. Lần khởi động đó đã kiểm chứng chỉ đọc thẻ Telecom, LTE, đăng ký IMS thành công cùng 18 file dịch vụ r18 khớp từng chữ với danh sách. Chủ máy xác nhận gọi đi, gọi đến, gọi lại lần nữa mỗi cuộc ít nhất hai phút, âm thanh hai chiều và 4G suốt cuộc gọi đều bình thường, bốn mục nghiệm thu sau khi lưu, đóng rồi mở lại vẫn hiển thị đã pass; kiểm tra chỉ đọc xác nhận bản ghi nghiệm thu đã được lưu. Chủ máy cũng xác nhận SMS tiếng Anh ngắn hai chiều, SMS tiếng Trung trên một trăm chữ và mỗi hướng hai SMS cùng nội dung đều bình thường. Việc lấy mẫu trạng thái định kỳ trong lúc gọi giữ IMS/LTE online, nhưng không thể tự chứng minh thời lượng cuộc gọi hay âm thanh; các kết quả này đều là bản ghi mới sau khi flash lại, không dùng tiếp nghiệm thu của hệ thống cũ.
 
-这轮机主同时确认仅使用 4G、关闭 Wi-Fi 时浏览器无法上网。只读检查发现 internet 已连接且 APN 为 `ctnet`，本机原厂 446 配置的哈希、运行时生成文件中的 CTNET 代理以及系统公布的代理均与先前 Passport 电信代理故障相符；这支持相同原因，但尚需安装整合后的新载荷、重启并实测浏览才能确认。另一会话中，Passport 使用的 r21 代理修复载荷与待整合的 18 个文件逐字一致；其重启后生成配置和系统代理已核对，机主确认浏览、通话和短信正常。该修复不在 Q10 的 v18/r18 中，Passport 的结果不能代替 Q10 实测。普通缓存与待完成任务的启动行为、移动网络关闭时的提示仍需在后续版本实现并验证。
+Trong vòng này chủ máy đồng thời xác nhận chỉ dùng 4G, tắt Wi-Fi thì trình duyệt không vào được mạng. Kiểm tra chỉ đọc phát hiện internet đã kết nối và APN là `ctnet`, hàm băm của cấu hình gốc 446 của nhà máy, proxy CTNET trong file do runtime tạo và proxy do hệ thống công bố đều khớp với lỗi proxy Telecom trước đây trên Passport; điều này ủng hộ cùng nguyên nhân, nhưng vẫn cần cài tải trọng mới đã tích hợp, khởi động lại và kiểm tra duyệt web thực tế mới xác nhận được. Trong một phiên khác, tải trọng sửa proxy r21 dùng trên Passport khớp từng chữ với 18 file đang chờ tích hợp; cấu hình tạo sau khi khởi động lại và proxy hệ thống của nó đã đối chiếu, chủ máy xác nhận duyệt web, gọi điện và SMS đều bình thường. Bản sửa đó không có trong v18/r18 của Q10, kết quả trên Passport không thay thế kiểm tra thực tế trên Q10. Hành vi khởi động của bộ nhớ đệm thông thường và nhiệm vụ chưa hoàn tất, lời nhắc khi mạng di động tắt vẫn cần triển khai và kiểm chứng trong phiên bản sau.
 
-Q10 上曾对 v16 做不重复保存验收的分段测量，同一次请求多次读取签名组件合计约 15 秒、状态探测约 4.8 秒、小文件样本约 0.06 秒。随后在 Q10 的隔离临时目录验证冻结 v17：使用真实现有任务和管理锁，只读取现有 boot 标记并探测当前手机，不重新保存验收或更改服务配置；预热快照下相关校验与探测合计 15.386 秒，v16 分段合计 22.063 秒还包含约 0.5 秒额外的上下文及写入样本。两次并非完全同项、也不是用户界面计时；机主另估计 v17 手机界面的一次手动检查约 15 秒；实际保存耗时尚未重新测量。临时目录已清理，单次内存采样不代表峰值。
+Trên Q10 từng đo phân đoạn nghiệm thu lưu không lặp lại của v16, cùng một yêu cầu đọc nhiều lần thành phần chữ ký tổng cộng khoảng 15 giây, thăm dò trạng thái khoảng 4,8 giây, mẫu file nhỏ khoảng 0,06 giây. Sau đó kiểm chứng v17 đóng băng trong thư mục tạm cô lập trên Q10: dùng nhiệm vụ hiện có thật và khóa quản lý, chỉ đọc dấu boot hiện có và thăm dò điện thoại hiện tại, không lưu lại nghiệm thu hay thay đổi cấu hình dịch vụ; dưới snapshot đã làm ấm, các kiểm chứng và thăm dò liên quan tổng cộng 15,386 giây, tổng phân đoạn v16 là 22,063 giây còn gồm khoảng 0,5 giây ngữ cảnh thêm và mẫu ghi. Hai lần không hoàn toàn cùng hạng mục, cũng không phải đo thời gian giao diện người dùng; chủ máy ước tính thêm một lần kiểm tra thủ công trên giao diện điện thoại v17 mất khoảng 15 giây; thời gian lưu thực tế chưa đo lại. Thư mục tạm đã dọn sạch, một lần lấy mẫu bộ nhớ không đại diện cho đỉnh.
 
-v16 保留标明上次检查的缓存和手动刷新，按已完成的校验进度续延 150 秒无进度期限，整次 Root 请求有 15 分钟上限；设备写任务结果不明时保留原任务身份。管理组件更新与应用 BAR 更新分别提示，后台服务以独立检测状态为准。最终同版构建、产物、桌面回归和实机交互以各自回执为准；构建通过不代表所有手机或运营商已验收。
+v16 giữ bộ nhớ đệm ghi lần kiểm tra trước và làm mới thủ công, gia hạn theo tiến độ kiểm chứng đã hoàn tất với hạn 150 giây không có tiến độ, toàn bộ yêu cầu Root có giới hạn 15 phút; khi kết quả nhiệm vụ ghi trên thiết bị không rõ thì giữ nguyên định danh nhiệm vụ gốc. Cập nhật thành phần quản lý và cập nhật BAR ứng dụng nhắc riêng, dịch vụ nền lấy trạng thái phát hiện độc lập làm chuẩn. Build cùng phiên bản cuối, sản phẩm, hồi quy desktop và tương tác trên máy thật lấy biên nhận của từng bên làm chuẩn; build pass không có nghĩa mọi điện thoại hay nhà mạng đều đã nghiệm thu.
 
-v16 的 BAR、更新 ZIP、bootstrap 已完成两位独立验包；60 个签名成员和 69 个平台摘要通过校验，原生二进制及启动器独立离线重编译逐字一致。Windows 862 项测试通过（59 项平台跳过）；Mac 首轮有一项测试夹具未模拟 `/var` 链接，修正夹具后的 862 项通过，源码自检通过。Windows 未发布冻结预览已通过离线自检。Q10 通过固定桌面安装器后端完成 v13→v16，同一任务取得 SUD success、实际注册版本及全部安装文件一致；安装后 LTE/IMS 仍在线。此次不声称是桌面图形交互验收。机主确认 Q10 首次打开显示尚未检查且不转圈，手动检查后显示 IMS 已连接、待通话验收；只读核验确认与此前通话测试同一开机、SIM 和服务载荷。机主随后保存了此前通话的四项验收，关闭重开和再次手动检查均正确；后台已只读核验同一上下文的验收记录、IMS 与 LTE。机主反馈保存约 15 秒，正在单独分析耗时；Q10 完整恢复卸载重装及其他机型上的 v16 界面仍待验收。BAR 为开发模式，内部签名不是 BlackBerry 平台发行签名。
+BAR, ZIP cập nhật và bootstrap của v16 đã hoàn thành kiểm tra gói bởi hai người độc lập; 60 thành viên có chữ ký và 69 digest nền tảng pass kiểm chứng, chương trình binary gốc và launcher biên dịch lại độc lập offline khớp từng chữ. Kiểm thử Windows 862 mục pass (59 mục bỏ qua theo nền tảng); vòng đầu trên Mac có một fixture kiểm thử không mô phỏng liên kết `/var`, sau khi sửa fixture thì 862 mục pass, tự kiểm tra mã nguồn pass. Bản xem trước đóng băng chưa phát hành trên Windows đã pass tự kiểm tra offline. Q10 hoàn thành v13→v16 qua backend installer desktop cố định, cùng nhiệm vụ đạt SUD success, phiên bản đăng ký thực tế và toàn bộ file cài nhất quán; sau khi cài LTE/IMS vẫn online. Lần này không tuyên bố là nghiệm thu tương tác GUI desktop. Chủ máy xác nhận Q10 lần mở đầu hiển thị chưa kiểm tra và không quay vòng, sau khi kiểm tra thủ công hiển thị IMS đã kết nối, đang chờ nghiệm thu cuộc gọi; kiểm chứng chỉ đọc xác nhận cùng lần khởi động, SIM và tải trọng dịch vụ với lần kiểm tra cuộc gọi trước đó. Chủ máy sau đó đã lưu bốn mục nghiệm thu của cuộc gọi trước đó, đóng rồi mở lại và kiểm tra thủ công lần nữa đều đúng; nền đã kiểm chứng chỉ đọc bản ghi nghiệm thu, IMS và LTE của cùng ngữ cảnh. Chủ máy phản hồi việc lưu mất khoảng 15 giây, đang phân tích riêng thời gian; việc khôi phục gỡ cài đặt rồi cài lại đầy đủ trên Q10 và giao diện v16 trên các máy khác vẫn chờ nghiệm thu. BAR ở chế độ phát triển, chữ ký nội bộ không phải chữ ký phát hành nền tảng BlackBerry.
 
-Q20 SQC100-2／联通的完整两次重启卸载、原件恢复、全新原生安装现已通过；四份原始备份逐字一致，18 个服务文件匹配 r18。全新安装后三次通话分别接通 146.496、157.149、125.569 秒，机主确认双向声音、全程 LTE、双向长短及同内容两条独立短信正常，保存的验收记录关闭重开后保留。开始时另一次未接通呼出由对端占线，日志对应 User busy／486，不计为已接通掉话。
+Q20 SQC100-2 / Unicom đã pass hai lần khởi động lại gỡ cài đặt đầy đủ, khôi phục bản gốc, cài đặt gốc mới hoàn toàn; bốn bản sao lưu gốc khớp từng chữ, 18 file dịch vụ khớp r18. Sau khi cài mới hoàn toàn, ba cuộc gọi lần lượt nối 146,496, 157,149, 125,569 giây, chủ máy xác nhận âm thanh hai chiều, LTE suốt cuộc gọi, SMS dài ngắn hai chiều và hai SMS độc lập cùng nội dung đều bình thường, bản ghi nghiệm thu đã lưu đóng rồi mở lại vẫn giữ. Lúc bắt đầu có thêm một cuộc gọi đi không nối do đối phương bận, nhật ký tương ứng User busy / 486, không tính là cuộc gọi đã nối bị rớt.
 
-Q20 保留 v12/r18 换上移动卡后，自动识别并进入 IMS 已连接；三次呼出／呼入／再呼出分别接通 124.342、122.050、138.815 秒，完整 SIP 会话均由用户正常拆线。164 个样本全部为 LTE、IMS 200、同一开机及服务进程；双向短信协议事务未见失败，机主确认全部短信正常及保存后关闭重开验收仍保留。保存后未再次从后台读回。这一结果不覆盖电信或其他未测硬件组合。
+Q20 giữ v12/r18 sau khi đổi sang thẻ di động, tự nhận diện và vào IMS đã kết nối; ba lần gọi đi / gọi đến / gọi lại lần lượt nối 124,342, 122,050, 138,815 giây, toàn bộ phiên SIP hoàn tất do người dùng cúp máy bình thường. 164 mẫu đều là LTE, IMS 200, cùng lần khởi động và tiến trình dịch vụ; giao dịch giao thức SMS hai chiều không thấy thất bại, chủ máy xác nhận toàn bộ SMS bình thường và nghiệm thu sau khi lưu đóng rồi mở lại vẫn giữ. Sau khi lưu chưa đọc lại từ nền. Kết quả này không bao phủ Telecom hay tổ hợp phần cứng chưa kiểm tra khác.
 
-Passport 同时从移动换到联通后，服务停在 `usage_restore_unconfirmed`，界面显示需要检查上次操作；四份 DCA 源与已发布配置均为 `voice_centric`，底层 UE 读回仍为 1。当时原件备份及全部服务文件通过校验，IMS 尚未启动。随后一次正常菜单重启完成恢复：UE0、四源原件、当前 IMS 200 和 LTE 均已核验。三次通话分别接通 135.244、151.500、121.848 秒，均为正常用户拆线；138 个样本保持同一开机、服务进程、LTE 和 IMS。机主确认双向声音、短信及保存验收均正常，最终后台读回为已验收。首次策略未即时生效的底层原因仍未完全确定；v14 已加入受严格条件和次数限制的重启提示，真机交互待验。
+Passport đồng thời đổi từ Mobile sang Unicom thì dịch vụ dừng ở `usage_restore_unconfirmed`, giao diện hiển thị cần kiểm tra thao tác trước; bốn nguồn DCA và cấu hình đã phát hành đều là `voice_centric`, tầng dưới UE đọc lại vẫn là 1. Lúc đó bản sao lưu gốc và toàn bộ file dịch vụ pass kiểm chứng, IMS chưa khởi động. Sau đó một lần khởi động lại bình thường qua menu hoàn tất khôi phục: UE0, bốn nguồn gốc, IMS 200 hiện tại và LTE đều đã kiểm chứng. Ba cuộc gọi lần lượt nối 135,244, 151,500, 121,848 giây, đều do người dùng cúp máy bình thường; 138 mẫu giữ cùng lần khởi động, tiến trình dịch vụ, LTE và IMS. Chủ máy xác nhận âm thanh hai chiều, SMS và nghiệm thu đã lưu đều bình thường, lần đọc lại cuối từ nền là đã nghiệm thu. Nguyên nhân tầng dưới khiến chính sách lần đầu không có hiệu lực ngay vẫn chưa xác định đầy đủ; v14 đã thêm lời nhắc khởi động lại với điều kiện và số lần giới hạn nghiêm ngặt, tương tác trên máy thật đang chờ kiểm chứng.
 
-Q10 的 v13 原生图标已通过真实桌面图形任务安装，取得同一任务的 SUD success、实际版本和全部 69 项文件一致的回执；机主打开后正确看到旧版迁移入口。首装暴露并修正了三项 QNX 兼容问题：Python 不支持 `preexec_fn`、ZIP 缺少普通文件类型标记、继承的私有 umask 使 PPS 对象初始权限过窄而丢失订阅通知。真实 libarchive 对照及隔离 PPS 观察实验均复现了后两项。此次安装通过一次受控通知恢复原任务完成；新助手从创建时保留正确 PPS 权限的全新安装路径仍需另行实机验收，不能用恢复成功代替。Q10 旧 r8 的停用恢复、更新到逐字一致的 r18、原件及备份均已核验通过。首次启用重启后出现配置读回错误，机主再次正常重启后同一任务完成，IMS 和 LTE 已核验；机主报告三次通话及短信正常。监控流中途断开，不能独立证明三次完整时长；通话验收尚未保存，v16 手机界面和 Q10 完整卸载重装仍待验证。
+Biểu tượng gốc v13 trên Q10 đã cài qua nhiệm vụ GUI desktop thật, đạt biên nhận SUD success của cùng nhiệm vụ, phiên bản thực tế và toàn bộ 69 file nhất quán; chủ máy mở ra thấy đúng lối vào di chuyển phiên bản cũ. Lần cài đầu lộ ra và sửa ba vấn đề tương thích QNX: Python không hỗ trợ `preexec_fn`, ZIP thiếu cờ loại file thông thường, umask riêng được kế thừa khiến quyền ban đầu của đối tượng PPS quá hẹp làm mất thông báo đăng ký. Đối chiếu libarchive thật và thí nghiệm quan sát PPS cô lập đều tái hiện hai mục sau. Lần cài này hoàn tất nhiệm vụ gốc nhờ một lần khôi phục thông báo có kiểm soát; đường cài mới hoàn toàn của trợ lý mới giữ đúng quyền PPS ngay từ khi tạo vẫn cần nghiệm thu riêng trên máy thật, không thể dùng thành công khôi phục thay thế. Việc dừng khôi phục r8 cũ trên Q10, cập nhật lên r18 khớp từng chữ, bản gốc và bản sao lưu đều đã kiểm chứng pass. Sau lần khởi động lại bật đầu tiên xuất hiện lỗi đọc lại cấu hình, chủ máy khởi động lại bình thường lần nữa thì cùng nhiệm vụ hoàn tất, IMS và LTE đã kiểm chứng; chủ máy báo ba cuộc gọi và SMS đều bình thường. Luồng giám sát đứt giữa chừng, không thể tự chứng minh ba lần thời lượng đầy đủ; nghiệm thu cuộc gọi chưa lưu, giao diện điện thoại v16 và gỡ cài đặt rồi cài lại đầy đủ trên Q10 vẫn chờ kiểm chứng.
 
-以下 v12/r18 及更早记录保留对应历史范围；其中旧“待完成”描述不覆盖本页顶部的新结果。
+Các bản ghi v12/r18 trở về trước dưới đây giữ phạm vi lịch sử tương ứng; mô tả "đang chờ" cũ trong đó không bao phủ kết quả mới ở đầu trang này.
 
-当前验收范围为 v12/r18，后续源码修改尚未替换已验收产物。Passport SQW100-4／移动 460-00 已完成原生更新、完整恢复卸载、全新安装、两次正常重启、当前开机 IMS 注册、三次各至少两分钟通话、双向声音与全程 LTE、双向长短及重复内容短信，验收记录关闭重开后保留。目录权限修复在这次全新安装上通过。机主明确接受此前一次唤醒重启为孤立事件，不再把该事件作为发布阻断；根因未知，不声称已修复。
+Phạm vi nghiệm thu hiện tại là v12/r18, các sửa đổi mã nguồn sau chưa thay thế sản phẩm đã nghiệm thu. Passport SQW100-4 / Mobile 460-00 đã hoàn thành cập nhật gốc, gỡ cài đặt khôi phục đầy đủ, cài mới hoàn toàn, hai lần khởi động lại bình thường, đăng ký IMS trên lần khởi động hiện tại, ba cuộc gọi mỗi cuộc ít nhất hai phút, âm thanh hai chiều và LTE suốt cuộc gọi, SMS dài ngắn hai chiều và SMS nội dung lặp, bản ghi nghiệm thu đóng rồi mở lại vẫn giữ. Bản sửa quyền thư mục đã pass trên lần cài mới hoàn toàn này. Chủ máy chấp nhận rõ lần khởi động lại do đánh thức trước đây là sự kiện đơn lẻ, không còn coi sự kiện đó là điểm chặn phát hành; nguyên nhân gốc chưa biết, không tuyên bố đã sửa.
 
-Q20 SQC100-2／联通 460-01 已核验旧载荷恢复及原生内置更新到 r18，四份备份未变；起点为精确指纹已准入的旧 r13 元数据载荷，不能冒称正式 r14 迁移。首次启用后的配置检查出现只读 `pidin` 超时并完整恢复；再次正常菜单重启后，当前开机的 IMS 200、LTE 和独立服务均正常。呼出／呼入／再次呼出分别接通 123.596、156.922、122.955 秒，三个 SIP 会话完整正常结束；110 个采样均保持 LTE、IMS 200 和相同服务进程。机主确认双向声音、全程 4G，以及双向短英文、100 字以上中文和同内容两条独立短信均正常。该轮恢复不证明上一启动超时的根因已修复，也不外推长期稳定性。
+Q20 SQC100-2 / Unicom 460-01 đã kiểm chứng khôi phục tải trọng cũ và cập nhật gốc tích hợp lên r18, bốn bản sao lưu không đổi; điểm bắt đầu là tải trọng metadata r13 cũ đã được chấp nhận với vân tay chính xác, không thể mạo nhận là di chuyển r14 chính thức. Lần kiểm tra cấu hình sau khi bật đầu tiên gặp timeout `pidin` chỉ đọc và khôi phục đầy đủ; sau khi khởi động lại bình thường qua menu lần nữa, IMS 200, LTE và dịch vụ độc lập trên lần khởi động hiện tại đều bình thường. Gọi đi / gọi đến / gọi lại lần lượt nối 123,596, 156,922, 122,955 giây, ba phiên SIP hoàn tất kết thúc bình thường; 110 lần lấy mẫu đều giữ LTE, IMS 200 và cùng tiến trình dịch vụ. Chủ máy xác nhận âm thanh hai chiều, 4G suốt cuộc gọi, cùng SMS tiếng Anh ngắn hai chiều, SMS tiếng Trung trên 100 chữ và hai SMS độc lập cùng nội dung đều bình thường. Vòng khôi phục này không chứng minh nguyên nhân gốc của timeout khởi động trước đã được sửa, cũng không ngoại suy độ ổn định lâu dài.
 
-Q20 保存通话验收时曾显示“尚未确认上次操作”，但现场记录已是已验收，关闭重开也自动显示验收完成。原 v12 在保存后重复全量探测，且未知回包后不自动核对；具体超时阶段未被日志证明。v13 已构建的修复复用保存前的有效观察返回结果，并对未收到结果的确认做只读核对，按原确认上下文处理；尚未替换 Q20 上的 v12。完整卸载重装与移动换卡结果见本页顶部，Q10 及新版界面仍待完成。
+Q20 khi lưu nghiệm thu cuộc gọi từng hiển thị "chưa xác nhận thao tác trước", nhưng bản ghi tại chỗ đã là đã nghiệm thu, đóng rồi mở lại cũng tự hiển thị nghiệm thu hoàn tất. v12 gốc sau khi lưu lại thăm dò đầy đủ, và sau khi không nhận được gói trả về thì không tự đối chiếu; giai đoạn timeout cụ thể chưa được nhật ký chứng minh. Bản sửa đã build trong v13 dùng lại quan sát hợp lệ trước khi lưu để trả kết quả, và đối chiếu chỉ đọc với xác nhận chưa nhận được kết quả, xử lý theo ngữ cảnh xác nhận gốc; chưa thay thế v12 trên Q20. Gỡ cài đặt rồi cài lại đầy đủ và kết quả đổi thẻ Mobile xem ở đầu trang này, Q10 và giao diện phiên bản mới vẫn chờ hoàn thành.
 
-Q20 的私有 APK 点击入口试验触发了独立的新内核重启，发生在 Android 调用本地 Root helper 的装载阶段。此路线已停止且试验 APK 已移除，没有加入发行物；不能套用机主对 Passport 旧事件的接受结论。Q20 v12 图标由既有原生 Root SSH 安装并核实同一 SUD 成功及实际版本，不是手机独立首装通过。新增电脑图形入口的设备助手已在真实 QNX 上核对完整 69 个应用文件；系统 `/etc` 别名和已安装图标的硬链接得到兼容，私有安装输入仍保持严格校验。该检查未提交安装任务，不能代替新入口的 SUD 安装与断线恢复验收。Windows／Mac 私有预览的冻结自检已通过，最终版本仍需纳入这些后续修复重新构建。
+Thử nghiệm lối vào APK riêng trên Q20 kích hoạt một lần khởi động lại kernel mới độc lập, xảy ra ở giai đoạn tải khi Android gọi helper Root cục bộ. Tuyến này đã dừng và APK thử nghiệm đã gỡ, không đưa vào sản phẩm phát hành; không thể áp dụng kết luận chấp nhận của chủ máy về sự kiện cũ trên Passport. Biểu tượng v12 trên Q20 do Root SSH gốc hiện có cài và kiểm chứng cùng SUD success và phiên bản thực tế, không phải pass cài lần đầu độc lập trên điện thoại. Lối vào trợ lý thiết bị mới của GUI máy tính đã đối chiếu đầy đủ 69 file ứng dụng trên QNX thật; bí danh `/etc` của hệ thống và hard link của biểu tượng đã cài được tương thích, đầu vào cài đặt riêng vẫn giữ kiểm chứng nghiêm ngặt. Lần kiểm tra này chưa gửi nhiệm vụ cài, không thay thế nghiệm thu cài SUD và khôi phục khi mất kết nối của lối vào mới. Tự kiểm tra đóng băng của bản xem trước riêng trên Windows/Mac đã pass, phiên bản cuối vẫn cần build lại gồm các bản sửa tiếp theo này.
 
-完整卸载已核验原件逐字恢复。随后 v11 通过原生界面新安装，正常两次重启后未能建立专用 IMS APN。日志明确记录 cellular_control 对运营商 XML 的 stat errno 13：父级 runtime 与 runtime/carrier 为 0700，XML 本身为 0644，回退到默认 internet/cmnet，未启动本项目原生 IMS。v12/r18 修复安装准备、准备恢复和验证后的更新重入权限；保持专用 IMS APN 判据与原有超时。两位独立 reviewer 已复评修复源码，真实 POSIX 权限测试通过；最终产物和实机结果另记同哈希回执。失败服务已停用，机主正常重启后再次核验原件、UE/voice 原策略、provider -1、LTE 及无临时 VPN。
+Gỡ cài đặt đầy đủ đã kiểm chứng khôi phục bản gốc từng chữ. Sau đó v11 cài mới qua giao diện gốc, sau hai lần khởi động lại bình thường không thiết lập được APN IMS chuyên dụng. Nhật ký ghi rõ cellular_control gặp stat errno 13 trên XML nhà mạng: runtime cha và runtime/carrier là 0700, bản thân XML là 0644, rơi về internet/cmnet mặc định, không khởi động IMS gốc của dự án. v12/r18 sửa quyền chuẩn bị cài đặt, chuẩn bị khôi phục và cập nhật tái nhập sau kiểm chứng; giữ nguyên tiêu chí APN IMS chuyên dụng và timeout gốc. Hai reviewer độc lập đã kiểm tra lại mã nguồn sửa, kiểm thử quyền POSIX thật pass; sản phẩm cuối và kết quả trên máy thật ghi riêng theo biên nhận cùng hàm băm. Dịch vụ lỗi đã dừng, chủ máy khởi động lại bình thường rồi kiểm chứng lại bản gốc, chính sách UE/voice gốc, provider -1, LTE và không có VPN tạm.
 
-记录日期：2026-11-02。当前候选为手机 **0.1.0.12**、桌面 **0.5.0-r18**、管理协议 **2**。**历史 v10/r17 迁移后，Passport 移动卡已完成三次较长通话，机主确认呼出、呼入、再次呼出各至少两分钟，双向声音与全程 4G 均正常。** 该历史结果不代表 v12/r18 或新安装通过。短信、界面操作与其余生命周期项目分别记录；这次通过不代表掉话根因已完全确定，也不外推其他机型或长期稳定性。最终发行物和后续人工结果以同版候选的独立验收回执为准。
+Ngày ghi: 2026-11-02. Candidate hiện tại là mobile **0.1.0.12**, desktop **0.5.0-r18**, giao thức quản lý **2**. **Sau khi di chuyển v10/r17 lịch sử, thẻ Mobile trên Passport đã hoàn thành ba cuộc gọi dài, chủ máy xác nhận gọi đi, gọi đến, gọi lại lần nữa mỗi cuộc ít nhất hai phút, âm thanh hai chiều và 4G suốt cuộc gọi đều bình thường.** Kết quả lịch sử này không đại diện cho v12/r18 hay bản cài mới pass. SMS, thao tác giao diện và các mục vòng đời còn lại ghi riêng; lần pass này không đại diện cho nguyên nhân gốc rớt cuộc gọi đã xác định đầy đủ, cũng không ngoại suy sang máy khác hay độ ổn định lâu dài. Sản phẩm phát hành cuối và kết quả thủ công tiếp theo lấy biên nhận nghiệm thu độc lập của cùng phiên bản candidate làm chuẩn.
 
-v7 修复了真实 Cascades 内置 `ui` / `navigation` 属性遮蔽导致的白屏与 undefined；机主已确认首页、管理页正常。r14→r16 迁移已跨真实重启完成，原始备份逐字一致；原生 UI 启用、关闭重开保留任务、系统电源菜单重启、当前开机 IMS 200 与 LTE 均取得证据。
+v7 sửa màn hình trắng và undefined do thuộc tính `ui` / `navigation` tích hợp sẵn của Cascades bị che; chủ máy đã xác nhận trang chính và trang quản lý bình thường. Di chuyển r14→r16 đã hoàn tất qua lần khởi động lại thật, bản sao lưu gốc khớp từng byte; bật UI gốc, đóng rồi mở lại giữ nhiệm vụ, khởi động lại bằng menu nguồn hệ thống, IMS 200 và LTE trên lần khởi động hiện tại đều có bằng chứng.
 
-随后一次呼出接通约 36 秒后中断。日志记录网络拒绝 cause 18、数据服务失效、本机 RTP/RTCP 超时 BYE、退出 LTE 至 GSM，IMS 后续断开；管理与 IMS 进程仍存活。故障时读回 UE usage=0、voice domain=3，配置掩码仍为 19（包含 LTE）。这证实掉话与网络丢失，尚不能确定下层根因。原始日志含身份信息，仅保存在私有验收目录。
+Sau đó một cuộc gọi đi nối khoảng 36 giây rồi ngắt. Nhật ký ghi mạng từ chối cause 18, dịch vụ dữ liệu lỗi, timeout RTP/RTCP phía máy BYE, rời LTE xuống GSM, IMS sau đó ngắt; tiến trình quản lý và IMS vẫn sống. Lúc lỗi đọc lại UE usage=0, voice domain=3, mặt nạ cấu hình vẫn là 19 (gồm LTE). Điều này chứng thực rớt cuộc gọi đi kèm mất mạng, vẫn chưa xác định được nguyên nhân gốc tầng dưới. Nhật ký gốc chứa thông tin định danh, chỉ lưu trong thư mục nghiệm thu riêng.
 
-r17 对已准入的 SQW100-4 / Mobile 提供数据优先候选，沿用原始备份、空闲检查、事务恢复和 Passport 新 boot 门槛。Q20 移动策略及设备准入保持原样。标准中语音优先 UE 在 CS 不可用且 IMS 语音不可用时可转向其他制式，支持调查方向，但不能替代本机因果与通话验证：[ETSI TS 124 301 V12.12.0，5.5.1.3.4.3 / 5.5.3.3.4.3](https://www.etsi.org/deliver/etsi_ts/124300_124399/124301/12.12.00_60/ts_124301v121200p.pdf)。
+r17 cung cấp candidate ưu tiên dữ liệu cho SQW100-4 / Mobile đã được chấp nhận, dùng lại bản sao lưu gốc, kiểm tra lúc rảnh, khôi phục giao dịch và ngưỡng boot mới của Passport. Chính sách Mobile và việc chấp nhận thiết bị của Q20 giữ nguyên. Tiêu chuẩn UE ưu tiên giọng nói khi CS không dùng được và giọng IMS không dùng được có thể chuyển sang chế độ khác, ủng hộ hướng điều tra, nhưng không thay thế nhân quả trên máy và kiểm chứng cuộc gọi: [ETSI TS 124 301 V12.12.0, 5.5.1.3.4.3 / 5.5.3.3.4.3](https://www.etsi.org/deliver/etsi_ts/124300_124399/124301/12.12.00_60/ts_124301v121200p.pdf).
 
-v8 增加重启后自动核验与前台网络等待刷新；不会自动重试失败事务、回滚、卸载或无线操作。前后台、锁屏、确认框、文件选择和实验页有刷新保护。Windows 756 项测试通过（2 项平台专用跳过）；90 项 mobile、79 项自动运营商测试通过；真实 SDK ARM 构建、59 个签名成员及 BAR/bootstrap 回读通过，v8 已实际安装成功。独立自动检查复评已通过。机主随后确认 v8 不按 Check 自动完成旧停用任务，原生界面 r16→r17 更新跨正常重启后自动显示停用；载荷与原始备份已核验。v9 进一步增加 Root 启动延迟的等待与前台自动读取重试，SDK、签名回读和独立复评通过；Root 等待交互及较长双向通话仍待验证。
+v8 thêm tự kiểm chứng sau khi khởi động lại và làm mới chờ mạng ở foreground; không tự thử lại giao dịch lỗi, rollback, gỡ cài đặt hay thao tác vô tuyến. Foreground/nền, khóa màn hình, hộp xác nhận, chọn file và trang thử nghiệm có bảo vệ làm mới. Kiểm thử Windows 756 mục pass (2 mục bỏ qua theo nền tảng); 90 mục mobile, 79 mục kiểm thử nhà mạng tự động pass; build ARM SDK thật, 59 thành viên có chữ ký và đọc lại BAR/bootstrap pass, v8 đã cài thành công thực tế. Kiểm tra tự động độc lập kiểm tra lại đã pass. Chủ máy sau đó xác nhận v8 không tự hoàn tất nhiệm vụ dừng cũ khi bấm Check, cập nhật giao diện gốc r16→r17 qua lần khởi động lại bình thường rồi tự hiển thị đã dừng; tải trọng và bản sao lưu gốc đã kiểm chứng. v9 bổ sung thêm chờ trễ khởi động Root và thử lại đọc ở foreground tự động, SDK, đọc lại chữ ký và kiểm tra lại độc lập pass; tương tác chờ Root và cuộc gọi hai chiều dài hơn vẫn chờ kiểm chứng.
 
-故障现场保存后，原服务已完成停用恢复，机主正常重启后读回 LTE、UE usage=0、voice domain=0、provider=-1。后续经原生管理事务更新、启用；Passport 首次切换策略可能额外要求一次正常重启。不要通过另一管理端绕过未完成任务。当时 r17 载荷需搭配 r17 桌面；当前 r18 载荷应搭配 r18 桌面，旧管理端不能写入未知的新载荷。
+Sau khi lưu hiện trường lỗi, dịch vụ gốc đã hoàn tất dừng khôi phục, chủ máy khởi động lại bình thường rồi đọc lại LTE, UE usage=0, voice domain=0, provider=-1. Sau đó cập nhật qua giao dịch quản lý gốc, bật; lần chuyển chính sách đầu tiên trên Passport có thể cần thêm một lần khởi động lại bình thường. Đừng vòng qua nhiệm vụ chưa hoàn tất bằng một đầu quản lý khác. Lúc đó tải trọng r17 cần đi kèm desktop r17; tải trọng r18 hiện tại nên đi kèm desktop r18, đầu quản lý cũ không thể ghi tải trọng mới chưa biết.
 
-后续实机还暴露启动前限制：Root 成功通知之前反复点击 unsigned BAR，9 次启动被 Launcher 以 EACCES 拒绝，应用进程未启动；Navigator 发生经日志和线程快照共同证实的循环等待，随后屏幕熄灭。Root 后台仍响应。一次采用系统菜单相同参数的远程重启请求也未自动恢复开机画面，已停止重试。机主随后用电源键开机、解锁并等到 Root 成功提示，真实新 boot 已确认；不能把这记为远程重启成功。v10 修正应用重启提示、bootstrap 与指南，要求等系统 Root 成功通知后只打开一次；应用内等待只覆盖已能启动之后的 helper 延迟，不修改系统 Launcher 或全局 PathTrust。
+Kiểm tra trên máy thật sau đó còn lộ giới hạn trước khi khởi động: trước thông báo Root thành công, bấm lặp lại BAR chưa ký, 9 lần khởi động bị Launcher từ chối với EACCES, tiến trình ứng dụng không khởi động; Navigator xảy ra deadlock vòng chờ đã chứng thực chung bằng nhật ký và snapshot luồng, sau đó màn hình tắt. Nền Root vẫn phản hồi — một lần thử yêu cầu khởi động lại từ xa cùng tham số qua menu hệ thống cũng không tự khôi phục màn hình khởi động, đã dừng thử lại. Chủ máy sau đó dùng phím nguồn bật máy, mở khóa và chờ tới thông báo Root thành công, boot mới thật đã xác nhận; không thể ghi đây là khởi động lại từ xa thành công. v10 sửa lời nhắc khởi động lại ứng dụng, bootstrap và hướng dẫn, yêu cầu chờ thông báo Root thành công của hệ thống rồi chỉ mở một lần; việc chờ trong ứng dụng chỉ bao phủ trễ helper sau khi đã khởi động được, không sửa Launcher hệ thống hay PathTrust toàn cục.
 
-历史 v10/r17 在 12:27 恢复后的 boot 读回 UE usage=1、voice domain=3、provider=0，LTE 与 IMS 200 在线，管理器和原生服务存活。策略记录为 ready；额外策略重启已结束。v10 的 SUD 最终 success、实际注册版本、BAR manifest 与 59 个签名成员均已核验。Windows v10 全量 756 项测试通过（55.759 秒，2 项平台专用跳过）；网站 18 项静态检查、25 项浏览器检查及语法检查通过。以下旧表只保留对应版本的历史证据，不能用旧“待续接”状态指挥当前手机重复操作。
+v10/r17 lịch sử lúc 12:27 sau khi khôi phục, boot đọc lại UE usage=1, voice domain=3, provider=0, LTE và IMS 200 online, trình quản lý và dịch vụ gốc còn sống. Chính sách ghi là ready; lần khởi động lại chính sách thêm đã kết thúc. SUD success cuối của v10, phiên bản đăng ký thực tế, manifest BAR và 59 thành viên có chữ ký đều đã kiểm chứng. Kiểm thử toàn bộ Windows v10 756 mục pass (55,759 giây, 2 mục bỏ qua theo nền tảng); kiểm tra tĩnh website 18 mục, kiểm tra trình duyệt 25 mục và kiểm tra cú pháp pass. Bảng cũ dưới đây chỉ giữ bằng chứng lịch sử của phiên bản tương ứng, không thể dùng trạng thái "đang chờ nối" cũ để ra lệnh cho điện thoại hiện tại lặp lại thao tác.
 
-机主随后在原生界面保存四项通话验收，关闭重开后记录仍正常；双向短英文、超过 100 个汉字的长短信、每个方向连续两条内容相同的独立消息均完整、无丢失或额外重复。通知展示需另行确认，不能由消息送达推定。当时 v10 的 native/worker 源码复评无遗留问题；此结论不包含后来发现的内核重启或新安装权限错误，独立 90 项 mobile 测试及 bootstrap/关键源码资产回读通过，已与设备 reviewer 交叉核对。
+Chủ máy sau đó lưu bốn mục nghiệm thu cuộc gọi trong giao diện gốc, đóng rồi mở lại bản ghi vẫn bình thường; SMS tiếng Anh ngắn hai chiều, SMS dài trên 100 chữ Hán, mỗi hướng hai tin liên tiếp cùng nội dung đều đầy đủ, không mất hay lặp thêm. Việc hiển thị thông báo cần xác nhận riêng, không thể suy ra từ việc tin nhắn đã đến. Lúc đó việc kiểm tra lại mã nguồn native/worker của v10 không còn vấn đề; kết luận này không gồm lần khởi động lại kernel phát hiện sau hay lỗi quyền cài mới, kiểm thử mobile độc lập 90 mục và đọc lại bootstrap/tài sản mã nguồn then chốt pass, đã đối chiếu chéo với reviewer thiết bị.
 
-v10 界面检查已确认前后台、锁屏和文件选择取消正常，但英文检查尚未完成时切换中文会残留英文状态与按钮。v11 已修复：17 种状态提供双语显示，旧组件使用从同一文案生成的原生回退；语言切换只更新显示，不发送新操作。41 种阶段和常见错误已本地化，未知代码留在诊断中。759 项 Windows 测试与最终 93 项手机专项回归通过，两位 reviewer 的语言复评及最终真实 SDK 包回读通过；v11 已安装并核验 SUD success 与注册版本，机主已确认忙中切换、中英往返及重开后的中文显示均正常。r17 无线载荷与本轮已通过通话/短信的 v10 相同，界面验收与通话绑定仍按实际版本分别记录。
+Kiểm tra giao diện v10 đã xác nhận foreground/nền, khóa màn hình và hủy chọn file bình thường, nhưng khi kiểm tra tiếng Anh chưa xong mà chuyển sang tiếng Trung sẽ còn sót trạng thái và nút tiếng Anh. v11 đã sửa: 17 trạng thái có hiển thị song ngữ, thành phần cũ dùng bản dự phòng gốc tạo từ cùng văn bản; chuyển ngôn ngữ chỉ cập nhật hiển thị, không gửi thao tác mới. 41 giai đoạn và lỗi thường gặp đã bản địa hóa, mã chưa biết ở lại trong chẩn đoán. Kiểm thử Windows 759 mục và hồi quy chuyên biệt điện thoại cuối 93 mục pass, kiểm tra lại ngôn ngữ của hai reviewer và đọc lại gói SDK thật cuối pass; v11 đã cài và kiểm chứng SUD success cùng phiên bản đăng ký, chủ máy đã xác nhận chuyển đổi khi bận, chuyển qua lại Trung–Anh và hiển thị tiếng Trung sau khi mở lại đều bình thường. Tải trọng vô tuyến r17 cùng vòng này giống v10 đã pass gọi/SMS, nghiệm thu giao diện và ràng buộc cuộc gọi vẫn ghi riêng theo phiên bản thực tế.
 
-当前机器记录见[公开设备证据](../materials/mobile-device-validation-2026-11-02.json)。下面保留 v6 及更早验收历史，其中“等待”描述是当时状态。
+Bản ghi máy hiện tại xem [bằng chứng thiết bị công khai](../materials/mobile-device-validation-2026-11-02.json). Dưới đây giữ lịch sử nghiệm thu v6 trở về trước, trong đó mô tả "đang chờ" là trạng thái lúc đó.
 
-## 早上续接结果（更新于迁移重启边界）
+## Kết quả nối tiếp buổi sáng (cập nhật tại ranh giới khởi động lại di chuyển)
 
-同一台 Passport 经机主正常解锁后，Root 通道恢复，真实新 boot 已确认。用同一操作记录完成旧 r14 的停用任务，没有重新发起停用。
+Cùng chiếc Passport sau khi chủ máy mở khóa bình thường, kênh Root khôi phục, boot mới thật đã xác nhận. Dùng cùng bản ghi thao tác hoàn tất nhiệm vụ dừng r14 cũ, không khởi động lại việc dừng.
 
-- 最终 0.1.0.6 bootstrap 由已有本机 installer 安装，获得同一安装任务的 **SUD success**；实际注册版本和完整 manifest 与最终 BAR 一致。操作由电脑经 Root SSH 发起，这不是纯手机界面完整流程的验收。
-- v6 在设备 Python 3.2.2 上通过 25 个签名 Python 文件编译、坏签名与 ZIP 展开上限、跨进程双层锁、UID 1000 / GID 1001 导出读回、六个原生文件报告及独立后台应用/会话检查。旧悬挂任务曾正确拒绝新任务，续接后再检查通过，未绕过保护。
-- 使用最终签名载荷完成 r14 → r16 文件更新与协议 2 接管。桌面 r16 的真实只读 status 能校验新载荷；四份原始备份和 manifest 与迁移前电脑副本逐字节一致。
-- 08:51（Asia/Shanghai）已对 update waiting_reboot 任务发出一次系统正常重启请求。当前等待本次开机、正常解锁和 Root 通道返回；服务仍停用。先续接 update，再启用并按提示重启，不能绕过当前任务从另一管理端提前启动。
-- 真实 Cascades UI、系统权限确认、应用关闭重开、当前 SIM 的 IMS/LTE、通话和短信尚未取得本轮结果。下文的 v1/v2/v5 记录是历史，不覆盖已确认的 v6 安装结果。
+- Bootstrap cuối 0.1.0.6 do installer trên máy hiện có cài, đạt **SUD success** của cùng nhiệm vụ cài; phiên bản đăng ký thực tế và manifest đầy đủ khớp với BAR cuối. Thao tác do máy tính khởi động qua Root SSH, đây không phải nghiệm thu quy trình đầy đủ thuần giao diện điện thoại.
+- v6 pass 25 file Python có chữ ký biên dịch trên Python 3.2.2 của thiết bị, chữ ký hỏng và giới hạn giải nén ZIP, khóa hai lớp liên tiến trình, xuất đọc lại UID 1000 / GID 1001, sáu báo cáo file gốc và kiểm tra ứng dụng/phiên nền độc lập. Nhiệm vụ treo cũ từng từ chối đúng nhiệm vụ mới, nối tiếp rồi kiểm tra lại pass, không vòng qua bảo vệ.
+- Dùng tải trọng có chữ ký cuối hoàn tất cập nhật file r14 → r16 và giao thức 2 tiếp quản. Status chỉ đọc thật của desktop r16 có thể kiểm chứng tải trọng mới; bốn bản sao lưu gốc và manifest khớp từng byte với bản sao trên máy tính trước khi di chuyển.
+- 08:51 (Asia/Shanghai) đã gửi một yêu cầu khởi động lại bình thường của hệ thống cho nhiệm vụ update waiting_reboot. Hiện đang chờ lần khởi động này, mở khóa bình thường và kênh Root trở lại; dịch vụ vẫn dừng. Nối tiếp update trước, rồi bật và khởi động lại theo lời nhắc, không thể vòng qua nhiệm vụ hiện tại để khởi động sớm từ một đầu quản lý khác.
+- Cascades UI thật, xác nhận quyền hệ thống, đóng rồi mở lại ứng dụng, IMS/LTE của SIM hiện tại, cuộc gọi và SMS chưa có kết quả vòng này. Bản ghi v1/v2/v5 dưới đây là lịch sử, không bao phủ kết quả cài v6 đã xác nhận.
 
-## 合并后 v6 已取得的证据
+## Bằng chứng v6 đã đạt sau khi hợp nhất
 
-| 范围 | 结果 |
+| Phạm vi | Kết quả |
 | --- | --- |
-| Windows 全量测试 | 745 项，52.164 秒；通过，2 项平台专用跳过 |
-| 真实 SDK 构建 | ARM BAR 与完整签名包构建通过 |
-| 网站合并回归 | 18 项静态检查、25 项浏览器检查及语法检查通过；r15 完整教程与手机版入口同时保留 |
-| Mac 合并后全量测试 | 745 项，52.804 秒；全部通过，源码 GUI 自检、编译及发布检查通过 |
-| v6 最终复评 | 两位独立 reviewer 交叉确认同一源码，无遗留 P0/P1/P2；80 项 mobile 测试通过，生命周期 reviewer 另跑 226 项相关测试 |
-| 最终手机包回读 | 59 个签名成员与当前源码一致，BAR 资产及 bootstrap 内 BAR 逐字一致；真实注册版本已确认，UI 仍待人工确认 |
-| 桌面冻结包 | Windows EXE 与 Mac DMG 的构建、自检及签名结果随最终候选产物单独提供，不代替手机验收 |
-| v6 真机 UI / 迁移 / 无线 | 安装和迁移文件核验通过；迁移重启核验、UI 与无线待完成 |
+| Kiểm thử toàn bộ Windows | 745 mục, 52,164 giây; pass, 2 mục bỏ qua theo nền tảng |
+| Build SDK thật | Build ARM BAR và gói chữ ký đầy đủ pass |
+| Hồi quy hợp nhất website | 18 mục kiểm tra tĩnh, 25 mục kiểm tra trình duyệt và kiểm tra cú pháp pass; giữ đồng thời hướng dẫn đầy đủ r15 và lối vào bản mobile |
+| Kiểm thử toàn bộ Mac sau hợp nhất | 745 mục, 52,804 giây; toàn bộ pass, tự kiểm tra GUI mã nguồn, biên dịch và kiểm tra phát hành pass |
+| Kiểm tra lại cuối v6 | Hai reviewer độc lập đối chiếu chéo cùng mã nguồn, không còn P0/P1/P2; 80 mục kiểm thử mobile pass, reviewer vòng đời chạy thêm 226 mục kiểm thử liên quan |
+| Đọc lại gói điện thoại cuối | 59 thành viên có chữ ký khớp mã nguồn hiện tại, tài sản BAR và BAR bootstrap nhúng khớp từng chữ; phiên bản đăng ký thật đã xác nhận, UI vẫn chờ xác nhận thủ công |
+| Gói đóng băng desktop | Kết quả build, tự kiểm tra và ký của Windows EXE và Mac DMG đi kèm sản phẩm candidate cuối riêng, không thay thế nghiệm thu điện thoại |
+| v6 UI / di chuyển / vô tuyến trên máy thật | File cài và di chuyển kiểm chứng pass; kiểm chứng khởi động lại di chuyển, UI và vô tuyến đang chờ hoàn tất |
 
-## 合并前代码、构建与独立评审证据
+## Bằng chứng code, build và đánh giá độc lập trước khi hợp nhất
 
-| 范围 | 已观察结果 | 不能推导的结论 |
+| Phạm vi | Kết quả đã quan sát | Kết luận không thể suy ra |
 | --- | --- | --- |
-| Windows 全量测试 | 697 项，47.341 秒；通过，2 项平台专用跳过 | 不是 v6 合并后测试，也不是手机 UI 验收 |
-| Mac mini 全量测试 | 697 项，51.703 秒；全部通过 | 不能代替其他手机或新桌面冻结包验收 |
-| Mac 源码桌面 | source GUI、compile、source check 通过 | 不是所有 macOS/硬件的覆盖证明 |
-| 两位 fresh reviewer | v5 窄范围复评没有遗留 P0/P1/P2；独立 73 项 mobile 测试通过 | 结论受复评范围与候选版本限制 |
-| 原生构建 | 固定 SDK 镜像构建真实 ARM32/QNX、C++98/Qt4 BAR 和签名组件包；清单与 BAR 资产回读通过 | 编译成功不是安装或显示成功 |
+| Kiểm thử toàn bộ Windows | 697 mục, 47,341 giây; pass, 2 mục bỏ qua theo nền tảng | Không phải kiểm thử sau hợp nhất v6, cũng không phải nghiệm thu UI điện thoại |
+| Kiểm thử toàn bộ Mac mini | 697 mục, 51,703 giây; toàn bộ pass | Không thay thế nghiệm thu điện thoại khác hay gói đóng băng desktop mới |
+| Desktop mã nguồn Mac | GUI mã nguồn, biên dịch, kiểm tra mã nguồn pass | Không phải bằng chứng bao phủ mọi macOS/phần cứng |
+| Hai reviewer mới | Kiểm tra lại phạm vi hẹp v5 không còn P0/P1/P2; kiểm thử mobile độc lập 73 mục pass | Kết luận bị giới hạn bởi phạm vi kiểm tra lại và phiên bản candidate |
+| Build gốc | Build bằng image SDK cố định BAR ARM32/QNX, C++98/Qt4 thật và gói thành phần có chữ ký; danh sách và đọc lại tài sản BAR pass | Biên dịch thành công không phải cài đặt hay hiển thị thành công |
 
-最终产物的版本、镜像和哈希以同一次构建输出的 package-validation.json、SHA256SUMS.txt 为准。本文件不固定 bootstrap 哈希；其说明文件变动后必须重新打包和核验。
+Phiên bản, image và hàm băm của sản phẩm cuối lấy theo package-validation.json, SHA256SUMS.txt của cùng lần build đó làm chuẩn. File này không cố định hàm băm bootstrap; file mô tả của nó thay đổi thì phải đóng gói lại và kiểm chứng lại.
 
-## Passport 上已实测的底层能力
+## Khả năng tầng dưới đã kiểm tra thực tế trên Passport
 
-设备范围仅为 **Passport SQW100-4 / OS 10.3.3.3216 / AutoRoot v4**：
+Phạm vi thiết bị chỉ là **Passport SQW100-4 / OS 10.3.3.3216 / AutoRoot v4**:
 
-- 25 个 Python 文件通过设备 Python 3.2.2 编译。
-- 坏签名被拒绝；伪造 ZIP 的实际展开上限被拒绝。
-- QNX 跨进程双层锁争用生效，持锁进程收到 SIGKILL 后锁可由内核释放。
-- UID 1000 通过现有 __root 桥获得 Root；校验后的私有 entry 副本执行并清理。
-- 导出子进程使用 UID 1000 / GID 1001、清空附加组；文件权限 0600，逐文件读回成功。
-- 六个原生文件的兼容性报告可生成；这不授予其他机型准入。
-- 新 SPAWN_NEWAPP 后台启动路径中 appid = sid = pid，父进程退出后任务仍完成；不把普通 fork/setsid 当作跨应用生命周期保证。
-- 四份原始文件已导出到手机，并另在电脑核对哈希一致。原始内容、个人存储位置和回执保留在私有资料中。
+- 25 file Python pass biên dịch bằng Python 3.2.2 trên thiết bị.
+- Chữ ký hỏng bị từ chối; giới hạn giải nén thực tế của ZIP giả mạo bị từ chối.
+- Khóa hai lớp liên tiến trình QNX tranh chấp có hiệu lực, tiến trình giữ khóa nhận SIGKILL thì khóa được kernel giải phóng.
+- UID 1000 lấy được Root qua cầu __root hiện có; bản sao entry riêng đã kiểm chứng được thực thi và dọn sạch.
+- Tiến trình con xuất dùng UID 1000 / GID 1001, dọn sạch nhóm bổ sung; quyền file 0600, đọc lại từng file thành công.
+- Báo cáo tương thích của sáu file gốc có thể tạo; điều này không cấp quyền truy cập cho máy khác.
+- Trong đường khởi động nền SPAWN_NEWAPP mới, appid = sid = pid, nhiệm vụ vẫn hoàn tất sau khi tiến trình cha thoát; không coi fork/setsid thông thường là bảo đảm vòng đời liên ứng dụng.
+- Bốn file gốc đã xuất sang điện thoại, và đối chiếu hàm băm riêng trên máy tính thấy nhất quán. Nội dung gốc, vị trí lưu trữ cá nhân và biên nhận giữ trong tài liệu riêng.
 
-这些是受控本机探针结果。实际 Cascades 应用中的完整提交、退出、重新打开与续接仍需人工操作。
+Đây là kết quả thăm dò có kiểm soát trên máy. Việc gửi đầy đủ, thoát, mở lại và nối tiếp trong ứng dụng Cascades thực tế vẫn cần thao tác thủ công.
 
-## 首次候选交付时的历史停留位置
+## Vị trí dừng lịch sử lúc giao candidate đầu tiên
 
-| 步骤 | 已观察结果 | 判定 |
+| Bước | Kết quả đã quan sát | Phán quyết |
 | --- | --- | --- |
-| v1 BAR | SUD 最终 success，应用注册 manifest 为 0.1.0.1 | 仅 v1 安装成功 |
-| v2 BAR 替换 | 外部 installer 打印 completed，但没有 SUD success，实际注册版本仍为 0.1.0.1 | 升级未验证成功；不能按 completed 判通过 |
-| v5 文件 | 已复制到手机下载区，没有完成安装 | 不能称 v5 已安装 |
-| 首次原生启动 | 停在系统应用权限界面；尚未人工解锁或接受 | 未证明 UI 已完整加载或普通应用沙箱流程可用 |
-| v5 协议管理旧 r14 | disable 成功恢复配置，任务进入 waiting_reboot | 旧服务已停用与恢复，后续待核验 |
-| 正常重启 | 已执行正常 shutdown 重启；记录时 Root SSH 尚未返回 | 原因未确定，可能与解锁或 AutoRoot 启动有关；不能断言 Root 损坏或恢复已完成 |
-| 新引擎与无线 | 尚未迁移新引擎，未取得新候选 IMS/通话成功证据 | 待人工验收 |
+| BAR v1 | SUD success cuối, manifest đăng ký ứng dụng là 0.1.0.1 | Chỉ cài v1 thành công |
+| Thay BAR v2 | Installer ngoài in completed, nhưng không có SUD success, phiên bản đăng ký thực tế vẫn là 0.1.0.1 | Nâng cấp chưa kiểm chứng thành công; không thể phán pass theo completed |
+| File v5 | Đã sao chép vào khu tải xuống của điện thoại, chưa hoàn tất cài đặt | Không thể nói v5 đã cài |
+| Khởi động gốc lần đầu | Dừng ở màn hình quyền ứng dụng hệ thống; chưa mở khóa hay chấp nhận thủ công | Chưa chứng minh UI đã tải đầy đủ hay quy trình sandbox ứng dụng thông thường dùng được |
+| v5 quản lý giao thức r14 cũ | disable thành công khôi phục cấu hình, nhiệm vụ vào waiting_reboot | Dịch vụ cũ đã dừng và khôi phục, tiếp theo đang chờ kiểm chứng |
+| Khởi động lại bình thường | Đã thực hiện khởi động lại shutdown bình thường; lúc ghi Root SSH chưa trở lại | Nguyên nhân chưa xác định, có thể liên quan mở khóa hay khởi động AutoRoot; không thể khẳng định Root hỏng hay khôi phục đã hoàn tất |
+| Engine mới và vô tuyến | Chưa di chuyển engine mới, chưa có bằng chứng IMS/cuộc gọi thành công của candidate mới | Đang chờ nghiệm thu thủ công |
 
-这些历史步骤已经续接完成，之后又完成 r16→r17 更新和策略重启；以本页顶部和同版候选的独立验收回执为准。不得根据旧表重复安装、停用或更新。
+Các bước lịch sử này đã nối tiếp hoàn tất, sau đó lại hoàn tất cập nhật r16→r17 và khởi động lại chính sách; lấy đầu trang này và biên nhận nghiệm thu độc lập của cùng phiên bản candidate làm chuẩn. Không được dựa vào bảng cũ để lặp lại cài đặt, dừng hay cập nhật.
 
-## 合并后及发布前尚需完成
+## Còn phải hoàn tất sau hợp nhất và trước phát hành
 
-- v6 / r16 的 Windows/Mac 全量测试、最终独立复评和候选产物回读已完成。保留 19 个 exact trial、原生 23 项、13 组受控试验与 6 组 Passport 只读路线，不能将其变成新增自动支持。
-- 正常权限确认、Cascades 真实加载；中英、小方屏和 Passport 大方屏、键盘/触控/文件选择。
-- 当前 Passport 的旧停用、r14→r16 迁移和原生 UI r16→r17 更新均已跨重启核验。其他 r15→r17 样本需单独记录，不能由这台手机替代。
-- 备份可读、内置载荷更新、正常重启注册、四项人工通话和短信；新候选的换卡、号码显示和长期待机分别记录。
-- 实际应用退出/重开任务、离线包及在线未发布/失败提示、BAR 同身份升级、载荷升级/回滚、分阶段完整恢复/卸载/重装。
-- 新手机端与 r17 桌面互认及互斥；r14/r15/r16 旧端不能管理未知的新载荷。QNX 锁探针通过不能代替实际两端界面流程。
-- 旧实验操作另验：每次启动重验 exact profile，停止须等待恢复；更新中断保留安装事务并拒绝盲重试；卸载只移除启动入口、不声称删除私有载荷。没有 legacy rollback；普通试测 PPS journal 不是自动原件导出回执，上次检查报告不能当实时状态。
+- Kiểm thử toàn bộ Windows/Mac của v6 / r16, kiểm tra lại độc lập cuối và đọc lại sản phẩm candidate đã hoàn tất. Giữ 19 exact trial, 23 mục gốc, 13 nhóm thử nghiệm có kiểm soát và 6 tuyến Passport chỉ đọc, không biến chúng thành hỗ trợ tự động mới.
+- Xác nhận quyền bình thường, tải thật Cascades; tiếng Trung–Anh, màn hình vuông nhỏ và màn hình vuông lớn Passport, bàn phím/cảm ứng/chọn file.
+- Việc dừng cũ, di chuyển r14→r16 và cập nhật UI gốc r16→r17 của Passport hiện tại đều đã kiểm chứng qua khởi động lại. Các mẫu r15→r17 khác cần ghi riêng, không thể thay bằng chiếc điện thoại này.
+- Bản sao lưu đọc được, cập nhật tải trọng tích hợp, đăng ký sau khởi động lại bình thường, bốn cuộc gọi thủ công và SMS; đổi thẻ, hiển thị số và chờ dài của candidate mới ghi riêng.
+- Thoát/mở lại ứng dụng thực tế, gói offline và nhắc chưa phát hành/lỗi online, nâng cấp cùng danh tính BAR, nâng cấp/rollback tải trọng, khôi phục/gỡ cài đặt/cài lại đầy đủ theo từng giai đoạn.
+- Đầu điện thoại mới và desktop r17 nhận biết lẫn nhau và loại trừ lẫn nhau; đầu cũ r14/r15/r16 không thể quản lý tải trọng mới chưa biết. Thăm dò khóa QNX pass không thay thế quy trình giao diện hai đầu thực tế.
+- Thao tác thử nghiệm cũ kiểm chứng riêng: mỗi lần khởi động kiểm chứng lại exact profile, dừng phải chờ khôi phục; cập nhật bị gián đoạn giữ giao dịch cài và từ chối thử lại mù; gỡ cài đặt chỉ gỡ lối vào khởi động, không tuyên bố xóa tải trọng riêng. Không có legacy rollback; journal PPS thử nghiệm thông thường không phải biên nhận xuất bản gốc tự động, báo cáo lần kiểm tra trước không thể coi là trạng thái thời gian thực.
 
-旧 r7/r8 的九组语音与 r14 的 Q20/联通、Passport/移动短信证据继续有效，但只代表各自记录的版本和组合。当前 Passport 的 v12/r18 新验收范围见本页顶部；Q20 当前迁移与失败恢复证据不能代替通话，Q10 与其他硬件没有新增手机端通话验收声明。
+Chín nhóm giọng nói của r7/r8 cũ và bằng chứng SMS Q20/Unicom, Passport/Mobile của r14 tiếp tục có hiệu lực, nhưng chỉ đại diện cho phiên bản và tổ hợp đã ghi của từng bên. Phạm vi nghiệm thu mới v12/r18 của Passport hiện tại xem ở đầu trang này; bằng chứng di chuyển và khôi phục lỗi hiện tại của Q20 không thay thế cuộc gọi, Q10 và phần cứng khác không có tuyên bố nghiệm thu cuộc gọi mới trên đầu điện thoại.
 
-手机中历史试验留下的未知脚本或记录不能被当作发行自有文件删除。保留并核查它们；完整卸载因未知内容被拒绝是停止信号，不是放宽目录清理的理由。原厂未 Root 仍需电脑首次 Root，没有纯手机从零 Root 的承诺。
+Script hay bản ghi chưa biết do thử nghiệm lịch sử để lại trên điện thoại không thể bị xóa như file tự có của bản phát hành. Giữ lại và kiểm tra chúng; việc gỡ cài đặt đầy đủ bị từ chối vì nội dung chưa biết là tín hiệu dừng, không phải lý do nới lỏng dọn dẹp thư mục. Máy gốc chưa Root vẫn cần máy tính Root lần đầu, không có cam kết Root thuần điện thoại từ con số không.

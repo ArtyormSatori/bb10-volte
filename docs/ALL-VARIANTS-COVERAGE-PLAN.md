@@ -1,227 +1,227 @@
-> 历史记录：r42 已开放全部目录型号，以下旧版入口限制已被新策略替代。当前范围以[适配表](COMPATIBILITY.md)为准，原试验结果仍按原版本保留。
+> Lịch sử: r42 đã mở toàn bộ các model trong thư mục, các giới hạn lối vào của phiên bản cũ đã bị chính sách mới thay thế. Phạm vi hiện tại lấy [bảng tương thích](COMPATIBILITY.md) làm chuẩn, kết quả thử nghiệm cũ vẫn được giữ nguyên theo phiên bản gốc.
 
-# Q10、Classic / Q20、Passport 全后缀适配方案
+# Phương án tương thích toàn bộ hậu tố Q10, Classic / Q20, Passport
 
-调研日期：2026-11-02。发布基线：`v0.5.0-r14`，源码 `6ca9147732575617dfeb2019ae4fdd680f014734`。本文件区分发布现状、当前分支已经实施的修复、后续需要真机的适配；后续 r15 将此处的前置检查和候选入口整合进同版 Windows EXE 与 Mac DMG，发布证据见 [r15 评审](RELEASE-REVIEW-R15-2026-11-02.md)；新增后缀仍未实机验收。
+Ngày khảo sát: 2026-11-02. Baseline phát hành: `v0.5.0-r14`, mã nguồn `6ca9147732575617dfeb2019ae4fdd680f014734`. Tài liệu này phân biệt hiện trạng phát hành, các bản sửa đã triển khai trên nhánh hiện tại, và phần tương thích còn cần máy thật; r15 sẽ tích hợp bước kiểm tra tiền điều kiện và các lối vào ứng viên tại đây vào cùng bản Windows EXE và Mac DMG, bằng chứng phát hành xem [đánh giá r15](RELEASE-REVIEW-R15-2026-11-02.md); các hậu tố mới thêm vẫn chưa được nghiệm thu trên máy thật.
 
-## 1. 目标与结论
+## 1. Mục tiêu và kết luận
 
-目标是让每个后缀在进入流程时都有明确结果：能开通的走完整流程；有条件可适配的指出缺口；硬件或网络不匹配的在下载、刷机、清空数据之前说明。当前范围为 Q10、Classic、Passport，中国移动/联通/电信，Windows x64、macOS 14+ Apple Silicon / Intel。其他国家运营商和 Linux 桌面版需要独立计划。
+Mục tiêu là mỗi hậu tố khi vào quy trình đều có kết quả rõ ràng: hậu tố nào bật được thì đi quy trình đầy đủ; hậu tố nào có điều kiện mới tương thích được thì chỉ rõ phần còn thiếu; hậu tố nào phần cứng hoặc mạng không khớp thì nói rõ trước khi tải xuống, flash, xóa dữ liệu. Phạm vi hiện tại là Q10, Classic, Passport, China Mobile/Unicom/Telecom, Windows x64, macOS 14+ Apple Silicon / Intel. Nhà mạng các nước khác và bản desktop Linux cần kế hoạch riêng.
 
-不能把“全后缀有处理路径”表述成“全后缀三网均可通话”。软件目录有 14 项，厂商认证材料可确认其中 13 项；`SQW100-2` 仍待核实。现有自动 VoLTE 只接受 `SQN100-3`、`SQC100-2`、`SQW100-4`，三个网络是 `460-00 / 460-01 / 460-11`，并要求 OS `10.3.3.3216`、无 ISIM 的 USIM、原生文件指纹及运行状态匹配。代码依据：[carrier_policy.py](../device/carrier_policy.py)、[unified_service.py](../device/unified_service.py)。
+Không được diễn đạt "mọi hậu tố đều có đường xử lý" thành "mọi hậu tố đều gọi được trên cả ba mạng". Thư mục phần mềm có 14 mục, tài liệu chứng nhận của nhà sản xuất xác nhận được 13 mục; `SQW100-2` vẫn chờ xác minh. VoLTE tự động hiện tại chỉ chấp nhận `SQN100-3`, `SQC100-2`, `SQW100-4`, ba mạng là `460-00 / 460-01 / 460-11`, và yêu cầu OS `10.3.3.3216`, USIM không có ISIM, dấu vân tay file gốc và trạng thái chạy khớp nhau. Căn cứ mã nguồn: [carrier_policy.py](../device/carrier_policy.py), [unified_service.py](../device/unified_service.py).
 
-完整机器可读调研快照见 [variant-coverage-research-2026-11-02.json](../materials/variant-coverage-research-2026-11-02.json)。用于桌面前置说明的目录是 [device-support.json](../materials/device-support.json)，它不会代替手机上的授权条件。
+Ảnh chụp khảo sát đầy đủ, máy đọc được, xem [variant-coverage-research-2026-11-02.json](../materials/variant-coverage-research-2026-11-02.json). Thư mục dùng cho phần giải thích tiền điều kiện trên desktop là [device-support.json](../materials/device-support.json), nó không thay thế điều kiện ủy quyền trên điện thoại.
 
-## 2. 每个后缀的实际边界
+## 2. Ranh giới thực tế của từng hậu tố
 
-下表的频段列仅列出与本次国内 FDD 研究相关的 B1/B3/B5/B8，**不是完整全球射频规格**。依据 BlackBerry 编制的 [OS 10.3.3 Security Target，表 1，纸面第 3–5 页](https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/383-4-391%20ST%20v1.10.pdf)。厂商文件的日期是 2017-01-09，搜索引擎抓取日期不能当成新产品发布日期。
+Cột băng tần trong bảng dưới chỉ liệt kê B1/B3/B5/B8 liên quan đến nghiên cứu FDD trong nước lần này, **không phải thông số radio đầy đủ trên toàn cầu**. Căn cứ [OS 10.3.3 Security Target của BlackBerry, bảng 1, trang giấy 3–5](https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/383-4-391%20ST%20v1.10.pdf). Ngày của tài liệu nhà sản xuất là 2017-01-09, ngày công cụ tìm kiếm thu thập không được coi là ngày phát hành sản phẩm mới.
 
-| 系列 | 硬件后缀 | 国内研究相关频段 | 从射频看可继续适配的运营商 | r14 自动 VoLTE | 新 Root 实机记录 |
+| Dòng | Hậu tố phần cứng | Băng tần liên quan đến nghiên cứu trong nước | Nhà mạng có thể tiếp tục tương thích xét theo radio | VoLTE tự động r14 | Ghi nhận máy thật Root mới |
 |---|---|---|---|---|---|
-| Q10 | SQN100-1 | B5 | 电信，依赖当地 B5 | 未纳入 | 无 |
-| Q10 | SQN100-2 | 无上述频段 | 当前国内范围无交集 | 未纳入 | 无 |
-| Q10 | SQN100-3 | B3、B8 | 移动、联通、电信 | 三个已列 PLMN | 尚无本轮首刷验收 |
-| Q10 | SQN100-4 | 无上述频段 | 当前国内范围无交集 | 未纳入 | 无 |
-| Q10 | SQN100-5 | B5 | 电信，依赖当地 B5 | 未纳入 | 无 |
-| Classic | SQC100-1 | B1、B3、B5、B8 | 移动、联通、电信 | 待适配 | 无 |
-| Classic | SQC100-2 | B1、B3、B5 | 移动、联通、电信 | 三个已列 PLMN | Apple Silicon Mac |
-| Classic | SQC100-3 | B3 | 三网均需当地有可用 B3 | 待适配；图 3 是此后缀 | 无 |
-| Classic | SQC100-4 | B1、B5 | 联通、电信 | 待适配；移动频段受限 | 无 |
-| Classic | SQC100-5 | B3 | 三网均需当地有可用 B3 | 待适配 | 无 |
-| Passport | SQW100-1 | B1、B3、B5、B8 | 移动、联通、电信 | 待适配 | 无 |
-| Passport | SQW100-2 | 未核实 | 未核实 | 未纳入 | 无 |
-| Passport | SQW100-3 | B1、B3、B5、B8 | 移动、联通、电信 | 待适配 | 无 |
-| Passport | SQW100-4 | B1、B3、B5、B8 | 移动、联通、电信 | 三个已列 PLMN | Windows |
+| Q10 | SQN100-1 | B5 | Telecom, phụ thuộc B5 tại địa phương | Chưa đưa vào | Không có |
+| Q10 | SQN100-2 | Không có băng tần nêu trên | Không giao nhau với phạm vi trong nước hiện tại | Chưa đưa vào | Không có |
+| Q10 | SQN100-3 | B3, B8 | Mobile, Unicom, Telecom | Ba PLMN đã liệt kê | Chưa có nghiệm thu flash lần đầu trong đợt này |
+| Q10 | SQN100-4 | Không có băng tần nêu trên | Không giao nhau với phạm vi trong nước hiện tại | Chưa đưa vào | Không có |
+| Q10 | SQN100-5 | B5 | Telecom, phụ thuộc B5 tại địa phương | Chưa đưa vào | Không có |
+| Classic | SQC100-1 | B1, B3, B5, B8 | Mobile, Unicom, Telecom | Chờ tương thích | Không có |
+| Classic | SQC100-2 | B1, B3, B5 | Mobile, Unicom, Telecom | Ba PLMN đã liệt kê | Apple Silicon Mac |
+| Classic | SQC100-3 | B3 | Cả ba mạng đều cần B3 khả dụng tại địa phương | Chờ tương thích; Hình 3 là hậu tố này | Không có |
+| Classic | SQC100-4 | B1, B5 | Unicom, Telecom | Chờ tương thích; băng tần Mobile bị hạn chế | Không có |
+| Classic | SQC100-5 | B3 | Cả ba mạng đều cần B3 khả dụng tại địa phương | Chờ tương thích | Không có |
+| Passport | SQW100-1 | B1, B3, B5, B8 | Mobile, Unicom, Telecom | Chờ tương thích | Không có |
+| Passport | SQW100-2 | Chưa xác minh | Chưa xác minh | Chưa đưa vào | Không có |
+| Passport | SQW100-3 | B1, B3, B5, B8 | Mobile, Unicom, Telecom | Chờ tương thích | Không có |
+| Passport | SQW100-4 | B1, B3, B5, B8 | Mobile, Unicom, Telecom | Ba PLMN đã liệt kê | Windows |
 
-射频候选是推断：将厂商硬件资料与工信部页面截至 2024-04 的[运营商频段许可](https://wap.miit.gov.cn/jgsj/wgj/kpzs/art/2021/art_9105abf8095d49bd9065c1b6ebb06d2a.html)、[ETSI LTE 频段定义](https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/13.20.00_60/ts_136101v132000p.pdf)交叉核对。许可不等于当地现网覆盖；频段交集不证明基带入网、SIM 解锁、IMS 开通或双向语音。B4 的 1700/2100 MHz 组合不能当成 B3/B1；TDD 的 2600 MHz 也不能当成 FDD B7。
+Ứng viên radio là suy luận: đối chiếu tài liệu phần cứng của nhà sản xuất với [giấy phép băng tần của nhà mạng](https://wap.miit.gov.cn/jgsj/wgj/kpzs/art/2021/art_9105abf8095d49bd9065c1b6ebb06d2a.html) trên trang của Bộ Công nghiệp và Công nghệ thông tin tính đến 2024-04, [định nghĩa băng tần LTE của ETSI](https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/13.20.00_60/ts_136101v132000p.pdf). Giấy phép không đồng nghĩa với vùng phủ sóng hiện tại tại địa phương; giao nhau về băng tần không chứng minh được baseband đã vào mạng, SIM đã mở khóa, IMS đã bật hay thoại hai chiều. Tổ hợp 1700/2100 MHz của B4 không được coi là B3/B1; 2600 MHz của TDD cũng không được coi là FDD B7.
 
-按这些公开资料筛选，14 × 3 = 42 格中，28 格有频段交集、11 格无交集、3 格因 SQW100-2 身份待核实而未知。28 格包含当前 9 个自动组合，另有 19 格可继续工程适配。这个数是调研候选数，不是可用组合数。
+Lọc theo các tài liệu công khai này, trong 42 ô của 14 × 3, có 28 ô giao nhau về băng tần, 11 ô không giao nhau, 3 ô chưa rõ do danh tính SQW100-2 đang chờ xác minh. 28 ô bao gồm 9 tổ hợp tự động hiện tại, còn 19 ô có thể tiếp tục tương thích về mặt kỹ thuật. Con số này là số ứng viên khảo sát, không phải số tổ hợp dùng được.
 
-Classic 的五个后缀及监管型号可由厂商 [Quick Start Guide](https://static.telus.com/common/cms/files/get-help/downloads/BlackBerry_Classic_QuickStart_Guide_EN.pdf)交叉确认。SQC100-4 的厂商[安全与产品资料](https://device.report/m/fbe5c9940c9ad88dc77dfc85c16b8f6d2946b1a804fb5ca772141625fa1f5e43)未列 LTE 1800/900 MHz，这与其移动网络限制一致。不同资料存在完整频段列表差异，例如运营商 [SQC100-1 数据表](https://one.nz/MEDIA_ProductCatalog/m630071_Product_Datasheet_1_14_-_BlackBerry_Classic.pdf)还列出 LTE 800 MHz；不能把一张旧表作为所有地区、修订版的完整硬件指纹。
+Năm hậu tố của Classic và model quản lý có thể đối chiếu xác nhận qua [Quick Start Guide](https://static.telus.com/common/cms/files/get-help/downloads/BlackBerry_Classic_QuickStart_Guide_EN.pdf) của nhà sản xuất. [Tài liệu an toàn và sản phẩm](https://device.report/m/fbe5c9940c9ad88dc77dfc85c16b8f6d2946b1a804fb5ca772141625fa1f5e43) của nhà sản xuất cho SQC100-4 không liệt kê LTE 1800/900 MHz, phù hợp với giới hạn mạng Mobile của nó. Các tài liệu khác nhau có sự khác biệt trong danh sách băng tần đầy đủ, ví dụ [bảng dữ liệu SQC100-1](https://one.nz/MEDIA_ProductCatalog/m630071_Product_Datasheet_1_14_-_BlackBerry_Classic.pdf) của nhà mạng còn liệt kê LTE 800 MHz; không được lấy một bảng cũ làm dấu vân tay phần cứng đầy đủ cho mọi khu vực, mọi bản sửa đổi.
 
-## 3. 镜像、加载器和配置是否齐全
+## 3. Image, bộ nạp và cấu hình đã đầy đủ chưa
 
-### 3.1 已经有的材料
+### 3.1 Những tài liệu đã có
 
-- 三个家族的原版固件、AutoRoot v4 已在本地找到并重新验证完整 SHA-256；14 个目录条目均能解析到镜像配方。
-- Q10 与 Passport 使用归档包，Classic 使用 STA100/Z30 命名的 EXE；匹配依据必须是材料清单、内容和目标硬件，不能只看文件名。
-- 每个家族均固定原版系统分区、radio 指纹；个人密钥在用户电脑上生成。EXE / DMG 不包含完整原版固件或可共享的个人 Root 镜像。
-- 四个运营商 JSON 通过结构校验，但“模板存在”不等于自动开通或实机验收。附加 MNC 02/07/09/03 目前仍不能等同于自动流程的 00/01/11。
+- Firmware gốc của ba dòng máy, AutoRoot v4 đã được tìm thấy tại local và xác minh lại SHA-256 đầy đủ; cả 14 mục thư mục đều phân giải được tới công thức image.
+- Q10 và Passport dùng gói lưu trữ, Classic dùng EXE đặt tên STA100/Z30; căn cứ đối sánh phải là danh sách tài liệu, nội dung và phần cứng đích, không chỉ nhìn tên file.
+- Mỗi dòng máy đều cố định phân vùng hệ thống gốc, dấu vân tay radio; khóa cá nhân được tạo trên máy tính của người dùng. EXE / DMG không chứa firmware gốc đầy đủ hay ảnh Root cá nhân có thể chia sẻ.
+- Bốn JSON nhà mạng đã qua kiểm tra cấu trúc, nhưng "mẫu tồn tại" không đồng nghĩa với tự động bật hay nghiệm thu trên máy thật. Các MNC bổ sung 02/07/09/03 hiện vẫn chưa thể coi là tương đương với 00/01/11 của quy trình tự động.
 
-清单见 [sources.json](../materials/sources.json)、[stock-partitions.json](../materials/stock-partitions.json)、[first-run-tools.json](../materials/first-run-tools.json)。这些清单中的 `manufacturer_signature_verified` 是 false；本地哈希相符证明与已固定材料一致，不证明厂商已经为每个后缀验证。
+Danh sách xem [sources.json](../materials/sources.json), [stock-partitions.json](../materials/stock-partitions.json), [first-run-tools.json](../materials/first-run-tools.json). Các danh sách này có `manufacturer_signature_verified` là false; hash tại local khớp nhau chỉ chứng minh khớp với tài liệu đã cố định, không chứng minh nhà sản xuất đã xác minh cho từng hậu tố.
 
-### 3.2 加载器是独立的缺口
+### 3.2 Bộ nạp là một khoảng trống độc lập
 
-本次只读解析固定 AutoRoot 包中的 `loaders.dat` 和 `cap.exe`，没有执行固件、没有连接手机：
+Lần này chỉ phân tích chỉ-đọc `loaders.dat` và `cap.exe` trong gói AutoRoot đã cố định, không chạy firmware, không kết nối điện thoại:
 
-- 82 个归档加载器中，81 个的压缩流 CRC 与解压长度匹配。
-- LDR_00 的偏移为 10，落在归档头内，CRC 不匹配；r14 已针对 `9400270a` 从固定 cap.exe 提取完整加载器，保留 gzip CRC、文件 SHA 校验，已有 SQC100-2 / ARM64 实机记录。
-- cap.exe 有 213 个描述项，其中 96 个内嵌加载器通过 gzip CRC；这不代表 213 个硬件型号均可用。
-- 固定映射及定向修复中没有 `9500270a / 9600270a / 9700270a / 9c00270a`。若目标实际报告这些 ID，现有 Mac 查找路径不能因为型号选择框有该后缀就自动成功。ID 与后缀必须由目标机只读身份补证，本方案不把论坛对应关系当授权。
+- Trong 82 bộ nạp lưu trữ, 81 bộ có CRC của luồng nén khớp với độ dài giải nén.
+- LDR_00 có offset là 10, nằm trong header của gói lưu trữ, CRC không khớp; r14 đã trích xuất bộ nạp đầy đủ cho `9400270a` từ cap.exe đã cố định, giữ lại CRC gzip, kiểm tra SHA của file, đã có ghi nhận máy thật SQC100-2 / ARM64.
+- cap.exe có 213 mục mô tả, trong đó 96 bộ nạp nhúng qua được CRC gzip; điều này không có nghĩa cả 213 model phần cứng đều dùng được.
+- Ánh xạ đã cố định và các bản sửa có định hướng không có `9500270a / 9600270a / 9700270a / 9c00270a`. Nếu máy đích thực tế báo các ID này, đường tra cứu hiện tại trên Mac không thể tự động thành công chỉ vì hộp chọn model có hậu tố đó. ID và hậu tố phải được bổ sung chứng cứ bằng danh tính chỉ-đọc của máy đích, phương án này không coi quan hệ tương ứng trên diễn đàn là ủy quyền.
 
-核对了上游最新提交，仍为固定的 `d45b66b`。依据为 [加载器映射](https://github.com/bb10root/bb10mt/blob/d45b66ba9594a2912dd005e3607da1d4825fb06e/bb10mt.ini)、[精确 ID 选择逻辑](https://github.com/bb10root/bb10mt/blob/d45b66ba9594a2912dd005e3607da1d4825fb06e/ramloader.pas)、[归档 CRC 实现](https://github.com/bb10root/bb10mt/blob/d45b66ba9594a2912dd005e3607da1d4825fb06e/uarchive.pas)。Mac 查找结论不能直接外推 Windows 自包含 autoloader。
+Đã đối chiếu commit mới nhất của upstream, vẫn là `d45b66b` cố định. Căn cứ là [ánh xạ bộ nạp](https://github.com/bb10root/bb10mt/blob/d45b66ba9594a2912dd005e3607da1d4825fb06e/bb10mt.ini), [logic chọn ID chính xác](https://github.com/bb10root/bb10mt/blob/d45b66ba9594a2912dd005e3607da1d4825fb06e/ramloader.pas), [cách triển khai CRC của gói lưu trữ](https://github.com/bb10root/bb10mt/blob/d45b66ba9594a2912dd005e3607da1d4825fb06e/uarchive.pas). Kết luận tra cứu trên Mac không thể suy rộng trực tiếp sang autoloader tự chứa của Windows.
 
-修复方向是建立 `硬件 ID → 固定来源 → 精确加载器 → SHA/CRC → 主机平台 → 实机验收` 的记录，先校验再加载。不能把未知 ID 随便映射到 SQC100-2 的加载器，也不能关闭 CRC 或尝试逐个加载器碰运气。
+Hướng sửa là lập hồ sơ `ID phần cứng → nguồn cố định → bộ nạp chính xác → SHA/CRC → nền tảng máy chủ → nghiệm thu trên máy thật`, kiểm tra trước rồi mới nạp. Không được tùy tiện ánh xạ ID chưa biết sang bộ nạp của SQC100-2, cũng không được tắt CRC hay thử từng bộ nạp để cầu may.
 
-### 3.3 配置不能按后缀简单复制
+### 3.3 Cấu hình không thể sao chép đơn giản theo hậu tố
 
-自动引擎除了四个旧预检文件，还校验 qct_rrm 和 dca，共六个原生文件；另有 helper 指纹。每个新型号需核对同一 OS 下这些字节是否一致。相同才能评估复用补丁，不同则需要新的原生引擎与验证，不能增加一个哈希即放行。
+Ngoài bốn file kiểm tra trước cũ, engine tự động còn kiểm tra qct_rrm và dca, tổng cộng sáu file gốc; ngoài ra còn có dấu vân tay helper. Mỗi model mới cần đối chiếu xem các byte này có giống nhau trên cùng OS hay không. Giống nhau mới đánh giá việc tái dùng bản vá, khác nhau thì cần engine gốc mới và xác minh mới, không được thêm một hash rồi cho qua.
 
-SIM 必须按实际 HPLMN、USIM/ISIM 路径、当前 stock carrier 模板与 APN 关联。不能按运营商显示文字、电话号码段或漫游访问网络选择配置。历史 ITU 汇总表本轮未能提供足够新的国内完整 MNC 分配证据，因此额外 MNC 应结合当前运营商资料和真实卡的脱敏报告逐项登记，不声称现有七个模板 MNC 已覆盖全部卡。
+SIM phải được gắn với HPLMN thực tế, đường dẫn USIM/ISIM, mẫu stock carrier hiện tại và APN. Không được chọn cấu hình theo chữ hiển thị của nhà mạng, đầu số điện thoại hay mạng truy cập khi roaming. Bảng tổng hợp ITU lịch sử trong đợt này không đưa ra được bằng chứng đủ mới về phân bổ MNC đầy đủ trong nước, vì vậy các MNC bổ sung nên được đăng ký từng mục kết hợp tài liệu nhà mạng hiện tại và báo cáo đã khử nhạy cảm từ thẻ thật, không khẳng định bảy MNC của mẫu hiện có đã bao phủ toàn bộ thẻ.
 
-上游 [VoLTE Addon](https://bb10.root.sx/blog/volte)与本项目不是同一个安装器；上游提供的三个运营商模板含 Vodafone Ukraine、联通、移动，不含电信。上游模板与 [AutoRoot v4](https://bb10.root.sx/blog/autoroot-v4)的包结构可用于理解图 2，但不能证明本项目或所有后缀已被修复。
+[VoLTE Addon](https://bb10.root.sx/blog/volte) của upstream và dự án này không phải cùng một trình cài đặt; ba mẫu nhà mạng mà upstream cung cấp gồm Vodafone Ukraine, Unicom, Mobile, không có Telecom. Mẫu của upstream và cấu trúc gói của [AutoRoot v4](https://bb10.root.sx/blog/autoroot-v4) có thể dùng để hiểu Hình 2, nhưng không chứng minh dự án này hay mọi hậu tố đã được sửa.
 
-## 4. 本分支现在落实的前置处理
+## 4. Các xử lý tiền điều kiện mà nhánh này đang triển khai
 
-当前修改按照“已有证据的能力全部接入；没有适配的在前面说明”实现：
+Các thay đổi hiện tại triển khai theo nguyên tắc "khả năng nào đã có bằng chứng thì đưa hết vào; chưa tương thích thì nói rõ ngay từ đầu":
 
-1. 14 个目录条目都有明确分类；前三个已适配后缀继续使用原流程。其余按“可研究”“已知频段不匹配”“身份待核实”显示原因，不返回一个笼统的连接错误。
-2. 首次使用和连接页面显示准确后缀的支持范围。Root 页可选择计划使用的运营商；说明出现在可滚动操作区之外，不必滚到底才看到。
-3. 默认目标是开通 VoLTE。未适配型号在下载、浏览器下载、固件导入、Root 镜像构建及刷写前停止；直接调用按钮处理函数也会检查，不能仅靠置灰。
-4. 用户如果确实只做原版恢复或独立 Root，可明确选择“仅准备或恢复系统 / Root，不开通 VoLTE”。这不增加 VoLTE 权限，仍保留型号绑定、系统版本、镜像指纹、连接及清空确认。SQW100-2 等身份未核实项不能通过该选项放行。
-5. 系统升级入口使用相同限制，防止绕路进入大文件下载或清空数据。读取既有记录和已写入后的版本回读仍保留，不能因新增提示破坏恢复工作。
-6. 已 Root 手机的自动适配检查，对型号、OS、主板冲突和原生文件不匹配返回结构化原因；SIM 不受支持时取消首次安装资格。
-7. 桌面安装器在建立原始备份、接替旧服务之前复查 `can_install` 和 `sim_supported`。实际 SIM 在检查后变化，手机端仍重新核对，旧检查结果不能作为安装授权。
-8. 先前截图修复继续保留：Root 页重新检测入口；临时读不到型号时保留已生成镜像；真正换成不同手机仍清除当前选择并要求重新确认。
+1. Cả 14 mục thư mục đều có phân loại rõ ràng; ba hậu tố đã tương thích trước đó tiếp tục dùng quy trình gốc. Các hậu tố còn lại hiển thị lý do theo dạng "có thể nghiên cứu", "đã biết băng tần không khớp", "danh tính chờ xác minh", không trả về một lỗi kết nối chung chung.
+2. Trang lần đầu sử dụng và trang kết nối hiển thị phạm vi hỗ trợ chính xác theo hậu tố. Trang Root có thể chọn nhà mạng dự định dùng; phần giải thích nằm ngoài vùng thao tác có thể cuộn, không cần cuộn xuống cuối mới thấy.
+3. Mục tiêu mặc định là bật VoLTE. Model chưa tương thích sẽ dừng trước bước tải xuống, tải qua trình duyệt, nhập firmware, xây dựng ảnh Root và flash; gọi trực tiếp hàm xử lý của nút cũng sẽ kiểm tra, không chỉ dựa vào việc làm mờ nút.
+4. Nếu người dùng thực sự chỉ muốn khôi phục gốc hoặc Root độc lập, có thể chọn rõ "chỉ chuẩn bị hoặc khôi phục hệ thống / Root, không bật VoLTE". Lựa chọn này không tăng thêm quyền VoLTE, vẫn giữ ràng buộc theo model, phiên bản hệ thống, dấu vân tay image, kết nối và xác nhận xóa dữ liệu. Các mục danh tính chưa xác minh như SQW100-2 không được cho qua bằng lựa chọn này.
+5. Lối vào nâng cấp hệ thống dùng cùng giới hạn, tránh đường vòng vào tải file lớn hay xóa dữ liệu. Việc đọc hồ sơ hiện có và đọc lại phiên bản sau khi đã ghi vẫn được giữ, không được phá hỏng công việc khôi phục vì thêm thông báo mới.
+6. Kiểm tra tương thích tự động trên máy đã Root trả về lý do có cấu trúc khi model, OS, xung đột bo mạch chủ và file gốc không khớp; khi SIM không được hỗ trợ thì hủy tư cách cài đặt lần đầu.
+7. Trình cài đặt desktop kiểm tra lại `can_install` và `sim_supported` trước khi tạo bản sao lưu gốc, thay thế dịch vụ cũ. SIM thực tế thay đổi sau khi kiểm tra thì phía điện thoại vẫn kiểm tra lại, kết quả kiểm tra cũ không được dùng làm ủy quyền cài đặt.
+8. Các bản sửa ảnh chụp màn hình trước đó vẫn được giữ: lối vào phát hiện lại trên trang Root; khi tạm thời không đọc được model thì giữ image đã tạo; khi thực sự đổi sang điện thoại khác thì vẫn xóa lựa chọn hiện tại và yêu cầu xác nhận lại.
 
-本次没有扩大 `carrier_policy.MODELS` 或 `CARRIERS`。19 个额外射频候选缺少逐后缀的原生指纹、加载器、生命周期和实机记录；把它们直接加入自动启动会把未完成的适配隐藏成支持，无法满足“不要最后才失败”的要求。
+Đợt này không mở rộng `carrier_policy.MODELS` hay `CARRIERS`. 19 ứng viên radio bổ sung thiếu dấu vân tay gốc theo từng hậu tố, bộ nạp, vòng đời và hồ sơ máy thật; đưa thẳng chúng vào khởi động tự động sẽ che giấu phần tương thích chưa xong thành đã hỗ trợ, không đáp ứng được yêu cầu "đừng để thất bại ở phút cuối".
 
-## 5. 进一步增加适配的实现步骤
+## 5. Các bước triển khai để tăng thêm tương thích
 
-### A. 先完成只读候选采集
+### A. Hoàn thành thu thập ứng viên chỉ-đọc trước
 
-每个新后缀只读获取：系统完整型号、监管型号（如可读）、Board_Type、BootROM hardware ID（有非写入读取路径才取）、完整 OS / radio 版本、六个原生文件 SHA、Root 方案与有效 UID、USIM/ISIM 类型、HPLMN、stock template ID/hash、LTE 能力与当前数据连接、旧服务归属和当前启动状态。
+Mỗi hậu tố mới chỉ thu thập ở chế độ chỉ-đọc: model hệ thống đầy đủ, model quản lý (nếu đọc được), Board_Type, hardware ID của BootROM (chỉ lấy khi có đường đọc không ghi), phiên bản OS / radio đầy đủ, SHA của sáu file gốc, phương án Root và UID hiệu lực, loại USIM/ISIM, HPLMN, ID/hash mẫu stock, khả năng LTE và kết nối dữ liệu hiện tại, chủ sở hữu dịch vụ cũ và trạng thái khởi động hiện tại.
 
-复用现有有界 PPS 读取与隐私过滤。频段位图保留原始值与解析版本，不能未经定义就把某个整数当成 Band 编号；缺失值标为未知，不填 0。报告不包含完整 IMSI/IMEI/ICCID、私钥、认证材料或短信内容。先补充未知 Board_Type 的有界观察能力，再维护已核对映射；不能因为名称未入白名单就丢掉所有研究信息。
+Tái dùng khả năng đọc PPS có giới hạn và lọc riêng tư hiện có. Bitmap băng tần giữ nguyên giá trị gốc và phiên bản phân tích, không được coi một số nguyên nào đó là số Band khi chưa có định nghĩa; giá trị thiếu đánh dấu là chưa biết, không điền 0. Báo cáo không chứa IMSI/IMEI/ICCID đầy đủ, khóa riêng, tài liệu xác thực hay nội dung tin nhắn. Bổ sung trước khả năng quan sát có giới hạn cho Board_Type chưa biết, rồi mới duy trì ánh xạ đã đối chiếu; không được vì tên chưa nằm trong danh sách cho phép mà vứt bỏ toàn bộ thông tin nghiên cứu.
 
-输出：每个后缀一份可复核证据记录，明确“资料证据”“用户报告”“离线验证”“本项目实机验收”，带工具版本、候选提交和日期。
+Đầu ra: mỗi hậu tố một hồ sơ bằng chứng có thể kiểm chứng lại, nêu rõ "bằng chứng tài liệu", "báo cáo người dùng", "xác minh ngoại tuyến", "nghiệm thu trên máy thật của dự án này", kèm phiên bản công cụ, commit ứng viên và ngày tháng.
 
-### B. 镜像与 Root 逐项闭合
+### B. Đóng từng mục image và Root
 
-文件：`materials/sources.json`、`materials/stock-partitions.json`、`materials/macos-root-tools.json`、`tools/root_images.py`、`tools/macos_root.py`、`tools/root_flash.py`。
+File: `materials/sources.json`, `materials/stock-partitions.json`, `materials/macos-root-tools.json`, `tools/root_images.py`, `tools/macos_root.py`, `tools/root_flash.py`.
 
-- 验证原始容器的设备目标、OS 与 radio 版本，并交叉核对实际硬件 ID；家族共享内容可以去重存储，验收项不能合并。
-- 每个后缀保留 stock 恢复、Root 构建、OS 写入、radio 写入、开机读回、新密钥有效 Root 的独立状态。
-- 不复制他人的密钥；AppWorld 触发条件明确展示。加载器必须匹配实际 ID 并完整校验。
-- 保留当前严格刷写结果分类；退出码 0、最后一行成功或上游笼统“忽略错误”均不能代替完整写入证据。
-- Root 是独立目标：能 Root 但不能在所选网络 VoLTE 的型号，也应在最前面明确告知。
+- Xác minh mục tiêu thiết bị, phiên bản OS và radio của container gốc, đối chiếu chéo với hardware ID thực tế; nội dung dùng chung theo dòng máy có thể lưu trữ khử trùng lặp, nhưng mục nghiệm thu không được gộp.
+- Mỗi hậu tố giữ trạng thái độc lập cho khôi phục stock, xây dựng Root, ghi OS, ghi radio, đọc lại sau khi khởi động, Root hiệu lực với khóa mới.
+- Không sao chép khóa của người khác; điều kiện kích hoạt AppWorld hiển thị rõ ràng. Bộ nạp phải khớp ID thực tế và được kiểm tra đầy đủ.
+- Giữ nguyên phân loại kết quả flash nghiêm ngặt hiện tại; mã thoát 0, dòng cuối thành công hay câu "bỏ qua lỗi" chung chung của upstream đều không thay thế được bằng chứng ghi đầy đủ.
+- Root là mục tiêu độc lập: model nào Root được nhưng không gọi VoLTE được trên mạng đã chọn cũng phải nói rõ ngay từ đầu.
 
-### C. 引擎复用与新型号适配
+### C. Tái dùng engine và tương thích model mới
 
-文件：`device/device_info.py`、`device/carrier_policy.py`、`device/unified_service.py`、`device/unified_dca.py`、`device/unified_migrate.py`。
+File: `device/device_info.py`, `device/carrier_policy.py`, `device/unified_service.py`, `device/unified_dca.py`, `device/unified_migrate.py`.
 
-- 身份、原生文件及已研究状态完全一致的后缀，优先复用现有引擎，增加精确 variant/board 记录；差异必须成为独立分支。
-- `unified_migrate.BASES` 只有三个旧安装目录。新机型无旧安装时应明确走干净安装；发现其他工具时返回冲突说明，不能因字典缺项崩溃，也不能猜测删除 `/var/addons/volte`。
-- Q10 / Classic / Passport 与运营商的 DCA、语音策略、提供器寿命需要单独核对。Passport 的提供器保留至正常重启策略不能被一个“实验试用”开关绕过。
-- 初始实机试用不启用自动启动；完成启动、停止、恢复和正常重启后才升级能力等级。旧手动实验入口和统一自动服务应在文案与能力记录中区分。
-- 新增任何手机载荷文件都需升级 `PAYLOAD_FILES`、包清单和更新协议。现有更新只允许固定文件集合，不应为了兼容旧包放松任意文件覆盖。测试 r14 → 候选、每个更新中断点、继续处理和恢复。
+- Hậu tố nào có danh tính, file gốc và trạng thái đã nghiên cứu hoàn toàn giống nhau thì ưu tiên tái dùng engine hiện có, bổ sung hồ sơ variant/board chính xác; khác biệt phải trở thành nhánh độc lập.
+- `unified_migrate.BASES` chỉ có ba thư mục cài đặt cũ. Máy mới không có bản cài cũ thì phải nêu rõ là đi theo đường cài sạch; khi phát hiện công cụ khác thì trả về giải thích xung đột, không được sập vì thiếu mục trong từ điển, cũng không được đoán rồi xóa `/var/addons/volte`.
+- DCA, chính sách thoại, tuổi thọ provider của Q10 / Classic / Passport với từng nhà mạng cần đối chiếu riêng. Chính sách giữ provider của Passport tới khi khởi động lại bình thường không được một công tắc "thử nghiệm" nào lách qua.
+- Lần thử nghiệm trên máy thật ban đầu không bật tự khởi động; chỉ sau khi hoàn thành khởi động, dừng, khôi phục và khởi động lại bình thường mới nâng cấp bậc năng lực. Lối vào thử nghiệm thủ công cũ và dịch vụ tự động thống nhất cần phân biệt trong văn bản và hồ sơ năng lực.
+- Bất kỳ file payload mới nào trên điện thoại cũng cần nâng cấp `PAYLOAD_FILES`, danh sách gói và giao thức cập nhật. Bản cập nhật hiện tại chỉ cho phép tập file cố định, không được nới lỏng việc ghi đè file tùy ý chỉ để tương thích gói cũ. Kiểm tra r14 → ứng viên, từng điểm ngắt của cập nhật, xử lý tiếp và khôi phục.
 
-### D. 运营商和短信
+### D. Nhà mạng và tin nhắn
 
-- 先完成当前三个 PLMN，再逐项扩展已有模板的 02/07/09/03；每个实际卡类型单独记账。ISIM 是独立认证路径，不能简单取消拒绝条件。
-- 将入网失败、LTE 频段/覆盖不足、数据 APN 未建立、IMS 认证失败、通话失败、SMS ACK 关联失败分开呈现。
-- IMS 200 OK 只证明注册；至少还需呼入、呼出、双向声音、通话保持 LTE、挂断、正常重启及短信验收。
-- 短短信、分段长短信、两条内容完全相同但独立发送的短信要分别验证；不能用内容去重掩盖重复投递。
+- Hoàn thành ba PLMN hiện tại trước, rồi mở rộng từng mục 02/07/09/03 của mẫu đã có; mỗi loại thẻ thực tế ghi sổ riêng. ISIM là đường xác thực độc lập, không được bỏ đơn giản điều kiện từ chối.
+- Trình bày riêng các lỗi: lỗi vào mạng, băng tần LTE / vùng phủ không đủ, APN dữ liệu chưa thiết lập, xác thực IMS thất bại, cuộc gọi thất bại, lỗi liên kết SMS ACK.
+- IMS 200 OK chỉ chứng minh đã đăng ký; còn cần ít nhất gọi đến, gọi đi, âm thanh hai chiều, cuộc gọi giữ trên LTE, cúp máy, khởi động lại bình thường và nghiệm thu tin nhắn.
+- Tin nhắn ngắn, tin nhắn dài chia đoạn, hai tin nhắn có nội dung hoàn toàn giống nhau nhưng gửi độc lập phải được xác minh riêng; không được dùng khử trùng lặp theo nội dung để che giấu việc gửi trùng.
 
-### E. 产品说明与发行一致性
+### E. Tài liệu sản phẩm và tính nhất quán của bản phát hành
 
-让前置目录、自动策略和验收记录有一致性测试，生成支持表和发行说明。历史 `COMPATIBILITY.md`、`AUTO-CARRIERS.md`、`ISSUES.md` 的旧范围应标出时间和旧入口，不能继续作为当前统一服务的总说明。官网和包内帮助必须使用相同的发布快照；源码修复不等于已下载用户的 r14 自动更新。
+Để thư mục tiền điều kiện, chính sách tự động và hồ sơ nghiệm thu có kiểm tra nhất quán, tạo bảng hỗ trợ và ghi chú phát hành. Phạm vi cũ trong `COMPATIBILITY.md`, `AUTO-CARRIERS.md`, `ISSUES.md` lịch sử cần ghi rõ thời gian và lối vào cũ, không tiếp tục dùng làm bản giải thích tổng thể cho dịch vụ thống nhất hiện tại. Trang web chính thức và trợ giúp trong gói phải dùng cùng ảnh chụp phát hành; sửa mã nguồn không đồng nghĩa với việc người dùng đã tải r14 được tự động cập nhật.
 
-## 6. 实施优先级与完成条件
+## 6. Thứ tự ưu tiên triển khai và điều kiện hoàn thành
 
-| 阶段 | 工作 | 完成条件 |
+| Giai đoạn | Công việc | Điều kiện hoàn thành |
 |---|---|---|
-| P0 | 本次前置说明、下载/刷写入口拦截、SIM 安装资格修正、截图向导修复 | 当前三后缀不退化；其他后缀在准备前得到可读结论；单测和打包检查通过 |
-| P1 | 优先采集图 3 的 SQC100-3，以及已有反馈的 SQC100-4 | 真实身份、原生文件、LTE 入网、旧安装状态、加载器缺口可判定；SQC100-4 优先联通/电信 |
-| P2 | SQC100-1/-5、SQW100-1/-3 复用候选 | 在指纹一致前提下逐个完成受控手动验证，再逐个启用自动服务 |
-| P3 | SQN100-1/-5 的电信 B5 场景 | 当地实际 LTE B5、SIM 与原生引擎都通过；不宣传三网 |
-| P4 | SQN100-2/-4、SQW100-2 | 前两者保留独立 Root/其他地区说明；后者先核实身份，未核实不刷写 |
+| P0 | Giải thích tiền điều kiện đợt này, chặn lối vào tải xuống/flash, sửa tư cách cài đặt SIM, sửa hướng dẫn ảnh chụp màn hình | Ba hậu tố hiện tại không thoái lui; các hậu tố khác nhận được kết luận đọc được trước khi chuẩn bị; unit test và kiểm tra đóng gói đạt |
+| P1 | Ưu tiên thu thập SQC100-3 trong Hình 3, và SQC100-4 đã có phản hồi | Danh tính thật, file gốc, vào mạng LTE, trạng thái cài đặt cũ, khoảng trống bộ nạp đều phán đoán được; SQC100-4 ưu tiên Unicom/Telecom |
+| P2 | Ứng viên tái dùng SQC100-1/-5, SQW100-1/-3 | Với tiền đề dấu vân tay nhất quán, hoàn thành từng cái bằng xác minh thủ công có kiểm soát, rồi bật từng cái cho dịch vụ tự động |
+| P3 | Kịch bản Telecom B5 của SQN100-1/-5 | LTE B5 thực tế tại địa phương, SIM và engine gốc đều đạt; không quảng cáo ba mạng |
+| P4 | SQN100-2/-4, SQW100-2 | Hai cái đầu giữ giải thích Root độc lập / khu vực khác; cái sau xác minh danh tính trước, chưa xác minh thì không flash |
 
-不要用排期代替验收。代码可先完成，何时宣布新后缀支持取决于相应设备和 SIM 的证据，而不是“同一家族应该差不多”。
+Đừng dùng lịch trình thay cho nghiệm thu. Mã có thể hoàn thành trước, thời điểm công bố hỗ trợ hậu tố mới phụ thuộc vào bằng chứng từ thiết bị và SIM tương ứng, chứ không phải "cùng dòng máy thì chắc cũng tương tự".
 
-验收矩阵：
+Ma trận nghiệm thu:
 
-- 离线：14 个条目 × 3 个运营商都有明确结果；未知型号、错主板、未知/错误 OS、ISIM、缺失 SIM、未知 MNC、篡改原生文件、模板缺失、两个 USB 手机分别停止在对应阶段。
-- Root：如果宣传 13 个已确认后缀在 Windows x64、Mac ARM64、Mac Intel 都能首刷，应补齐 39 格真实首刷证据。少量代表机测试只能证明对应格，不能声称交叉组合全部通过。
-- 语音/SMS：28 个射频候选逐格验收；11 格无交集标“不适用”，SQW100-2 的 3 格标“身份待核实”，不得计成通过或失败修复。
-- 换卡：每台支持多运营商的设备覆盖所有适用的有向换卡路径、正常重启、待机来电、关闭/开启服务；断连、异常退出、备份校验失败和未知更新状态验证可恢复。
-- 稳定性：建议双向通话各至少 2 分钟，正常重启至少 3 次，至少 24 小时观察；这是新验收目标，不是既有 r14 已完成的结果。
-- 平台：实际 EXE / DMG、干净用户目录、无外部 Python、中文路径、代理下载、离线导入、低磁盘空间、系统缩放、Intel 与 ARM64 原生运行分别记账。
+- Ngoại tuyến: 14 mục × 3 nhà mạng đều có kết quả rõ ràng; model chưa biết, bo mạch chủ sai, OS chưa biết/sai, ISIM, thiếu SIM, MNC chưa biết, file gốc bị sửa, thiếu mẫu, hai điện thoại USB đều dừng ở giai đoạn tương ứng.
+- Root: nếu quảng cáo 13 hậu tố đã xác nhận đều flash lần đầu được trên Windows x64, Mac ARM64, Mac Intel thì cần bổ sung 39 ô bằng chứng flash lần đầu thật. Kiểm tra trên số ít máy đại diện chỉ chứng minh được ô tương ứng, không được khẳng định mọi tổ hợp chéo đều đạt.
+- Thoại/SMS: 28 ứng viên radio nghiệm thu từng ô; 11 ô không giao nhau ghi "không áp dụng", 3 ô của SQW100-2 ghi "danh tính chờ xác minh", không được tính thành đạt hay tính thành lỗi đã sửa.
+- Đổi thẻ: mỗi thiết bị hỗ trợ nhiều nhà mạng bao phủ mọi đường đổi thẻ có hướng áp dụng, khởi động lại bình thường, cuộc gọi đến khi chờ, tắt/bật dịch vụ; mất kết nối, thoát bất thường, lỗi kiểm tra sao lưu và trạng thái cập nhật chưa biết đều xác minh được khả năng khôi phục.
+- Độ ổn định: nên gọi hai chiều mỗi chiều ít nhất 2 phút, khởi động lại bình thường ít nhất 3 lần, quan sát ít nhất 24 giờ; đây là mục tiêu nghiệm thu mới, không phải kết quả r14 hiện có đã hoàn thành.
+- Nền tảng: EXE / DMG thực tế, thư mục người dùng sạch, không có Python bên ngoài, đường dẫn tiếng Trung, tải qua proxy, nhập ngoại tuyến, dung lượng đĩa thấp, tỉ lệ hệ thống, chạy gốc trên Intel và ARM64 đều ghi sổ riêng.
 
-现有 r14 的历史证据是 9 个语音/换卡/显示组合；本轮新 SMS 证据只有 SQC100-2/联通与 SQW100-4/移动。短通话约 7–10 秒、短信尾部至少观察 180 秒，不能直接当成上述新稳定性目标。证据见 [unified-carrier-acceptance.json](../materials/unified-carrier-acceptance.json)、[sms-device-validation-2026-11-01.json](../materials/sms-device-validation-2026-11-01.json)、[Root 验证记录](../materials/root-workflow-validation-2026-11-01.json)的 follow_up_acceptance。
+Bằng chứng lịch sử của r14 hiện có là 9 tổ hợp thoại/đổi thẻ/hiển thị; bằng chứng SMS mới trong đợt này chỉ có SQC100-2/Unicom và SQW100-4/Mobile. Cuộc gọi ngắn khoảng 7–10 giây, phần cuối tin nhắn quan sát ít nhất 180 giây, không được coi trực tiếp là mục tiêu ổn định mới nêu trên. Bằng chứng xem [unified-carrier-acceptance.json](../materials/unified-carrier-acceptance.json), [sms-device-validation-2026-11-01.json](../materials/sms-device-validation-2026-11-01.json), mục follow_up_acceptance của [Hồ sơ xác minh Root](../materials/root-workflow-validation-2026-11-01.json).
 
-## 7. 四张图片分别需要确认的问题
+## 7. Bốn hình ảnh, mỗi hình cần xác nhận vấn đề gì
 
-以下问题可分别转给对应用户，不需要先重刷或重装。
+Các câu hỏi dưới đây có thể chuyển riêng cho từng người dùng tương ứng, không cần flash hay cài lại trước.
 
-**图 1：卡在联机流程。** 电脑系统、程序完整文件名、手机完整型号与 OS、是否已有 Root；具体停在哪个步骤，重新检测后的错误文字和 USB/SSH/Root 各项状态。仅聊天截图不能定位驱动、网络、授权或型号识别哪层失败。
+**Hình 1: Kẹt ở quy trình liên kết.** Hệ thống máy tính, tên file đầy đủ của chương trình, model đầy đủ và OS của điện thoại, đã Root hay chưa; cụ thể dừng ở bước nào, chữ lỗi sau khi phát hiện lại và trạng thái USB/SSH/Root từng mục. Chỉ ảnh chụp màn hình trò chuyện không thể xác định được tầng nào trong driver, mạng, ủy quyền hay nhận dạng model đã lỗi.
 
-**图 2：手机终端安装目录报错。** volte.zip 与教程来源、Root 版本、终端名称、当时是否有有效 Root；压缩包实际路径，以及 `/var/addons` 和 `/var/addons/volte` 的存在/权限状态。命令未找到本身不能证明未 Root。错误后打印成功不能作为成功依据；本项目目录是 `/var/addons/bb10-unified-volte`，不可混同。只读信息优先，暂不重跑安装器。
+**Hình 2: Lỗi thư mục cài đặt trong terminal điện thoại.** Nguồn của volte.zip và hướng dẫn, phiên bản Root, tên terminal, lúc đó có Root hiệu lực hay không; đường dẫn thực tế của gói nén, cùng trạng thái tồn tại/quyền của `/var/addons` và `/var/addons/volte`. Bản thân lỗi "không tìm thấy lệnh" không chứng minh chưa Root. In ra thành công sau lỗi không được coi là bằng chứng thành công; thư mục của dự án này là `/var/addons/bb10-unified-volte`, không được nhầm lẫn. Ưu tiên thông tin chỉ-đọc, tạm thời không chạy lại trình cài đặt.
 
-**图 3：SQC100-3 型号核对失败。** 确认完整后缀和 OS、镜像是否先离线准备、当时是否只连一台手机、重新检测能否读出型号；另确认计划使用的运营商和 Root 前实际 LTE 数据情况。即使修好型号检测，r14 仍没有该后缀的自动 VoLTE；新的前置说明已覆盖这一点。
+**Hình 3: Đối chiếu model SQC100-3 thất bại.** Xác nhận hậu tố đầy đủ và OS, image đã chuẩn bị ngoại tuyến trước hay chưa, lúc đó chỉ kết nối một điện thoại hay không, phát hiện lại có đọc được model không; xác nhận thêm nhà mạng dự định dùng và tình hình dữ liệu LTE thực tế trước khi Root. Ngay cả khi sửa xong việc phát hiện model, r14 vẫn không có VoLTE tự động cho hậu tố này; phần giải thích tiền điều kiện mới đã bao phủ điểm này.
 
-**图 4：Passport 导入成功但按钮灰色。** 完整 SQW100 后缀、程序版本、是否仅导入原版固件而未构建个人镜像、当前 Root/SSH 状态；明确“导入 → 构建 → 核对连接与版本 → 确认清空 → 分阶段刷写”的哪一环未完成。固件文件名里的 1-2-3-4 不能替代真实型号。
+**Hình 4: Passport nhập thành công nhưng nút xám.** Hậu tố SQW100 đầy đủ, phiên bản chương trình, có phải chỉ nhập firmware gốc mà chưa xây dựng image cá nhân hay không, trạng thái Root/SSH hiện tại; xác định rõ khâu nào chưa xong trong "nhập → xây dựng → đối chiếu kết nối và phiên bản → xác nhận xóa dữ liệu → flash theo từng giai đoạn". Dãy 1-2-3-4 trong tên file firmware không thay thế được model thật.
 
-## 8. 合并与回退
+## 8. Hợp nhất và quay lui
 
-本分支基于 r14，保留截图修复提交 `7788443`。新增前置支持工作只修改桌面流程、只读 probe 返回与首次安装前资格检查；不新增原生补丁、不更改支持白名单、不触碰用户手机。
+Nhánh này dựa trên r14, giữ commit sửa ảnh chụp màn hình `7788443`. Công việc hỗ trợ tiền điều kiện mới chỉ sửa quy trình desktop, kết quả trả về của probe chỉ-đọc và kiểm tra tư cách trước lần cài đầu tiên; không thêm bản vá gốc, không thay đổi danh sách cho phép hỗ trợ, không chạm vào điện thoại của người dùng.
 
-发布前比较最终冻结源码与 EXE / DMG 内模块和材料清单。更新候选已登记 r14 手机载荷指纹，继续沿用固定更新集合与备份；不得复制整个研究目录到发行包。原始固件和私钥不进 Git。回退桌面时保留用户镜像、连接和升级记录；已经写入的手机载荷按既有停用、正常重启、备份核对流程处理，不能用桌面回退替代手机恢复。
+Trước khi phát hành, so sánh mã nguồn đóng băng cuối cùng với các module và danh sách tài liệu bên trong EXE / DMG. Ứng viên cập nhật đã đăng ký dấu vân tay payload của điện thoại r14, tiếp tục dùng tập cập nhật cố định và sao lưu; không được sao chép toàn bộ thư mục nghiên cứu vào gói phát hành. Firmware gốc và khóa riêng không đưa vào Git. Khi quay lui desktop thì giữ image, kết nối và hồ sơ nâng cấp của người dùng; payload đã ghi trên điện thoại xử lý theo quy trình dừng, khởi động lại bình thường, đối chiếu sao lưu hiện có, không được dùng việc quay lui desktop thay cho khôi phục điện thoại.
 
-## 9. 与原生手机版的关系及本轮取舍
+## 9. Mối quan hệ với bản mobile gốc và những đánh đổi trong đợt này
 
-2026-11-02 用户确认暂时没有新增后缀的真机可配合，要求先尽可能完成准备。本轮随后只读查看了“确认项目能否在 BB10 独立运行”会话的方案、`feat/native-mobile-20261102` 分支工作区和正在编写的代码。它基于同一 r14，正在实现 Cascades 原生应用、本机引导、共享安装事务/备份回执及只读适配报告；**尚在实施中，不是已通过验收的手机发行版**。没有修改该工作区或操作它正在使用的手机。
+Ngày 2026-11-02 người dùng xác nhận tạm thời chưa có máy thật của hậu tố mới để phối hợp, yêu cầu hoàn thành phần chuẩn bị càng nhiều càng tốt trước. Sau đó đợt này chỉ xem ở chế độ chỉ-đọc phương án của phiên "xác nhận dự án có chạy độc lập được trên BB10 hay không", vùng làm việc của nhánh `feat/native-mobile-20261102` và mã đang được viết. Nó dựa trên cùng r14, đang triển khai ứng dụng gốc Cascades, hướng dẫn ngay trên máy, giao dịch cài đặt / biên nhận sao lưu dùng chung và báo cáo tương thích chỉ-đọc; **vẫn đang triển khai, chưa phải bản phát hành điện thoại đã qua nghiệm thu**. Không sửa vùng làm việc đó hay thao tác trên điện thoại mà nó đang dùng.
 
-手机版值得做，也不替代硬件适配。它减少已 Root 用户的电脑/USB/SSH 依赖，改变安装和管理入口；频段、SIM、系统原生文件、IMS 及提供器生命周期仍来自同一部手机。未 Root 用户的首次刷写、系统无法启动时的恢复仍需要桌面工具。
+Bản mobile đáng làm, nhưng không thay thế việc tương thích phần cứng. Nó giảm sự phụ thuộc vào máy tính/USB/SSH của người dùng đã Root, thay đổi lối vào cài đặt và quản lý; băng tần, SIM, file gốc của hệ thống, IMS và vòng đời provider vẫn đến từ cùng một chiếc điện thoại. Người dùng chưa Root khi flash lần đầu, khôi phục khi hệ thống không khởi động được vẫn cần công cụ desktop.
 
-| 工作 | 手机版完成后的价值 | 当前分工 |
+| Công việc | Giá trị sau khi bản mobile xong | Phân công hiện tại |
 |---|---|---|
-| 完整后缀、射频与运营商候选矩阵 | 两端都必须在开通前说明 | 本分支完成资料与前置目录，手机版复用 |
-| 原生映像、SIM、OS、主板和恢复检查 | 两端共用，不能因手机安装而略过 | 本分支修正现有 probe/安装前检查；与手机事务一起合并 |
-| 首次 Root、固件/加载器校验 | 原厂用户和救援仍需要 | 保留桌面修复与材料证据，逐后缀补实机验收 |
-| 已 Root 用户连接电脑后安装/更新 | 手机可减少这条路径的使用 | 维持兼容与必要修复，不重复开发手机管理功能 |
-| 本机安装、升级、互斥、备份、恢复和导出 | 手机专属入口但共享底层 | 由手机版分支实现，本分支不复制一套 |
-| 新后缀只读采集与手动实验入口 | 便于后续寻找测试者 | 复用手机版正在实现的报告；现有旧手动入口的条件不等于自动支持 |
+| Ma trận ứng viên đầy đủ theo hậu tố, radio và nhà mạng | Cả hai đầu đều phải giải thích trước khi bật | Nhánh này hoàn thành tài liệu và thư mục tiền điều kiện, bản mobile tái dùng |
+| Kiểm tra image gốc, SIM, OS, bo mạch chủ và khôi phục | Hai đầu dùng chung, không được bỏ qua vì cài trên điện thoại | Nhánh này sửa probe / kiểm tra trước cài hiện có; hợp nhất cùng giao dịch của bản mobile |
+| Flash lần đầu Root, kiểm tra firmware/bộ nạp | Người dùng gốc và cứu hộ vẫn cần | Giữ bản sửa desktop và bằng chứng tài liệu, bổ sung nghiệm thu máy thật theo từng hậu tố |
+| Cài đặt/cập nhật sau khi người dùng đã Root kết nối máy tính | Điện thoại có thể giảm việc dùng đường này | Duy trì tương thích và sửa chữa cần thiết, không phát triển trùng chức năng quản lý trên điện thoại |
+| Cài đặt, nâng cấp, loại trừ lẫn nhau, sao lưu, khôi phục và xuất ngay trên máy | Lối vào riêng của điện thoại nhưng dùng chung tầng dưới | Nhánh bản mobile triển khai, nhánh này không sao chép một bộ khác |
+| Thu thập chỉ-đọc hậu tố mới và lối vào thử nghiệm thủ công | Thuận tiện cho việc tìm người thử nghiệm sau này | Tái dùng báo cáo mà bản mobile đang triển khai; điều kiện của lối vào thủ công cũ không tương đương với hỗ trợ tự động |
 
-### 9.1 接入契约
+### 9.1 Hợp đồng tích hợp
 
-1. `materials/device-support.json` 是前端可共用的硬件资料，已有 14 个条目；`tools/device_support.py` 是桌面适配层，依赖桌面路径与翻译模块，**不要把该模块直接搬到 Python 3.2 手机环境**。手机端从其受信任包内读取同一 JSON，用 `device/carrier_policy.py` 决定实际安装资格，不能在 QML/C++ 另写宽松白名单。
-2. 前端分类为 `model_required`、`model_unconfirmed`、`radio_no_overlap`、`adaptation_pending`、`supported`。这里的 `supported` 仅表示型号和计划运营商已在自动策略范围内；Root、真实 SIM、原生散列、备份、事务及通话状态还需实际检查。计划选择的运营商不能覆盖真实 HPLMN。
-3. 手机 `probe()` 的新增拒绝结果保留 schema 1，并含 `scope_error`、`can_install=false`、`can_update=false`、`sim_supported=false`。当前拒绝路径没有检查已安装状态，`installed=false` 不能被用于展示“确认没有旧安装”或决定删除旧目录。应先显示阻断原因；手机版的独立报告再逐项只读采集。
-4. 首次安装必须同时通过 `can_install` 和 `sim_supported is True`；手机控制入口也要重新执行实际检查。已安装载荷的停用、恢复和可接受更新有独立条件，不能把 SIM 阻断错误地变成禁止恢复。
-5. 将同一 JSON 纳入手机版签名包的成员及哈希清单。在包回读测试中核对内容与桌面一致，复用 42 格矩阵断言（9 个当前自动组合、19 个待适配、11 个无国内已核对频段交集、3 个身份未知）。实验模式必须独立说明其条件，不能把它计入 9 个正式自动组合。
+1. `materials/device-support.json` là tài liệu phần cứng dùng chung được cho frontend, đã có 14 mục; `tools/device_support.py` là lớp tương thích desktop, phụ thuộc vào đường dẫn desktop và module dịch, **không được mang thẳng module này sang môi trường Python 3.2 trên điện thoại**. Phía điện thoại đọc cùng JSON từ gói đáng tin của nó, dùng `device/carrier_policy.py` để quyết định tư cách cài đặt thực tế, không được viết thêm danh sách cho phép lỏng lẻo trong QML/C++.
+2. Phân loại ở frontend là `model_required`, `model_unconfirmed`, `radio_no_overlap`, `adaptation_pending`, `supported`. `supported` ở đây chỉ có nghĩa model và nhà mạng dự định đã nằm trong phạm vi chính sách tự động; Root, SIM thật, hash gốc, sao lưu, giao dịch và trạng thái cuộc gọi vẫn cần kiểm tra thực tế. Nhà mạng dự định chọn không được phủ lên HPLMN thật.
+3. Kết quả từ chối mới của `probe()` trên điện thoại giữ schema 1, chứa `scope_error`, `can_install=false`, `can_update=false`, `sim_supported=false`. Đường từ chối hiện tại không kiểm tra trạng thái đã cài, `installed=false` không được dùng để hiển thị "đã xác nhận không có bản cài cũ" hay quyết định xóa thư mục cũ. Nên hiển thị lý do bị chặn trước; báo cáo độc lập của bản mobile sẽ thu thập từng mục ở chế độ chỉ-đọc.
+4. Lần cài đầu tiên phải đồng thời qua `can_install` và `sim_supported is True`; lối vào điều khiển trên điện thoại cũng phải chạy lại kiểm tra thực tế. Việc dừng, khôi phục payload đã cài và cập nhật chấp nhận được có điều kiện độc lập, không được biến lỗi chặn SIM thành cấm khôi phục.
+5. Đưa cùng JSON vào danh sách thành viên và hash của gói ký của bản mobile. Trong kiểm tra đọc lại gói, đối chiếu nội dung khớp với desktop, tái dùng bộ khẳng định ma trận 42 ô (9 tổ hợp tự động hiện tại, 19 tổ hợp chờ tương thích, 11 ô không có giao nhau băng tần trong nước đã đối chiếu, 3 ô danh tính chưa biết). Chế độ thử nghiệm phải giải thích riêng điều kiện của nó, không được tính vào 9 tổ hợp tự động chính thức.
 
-### 9.2 合并时必须保留的行为
+### 9.2 Hành vi phải giữ khi hợp nhất
 
-两个分支都修改 `device/unified_install.py`；手机版正在扩展备份回执、事务和中断恢复，不能用本分支整文件覆盖它。合并需按行为保留：型号/OS/原生文件的结构化拒绝、SIM 拒绝时取消安装资格、手机新增的锁与持久事务、旧备份兼容。`tools/auto_carrier.py` 之后也可能与手机桌面共存改造重叠，必须在最终版本重跑安装/更新和故障注入测试。
+Cả hai nhánh đều sửa `device/unified_install.py`; bản mobile đang mở rộng biên nhận sao lưu, giao dịch và khôi phục sau gián đoạn, không được dùng toàn bộ file của nhánh này ghi đè lên nó. Khi hợp nhất cần giữ theo hành vi: từ chối có cấu trúc theo model/OS/file gốc, hủy tư cách cài đặt khi SIM bị từ chối, khóa và giao dịch bền vững mới của điện thoại, tương thích sao lưu cũ. `tools/auto_carrier.py` sau này cũng có thể trùng với phần cải tạo dùng chung cho mobile và desktop, phải chạy lại kiểm tra cài đặt/cập nhật và tiêm lỗi trên phiên bản cuối cùng.
 
-`materials/unified-payload.json` 应在合并后的文件上重新生成，不能手工选择某个分支的旧哈希。已发布 r14 的精确载荷指纹可保留为迁移依据；本轮未发布的中间载荷不应为了方便更新而被宣称成正式版本。手机版协议升级对旧桌面的约束以最终共享协议为准，不能因本分支仍能测试 r14 而许诺旧 r14 可管理新手机版安装。
+`materials/unified-payload.json` cần tạo lại trên file đã hợp nhất, không được chọn tay hash cũ của một nhánh nào. Dấu vân tay payload chính xác của r14 đã phát hành có thể giữ làm căn cứ di chuyển; payload trung gian chưa phát hành trong đợt này không được tuyên bố thành phiên bản chính thức chỉ để tiện cập nhật. Ràng buộc của việc nâng cấp giao thức bản mobile đối với desktop cũ lấy giao thức dùng chung cuối cùng làm chuẩn, không được vì nhánh này vẫn kiểm tra được r14 mà hứa hẹn r14 cũ quản lý được bản cài mới của bản mobile.
 
-四张图片的收益也不同：图 1 的电脑连接步骤对已具备有效 Root/本机入口的用户可以被手机版省去；图 2 的本机引导报错需由新引导器根据权限、路径、真实安装结果解释；图 3 的 SQC100-3 兼容性限制两端都存在；图 4 的首次 Root 准备与刷写仍属于桌面流程。因此保留本轮前置检查和 Root 修复有直接价值。
+Lợi ích của bốn hình ảnh cũng khác nhau: bước kết nối máy tính trong Hình 1 có thể được bản mobile bỏ qua đối với người dùng đã có Root hiệu lực / lối vào trên máy; lỗi hướng dẫn trên máy trong Hình 2 cần bộ hướng dẫn mới giải thích theo quyền, đường dẫn, kết quả cài đặt thật; giới hạn tương thích SQC100-3 trong Hình 3 tồn tại ở cả hai đầu; việc chuẩn bị Root lần đầu và flash trong Hình 4 vẫn thuộc quy trình desktop. Vì vậy việc giữ bước kiểm tra tiền điều kiện và bản sửa Root trong đợt này có giá trị trực tiếp.
 
-### 9.3 无新增真机时的完成边界
+### 9.3 Ranh giới hoàn thành khi không có máy thật mới
 
-现在可以完成资料核实、材料内容/指纹审计、42 格前置处理、安装前拒绝、错误解释、模拟回归和合并说明。本轮已完成这些工作。新后缀的实际板型、BootROM ID、权限入口、双向声音/SMS、原生停止恢复与重启行为需要真实设备补证；当前没有这些输入，不能编造映射、取消散列校验或把未验证项标成成功。
+Hiện tại có thể hoàn thành xác minh tài liệu, kiểm toán nội dung/dấu vân tay tài liệu, xử lý tiền điều kiện 42 ô, từ chối trước khi cài, giải thích lỗi, hồi quy mô phỏng và giải thích hợp nhất. Đợt này đã hoàn thành các công việc đó. Dạng bo mạch thực tế, ID BootROM, lối vào quyền, âm thanh hai chiều/SMS, hành vi dừng/khôi phục gốc và khởi động lại của hậu tố mới cần thiết bị thật bổ sung chứng cứ; hiện không có các đầu vào này, không được bịa ánh xạ, bỏ kiểm tra hash hay gắn nhãn thành công cho mục chưa xác minh.
 
-后续测试者先用手机版的独立只读适配报告或同契约桌面报告采集，不要求先清空重刷。建议先找 SQC100-3、SQC100-4（联通/电信）、SQW100-1/-3，再按第 6 节逐格推进。这样新增实机到位时只补对应差异和验收，不必重新设计两端界面。
+Người thử nghiệm tiếp theo dùng báo cáo tương thích chỉ-đọc độc lập của bản mobile hoặc báo cáo desktop cùng hợp đồng để thu thập trước, không yêu cầu xóa và flash lại trước. Nên tìm SQC100-3, SQC100-4 (Unicom/Telecom), SQW100-1/-3 trước, rồi đi từng ô theo Mục 6. Như vậy khi máy thật mới đến, chỉ cần bổ sung phần khác biệt và nghiệm thu tương ứng, không phải thiết kế lại giao diện hai đầu.
 
-## 10. 前置修复阶段的离线验证（试测入口之前）
+## 10. Xác minh ngoại tuyến giai đoạn sửa tiền điều kiện (trước lối vào thử nghiệm)
 
-最终候选在 Windows / Python 3.14.9 上运行 643 项测试：641 通过、2 跳过、0 失败、0 错误，耗时 55.366 秒。跳过项分别要求 Windows 当前环境不可用的符号链接创建能力和原生 POSIX 终端；不计为通过。
+Ứng viên cuối cùng chạy 643 test trên Windows / Python 3.14.9: 641 đạt, 2 bỏ qua, 0 lỗi, 0 thất bại, tốn 55.366 giây. Các mục bỏ qua lần lượt yêu cầu khả năng tạo symbolic link mà môi trường Windows hiện tại không có và terminal POSIX gốc; không tính là đạt.
 
-新增回归覆盖 42 格型号/运营商分类、冻结包资源独立加载、错误型号/OS/主板/原生散列在安装前拒绝、SIM 不支持时界面与安装器同步停止、重新检查恢复入口、Root 目的选择与准确型号约束。另对真实 Tk 窗口做了截图检查，确认支持说明在滚动区之外、SQC100-4/移动的原因可见且下载按钮置灰。没有连接或修改手机，这些结果不代表新后缀的硬件验收。
+Hồi quy mới bao phủ phân loại 42 ô model/nhà mạng, tải độc lập tài nguyên gói đã đóng băng, từ chối trước khi cài với model/OS/bo mạch chủ/hash gốc sai, dừng đồng bộ giao diện và trình cài khi SIM không hỗ trợ, khôi phục lối vào kiểm tra lại, lựa chọn mục đích Root và ràng buộc model chính xác. Ngoài ra đã kiểm tra ảnh chụp màn hình trên cửa sổ Tk thật, xác nhận phần giải thích hỗ trợ nằm ngoài vùng cuộn, lý do của SQC100-4/Mobile hiển thị được và nút tải xuống bị làm mờ. Không kết nối hay sửa điện thoại, các kết quả này không đại diện cho nghiệm thu phần cứng của hậu tố mới.
 
-Windows 与 Mac 构建脚本共用的资源集合已纳入 `materials/device-support.json`；Windows 打包后的模块检查也要求存在 `device_support`。此前置修复阶段没有构建或发布新的 EXE / DMG，最终合并发行包仍需按第 8 节核对实际字节和版本。
+Tập tài nguyên dùng chung của script build Windows và Mac đã đưa `materials/device-support.json` vào; kiểm tra module sau khi đóng gói Windows cũng yêu cầu có `device_support`. Giai đoạn sửa tiền điều kiện này không build hay phát hành EXE / DMG mới, gói phát hành hợp nhất cuối cùng vẫn cần đối chiếu byte và phiên bản thực tế theo Mục 8.
 
-## 11. 用户本地候选试测的后续实施
+## 11. Triển khai tiếp theo cho người dùng thử nghiệm ứng viên tại local
 
-用户随后授权尽可能提前实现有理论依据的候选，再由用户寻找当地测试者。已新增[本地试测流程](VARIANT-LOCAL-TRIALS.md)及中英文操作说明，复用现有手动引擎，未改动原生补丁或自动型号白名单。
+Sau đó người dùng ủy quyền triển khai sớm nhất có thể các ứng viên có cơ sở lý thuyết, rồi người dùng tìm người thử nghiệm tại địa phương. Đã thêm [quy trình thử nghiệm tại local](VARIANT-LOCAL-TRIALS.md) và hướng dẫn thao tác tiếng Trung và tiếng Anh, tái dùng engine thủ công hiện có, không sửa bản vá gốc hay danh sách cho phép model tự động.
 
-- 13 个 Q10/Classic 组合生成精确后缀、运营商绑定的手动配置；需要实机通过全部检查后再明确选择实验试用。
-- 6 个 SQW100-1/-3 组合生成只读检查配置；Passport 原生停止/恢复门槛仍阻断安装。
-- 型号、六个原生散列、真实 SIM 与网络状态在手机上重新核对，首次检查不自动同意试用。缺少或变更条件时停止，不把旧检查结果作为安装许可。
-- 试装与手动启动分开，配置禁止自启动及改变基带入网策略。停用恢复仍使用已有检查；未知恢复状态不能当成成功。
-- 未知板型仅以经过字符与长度校验的观察值进入报告，不能作为新增授权映射。提供 42 格范围表、19 份配置及空白结果表。
-- 初始预览包以独立 `preview_id` 标识；r15 将入口放入“更多”菜单，不默认开启试测，不扩大自动白名单。源码和实际构建包的检查结果随发布材料保存。
+- 13 tổ hợp Q10/Classic tạo cấu hình thủ công gắn chính xác theo hậu tố và nhà mạng; cần máy thật qua toàn bộ kiểm tra rồi mới chọn rõ việc thử nghiệm.
+- 6 tổ hợp SQW100-1/-3 tạo cấu hình kiểm tra chỉ-đọc; ngưỡng dừng/khôi phục gốc của Passport vẫn chặn cài đặt.
+- Model, sáu hash gốc, SIM thật và trạng thái mạng được đối chiếu lại trên điện thoại, lần kiểm tra đầu tiên không tự động đồng ý thử nghiệm. Khi thiếu hoặc thay đổi điều kiện thì dừng, không lấy kết quả kiểm tra cũ làm giấy phép cài đặt.
+- Thử cài và khởi động thủ công tách riêng, cấu hình cấm tự khởi động và thay đổi chính sách vào mạng của baseband. Dừng và khôi phục vẫn dùng kiểm tra hiện có; trạng thái khôi phục chưa biết không được coi là thành công.
+- Dạng bo mạch chưa biết chỉ đưa vào báo cáo dưới dạng giá trị quan sát đã qua kiểm tra ký tự và độ dài, không được dùng làm ánh xạ ủy quyền mới. Cung cấp bảng phạm vi 42 ô, 19 cấu hình và bảng kết quả trống.
+- Gói xem trước ban đầu được đánh dấu bằng `preview_id` độc lập; r15 đưa lối vào vào menu "thêm", không bật thử nghiệm mặc định, không mở rộng danh sách cho phép tự động. Kết quả kiểm tra của mã nguồn và gói build thực tế được lưu cùng tài liệu phát hành.
 
-手机界面可复用相同配置与设备端检查，接入要求见试测指南。当前源代码实现和模拟检查只能证明“具备条件时可进入受控试测”，不能证明新增设备已经能够通话。后续继续以每个后缀、每张 SIM 的真实报告和恢复结果决定是否升级为自动支持。
+Giao diện điện thoại có thể tái dùng cùng cấu hình và kiểm tra phía thiết bị, yêu cầu tích hợp xem hướng dẫn thử nghiệm. Cách triển khai mã nguồn và kiểm tra mô phỏng hiện tại chỉ chứng minh "khi đủ điều kiện thì có thể vào thử nghiệm có kiểm soát", không chứng minh thiết bị mới đã gọi được. Tiếp theo vẫn lấy báo cáo thật và kết quả khôi phục của từng hậu tố, từng SIM để quyết định có nâng lên hỗ trợ tự động hay không.

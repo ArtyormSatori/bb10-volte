@@ -1,51 +1,51 @@
-# SQC100-4 电信回传材料核对 · 2026-11-01
+# SQC100-4 Đối chiếu tài liệu gửi về của China Telecom · 2026-11-01
 
-本次仅离线读取 `Desktop.rar`，没有运行包内启动脚本、管理器或驱动，没有连接或修改反馈者手机。原始材料保留在私有取证目录，本文只记录技术事实。归档 SHA-256：`b7419c58456087825b6556d9f1a8267cf034ecd690913b9d0a58e327aff104ae`。
+Lần này chỉ đọc offline `Desktop.rar`, không chạy script khởi động, trình quản lý hay driver trong gói, không kết nối hay sửa điện thoại của người phản hồi. Tài liệu gốc giữ trong thư mục pháp chứng riêng tư, bài này chỉ ghi sự thật kỹ thuật. SHA-256 của bản lưu trữ: `b7419c58456087825b6556d9f1a8267cf034ecd690913b9d0a58e327aff104ae`.
 
-## 已确认的文件事实
+## Các sự thật về tập tin đã xác nhận
 
-压缩包含说明、采集记录、3 份运营商 XML 和 5 个 init 文件。与 2026-11-01 从[上游发布页](https://bb10.root.sx/blog/volte)下载的 `volte.zip` 比较，**8 个配置/启动文件与发行包对应项全部逐字节相同**，包括 `ims_manager` 和驱动。未发现这些回传文件中的自定义修改；这不证明手机从未有过其他修改，也不能确定这些文件来自手机当前目录还是电脑中的发行包。
+Nén chứa hướng dẫn, hồ sơ thu thập, 3 tập tin XML nhà mạng và 5 tập tin init. So với `volte.zip` tải từ [trang phát hành upstream](https://bb10.root.sx/blog/volte) ngày 2026-11-01, **8 tập tin cấu hình/khởi động đều giống từng byte với mục tương ứng trong gói phát hành**, gồm cả `ims_manager` và driver. Không phát hiện sửa tùy chỉnh trong các tập tin gửi về này; điều đó không chứng minh điện thoại chưa từng có sửa đổi khác, cũng không xác định được các tập tin này đến từ thư mục hiện tại của điện thoại hay từ gói phát hành trong máy tính.
 
-网页包 SHA-256：`7af0b51d3af48a0bebfff82b8d8d245f8a43f168fcde39ed0bd01c1fce9831b5`。逐文件哈希见 [机器可读比对记录](../materials/sqc1004-returned-evidence-2026-11-01.json)。归档中没有 446 配置、旧版成功状态快照、AI 实际命令记录或完整操作时间线。
+SHA-256 của gói trên trang web: `7af0b51d3af48a0bebfff82b8d8d245f8a43f168fcde39ed0bd01c1fce9831b5`. Hash từng tập tin xem [hồ sơ đối chiếu đọc được bằng máy](../materials/sqc1004-returned-evidence-2026-11-01.json). Bản lưu trữ không có cấu hình 446, ảnh chụp trạng thái thành công của bản cũ, hồ sơ lệnh thực tế của AI hay dòng thời gian thao tác đầy đủ.
 
-| 文件 | 普通 internet APN | IMS APN | XML 内 CarrierID |
+| Tập tin | APN internet thông thường | APN IMS | CarrierID trong XML |
 | --- | --- | --- | --- |
-| carrier-339-volte.xml | internet | ims | 255，和文件名编号不同 |
+| carrier-339-volte.xml | internet | ims | 255, khác số trong tên tập tin |
 | carrier-36-volte.xml | 3gnet / 3gwap | ims | 36 |
 | carrier-404-volte.xml | cmnet / cmwap | ims | 404 |
 
-三份文件共同包含 IMS 的 IPv4v6、PCO 获取 P-CSCF、请求信令承载、DisableDAD、ProtectRouting 等配置，IMS 的 AlwaysOn 均为 false。339 另含编解码、SIP 定时器和乌克兰 EPDG 配置。普通上网 APN 不同，不能因为 IMS 通话的转述结果相同，就把这些 APN 都当作适合电信上网。
+Ba tập tin đều chứa cấu hình IMS IPv4v6, lấy P-CSCF qua PCO, yêu cầu signalling bearer, DisableDAD, ProtectRouting, AlwaysOn của IMS đều là false. 339 còn có thêm cấu hình codec, SIP timer và EPDG Ukraine. APN lên mạng thông thường khác nhau, không thể vì kết quả thuật lại về cuộc gọi IMS giống nhau mà coi các APN này đều phù hợp để China Telecom lên mạng.
 
-## 反馈内容的更新
+## Cập nhật nội dung phản hồi
 
-最新说明修正了先前“自写 446 恢复”的解释：反馈者称网页包中的任一剩余 XML 都曾使电信 VoLTE 可用，普通上网 APN 随所选 XML 改变；普通短信收发异常，业务短信可能重复、延迟；拔插 SIM 后回到紧急状态，重启不能恢复，需要再次“刷 VoLTE 包”。这是反馈者的观察和归因，尚缺有效成功/失败快照与具体操作记录。
+Giải thích mới nhất sửa lại cách hiểu trước đây về "tự viết 446 để khôi phục": người phản hồi nói bất kỳ XML còn lại nào trong gói trên trang web cũng từng làm VoLTE China Telecom dùng được, APN lên mạng thông thường thay đổi theo XML đã chọn; SMS thông thường gửi/nhận bất thường, SMS nghiệp vụ có thể trùng, trễ; sau khi rút và cắm lại SIM thì về trạng thái khẩn cấp, khởi động lại không khôi phục, cần "flash lại gói VoLTE". Đây là quan sát và suy luận của người phản hồi, còn thiếu ảnh chụp thành công/thất bại có hiệu lực và hồ sơ thao tác cụ thể.
 
-因此，不能继续将“自定义 446 是成功原因”作为前提，也不能把“收到了验证码”记为短信验收通过。“刷包”究竟指重新安装 addon、手动启动还是重新刷系统，仍需澄清。
+Vì vậy, không tiếp tục lấy "446 tùy chỉnh là nguyên nhân thành công" làm tiền đề, cũng không ghi "đã nhận được mã xác minh" thành SMS nghiệm thu đạt. "Flash gói" rốt cuộc là cài lại addon, khởi động thủ công hay flash lại hệ thống, vẫn cần làm rõ.
 
-## 源码支持的排查方向
+## Hướng điều tra mà mã nguồn hỗ trợ
 
-对照上游固定提交 `8ac271b5b1170ae98c60dd248dc5c4485edf95f3`，返包二进制中的路径和配置字符串与以下机制相符。没有重建该二进制，源码对照不等于证明每个分支在此手机上执行过。
+Đối chiếu với commit cố định upstream `8ac271b5b1170ae98c60dd248dc5c4485edf95f3`, đường dẫn và chuỗi cấu hình trong nhị phân gửi về khớp với các cơ chế dưới đây. Không build lại nhị phân đó, đối chiếu mã nguồn không đồng nghĩa với việc chứng minh từng nhánh đã chạy trên máy này.
 
-- [XML 选择](https://github.com/bb10root/bb10-volte/blob/8ac271b5b1170ae98c60dd248dc5c4485edf95f3/src/ims_manager.c#L300)取目录里首个名称以 `carrier-` 开头且包含 `.xml` 的文件，不以当前 SIM 的 carrier ID 匹配；`.xml.disabled` 仍符合条件。只剩一个文件会影响选择，但不证明该文件全部配置正确。
-- [首次启用](https://github.com/bb10root/bb10-volte/blob/8ac271b5b1170ae98c60dd248dc5c4485edf95f3/src/ims_manager.c#L830)同时启用加密提供器、写 DCA/IR92/IMS 配置、修改 provisioning、选择 CDSC XML、写工程语音域并重启 IMS。共同的 IMS 配置和这整套初始化动作都是候选原因，不能用单个 XML 对比排除它们。
-- [重连](https://github.com/bb10root/bb10-volte/blob/8ac271b5b1170ae98c60dd248dc5c4485edf95f3/src/ims_manager.c#L520)主要停止 IMS、重写 provisioning 并重启 IMS，没有重做首次启用的完整步骤；重试耗尽后等待系统状态变化。需要用实际进程、配置路径与重连日志判断拔卡后的失败点，尚不能确定就是这个分支的问题。
-- [IMS 配置](https://github.com/bb10root/bb10-volte/blob/8ac271b5b1170ae98c60dd248dc5c4485edf95f3/src/ims_manager.c#L457)只声明 voice 服务并设置 SMS_Format=3GPP。这是短信排查差异，不足以证明补一个 sms 字段就能解决延迟、重复或发送失败。
+- [Chọn XML](https://github.com/bb10root/bb10-volte/blob/8ac271b5b1170ae98c60dd248dc5c4485edf95f3/src/ims_manager.c#L300) lấy tập tin đầu tiên trong thư mục có tên bắt đầu bằng `carrier-` và chứa `.xml`, không khớp theo carrier ID của SIM hiện tại; `.xml.disabled` vẫn thỏa điều kiện. Chỉ còn một tập tin sẽ ảnh hưởng lựa chọn, nhưng không chứng minh tập tin đó toàn bộ cấu hình đều đúng.
+- [Bật lần đầu](https://github.com/bb10root/bb10-volte/blob/8ac271b5b1170ae98c60dd248dc5c4485edf95f3/src/ims_manager.c#L830) đồng thời bật crypto provider, ghi cấu hình DCA/IR92/IMS, sửa provisioning, chọn CDSC XML, ghi engineering voice domain và khởi động lại IMS. Cấu hình IMS chung và toàn bộ chuỗi khởi tạo này đều là nguyên nhân ứng viên, không thể dùng so sánh một XML để loại trừ chúng.
+- [Kết nối lại](https://github.com/bb10root/bb10-volte/blob/8ac271b5b1170ae98c60dd248dc5c4485edf95f3/src/ims_manager.c#L520) chủ yếu dừng IMS, viết lại provisioning và khởi động lại IMS, không làm lại toàn bộ bước của lần bật đầu; sau khi thử lại cạn thì chờ thay đổi trạng thái hệ thống. Cần dùng tiến trình, đường dẫn cấu hình và nhật ký kết nối lại thực tế để xác định điểm lỗi sau khi rút SIM, hiện chưa thể khẳng định chính là nhánh này có vấn đề.
+- [Cấu hình IMS](https://github.com/bb10root/bb10-volte/blob/8ac271b5b1170ae98c60dd248dc5c4485edf95f3/src/ims_manager.c#L457) chỉ khai báo dịch vụ voice và đặt SMS_Format=3GPP. Đây là điểm khác biệt trong điều tra SMS, không đủ để chứng minh chỉ cần bổ sung một trường sms là giải quyết được trễ, trùng hay gửi thất bại.
 
-## 采集失败是独立问题
+## Thu thập thất bại là vấn đề độc lập
 
-`01-current-state.txt.txt` 主要是命令回显和错误，未取得可用的网络、APN、DCA、IMS 结果：
+`01-current-state.txt.txt` chủ yếu là tiếng vọng lệnh và lỗi, chưa lấy được kết quả dùng được về mạng, APN, DCA, IMS:
 
-1. `printf`、`id` 报不能执行/文件不存在。不能由此认定 Root 权限不足。
-2. `awk` 直接读 PPS 报 `Message too long`。QNX 的 PPS 要求一次读取缓冲区容纳整个对象，缓冲区太小会失败；[官方说明](https://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_pps/subscribe.html)及 [EMSGSIZE 修正记录](https://www.qnx.com/developers/docs/6.5.0SP1/momentics/release_notes/rel_6.5.0_SP1.html)支持这个解释。前版手册把普通文本文件上的 awk 验证当成了足够的兼容性检查，这是采集方案缺陷。
-3. 回显中出现转义丢失、额外 HTML 结束标签和异常换行。暂不能确定这些变化发生在执行前，还是整理/转发日志时；不能据此复原实际执行的每一个字符。
-4. 多个 addon/项目目录的 ls 输出为不存在，但归档又附有 init 文件。文件来源、采集时点和终端环境必须先对应，不能直接宣布当前安装位置或配置已被删除。
+1. `printf`, `id` báo không thể thực thi/tập tin không tồn tại. Không thể từ đó kết luận quyền Root không đủ.
+2. `awk` đọc trực tiếp PPS báo `Message too long`. PPS của QNX yêu cầu một lần đọc có bộ đệm chứa được toàn bộ đối tượng, bộ đệm quá nhỏ sẽ thất bại; [giải thích chính thức](https://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_pps/subscribe.html) và [hồ sơ sửa EMSGSIZE](https://www.qnx.com/developers/docs/6.5.0SP1/momentics/release_notes/rel_6.5.0_SP1.html) hỗ trợ cách giải thích này. Sổ tay bản trước coi việc kiểm tra awk trên tập tin văn bản thông thường là đủ cho kiểm tra tương thích, đó là khiếm khuyết của phương án thu thập.
+3. Trong tiếng vọng xuất hiện mất escape, thêm thẻ kết thúc HTML và ngắt dòng bất thường. Tạm thời chưa xác định được các thay đổi này xảy ra trước khi thực thi hay khi sắp xếp/chuyển tiếp nhật ký; không thể từ đó khôi phục từng ký tự thực tế đã chạy.
+4. Kết quả ls của nhiều thư mục addon/dự án là không tồn tại, nhưng bản lưu trữ lại kèm tập tin init. Nguồn tập tin, thời điểm thu thập và môi trường terminal phải đối chiếu trước, không thể tuyên bố thẳng vị trí cài đặt hay cấu hình hiện tại đã bị xóa.
 
-旧版长命令已撤下，改为[第二轮统一补充清单](SQC1004-FOLLOWUP-R2.md)：先验证读取工具，再用有界的大块读取把 PPS 送入管道筛选；不使用 printf/id，不执行安装包入口，不要求复现拔卡故障。仍需在反馈机验证，报错保留，不算通过。
+Lệnh dài bản cũ đã rút xuống, đổi sang [danh sách bổ sung thống nhất vòng hai](SQC1004-FOLLOWUP-R2.md): kiểm tra công cụ đọc trước, rồi dùng lần đọc khối lớn có giới hạn để đưa PPS vào pipeline lọc; không dùng printf/id, không chạy lối vào gói cài đặt, không yêu cầu tái hiện lỗi rút SIM. Vẫn cần kiểm chứng trên máy phản hồi, giữ lại lỗi, không tính là đạt.
 
-## 对“必须先有正确 APN 和 4G 才能安装”的回答
+## Trả lời cho "phải có APN đúng và 4G trước mới cài được"
 
-这不是所有配置写入方式的技术前提。当前通用安装入口要求可用数据网络，是该流程的准入条件；上游启用入口检查 LTE 类型、SIM 就绪、数据设置 ON 和通话空闲，并不要求普通 internet APN 已匹配或数据已连接。两者不能混为网络技术的必然条件。
+Đây không phải tiền đề kỹ thuật của mọi cách ghi cấu hình. Lối vào cài đặt chung hiện tại yêu cầu mạng dữ liệu khả dụng, đó là điều kiện cho phép của quy trình đó; lối vào bật của upstream kiểm tra loại LTE, SIM sẵn sàng, cài đặt dữ liệu ON và cuộc gọi nhàn rỗi, không yêu cầu APN internet thông thường đã khớp hay dữ liệu đã kết nối. Hai điều không thể lẫn thành điều kiện tất yếu của công nghệ mạng.
 
-如果某台手机需要初始化 IMS/语音策略才能恢复服务，就需要单独设计经过核验、备份和回滚的恢复流程；不能要求它先满足恢复后的成功状态。但这也不等于把当前失败状态显示为正常、把所有型号放行，或把其他运营商完整 XML 直接移植。安装/恢复准入与恢复后的上网、呼入呼出、短信、重启和 SIM 变化验收必须分别定义。
+Nếu một máy cần khởi tạo chính sách IMS/voice mới khôi phục được dịch vụ, cần thiết kế riêng quy trình khôi phục đã kiểm chứng, có sao lưu và rollback; không thể yêu cầu nó thỏa trước trạng thái thành công sau khi khôi phục. Nhưng điều đó cũng không đồng nghĩa với việc hiển thị trạng thái thất bại hiện tại thành bình thường, mở mọi model, hay chuyển trực tiếp XML đầy đủ của nhà mạng khác. Điều kiện cho phép cài đặt/khôi phục và nghiệm thu lên mạng, gọi đến/đi, SMS, khởi động lại và thay SIM sau khôi phục phải được định nghĩa riêng.
 
-本轮已确定上游包身份和共同配置，修正取证方法；**尚未确定现场恢复所需的最小改动，也未完成 SQC100-4 实机修复或验收**。不再要求重新提供已一致匹配的 8 个包内文件，待补内容集中在来源、实际操作、有效状态和日志。
+Vòng này đã xác định danh tính gói upstream và cấu hình chung, sửa phương pháp lấy chứng cứ; **chưa xác định thay đổi tối thiểu cần cho khôi phục tại hiện trường, cũng chưa hoàn tất sửa hay nghiệm thu trên máy thật SQC100-4**. Không yêu cầu gửi lại 8 tập tin trong gói đã khớp nhất quán, nội dung cần bổ sung tập trung vào nguồn, thao tác thực tế, trạng thái có hiệu lực và nhật ký.

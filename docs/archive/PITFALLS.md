@@ -1,64 +1,64 @@
-# 排查与踩坑独立归档
+# Lưu trữ riêng về khắc phục sự cố và các lỗi đã gặp
 
-这些内容用于理解证据和避免重复试错。正式操作顺序在 [安装指南](../INSTALL.md)。
+Các nội dung này dùng để hiểu bằng chứng và tránh lặp lại sai lầm. Thứ tự thao tác chính thức xem [Hướng dẫn cài đặt](../INSTALL.md).
 
-| 尝试 / 误判 | 现场结果 | 后续结论 |
+| Thử nghiệm / Phán đoán sai | Kết quả thực tế | Kết luận rút ra |
 | --- | --- | --- |
-| Alt+右Shift+H、设置页输入escr | 打开Assistant或无反应 | 旧平台入口不能假定适用于这台BB10 |
-| 浏览器地址栏、网页链接打开escreen:// | 搜索引擎跳转或“无法打开”toast | 不再依赖工程屏入口完成本方案 |
-| Sachesi USB连接 | 持续搜索 | 改用实际可工作的Root/USB网络/SSH链路 |
-| AppWorld一直loading | Term49出现，后续root SSH可用 | Root触发与商店联网成功是不同条件 |
-| Term49 pidin无权限 | `/tmp/root.done`存在 | 普通应用终端权限不等于root SSH权限；用有效UID核实 |
-| 已有4G和短信，所以IMS应正常 | `ims`映射到普通3gnet | 4G数据、IMS专用PDN、IMS注册、实际语音分别验收 |
-| 照搬另一台安卓的IMS参数 | 对照能读IPv6/P-CSCF/MMTEL | 参数由Q10本机网络和SIM取得，不复制其他设备身份、密钥、MBN |
-| 先启动IMS还是先建立APN | 两种顺序仍无有效路由 | 核心障碍是平台/接口选择配置，不是单纯先后顺序 |
-| IMS_always_on 网络列表 | 本机解析器实际是布尔文本 | 类型猜测无效；后续数组方案离线拒绝 |
-| 创建IPsec SA返回22就猜密钥长度错 | NULL算法原生实现存在，软件提供器却被禁用 | 读算法范围与提供器状态；恢复原软件提供器后本机合成测试和实际注册通过 |
-| PPS写语音偏好3就认为已生效 | EFS仍00 | 原生API20字节按值调用才得到03；PPS/API/NV枚举不同 |
-| LTE Voice Support=true就是VoLTE支持 | 独立IMS Voice Support=false | 分清NAS两个字段；查询与通知的TLV编号也不同 |
-| REGISTER200就是电话成功 | 第一轮拨号发生在限时窗口结束后；第二轮在线仍失败 | 每轮实际截止时间和PID必须记录，SIP事务必须区分 |
-| 在线但双向拨号失败 | 来电被本机domain selection拒488；呼出转CS报NO_SRV | 在隔离副本的普通语音VoPS分支做精确修正后，出现真实IMS通话 |
-| 读取整份slog不筛选实例 | 混入以前进程的注册与错误 | 只使用当前拥有的PID与本次时刻 |
-| 长窗口只在末尾取一次日志 | 最早VPN创建记录被覆盖，停止时还出现新profile | 持续保留归属证据，停止后再采一次，并使用该子进程stdout补证 |
-| 清理遇到未知VPN仍继续删 | 原实现保守拒绝删除，算法提供器保持开启 | 仅删除证据充分的自有UID；不能为“清理干净”移除未知对象 |
-| SSH退出等同手机任务结束 | 拔USB使电脑连接reset，手机上的测试仍存活 | 核对手机进程与独立恢复机制；长期服务需明确自己的生命周期 |
-| 命令重启后USB通就算已开机 | 曾停在BlackBerry Logo，用户一次电源键复位后回到桌面 | USB响应、桌面、4G与SSH分别核实，不能反复盲刷 |
-| bb10mt原包可直接在Windows运行 | 缺libusb、LZO、OpenSSL DLL | 固定依赖来源/版本/架构；LZO需相应DLL名称 |
-| 等待子进程退出后才读取PIPE | QNX的pidin输出填满小管道，安装预检超时 | 改用私有临时文件承接输出，保留超时；在网络配置修改前已拦住 |
-| 只信任Python文件，未信任入口shell | 执行run.sh报Operation not permitted | 安装时逐个pathtrust载荷及addon入口；电脑控制入口也明确检查 |
-| root Python直接使用-c | BB10明确禁用euid0的-c入口 | 把审阅后的诊断存成文件，再按Root环境的pathtrust流程执行 |
-| 安装时pathtrust就认为重启后也够用 | Root日志证明addon入口被运行，但它调用的run.sh未重新获信任 | addon每次在Root就绪后显式信任下一层入口，再启动服务 |
-| IMS进程先退出就立即恢复网络 | QNX关机可能先终止IMS；此时carrier也在重载，自动恢复发生冲突 | 非显式stop的原生退出保留账本；下次启动核对，避免关机途中再重载基带 |
-| PPS对象存在就认为属性也保留 | 重启后自建对象还在，但非持久属性已消失，读到空对象 | 用安装账本确认自有对象，允许空对象重新写入或恢复；有未知字段时仍停止 |
-| PowerShell 5.1继承了另一版本的模块路径 | Authenticode自动导入模块失败 | 签名脚本从当前PSHOME显式加载自身模块；5.1和7分别验证 |
-| 对文件和目录递归套同一组OI/CI继承权限 | 归档目录内部分文件变成空ACL，无法读取 | 仅在私有目录根设置继承权限，子项正常继承；已恢复并逐个验证224个私有文件可读 |
+| Alt+phải Shift+H, nhập escr ở trang cài đặt | Mở Assistant hoặc không phản hồi | Không được giả định cổng vào của nền tảng cũ dùng được trên máy BB10 này |
+| Mở escreen:// từ thanh địa chỉ trình duyệt, liên kết web | Trình tìm kiếm nhảy tới hoặc toast "không mở được" | Không dựa vào cổng màn hình kỹ thuật để hoàn thành phương án này nữa |
+| Kết nối USB bằng Sachesi | Tìm kiếm liên tục | Chuyển sang chuỗi Root/USB mạng/SSH thực sự hoạt động |
+| AppWorld cứ tải mãi | Xuất hiện Term49, sau đó root SSH dùng được | Việc kích hoạt Root và việc cửa hàng kết nối thành công là hai điều kiện khác nhau |
+| Term49 pidin không có quyền | Tồn tại `/tmp/root.done` | Quyền của terminal ứng dụng thường không bằng quyền root SSH; kiểm tra bằng UID hiệu lực |
+| Đã có 4G và SMS nên IMS chắc bình thường | `ims` ánh xạ tới 3gnet thường | Dữ liệu 4G, PDN riêng cho IMS, đăng ký IMS, thoại thực tế phải nghiệm thu riêng từng cái |
+| Chép nguyên tham số IMS của một máy Android khác | Đối chiếu đọc được IPv6/P-CSCF/MMTEL | Tham số lấy từ mạng và SIM của chính máy Q10, không sao chép danh tính, khóa, MBN của thiết bị khác |
+| Khởi động IMS trước hay lập APN trước | Cả hai thứ tự đều không có tuyến đường hợp lệ | Trở ngại cốt lõi là cấu hình chọn nền tảng/giao diện, không đơn thuần là thứ tự trước sau |
+| Danh sách mạng IMS_always_on | Bộ phân tích trên máy thực tế là văn bản boolean | Phỏng đoán kiểu dữ liệu vô ích; phương án mảng sau đó bị từ chối ngoại tuyến |
+| Tạo IPsec SA trả về 22 liền đoán sai độ dài khóa | Thuật toán NULL có sẵn trong triển khai gốc, nhưng nhà cung cấp phần mềm bị vô hiệu | Đọc phạm vi thuật toán và trạng thái nhà cung cấp; sau khi khôi phục nhà cung cấp phần mềm gốc, kiểm tra tổng hợp trên máy và đăng ký thực tế đều qua |
+| Ghi PPS đặt tùy chọn thoại là 3 liền cho là đã có hiệu lực | EFS vẫn 00 | Gọi API gốc 20 byte theo giá trị mới được 03; PPS/API/NV dùng cách liệt kê khác nhau |
+| LTE Voice Support=true tức là hỗ trợ VoLTE | IMS Voice Support độc lập = false | Phân biệt hai trường NAS; số TLV của truy vấn và thông báo cũng khác nhau |
+| REGISTER 200 tức là gọi thành công | Vòng quay số đầu tiên diễn ra sau khi cửa sổ giới hạn kết thúc; vòng thứ hai đang trực tuyến vẫn thất bại | Phải ghi lại thời hạn thực tế và PID của từng vòng, phân biệt giao dịch SIP |
+| Trực tuyến nhưng gọi hai chiều thất bại | Cuộc gọi đến bị lựa chọn domain trên máy từ chối 488; cuộc gọi đi chuyển sang CS báo NO_SRV | Sau khi sửa chính xác nhánh VoPS thoại thường trong bản sao tách biệt, xuất hiện cuộc gọi IMS thật |
+| Đọc toàn bộ slog không lọc theo phiên bản | Lẫn bản ghi và lỗi của tiến trình trước | Chỉ dùng PID hiện do mình sở hữu và thời điểm của lần này |
+| Cửa sổ dài chỉ lấy nhật ký một lần ở cuối | Bản ghi tạo VPN sớm nhất bị ghi đè, lúc dừng lại xuất hiện profile mới | Giữ liên tục bằng chứng quyền sở hữu, sau khi dừng lấy thêm một lần, và dùng stdout của tiến trình con đó để bổ sung chứng cứ |
+| Dọn dẹp gặp VPN lạ vẫn tiếp tục xóa | Triển khai gốc thận trọng từ chối xóa, nhà cung cấp thuật toán vẫn bật | Chỉ xóa UID của chính mình khi có đủ bằng chứng; không được gỡ đối tượng lạ chỉ để "dọn cho sạch" |
+| Thoát SSH tương đương kết thúc tác vụ trên điện thoại | Rút USB khiến kết nối máy tính bị reset, nhưng bài kiểm tra trên điện thoại vẫn sống | Đối chiếu tiến trình trên điện thoại và cơ chế khôi phục độc lập; dịch vụ dài hạn cần xác định rõ vòng đời của mình |
+| Lệnh khởi động lại xong thấy USB phản hồi liền cho là đã bật | Có lần dừng ở logo BlackBerry, người dùng nhấn nút nguồn một lần để đặt lại rồi mới về màn hình chính | Phản hồi USB, màn hình chính, 4G và SSH phải kiểm tra riêng, không được flash mù nhiều lần |
+| Gói gốc bb10mt chạy trực tiếp trên Windows | Thiếu libusb, LZO, DLL OpenSSL | Cố định nguồn/phiên bản/kiến trúc của dependency; LZO cần đúng tên DLL tương ứng |
+| Đợi tiến trình con thoát rồi mới đọc PIPE | Đầu ra pidin của QNX làm đầy ống nhỏ, kiểm tra trước khi cài đặt hết thời gian | Dùng tệp tạm riêng để hứng đầu ra, giữ lại thời gian chờ; đã chặn trước khi sửa cấu hình mạng |
+| Chỉ tin tệp Python, không tin shell lối vào | Chạy run.sh báo Operation not permitted | Khi cài đặt, cấp quyền pathtrust cho từng tải trọng và lối vào addon; lối vào do máy tính điều khiển cũng kiểm tra rõ ràng |
+| Root Python dùng trực tiếp -c | BB10 cấm rõ lối vào -c khi euid0 | Lưu chẩn đoán đã xem xét thành tệp, rồi thực thi theo quy trình pathtrust của môi trường Root |
+| Lúc cài đặt cấp pathtrust liền cho là sau khởi động lại vẫn đủ | Nhật ký Root chứng minh lối vào addon đã chạy, nhưng run.sh mà nó gọi chưa được cấp quyền lại | Addon mỗi lần sau khi Root sẵn sàng sẽ cấp quyền rõ ràng cho lối vào tầng tiếp theo rồi mới khởi động dịch vụ |
+| Tiến trình IMS thoát trước liền khôi phục mạng ngay | QNX khi tắt máy có thể kết thúc IMS trước; lúc đó carrier cũng đang tải lại, việc khôi phục tự động gây xung đột | Lối thoát gốc không phải stop rõ ràng thì giữ lại sổ sách; lần khởi động sau đối chiếu, tránh tải lại băng tần giữa lúc tắt máy |
+| Đối tượng PPS tồn tại liền cho là thuộc tính cũng còn | Sau khởi động lại đối tượng tự tạo vẫn còn, nhưng thuộc tính không bền đã biến mất, đọc được đối tượng rỗng | Dùng sổ sách cài đặt để xác nhận đối tượng của mình, cho phép ghi lại đối tượng rỗng hoặc khôi phục; có trường lạ vẫn dừng lại |
+| PowerShell 5.1 kế thừa đường dẫn mô-đun của phiên bản khác | Tự động nhập mô-đun Authenticode thất bại | Tập lệnh đã ký tải mô-đun của chính nó rõ ràng từ PSHOME hiện tại; kiểm tra riêng 5.1 và 7 |
+| Áp cùng một nhóm quyền kế thừa OI/CI cho cả tệp và thư mục một cách đệ quy | Một số tệp trong thư mục lưu trữ thành ACL rỗng, không đọc được | Chỉ đặt quyền kế thừa ở gốc thư mục riêng, các mục con kế thừa bình thường; đã khôi phục và kiểm tra từng tệp trong 224 tệp riêng đều đọc được |
 
-## 已发生过的恢复
+## Các lần khôi phục đã xảy ra
 
-一次试验暂时令网络变为仅限紧急呼叫。恢复原配置并由用户复位后，桌面和联通4G恢复，随后独立核验原XML、PPS和APN状态。没有因此另刷未知固件。
+Một lần thử nghiệm khiến mạng tạm thời chỉ còn gọi khẩn cấp. Sau khi khôi phục cấu hình gốc và người dùng đặt lại máy, màn hình chính và 4G của China Unicom đã trở lại, sau đó kiểm tra độc lập trạng thái XML, PPS và APN gốc. Không vì vậy mà flash thêm firmware lạ.
 
-另一轮因长日志覆盖而保留了两个自有VPN。首次补救在证据不全时停止，未修改设备；补齐同一进程的晚期日志和stdout证据后，删除自有profile并恢复算法提供器。这个失败成为当前所有权校验和停止后补采的依据。
+Một vòng khác vì nhật ký dài bị ghi đè nên giữ lại hai VPN của mình. Lần khắc phục đầu tiên dừng lại khi bằng chứng chưa đủ, không sửa thiết bị; sau khi bổ sung nhật ký muộn và bằng chứng stdout của cùng một tiến trình, xóa profile của mình và khôi phục nhà cung cấp thuật toán. Thất bại này trở thành căn cứ cho việc kiểm tra quyền sở hữu và lấy bổ sung sau khi dừng như hiện nay.
 
-这些事件的原始日志、原始配置、失败版本和完整检查点保存在原实验的私有档案中。公开目录保留结论、触发条件、解决方向；有效安装代码单独维护，避免用户误跑已废弃的实验。
+Nhật ký gốc, cấu hình gốc, phiên bản lỗi và các điểm kiểm tra đầy đủ của các sự kiện này được lưu trong hồ sơ riêng của thí nghiệm gốc. Thư mục công khai chỉ giữ kết luận, điều kiện kích hoạt, hướng giải quyết; mã cài đặt hiệu lực được duy trì riêng, tránh để người dùng chạy nhầm thí nghiệm đã bỏ.
 
-## 应用清理后的启动超时（2026-10-27 夜间）
+## Hết thời gian chờ khi khởi động sau khi dọn dẹp ứng dụng (tối 2026-10-27)
 
-0.1.0 在等待系统 IMS 退出后，没有再次检查几分钟前取得的网络就绪结果。独立 IMS APN 在 45 秒内未连接便进入恢复并退出；桌面仍显示 4G 不能证明服务仍在运行。现场曾看到恢复期间蜂窝管理器报告重复加载 internet，PPS 中缺少互联网和 IMS 条目。单次重新加载原厂 XML 没有修复，正常重启后恢复；没有回装应用，也没有重刷固件。现有证据不能确定应用卸载导致该故障。
+Bản 0.1.0 sau khi chờ hệ thống IMS thoát đã không kiểm tra lại kết quả mạng sẵn sàng lấy được vài phút trước đó. APN IMS độc lập không kết nối trong 45 giây liền bước vào khôi phục rồi thoát; màn hình desktop vẫn hiển thị 4G không chứng minh dịch vụ vẫn đang chạy. Tại hiện trường từng thấy trong lúc khôi phục, trình quản lý di động báo cáo tải lại internet nhiều lần, trong PPS thiếu mục internet và IMS. Việc tải lại XML gốc một lần không sửa được, khởi động lại bình thường thì khôi phục; không cài lại ứng dụng, cũng không flash lại firmware. Bằng chứng hiện có không thể kết luận việc gỡ ứng dụng gây ra lỗi này.
 
-0.3.1 补上退出等待后的网络复查、最多三轮 IMS APN 等待和当前启动的状态标记。重试只等待原生 AlwaysOn 连接恢复，继续检查身份和配置所有权，不重复重置基带。额外的边界用例覆盖了 SIM 更换、LTE 丢失、配置被其他程序修改和主动停止。
+Bản 0.3.1 bổ sung kiểm tra lại mạng sau khi chờ thoát, tối đa ba vòng chờ APN IMS và dấu trạng thái của lần khởi động hiện tại. Việc thử lại chỉ chờ kết nối AlwaysOn gốc khôi phục, tiếp tục kiểm tra danh tính và quyền sở hữu cấu hình, không đặt lại băng tần gốc nhiều lần. Các trường hợp biên bổ sung bao phủ đổi SIM, mất LTE, cấu hình bị chương trình khác sửa và dừng chủ động.
 
-另发现 BB10 缺少 shell `rmdir`，使成功预检后留下空的暂存目录。新的清理器使用 Python 3.2 逐项删除已核对的本次文件，再删除空目录；旧目录及内容不明的目录不批量清理。
+Ngoài ra phát hiện BB10 thiếu shell `rmdir`, khiến kiểm tra trước thành công để lại thư mục tạm rỗng. Trình dọn dẹp mới dùng Python 3.2 xóa từng tệp đã đối chiếu của lần này rồi xóa thư mục rỗng; thư mục cũ và thư mục có nội dung không rõ không dọn hàng loạt.
 
-加固版已在正常重启后自行注册，并通过系统拨号器双向短通话和双方声音验收；208 个采样保持 LTE / IMS connected。Root 就绪到注册约 4 分 42 秒，不能把“Root 成功”提示当成已经可以拨号。实际时长、原始证据范围及仍未测试的项目见 [验收记录](../VALIDATION.md)；记录器结束不影响常驻服务。
+Bản đã gia cố tự đăng ký sau khi khởi động lại bình thường, và đã nghiệm thu qua cuộc gọi ngắn hai chiều bằng trình quay số hệ thống cùng âm thanh hai phía; 208 mẫu vẫn giữ LTE / IMS connected. Từ lúc Root sẵn sàng đến khi đăng ký mất khoảng 4 phút 42 giây, không được coi gợi ý "Root thành công" là đã gọi được. Thời lượng thực tế, phạm vi bằng chứng gốc và các mục chưa kiểm tra xem [biên bản nghiệm thu](../VALIDATION.md); trình ghi kết thúc không ảnh hưởng dịch vụ thường trú.
 
-## 启动提速中的边界（2026-10-28）
+## Các trường hợp biên trong lúc tăng tốc khởi động (2026-10-28)
 
-4 分多钟的主要等待来自原厂 IMS 的无 profile 启动流程：约 300 秒配置等待之后还有约 60 秒 ACL 退出等待。单纯缩短管理器的等待上限会更早报错，不能使原厂进程更早退出。0.3.2 改为两次确认空闲、同一原厂映像及当前 PID 日志后，最多发送一次 SIGTERM；无法证明条件时仍被动等待，且不使用强制终止。
+Phần chờ hơn 4 phút chủ yếu đến từ quy trình khởi động không có profile của IMS gốc: sau khoảng 300 giây chờ cấu hình còn khoảng 60 giây chờ thoát ACL. Chỉ rút ngắn giới hạn chờ của trình quản lý sẽ báo lỗi sớm hơn, không làm tiến trình gốc thoát sớm hơn. Bản 0.3.2 đổi sang xác nhận hai lần trạng thái rảnh, cùng một ảnh gốc và nhật ký PID hiện tại rồi tối đa gửi một lần SIGTERM; khi không chứng minh được điều kiện thì vẫn chờ bị động, không dùng lệnh kết thúc cưỡng bức.
 
-这次又观察到重启初期的系统全局 REGISTER 200 是旧值，public status 实际为 disconnected。提前交接必须结合当前原厂 PID 的无 profile 日志、实际进程映像、空通话目录和无活动 VPN，不能只看单个注册字段。
+Lần này lại quan sát thấy REGISTER 200 toàn cục của hệ thống lúc mới khởi động lại là giá trị cũ, trong khi public status thực tế là disconnected. Việc bàn giao sớm phải kết hợp nhật ký không profile của PID gốc hiện tại, ảnh tiến trình thực tế, thư mục cuộc gọi trống và không có VPN đang hoạt động, không được chỉ nhìn một trường đăng ký.
 
-电脑发送 `/proc/boot/shutdown -S reboot` 后曾出现黑屏、短按电源键无反应；没有获得该阶段新的认证 SSH 状态。机主长按电源键后正常开机。这次异常原因尚未确定，单独保存，不计作正常重启验收。之后从手机电源菜单重启正常回到桌面，自动注册也成功。日常验收使用手机菜单重启，不重复发送那条电脑重启命令。
+Máy tính gửi `/proc/boot/shutdown -S reboot` từng gây màn hình đen, nhấn nhanh nút nguồn không phản hồi; không lấy được trạng thái SSH đã xác thực mới trong giai đoạn đó. Chủ máy nhấn giữ nút nguồn rồi khởi động bình thường. Nguyên nhân lần bất thường này chưa xác định, lưu riêng, không tính là nghiệm thu khởi động lại bình thường. Sau đó khởi động lại từ menu nguồn trên điện thoại trở về màn hình chính bình thường, đăng ký tự động cũng thành công. Nghiệm thu hằng ngày dùng khởi động lại từ menu điện thoại, không lặp lại lệnh khởi động lại từ máy tính đó.
 
-长按恢复后的启动、随后正常菜单重启，Root 就绪到 IMS 注册分别为 43.498 和 44.698 秒。后者从系统 BootTime 到注册仍需 227.698 秒，不能将 Root 之后的注册时间宣传为整机开机时间。精确范围见 [提速记录](../../materials/startup-latency-2026-10-28.json)。
+Sau khi khôi phục bằng nhấn giữ, lần khởi động lại từ menu bình thường tiếp theo, thời gian từ Root sẵn sàng đến đăng ký IMS lần lượt là 43.498 và 44.698 giây. Lần sau tính từ BootTime của hệ thống đến lúc đăng ký vẫn cần 227.698 giây, không được quảng cáo thời gian đăng ký sau Root thành thời gian bật toàn bộ máy. Phạm vi chính xác xem [biên bản tăng tốc](../../materials/startup-latency-2026-10-28.json).
 
-BB10 的 root Python 3.2 禁用 `-c` 参数。只读编译预检改用已暂存并授权的脚本文件，未改变此限制；实际安装代码均通过手机端编译与散列回读。
+Root Python 3.2 trên BB10 cấm tham số `-c`. Kiểm tra trước biên dịch chỉ đọc đổi sang dùng tệp tập lệnh đã lưu tạm và cấp quyền, không thay đổi giới hạn này; mã cài đặt thực tế đều qua biên dịch trên điện thoại và đọc lại hàm băm.

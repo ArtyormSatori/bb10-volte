@@ -1,7 +1,7 @@
-# Windows r64 与手机版 0.2.6.0
+# Windows r64 và bản điện thoại 0.2.6.0
 
-- **海外运营商（非 `460`）默认保留原厂多模网络配置**：针对美版 Verizon Classic（`SQC100-5`）在韩国 KT（`450-08`）上因无条件强制锁定 `LTE-only (16)` 导致蜂窝网络掉网的实机复现（`31 → 16 → 31`），非 `460` 海外试测配置现默认跳过 `ensure_lte_mode` 强锁，保留原厂多模 RAT 与 CSFB，并在升级/切换时自动释放先前遗留的 `LTE-only` 锁定；中国大陆 `460-*` 行为保持完全不变。
-- **新增海外可选 `lte_only` 开关（Schema 2，默认关闭）**：桌面端海外高级参数页、手机原生应用 `OverseasCarrier.qml` 及 `tools/overseas_carrier.py init --lte-only` 均支持按需显式开启纯 LTE 锁定（启用后同样完整保留原模式备份与停用恢复）。
-- **平滑原地升级**：已将 `r60`–`r63` / 手机版 `0.2.5.0` 的载荷指纹纳入 `PREVIOUS_PAYLOADS`，已安装设备停用后可直接原地升级至 `0.2.6.0` 并完整保留原始 4 份原厂备份。
+- **Nhà mạng nước ngoài (ngoài `460`) mặc định giữ cấu hình mạng đa chế độ của hãng**: đối với trường hợp tái hiện trên máy thật khi Classic bản Mỹ (`SQC100-5`) dùng KT tại Hàn Quốc (`450-08`) bị rớt mạng di động do bị ép khóa `LTE-only (16)` một cách vô điều kiện (`31 → 16 → 31`), cấu hình thử nghiệm nước ngoài ngoài `460` giờ mặc định bỏ qua bước ép khóa `ensure_lte_mode`, giữ lại RAT đa chế độ và CSFB gốc, đồng thời khi nâng cấp/chuyển đổi sẽ tự động giải phóng khóa `LTE-only` còn sót từ trước; hành vi của `460-*` tại Trung Quốc đại lục giữ hoàn toàn không đổi.
+- **Bổ sung công tắc `lte_only` tùy chọn cho nước ngoài (Schema 2, mặc định tắt)**: trang tham số nâng cao nước ngoài trên desktop, ứng dụng gốc trên điện thoại `OverseasCarrier.qml` và `tools/overseas_carrier.py init --lte-only` đều hỗ trợ bật khóa thuần LTE khi cần một cách rõ ràng (sau khi bật vẫn giữ đầy đủ sao lưu chế độ gốc và khôi phục khi tạm dừng).
+- **Nâng cấp tại chỗ mượt mà**: đã đưa dấu vân tay tải trọng của `r60`–`r63` / bản điện thoại `0.2.5.0` vào `PREVIOUS_PAYLOADS`, thiết bị đã cài đặt sau khi tạm dừng có thể nâng cấp trực tiếp tại chỗ lên `0.2.6.0` và giữ nguyên đầy đủ 4 bản sao lưu gốc.
 
-macOS 下载继续固定为封板 r43。本版针对 Issue #10 的海外基带多模兼容修复尚待实机复测，不新增通话、短信或数据硬件验收。
+Tải xuống macOS tiếp tục cố định ở bản đóng băng r43. Bản này sửa lỗi tương thích đa chế độ băng tần gốc nước ngoài cho Issue #10 vẫn chờ kiểm tra lại trên máy thật, không bổ sung nghiệm thu phần cứng về gọi, nhắn tin hay dữ liệu.
